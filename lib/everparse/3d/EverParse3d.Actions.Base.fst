@@ -4051,11 +4051,13 @@ fn validate_with_error_handler_no_read
   // starts at [get_position sl + !pos].
   let [@@@rename_let ("streamPositionAt" ^ pascal_case fieldname)] view_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("offsetOf" ^ pascal_case fieldname)] field_off = !pos;
-  let [@@@rename_let ("startPositionOf" ^ pascal_case fieldname)] start_pos = U64.add_mod (inst.position_to_u64 view_start) (inst.scan_to_u64 field_off);
   let [@@@rename_let ("resultOf" ^ pascal_case fieldname)] res = v1 ctxt errorHandlerFn slBase slLen slPos pos extra contents_sl v_sl v_pos;
-  // A non-terminal `if`, as in [validate_with_error_handler].
+  // A non-terminal `if`, as in [validate_with_error_handler]. The start
+  // position is computed in the call rather than bound, which would cost a
+  // C local.
   if (res <> validator_success) {
-    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos start_pos;
+    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos
+      (U64.add_mod (inst.position_to_u64 view_start) (inst.scan_to_u64 field_off));
   };
   res
 }
