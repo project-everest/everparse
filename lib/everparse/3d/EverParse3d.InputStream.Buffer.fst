@@ -43,15 +43,14 @@ fn stream_get_position
   (b: base_t) (len: len_t) (pos: pos_t)
   (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
 requires stream_pts_to b len pos contents v
-returns res: U64.t
+returns res: SZ.t
 ensures stream_pts_to b len pos contents v **
-  pure (U64.v res + Seq.length v == Seq.length contents)
+  pure (SZ.v res + Seq.length v == Seq.length contents)
 {
   unfold (stream_pts_to b len pos contents v);
   let currentPosition = !pos;
-  I.sizet_to_uint64_exact currentPosition;
   fold (stream_pts_to b len pos contents v);
-  SZ.sizet_to_uint64 currentPosition
+  currentPosition
 }
 
 inline_for_extraction
@@ -304,6 +303,9 @@ instance input_stream_buffer : I.input_stream_inst base_t len_t pos_t = {
   scan_add = SZ.add;
   scan_to_u64 = I.native_scan_to_u64;
   pts_to_is_suffix_of = stream_pts_to_is_suffix_of;
+  position_t = SZ.t;
+  position_v = SZ.v;
+  position_to_u64 = I.native_scan_to_u64;
   get_position = stream_get_position;
   has = stream_has;
   has_at = stream_has_at;
@@ -414,7 +416,7 @@ fn copy_buffer_report_error (handler: EH.error_handler) : copy_buffer_report_err
   unfold (copy_buffer_storage c contents v);
   let position = I.get_position (stream_of c) (stream_len c) (stream_pos c) contents v;
   handler typename fieldname reason 0uy ctxt
-    (stream_of c) (stream_len c) (stream_pos c) position;
+    (stream_of c) (stream_len c) (stream_pos c) (I.native_scan_to_u64 position);
   fold (copy_buffer_storage c contents v);
 }
 

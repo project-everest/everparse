@@ -412,7 +412,7 @@ fn validate_with_success_action
   let [@@@rename_let ("fieldStart" ^ pascal_case name)] field_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("resultAfter" ^ pascal_case name)] res_validate = v1 ctxt errorHandlerFn slBase slLen slPos extra contents_sl v_sl;
   if (res_validate = validator_success) {
-    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] res_action = a ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] res_action = a ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
     if (res_action) {
       validator_success
     } else {
@@ -462,7 +462,7 @@ fn validate_with_error_handler
   // latter makes the extracted C copy [res] into a join variable in both
   // branches, which costs a local.
   if (res <> validator_success) {
-    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos field_start;
+    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos (inst.position_to_u64 field_start);
   };
   res
 }
@@ -598,7 +598,7 @@ fn validate_dep_pair_with_refinement_and_action'
     let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
     let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
     if (ok) {
-      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
       if (res_action) {
       	 v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
       } else {
@@ -667,7 +667,7 @@ fn validate_dep_pair_with_refinement_and_action_total_zero_parser'
   let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
   let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
   if (ok) {
-    let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
     if (res_action) {
       v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
     } else {
@@ -822,7 +822,7 @@ fn validate_filter_with_action
     let [@@@rename_let (camel_case name ^ "ConstraintIsOk")] ok = f valKey;
     Comment.comment (normalize_term ("end: " ^ cf));
     if (ok) {
-      let [@@@rename_let ("actionSuccess" ^ pascal_case name)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
       if (res_action) {
       	validator_success
       } else {
@@ -2205,7 +2205,7 @@ fn validate_dep_pair_with_action
   let resKey = v1 ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
   if (resKey = validator_success) {
     let valKey = r1 "" slBase slLen slPos _ _;
-    let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+    let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
     if (res_action) {
       v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
     } else {
@@ -2406,7 +2406,7 @@ fn validate_with_dep_action
   let [@@@rename_let ("resultAfter" ^ pascal_case name)] res = v ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
   if (res = validator_success) {
     let [@@@rename_let ("" ^ camel_case name)] field_value = r name slBase slLen slPos _ _;
-    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
     if (action_result) {
       validator_success
     } else {
@@ -2451,7 +2451,7 @@ fn validate_with_dep_vaction
   let [@@@rename_let ("resultAfter" ^ pascal_case name)] res = v ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
   if (res = validator_success) {
     let [@@@rename_let ("" ^ camel_case name)] field_value = r name slBase slLen slPos _ _;
-    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ field_start _;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
     if (action_result) {
       validator_success
     } else {
@@ -4051,7 +4051,7 @@ fn validate_with_error_handler_no_read
   // starts at [get_position sl + !pos].
   let [@@@rename_let ("streamPositionAt" ^ pascal_case fieldname)] view_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("offsetOf" ^ pascal_case fieldname)] field_off = !pos;
-  let [@@@rename_let ("startPositionOf" ^ pascal_case fieldname)] start_pos = U64.add_mod view_start (inst.scan_to_u64 field_off);
+  let [@@@rename_let ("startPositionOf" ^ pascal_case fieldname)] start_pos = U64.add_mod (inst.position_to_u64 view_start) (inst.scan_to_u64 field_off);
   let [@@@rename_let ("resultOf" ^ pascal_case fieldname)] res = v1 ctxt errorHandlerFn slBase slLen slPos pos extra contents_sl v_sl v_pos;
   // A non-terminal `if`, as in [validate_with_error_handler].
   if (res <> validator_success) {

@@ -179,20 +179,36 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
       (pts_to base len pos contents v)
       (fun _ -> pts_to base len pos contents v ** pure (v `seq_is_suffix_of` contents));
 
+  (* The type of the positions returned by [get_position], in the
+     backend's native representation, and their pure conversion to the
+     [U64.t] that the error handlers and actions take. Keeping the conversion
+     pure, rather than doing it in [get_position], lets the extracted C apply
+     it where the position is used instead of storing it in one more local. *)
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_t: Type0;
+
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_v: position_t -> GTot nat;
+
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_to_u64: x:position_t -> Pure U64.t
+    (requires True)
+    (ensures fun y -> U64.v y == position_v x);
+
   get_position:
     (base: base_t) ->
     (len: len_t) ->
     (pos: pos_t) ->
     (contents: Ghost.erased (Seq.seq U8.t)) ->
     (v: Ghost.erased (Seq.seq U8.t)) ->
-    stt U64.t
+    stt position_t
     (requires (
       pts_to base len pos contents v
     ))
     (ensures fun res ->
       pts_to base len pos contents v **
       pure (
-        U64.v res + Seq.length v == Seq.length contents
+        position_v res + Seq.length v == Seq.length contents
       )
     );
 
