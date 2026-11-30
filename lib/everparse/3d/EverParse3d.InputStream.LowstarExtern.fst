@@ -212,12 +212,12 @@ ensures exists* v'.
   let res = reader bytes;
   Raw.restore_read b.base count (U64.v cur) dst bytes;
   AP.to_array dst scratch;
-  let [@@@rename_let ("positionAfter" ^ Common.pascal_case name)] next = U64.add cur count;
-  pos := next;
+  (* Storing the sum directly, rather than binding it first, saves a C local. *)
+  pos := U64.add cur count;
   let rest = Ghost.hide (Seq.slice v (SZ.v n) (Seq.length v));
   rewrite (storage b.base (U64.v cur + U64.v count))
-    as (storage b.base (U64.v next));
-  fold (public_pts_to b next c rest);
+    as (storage b.base (U64.v (U64.add cur count)));
+  fold (public_pts_to b (U64.add cur count) c rest);
   fold (stream_pts_to b len pos c rest);
   res
 }

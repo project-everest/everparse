@@ -114,12 +114,12 @@ ensures exists* v' .
 {
   unfold (stream_pts_to b len pos contents v);
   let currentPosition = !pos;
-  let newPosition = SZ.add currentPosition n;
-  pos := newPosition;
+  (* Storing the sum directly, rather than binding it first, saves a C local. *)
+  pos := SZ.add currentPosition n;
   Seq.lemma_eq_elim
-    (Seq.slice contents (SZ.v newPosition) (SZ.v len))
+    (Seq.slice contents (SZ.v currentPosition + SZ.v n) (SZ.v len))
     (Seq.slice v (SZ.v n) (Seq.length v));
-  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v newPosition) (SZ.v len)));
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v currentPosition + SZ.v n) (SZ.v len)));
 }
 
 inline_for_extraction
@@ -259,7 +259,6 @@ ensures exists* v' .
   LP.parser_kind_prop_equiv k p;
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionOf" ^ Common.pascal_case name)] p0 = !pos;
-  let [@@@rename_let ("positionAfter" ^ Common.pascal_case name)] m = SZ.add p0 n;
   (* [AP.split] is pure pointer arithmetic: it extracts to [b + p0] and gives
      [sub] the ownership of the bytes from the current position onwards, which
      is exactly the remaining input [v]. The reader looks at the first [n] of
@@ -272,8 +271,9 @@ ensures exists* v' .
      the 3D field it belongs to; if anything ran after the read, the result
      would be bound here first and the caller's binding would be a copy of
      that one, which copy propagation resolves in favour of this name rather
-     than the caller's. *)
-  pos := m;
+     than the caller's. The new position is stored directly rather than
+     bound first, which would cost a C local. *)
+  pos := SZ.add p0 n;
   LP.parse_strong_prefix p v (Seq.slice v 0 (SZ.v n));
   (* [AP.join] is ghost, so restoring the whole buffer costs nothing at run
      time. *)
@@ -281,11 +281,11 @@ ensures exists* v' .
     (Seq.append (Seq.slice contents 0 (SZ.v p0)) (Seq.slice contents (SZ.v p0) (Seq.length contents)))
     contents;
   Seq.lemma_eq_elim
-    (Seq.slice contents (SZ.v m) (SZ.v len))
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
     (Seq.slice v (SZ.v n) (Seq.length v));
   let res = r sub;
   AP.join b sub;
-  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v m) (SZ.v len)));
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
   res
 }
 
