@@ -457,14 +457,14 @@ fn validate_with_error_handler
   // has already advanced past whatever the field consumed.
   let [@@@rename_let ("fieldStart" ^ pascal_case typename)] field_start =
     I.get_position slBase slLen slPos contents_sl v_sl;
-  let [@@@rename_let ("startPosition" ^ pascal_case typename)] start_pos = field_start;
   let [@@@rename_let ("resultAfter" ^ pascal_case typename)] res = v1 ctxt errorHandlerFn slBase slLen slPos extra contents_sl v_sl;
-  if (res = validator_success) { // TODO: turn this `if ... else` into a non-terminal `if (res <> validator_success)` with an `ensures` clause
-    res
-  } else {
-    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos start_pos;
-    res
+  // A non-terminal `if`, rather than `if ... then res else (...; res)`: the
+  // latter makes the extracted C copy [res] into a join variable in both
+  // branches, which costs a local.
+  if (res <> validator_success) {
+    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos field_start;
   };
+  res
 }
 
 inline_for_extraction noextract
@@ -4053,12 +4053,11 @@ fn validate_with_error_handler_no_read
   let [@@@rename_let ("offsetOf" ^ pascal_case fieldname)] field_off = !pos;
   let [@@@rename_let ("startPositionOf" ^ pascal_case fieldname)] start_pos = U64.add_mod view_start (inst.scan_to_u64 field_off);
   let [@@@rename_let ("resultOf" ^ pascal_case fieldname)] res = v1 ctxt errorHandlerFn slBase slLen slPos pos extra contents_sl v_sl v_pos;
-  if (res = validator_success) {
-    res
-  } else {
+  // A non-terminal `if`, as in [validate_with_error_handler].
+  if (res <> validator_success) {
     (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result res) res ctxt slBase slLen slPos start_pos;
-    res
   };
+  res
 }
 
 inline_for_extraction noextract
