@@ -66,9 +66,9 @@ ensures stream_pts_to b len pos contents v **
 {
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionBefore" ^ Common.pascal_case name)] p = !pos;
-  let [@@@rename_let ("bytesRemainingBefore" ^ Common.pascal_case name)] avail = SZ.sub len p;
   fold (stream_pts_to b len pos contents v);
-  SZ.lte n avail
+  (* Not binding the number of remaining bytes saves a C local. *)
+  SZ.lte n (SZ.sub len p)
 }
 
 (* [off] is relative to the current position, and has no precondition; see the
@@ -92,10 +92,10 @@ ensures stream_pts_to b len pos contents v ** pure (
 {
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionBefore" ^ Common.pascal_case name)] p = !pos;
-  let [@@@rename_let ("bytesRemainingBefore" ^ Common.pascal_case name)] rem = SZ.sub len p;
   fold (stream_pts_to b len pos contents v);
-  if (SZ.lte off rem) {
-    SZ.lte n (SZ.sub rem off)
+  (* Not binding the number of remaining bytes saves a C local. *)
+  if (SZ.lte off (SZ.sub len p)) {
+    SZ.lte n (SZ.sub (SZ.sub len p) off)
   } else {
     false
   }

@@ -234,6 +234,7 @@ inline_for_extraction noextract
 val validate_filter
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
        (name: string)
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
@@ -245,6 +246,11 @@ val validate_filter
        (#[@@@erasable] s: S.vspec extra_state)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (r:leaf_reader #base_t #len_t #pos_t p)
+       (c: option string)
+       ([@@@erasable] u: squash (not has_action ==>
+         (forall (i: S.vinput) (x: forevery_values extra_state) .
+           Seq.length i.S.rest <= Seq.length i.S.contents ==>
+           s i x == S.vspec_of_parser p i x)))
        (f:t -> bool)
        (err: t -> constraint_error_code)
        (cr:string)
@@ -739,6 +745,7 @@ inline_for_extraction noextract
 val validate_dep_pair_with_refinement
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
       (p1_is_constant_size_without_actions: bool)
       (name1: string)
       (#nz1:_)
@@ -751,6 +758,11 @@ val validate_dep_pair_with_refinement
       (#[@@@erasable] s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
+      (c1: option string)
+      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)))
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
       (#nz2:_)

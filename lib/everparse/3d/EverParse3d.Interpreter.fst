@@ -405,6 +405,51 @@ let dtyp_wf #base_t #len_t #pos_t #inst #d (#use_error_handler:bool)
     | DT_IType i -> VS.wf_of_parser #d false (itype_as_parser i)
     | DT_App _ _ _ b _ -> let _ = b.p_wf in ()
 
+(* Without actions, the byte-level spec of a type is that of its parser. *)
+let dtyp_vspec_pure #base_t #len_t #pos_t #inst #d (#use_error_handler:bool)
+                   #nz #wk (#pk:P.parser_kind nz wk) #ha #hr
+                   (t:dtyp base_t len_t pos_t inst d use_error_handler pk ha hr)
+  : squash (not ha ==>
+      (forall (i: S.vinput) (x: forevery_values d) .
+        Seq.length i.S.rest <= Seq.length i.S.contents ==>
+        dtyp_as_vspec t i x == S.vspec_of_parser (dtyp_as_parser t) i x))
+  = dtyp_wf t;
+    if not ha then begin
+      introduce forall (i: S.vinput) (x: forevery_values d) .
+        Seq.length i.S.rest <= Seq.length i.S.contents ==>
+        dtyp_as_vspec t i x == S.vspec_of_parser (dtyp_as_parser t) i x
+      with begin
+        assert (VS.refines_at (dtyp_as_parser t) (dtyp_as_vspec t) (dtyp_as_value_spec t) i x);
+        match P.parse (dtyp_as_parser t) i.S.rest with
+        | Some (v, _) -> assert (VS.pure_at (dtyp_as_value_spec t) (S.venv i) v x)
+        | None -> ()
+      end
+    end
+
+(* The comment emitted when checking that enough bytes remain for a field of
+   type [t], as [itype_as_validator] does. *)
+[@@specialize]
+let itype_space_comment (i: itype) : option string
+  = match i with
+    | UInt8 -> Some "Checking that we have enough space for a UINT8, i.e., 1 byte"
+    | UInt8BE -> Some "Checking that we have enough space for a UINT8BE, i.e., 1 byte"
+    | UInt16 -> Some "Checking that we have enough space for a UINT16, i.e., 2 bytes"
+    | UInt16BE -> Some "Checking that we have enough space for a UINT16BE, i.e., 2 bytes"
+    | UInt32 -> Some "Checking that we have enough space for a UINT32, i.e., 4 bytes"
+    | UInt32BE -> Some "Checking that we have enough space for a UINT32BE, i.e., 4 bytes"
+    | UInt64 -> Some "Checking that we have enough space for a UINT64, i.e., 8 bytes"
+    | UInt64BE -> Some "Checking that we have enough space for a UINT64BE, i.e., 8 bytes"
+    | _ -> None
+
+[@@specialize]
+let dtyp_space_comment #base_t #len_t #pos_t #inst #d (#use_error_handler:bool)
+                   #nz #wk (#pk:P.parser_kind nz wk) #ha #hr
+                   (t:dtyp base_t len_t pos_t inst d use_error_handler pk ha hr)
+  : option string
+  = match t with
+    | DT_IType i -> itype_space_comment i
+    | DT_App _ _ _ _ _ -> None
+
 [@@specialize]
 let dtyp_as_validator #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#[@@@erasable] d: state_dict) (#use_error_handler:bool)
                       #nz #wk (#pk:P.parser_kind nz wk) (#ha #hr:_)
@@ -1827,6 +1872,8 @@ let rec as_validator
       let v2 : A.validate_with_action_read (P.parse_filter (dtyp_as_parser t) f) d ha1 use_error_handler (S.vspec_filter (dtyp_as_parser t) (dtyp_as_vspec t) f None) =
         A.validate_filter fldname (dtyp_as_validator_no_read fldname t)
           (dtyp_as_leaf_reader t)
+          (dtyp_space_comment t)
+          (dtyp_vspec_pure t)
           f err "reading field_value" "checking constraint" in
       A.validate_with_error_handler ehm typename fldname v2
 
@@ -1856,6 +1903,8 @@ let rec as_validator
         A.validate_dep_pair_with_refinement (not ha1) fldname
             (dtyp_as_validator_no_read fldname base)
             (dtyp_as_leaf_reader base)
+            (dtyp_space_comment base)
+            (dtyp_vspec_pure base)
             refinement err
             (fun x -> A.validate_without_reading_gen _ (as_validator ehm typename (k x))) in
       A.validate_with_error_handler ehm typename fldname v2
