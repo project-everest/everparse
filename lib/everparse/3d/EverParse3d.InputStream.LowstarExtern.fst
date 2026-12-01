@@ -294,6 +294,60 @@ let scan_add (x: U64.t) (n: SZ.t)
     (ensures fun y -> U64.v y == U64.v x + SZ.v n)
   = U64.add x (I.native_scan_to_u64 n)
 
+(* This backend does not keep its position in memory: [has_from] and
+   [read_from] ignore the position they are given. *)
+inline_for_extraction noextract
+fn stream_has_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (name: string)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v ** pure (U64.v p0 + Seq.length v == Seq.length c)
+returns res: bool
+ensures stream_pts_to b len pos c v **
+  pure (res == true <==> SZ.v n <= Seq.length v)
+{
+  stream_has name b len pos n c v
+}
+
+inline_for_extraction noextract
+fn stream_read_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (name: string)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t')
+  (reader: API.leaf_reader_at p)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v ** pure (
+  U64.v p0 + Seq.length v == Seq.length c /\
+  k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+  k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+  k.LP.parser_kind_low == SZ.v n /\ Some? (LP.parse p v))
+returns res: t'
+ensures exists* v'.
+  stream_pts_to b len pos c v' ** pure (
+    Seq.length v >= SZ.v n /\
+    LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (res, SZ.v n) /\
+    LP.parse p v == Some (res, SZ.v n) /\
+    Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v)))
+{
+  stream_read name t' k p reader b len pos n c v
+}
+
+inline_for_extraction noextract
+fn stream_skip_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v **
+  pure (U64.v p0 + Seq.length v == Seq.length c /\ Seq.length v >= SZ.v n)
+ensures exists* v' .
+  stream_pts_to b len pos c v' **
+  pure (Seq.length v >= SZ.v n /\ v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v))
+{
+  stream_skip b len pos (I.native_scan_to_u64 n) c v
+}
+
 noextract inline_for_extraction
 instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
   pts_to_inst = pts_to_inst;
@@ -315,6 +369,9 @@ instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
   has = stream_has;
   has_at = stream_has_at;
   read = stream_read;
+  has_from = stream_has_from;
+  read_from = stream_read_from;
+  skip_from = stream_skip_from;
   skip = stream_skip;
   empty = stream_empty;
   trunc_t = base_t;

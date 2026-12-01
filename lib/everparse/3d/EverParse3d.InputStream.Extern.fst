@@ -645,6 +645,60 @@ ensures
   fold (stream_pts_to base_y len_y pos_y contents0 (Seq.append v suffix));
 }
 
+(* This backend does not keep its position in memory: [has_from] and
+   [read_from] ignore the position they are given. *)
+inline_for_extraction noextract
+fn stream_has_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (name: string)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v ** pure (U64.v p0 + Seq.length v == Seq.length c)
+returns res: bool
+ensures stream_pts_to b len pos c v **
+  pure (res == true <==> SZ.v n <= Seq.length v)
+{
+  stream_has_bounded name b len pos n c v
+}
+
+inline_for_extraction noextract
+fn stream_read_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (name: string)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t')
+  (reader: API.leaf_reader_at p)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v ** pure (
+  U64.v p0 + Seq.length v == Seq.length c /\
+  k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+  k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+  k.LP.parser_kind_low == SZ.v n /\ Some? (LP.parse p v))
+returns res: t'
+ensures exists* v'.
+  stream_pts_to b len pos c v' ** pure (
+    Seq.length v >= SZ.v n /\
+    LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (res, SZ.v n) /\
+    LP.parse p v == Some (res, SZ.v n) /\
+    Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v)))
+{
+  stream_read name t' k p reader b len pos n c v
+}
+
+inline_for_extraction noextract
+fn stream_skip_from
+  (#[Util.solve_from_ctx ()] _extra: extra_t)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: U64.t) (n: SZ.t)
+  (c v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos c v **
+  pure (U64.v p0 + Seq.length v == Seq.length c /\ Seq.length v >= SZ.v n)
+ensures exists* v' .
+  stream_pts_to b len pos c v' **
+  pure (Seq.length v >= SZ.v n /\ v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v))
+{
+  stream_skip_bounded b len pos n c v
+}
+
 noextract
 inline_for_extraction
 instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
@@ -667,6 +721,9 @@ instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
   has = (fun name b l (p: pos_t) n c v -> stream_has_bounded name b l p n c v);
   has_at = (fun name b l (p: pos_t) off n c v -> stream_has_at_bounded name b l p off n c v);
   read = stream_read;
+  has_from = (fun name b l (p: pos_t) p0 n c v -> stream_has_from name b l p p0 n c v);
+  read_from = stream_read_from;
+  skip_from = (fun b l (p: pos_t) p0 n c v -> stream_skip_from b l p p0 n c v);
   skip = (fun b l (p: pos_t) n c v -> stream_skip_bounded b l p n c v);
   empty = (fun b l (p: pos_t) c v -> stream_empty_unit b l p c v);
   trunc_t = len_t;

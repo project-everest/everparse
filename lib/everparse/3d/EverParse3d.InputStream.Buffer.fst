@@ -280,6 +280,80 @@ ensures exists* v' .
   res
 }
 
+(* [stream_has] and [stream_read], given the current position [p0]. *)
+inline_for_extraction
+fn stream_has_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (name: string)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v **
+  pure (SZ.v p0 + Seq.length v == Seq.length contents)
+returns res: bool
+ensures stream_pts_to b len pos contents v **
+  pure (res == true <==> SZ.v n <= Seq.length v)
+{
+  unfold (stream_pts_to b len pos contents v);
+  fold (stream_pts_to b len pos contents v);
+  SZ.lte n (SZ.sub len p0)
+}
+
+inline_for_extraction
+fn stream_read_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (name: string)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader_at p)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v ** pure (
+  SZ.v p0 + Seq.length v == Seq.length contents /\
+  k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+  k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+  k.LP.parser_kind_low == SZ.v n /\
+  Some? (LP.parse p v)
+)
+returns dst': t'
+ensures exists* v' .
+  stream_pts_to b len pos contents v' ** pure (
+  Seq.length v >= SZ.v n /\
+  LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (dst', SZ.v n) /\
+  LP.parse p v == Some (dst', SZ.v n) /\
+  Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
+)
+{
+  LP.parser_kind_prop_equiv k p;
+  unfold (stream_pts_to b len pos contents v);
+  Seq.lemma_eq_elim (Seq.slice contents (SZ.v p0) (Seq.length contents)) v;
+  (* As in [stream_read], the read is the last statement. *)
+  pos := SZ.add p0 n;
+  LP.parse_strong_prefix p v (Seq.slice v 0 (SZ.v n));
+  Seq.lemma_eq_elim
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
+    (Seq.slice v (SZ.v n) (Seq.length v));
+  let res = r b p0;
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
+  res
+}
+
+inline_for_extraction
+fn stream_skip_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v **
+  pure (SZ.v p0 + Seq.length v == Seq.length contents /\ Seq.length v >= SZ.v n)
+ensures exists* v' .
+  stream_pts_to b len pos contents v' **
+  pure (Seq.length v >= SZ.v n /\ v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v))
+{
+  unfold (stream_pts_to b len pos contents v);
+  pos := SZ.add p0 n;
+  Seq.lemma_eq_elim
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
+    (Seq.slice v (SZ.v n) (Seq.length v));
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
+}
+
 noextract
 inline_for_extraction
 instance input_stream_buffer : I.input_stream_inst base_t len_t pos_t = {
@@ -303,6 +377,9 @@ instance input_stream_buffer : I.input_stream_inst base_t len_t pos_t = {
   has = stream_has;
   has_at = stream_has_at;
   read = stream_read;
+  has_from = stream_has_from;
+  read_from = stream_read_from;
+  skip_from = stream_skip_from;
   skip = stream_skip;
   empty = stream_empty_unit;
   trunc_t = len_t;

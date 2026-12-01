@@ -326,6 +326,83 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
       Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
     )));
 
+  (* [has_from], [read_from] and [skip_from] are [has], [read] and [skip],
+     also given the current position [p0], as returned by [get_position]. The
+     buffer backend uses [p0] rather than loading its position again, which
+     saves a C local where the caller needs [p0] anyway, e.g. for the error
+     handler; the other backends ignore it. *)
+  has_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (name: string) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt bool
+    (requires (
+      pts_to base len pos contents v **
+      pure (position_v p0 + Seq.length v == Seq.length contents)
+    ))
+    (ensures (fun res ->
+      pts_to base len pos contents v **
+      pure (res == true <==> SZ.v n <= Seq.length v)
+    ));
+
+  read_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (name: string) ->
+    (t': Type0) ->
+    (k: LP.parser_kind) ->
+    (p: LP.parser k t') ->
+    (r: API.leaf_reader_at p) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt t'
+    (requires (
+      pts_to base len pos contents v ** pure (
+      position_v p0 + Seq.length v == Seq.length contents /\
+      k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+      k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+      k.LP.parser_kind_low == SZ.v n /\
+      Some? (LP.parse p v)
+    )))
+    (ensures (fun dst' -> exists* v' .
+      pts_to base len pos contents v' ** pure (
+      Seq.length v >= SZ.v n /\
+      LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (dst', SZ.v n) /\
+      LP.parse p v == Some (dst', SZ.v n) /\
+      Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
+    )));
+
+  skip_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt unit
+    (requires (
+      pts_to base len pos contents v ** pure (
+      position_v p0 + Seq.length v == Seq.length contents /\
+      Seq.length v >= SZ.v n
+    )))
+    (ensures (fun _ -> exists* v' .
+      pts_to base len pos contents v' ** pure (
+      Seq.length v >= SZ.v n /\
+      v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v)
+    )));
+
   skip:
     (#[Util.solve_from_ctx ()] _extra: extra_t) ->
     (base: base_t) ->
