@@ -184,7 +184,7 @@ fn stream_read
   (#[Util.solve_from_ctx ()] extra: extra_t)
   (name: string)
   (t': Type0) (k: LP.parser_kind) (p: LP.parser k t')
-  (reader: API.leaf_reader p)
+  (reader: API.leaf_reader_at p)
   (b: base_t) (len: len_t) (pos: pos_t) (n: SZ.t)
   (c v: Ghost.erased (Seq.seq U8.t))
 requires stream_pts_to b len pos c v ** pure (
@@ -209,7 +209,7 @@ ensures exists* v'.
   let mut scratch = [| 0uy; n |];
   let dst = AP.from_array scratch;
   let [@@@rename_let ("bytesOf" ^ Common.pascal_case name)] bytes = Raw.read b.base count dst;
-  let res = reader bytes;
+  let res = API.leaf_reader_of_leaf_reader_at reader bytes;
   Raw.restore_read b.base count (U64.v cur) dst bytes;
   AP.to_array dst scratch;
   (* Storing the sum directly, rather than binding it first, saves a C local. *)

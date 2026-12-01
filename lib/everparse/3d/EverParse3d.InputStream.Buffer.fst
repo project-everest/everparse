@@ -237,7 +237,7 @@ inline_for_extraction
 fn stream_read
     (#[Util.solve_from_ctx ()] _extra: unit)
   (name: string)
-  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader p)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader_at p)
   (b: base_t) (len: len_t) (pos: pos_t) (n: SZ.t)
   (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
 requires stream_pts_to b len pos contents v ** pure (
@@ -258,11 +258,9 @@ ensures exists* v' .
   LP.parser_kind_prop_equiv k p;
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionOf" ^ Common.pascal_case name)] p0 = !pos;
-  (* [AP.split] is pure pointer arithmetic: it extracts to [b + p0] and gives
-     [sub] the ownership of the bytes from the current position onwards, which
-     is exactly the remaining input [v]. The reader looks at the first [n] of
-     them; the strong-prefix property makes the rest irrelevant. *)
-  let [@@@rename_let ("bytesOf" ^ Common.pascal_case name)] sub = AP.split b p0;
+  (* The reader reads at offset [p0] of [b], i.e. from the remaining input [v]
+     onwards. It looks at the first [n] bytes; the strong-prefix property
+     makes the rest irrelevant. *)
   Seq.lemma_eq_elim (Seq.slice contents (SZ.v p0) (Seq.length contents)) v;
   (* The position is advanced *before* the value is read, although the read
      does not depend on it, so that this function's last statement is the read
@@ -274,16 +272,10 @@ ensures exists* v' .
      bound first, which would cost a C local. *)
   pos := SZ.add p0 n;
   LP.parse_strong_prefix p v (Seq.slice v 0 (SZ.v n));
-  (* [AP.join] is ghost, so restoring the whole buffer costs nothing at run
-     time. *)
-  Seq.lemma_eq_elim
-    (Seq.append (Seq.slice contents 0 (SZ.v p0)) (Seq.slice contents (SZ.v p0) (Seq.length contents)))
-    contents;
   Seq.lemma_eq_elim
     (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
     (Seq.slice v (SZ.v n) (Seq.length v));
-  let res = r sub;
-  AP.join b sub;
+  let res = r b p0;
   fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
   res
 }

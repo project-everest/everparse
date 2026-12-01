@@ -209,7 +209,7 @@ let parse_t_exact n #nz #wk #k #t p
 ////////////////////////////////////////////////////////////////////////////////
 
 inline_for_extraction noextract
-let reader #_ #k #t p = LowParse.Pulse.ArrayPtr.Int.leaf_reader #t #k (p <: LP.parser k t)
+let reader #_ #k #t p = LowParse.Pulse.ArrayPtr.Int.leaf_reader_at #t #k (p <: LP.parser k t)
 
   
 // ////////////////////////////////////////////////////////////////////////////////
@@ -257,54 +257,56 @@ let parse_all_zeros = LowParse.Spec.List.parse_list (LowParse.Spec.Combinators.p
 // The integer readers are not inline_for_extraction: they are extracted once
 // into the runtime EverParse.h as static inline functions, and 3D validators
 // call them instead of duplicating the byte-assembly code at every read site.
+// They take the input base pointer and the offset of the field, so that
+// validators need not compute (and bind) the pointer to the field.
 
 /// UINT8
 let parse____UINT8 = LowParse.Spec.Int.parse_u8
 [@@FStar.Attributes.CInline]
 let read____UINT8 : reader parse____UINT8 =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u8 () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u8 () y #pm #v) x off #pm #v
 
 /// UINT8BE
 let parse____UINT8BE = LowParse.Spec.Int.parse_u8
 [@@FStar.Attributes.CInline]
 let read____UINT8BE : reader parse____UINT8BE =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u8 () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u8 () y #pm #v) x off #pm #v
 
 /// UInt16BE
 let parse____UINT16BE = LowParse.Spec.Int.parse_u16
 [@@FStar.Attributes.CInline]
 let read____UINT16BE : reader parse____UINT16BE =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u16 () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u16 () y #pm #v) x off #pm #v
 
 /// UInt32BE
 let parse____UINT32BE = LowParse.Spec.Int.parse_u32
 [@@FStar.Attributes.CInline]
 let read____UINT32BE : reader parse____UINT32BE =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u32 () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u32 () y #pm #v) x off #pm #v
 
 /// UInt64BE
 let parse____UINT64BE = LowParse.Spec.Int.parse_u64
 [@@FStar.Attributes.CInline]
 let read____UINT64BE : reader parse____UINT64BE =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u64 () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u64 () y #pm #v) x off #pm #v
 
 
 /// UInt16
 let parse____UINT16 = LowParse.Spec.BoundedInt.parse_u16_le
 [@@FStar.Attributes.CInline]
 let read____UINT16 : reader parse____UINT16 =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.IntLE.read_u16_le x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.IntLE.read_u16_le y #pm #v) x off #pm #v
 
 /// UInt32
 let parse____UINT32 = LowParse.Spec.BoundedInt.parse_u32_le
 [@@FStar.Attributes.CInline]
 let read____UINT32 : reader parse____UINT32 =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.IntLE.read_u32_le x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.IntLE.read_u32_le y #pm #v) x off #pm #v
 
 
 /// UInt64
 let parse____UINT64 = LowParse.Spec.Int.parse_u64_le
 [@@FStar.Attributes.CInline]
 let read____UINT64 : reader parse____UINT64 =
-  fun x #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u64_le () x #pm #v
+  fun x off #pm #v -> LowParse.Pulse.ArrayPtr.Int.leaf_reader_at_of_leaf_reader (fun y #pm #v -> LowParse.Pulse.ArrayPtr.Int.read_u64_le () y #pm #v) x off #pm #v
   

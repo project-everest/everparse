@@ -296,7 +296,7 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
     (t': Type0) ->
     (k: LP.parser_kind) ->
     (p: LP.parser k t') ->
-    (r: API.leaf_reader p) ->
+    (r: API.leaf_reader_at p) ->
     (base: base_t) ->
     (len: len_t) ->
     (pos: pos_t) ->

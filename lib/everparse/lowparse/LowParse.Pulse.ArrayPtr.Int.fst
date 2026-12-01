@@ -75,6 +75,66 @@ let parse_constant_size_eq
   ))
 = parser_kind_prop_equiv k p
 
+(* A reader like [leaf_reader], but reading [off] bytes after [x] rather than
+   at [x] itself. A caller that keeps a base pointer and an offset can pass
+   them as they are, rather than first computing the pointer to the field,
+   which costs it a C local. *)
+inline_for_extraction
+noextract
+let leaf_reader_at
+  (#t: Type0)
+  (#k: parser_kind)
+  (p: parser k t)
+: Tot Type
+= (x: AP.ptr U8.t) ->
+  (off: SZ.t) ->
+  (#pm: perm) ->
+  (#v: Ghost.erased (Seq.seq U8.t)) ->
+  stt t
+    (AP.pts_to x #pm v ** pure (
+      k.parser_kind_subkind == Some ParserStrong /\
+      k.parser_kind_high == Some k.parser_kind_low /\
+      SZ.v off + k.parser_kind_low <= Seq.length v /\
+      Some? (parse p (Seq.slice v (SZ.v off) (Seq.length v)))
+    ))
+    (fun res -> AP.pts_to x #pm v ** pure (
+      SZ.v off + k.parser_kind_low <= Seq.length v /\
+      parse p (Seq.slice v (SZ.v off) (Seq.length v)) == Some (res, k.parser_kind_low)
+    ))
+
+inline_for_extraction
+noextract
+fn leaf_reader_at_of_leaf_reader
+  (#t: Type0)
+  (#k: parser_kind)
+  (#p: parser k t)
+  (r: leaf_reader p)
+: leaf_reader_at #t #k p
+= (x: _) (off: _) (#pm: _) (#v: _)
+{
+  let sub = AP.split x off;
+  let res = r sub;
+  AP.join x sub;
+  Seq.lemma_split v (SZ.v off);
+  rewrite (AP.pts_to x #pm (Seq.append (Seq.slice v 0 (SZ.v off)) (Seq.slice v (SZ.v off) (Seq.length v))))
+    as (AP.pts_to x #pm v);
+  res
+}
+
+inline_for_extraction
+noextract
+fn leaf_reader_of_leaf_reader_at
+  (#t: Type0)
+  (#k: parser_kind)
+  (#p: parser k t)
+  (r: leaf_reader_at p)
+: leaf_reader #t #k p
+= (x: _) (#pm: _) (#v: _)
+{
+  Seq.lemma_eq_elim (Seq.slice v 0 (Seq.length v)) v;
+  r x 0sz
+}
+
 inline_for_extraction
 noextract
 [@@FStar.Tactics.postprocess_with (fun _ -> FStar.Tactics.norm [delta_attr [`%APE.must_reduce]; iota; zeta; primops]; FStar.Tactics.trefl ())]

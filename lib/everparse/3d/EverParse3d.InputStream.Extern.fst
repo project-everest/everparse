@@ -374,7 +374,7 @@ fn stream_read
   (t': Type0)
   (k: LP.parser_kind)
   (p: LP.parser k t')
-  (r: API.leaf_reader p)
+  (r: API.leaf_reader_at p)
   (base: base_t)
   (len: len_t)
   (pos: pos_t)
@@ -402,7 +402,7 @@ fn stream_read
   let mut scratch = [| 0uy; n |];
   let [@@@rename_let ("bytesOf" ^ Common.pascal_case name)] sp = AP.from_array scratch;
   stream_read_bytes_bounded base len pos n sp contents v _;
-  let res = r sp;
+  let res = API.leaf_reader_of_leaf_reader_at r sp;
   AP.to_array sp scratch;
   res
 }
