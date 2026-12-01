@@ -3,44 +3,20 @@
 static uint8_t TriangleValidateTriangleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t TriangleValidateTriangleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartTriangle = (uint64_t)currentPosition;
-  size_t scanOffset = 0;
-  size_t offsetBeforeA = scanOffset;
-  size_t positionBeforeA = slPos[0];
-  size_t bytesRemainingBeforeA = (slLen - positionBeforeA);
-  bool hasBytesForA;
-  if (offsetBeforeA <= bytesRemainingBeforeA) {
-    hasBytesForA = ((size_t)12 <= (bytesRemainingBeforeA - offsetBeforeA));
-  }
-  else {
-    hasBytesForA = false;
-  }
-  uint8_t res;
-  if (hasBytesForA) {
-    scanOffset = (offsetBeforeA + (size_t)12);
-    res = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
+  size_t fieldStartTriangle = slPos[0];
+  bool hasBytesForA = ((size_t)12 <= (slLen - fieldStartTriangle));
   uint8_t resultAfterTriangle;
-  if (res == EVERPARSE_STATUS_SUCCESS) {
-    size_t currentPosition1 = slPos[0];
-    size_t newPosition = (currentPosition1 + scanOffset);
-    slPos[0] = newPosition;
+  if (hasBytesForA) {
+    slPos[0] = (fieldStartTriangle + (size_t)12);
     resultAfterTriangle = EVERPARSE_STATUS_SUCCESS;
   }
   else {
-    resultAfterTriangle = res;
+    resultAfterTriangle = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
-  if (resultAfterTriangle == EVERPARSE_STATUS_SUCCESS) {
-    return resultAfterTriangle;
+  if (resultAfterTriangle != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_triangle", "a", EverParse3dErrorReasonOfResult(resultAfterTriangle), EverParse3dLegacyKind(resultAfterTriangle), ctxt, slBase, (uint64_t)fieldStartTriangle));
   }
-  else {
-    (void)(errorHandlerFn("_triangle", "a", EverParse3dErrorReasonOfResult(resultAfterTriangle), EverParse3dLegacyKind(resultAfterTriangle), ctxt, slBase, fieldStartTriangle));
-    return resultAfterTriangle;
-  }
+  return resultAfterTriangle;
 }
 
 uint64_t TriangleValidateTriangle(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8_t *input, uint64_t length, uint64_t start) {
