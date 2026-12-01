@@ -1526,6 +1526,99 @@ val validate_with_error_handler_no_read
       (v1: validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler s)
 : validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler s
 
+(* [validate_dep_pair name1 (validate_with_error_handler_no_read
+   error_handler_macro typename fieldname v1) r1 v2], possibly reading the
+   first field with [rr1] instead of [r1]; see
+   [validate_filter_with_error_handler]. *)
+inline_for_extraction noextract
+val validate_dep_pair_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p1_is_constant_size_without_actions: bool)
+      (name1: string)
+      (#nz1:_)
+      (#k1:parser_kind nz1 WeakKindStrongPrefix)
+      (#t1:Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
+      (#has_action1:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s1: S.vspec extra_state)
+      (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
+      (r1: leaf_reader #base_t #len_t #pos_t p1)
+      (rr1: option (P.reader p1))
+      (c1: option string)
+      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)))
+      (#nz2:_)
+      (#wk2: _)
+      (#k2:parser_kind nz2 wk2)
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
+      (#has_action2:bool)
+      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
+  : validate_with_action_read
+      #base_t #len_t #pos_t
+      (p1 `parse_dep_pair` p2)
+      extra_state
+      (has_action1 || has_action2)
+      use_error_handler
+      (S.vspec_dep_pair p1 s1 s2)
+
+(* [validate_with_error_handler error_handler_macro typename fieldname
+   (validate_dep_pair_with_action v1 r1 a v2)], possibly reading the first
+   field with [rr1] instead of [r1]. *)
+inline_for_extraction noextract
+val validate_dep_pair_with_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p1_is_constant_size_without_actions: bool)
+      (name1: string)
+      (#nz1:_)
+      (#k1:parser_kind nz1 WeakKindStrongPrefix)
+      (#t1:Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
+      (#has_action1:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s1: S.vspec extra_state)
+      (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
+      (r1: leaf_reader #base_t #len_t #pos_t p1)
+      (rr1: option (P.reader p1))
+      (c1: option string)
+      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)))
+      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (a:(x: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+      (#nz2:_)
+      (#wk2: _)
+      (#k2:parser_kind nz2 wk2)
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
+      (#has_action2:bool)
+      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
+  : validate_with_action_read
+      #base_t #len_t #pos_t
+      (p1 `parse_dep_pair` p2)
+      extra_state
+      true
+      use_error_handler
+      (S.vspec_dep_pair_with_action p1 s1 sa s2)
+
 (* Versions polymorphic in `allow_reading`, for the interpreter. The `match ...
    returns` makes the choice reduce definitionally, so no SMT reasoning about
    type equality is involved. *)
