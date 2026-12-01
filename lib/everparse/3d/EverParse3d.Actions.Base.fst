@@ -5093,6 +5093,492 @@ let validate_dep_pair_with_action_with_error_handler
     validate_with_error_handler error_handler_macro typename fieldname
       (validate_dep_pair_with_action v1 r1 a v2)
 
+(* As [validate_with_dep_action name v r a], for a total constant-size field
+   read with [r] from the given current position [p0], which is also the
+   start position given to the action. *)
+inline_for_extraction noextract
+fn validate_with_dep_action_total_constant_size_from
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+      (name: string)
+      (c: option string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (r: P.reader p)
+      (sz: SZ.t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_low == SZ.v sz /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)
+      ))
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read_from #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
+=
+  (p0: _)
+  (ctxt: _)
+  (errorHandlerFn: _)
+  (slBase: _)
+  (slLen: _)
+  (slPos: _)
+  (extra: _)
+  (contents_sl: _)
+  (v_sl: _)
+{
+  LP.parser_kind_prop_equiv k p;
+  I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
+  comment_opt c;
+  let [@@@rename_let ("hasBytesFor" ^ pascal_case name)] hasBytes = I.has_from name slBase slLen slPos p0 sz contents_sl v_sl;
+  if (hasBytes) {
+    let [@@@rename_let ("" ^ camel_case name)] field_value = I.read_from name t k p r slBase slLen slPos p0 sz contents_sl v_sl;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
+    if (action_result) {
+      validator_success
+    } else {
+      validator_error_action_failed
+    }
+  } else {
+    seq_is_suffix_of_refl (Ghost.reveal v_sl);
+    validator_error_not_enough_data
+  }
+}
+
+inline_for_extraction noextract
+let validate_with_dep_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
+= match rr with
+  | Some rr ->
+    if
+      (p_is_constant_size_without_actions &&
+       (k.LP.parser_kind_high = Some k.LP.parser_kind_low) &&
+       (k.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal) &&
+       (k.LP.parser_kind_low < 4294967296))
+    then
+      validate_with_error_handler_from error_handler_macro typename fieldname
+        (validate_with_dep_action_total_constant_size_from name c #_ #_ #_ #_ #_ #_ #s rr
+          (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t k.LP.parser_kind_low)) () a)
+    else
+      validate_with_error_handler error_handler_macro typename fieldname
+        (validate_with_dep_action name v r a)
+  | None ->
+    validate_with_error_handler error_handler_macro typename fieldname
+      (validate_with_dep_action name v r a)
+
+(* As [validate_with_dep_vaction name v r a], for a total constant-size field
+   read with [r] from the given current position [p0], which is also the
+   start position given to the action. *)
+inline_for_extraction noextract
+fn validate_with_dep_vaction_total_constant_size_from
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+      (name: string)
+      (c: option string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (r: P.reader p)
+      (sz: SZ.t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_low == SZ.v sz /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)
+      ))
+      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (a:(x: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x)))
+  : validate_with_action_read_from #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
+=
+  (p0: _)
+  (ctxt: _)
+  (errorHandlerFn: _)
+  (slBase: _)
+  (slLen: _)
+  (slPos: _)
+  (extra: _)
+  (contents_sl: _)
+  (v_sl: _)
+{
+  LP.parser_kind_prop_equiv k p;
+  I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
+  comment_opt c;
+  let [@@@rename_let ("hasBytesFor" ^ pascal_case name)] hasBytes = I.has_from name slBase slLen slPos p0 sz contents_sl v_sl;
+  if (hasBytes) {
+    let [@@@rename_let ("" ^ camel_case name)] field_value = I.read_from name t k p r slBase slLen slPos p0 sz contents_sl v_sl;
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name)] action_result = a field_value ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
+    if (action_result) {
+      validator_success
+    } else {
+      validator_error_action_failed
+    }
+  } else {
+    seq_is_suffix_of_refl (Ghost.reveal v_sl);
+    validator_error_not_enough_data
+  }
+}
+
+inline_for_extraction noextract
+let validate_with_dep_vaction_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (a:(x: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
+= match rr with
+  | Some rr ->
+    if
+      (p_is_constant_size_without_actions &&
+       (k.LP.parser_kind_high = Some k.LP.parser_kind_low) &&
+       (k.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal) &&
+       (k.LP.parser_kind_low < 4294967296))
+    then
+      validate_with_error_handler_from error_handler_macro typename fieldname
+        (validate_with_dep_vaction_total_constant_size_from name c #_ #_ #_ #_ #_ #_ #s rr
+          (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t k.LP.parser_kind_low)) () a)
+    else
+      validate_with_error_handler error_handler_macro typename fieldname
+        (validate_with_dep_vaction name v r a)
+  | None ->
+    validate_with_error_handler error_handler_macro typename fieldname
+      (validate_with_dep_vaction name v r a)
+
+(* As [validate_filter_with_action name v r f err cr cf a], for a total
+   constant-size field read with [r] from the given current position [p0],
+   which is also the start position given to the action. *)
+inline_for_extraction noextract
+fn validate_filter_with_action_total_constant_size_from
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+      (name: string)
+      (c: option string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (r: P.reader p)
+      (sz: SZ.t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_low == SZ.v sz /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)
+      ))
+      (f:t -> bool)
+      (err: t -> constraint_error_code)
+      (cr:string)
+      (cf:string)
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read_from #base_t #len_t #pos_t (p `parse_filter` f) extra_state true use_error_handler (S.vspec_filter p s f (Some sa))
+=
+  (p0: _)
+  (ctxt: _)
+  (errorHandlerFn: _)
+  (slBase: _)
+  (slLen: _)
+  (slPos: _)
+  (extra: _)
+  (contents_sl: _)
+  (v_sl: _)
+{
+  LowParse.Spec.Combinators.parse_filter_eq p f v_sl;
+  LP.parser_kind_prop_equiv k p;
+  I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
+  comment_opt c;
+  let [@@@rename_let ("hasBytesFor" ^ pascal_case name)] hasBytes = I.has_from name slBase slLen slPos p0 sz contents_sl v_sl;
+  if (hasBytes) {
+    Comment.comment cr;
+    let [@@@rename_let ("" ^ camel_case name)] valKey = I.read_from name t k p r slBase slLen slPos p0 sz contents_sl v_sl;
+    Comment.comment (normalize_term ("start: " ^ cf));
+    let [@@@rename_let (camel_case name ^ "ConstraintIsOk")] ok = f valKey;
+    Comment.comment (normalize_term ("end: " ^ cf));
+    if (ok) {
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
+      if (res_action) {
+        validator_success
+      } else {
+        validator_error_action_failed
+      }
+    } else {
+      err valKey
+    }
+  } else {
+    seq_is_suffix_of_refl (Ghost.reveal v_sl);
+    validator_error_not_enough_data
+  }
+}
+
+inline_for_extraction noextract
+let validate_filter_with_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#[@@@erasable] p:parser k t)
+      (#[@@@erasable] extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (f:t -> bool)
+      (err: t -> constraint_error_code)
+      (cr:string)
+      (cf:string)
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t (p `parse_filter` f) extra_state true use_error_handler (S.vspec_filter p s f (Some sa))
+= match rr with
+  | Some rr ->
+    if
+      (p_is_constant_size_without_actions &&
+       (k.LP.parser_kind_high = Some k.LP.parser_kind_low) &&
+       (k.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal) &&
+       (k.LP.parser_kind_low < 4294967296))
+    then
+      validate_with_error_handler_from error_handler_macro typename fieldname
+        (validate_filter_with_action_total_constant_size_from name c #_ #_ #_ #_ #_ #_ #s rr
+          (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t k.LP.parser_kind_low)) () f err cr cf a)
+    else
+      validate_with_error_handler error_handler_macro typename fieldname
+        (validate_filter_with_action name v r f err cr cf a)
+  | None ->
+    validate_with_error_handler error_handler_macro typename fieldname
+      (validate_filter_with_action name v r f err cr cf a)
+
+(* As [validate_dep_pair_with_refinement_and_action false name1
+   (validate_with_error_handler_no_read error_handler_macro typename fieldname
+   v1) r1 f err a v2], for a total constant-size first field read with [r1]
+   from its start position, which is also the position given to the error
+   handler and to the action. *)
+inline_for_extraction noextract
+fn validate_dep_pair_with_refinement_and_action_total_constant_size_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (name1: string)
+      (c1: option string)
+      (#nz1:_)
+      (#k1:parser_kind nz1 WeakKindStrongPrefix)
+      (#t1:Type)
+      (#[@@@erasable] p1:parser k1 t1)
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s1: S.vspec extra_state)
+      (r1: P.reader p1)
+      (sz: SZ.t)
+      ([@@@erasable] u: squash (
+        k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
+        k1.LP.parser_kind_low == SZ.v sz /\
+        k1.LP.parser_kind_low > 0 /\
+        k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)
+      ))
+      (f: t1 -> bool)
+      (err: t1 -> constraint_error_code)
+      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
+      (#nz2:_)
+      (#wk2: _)
+      (#k2:parser_kind nz2 wk2)
+      (#[@@@erasable] t2:refine _ f -> Type)
+      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#has_action2:bool)
+      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
+  : validate_with_action_read
+      #base_t #len_t #pos_t
+      ((p1 `parse_filter` f) `parse_dep_pair` p2)
+      extra_state
+      true
+      use_error_handler (S.vspec_dep_pair_with_refinement_slow p1 s1 f (Some sa) s2)
+=
+  (ctxt: _)
+  (errorHandlerFn: _)
+  (slBase: _)
+  (slLen: _)
+  (slPos: _)
+  (extra: _)
+  (contents_sl: _)
+  (v_sl: _)
+{
+  LowParse.Spec.Combinators.parse_dtuple2_eq (parse_filter p1 f) p2 v_sl;
+  LowParse.Spec.Combinators.parse_filter_eq p1 f v_sl;
+  LP.parser_kind_prop_equiv k1 p1;
+  I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
+  comment_opt c1;
+  let [@@@rename_let ("fieldStart" ^ pascal_case name1)] field_start =
+    I.get_position slBase slLen slPos contents_sl v_sl;
+  let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos field_start sz contents_sl v_sl;
+  if (hasBytes) {
+    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos field_start sz contents_sl v_sl;
+    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
+    if (ok) {
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
+      if (res_action) {
+        v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+      } else {
+        validator_error_action_failed
+      }
+    } else {
+      err valKey
+    }
+  } else {
+    seq_is_suffix_of_refl (Ghost.reveal v_sl);
+    (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result validator_error_not_enough_data) validator_error_not_enough_data ctxt slBase slLen slPos (inst.position_to_u64 field_start);
+    validator_error_not_enough_data
+  }
+}
+
+inline_for_extraction noextract
+let validate_dep_pair_with_refinement_and_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p1_is_constant_size_without_actions: bool)
+      (name1: string)
+      (#nz1:_)
+      (#k1:parser_kind nz1 WeakKindStrongPrefix)
+      (#t1:Type)
+      (#[@@@erasable] p1:parser k1 t1)
+      (#[@@@erasable] extra_state: state_dict)
+      (#has_action1:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s1: S.vspec extra_state)
+      (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
+      (r1: leaf_reader #base_t #len_t #pos_t p1)
+      (rr1: option (P.reader p1))
+      (c1: option string)
+      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)))
+      (f: t1 -> bool)
+      (err: t1 -> constraint_error_code)
+      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
+      (#nz2:_)
+      (#wk2: _)
+      (#k2:parser_kind nz2 wk2)
+      (#[@@@erasable] t2:refine _ f -> Type)
+      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#has_action2:bool)
+      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
+  : validate_with_action_read
+      #base_t #len_t #pos_t
+      ((p1 `parse_filter` f) `parse_dep_pair` p2)
+      extra_state
+      true
+      use_error_handler (S.vspec_dep_pair_with_refinement_gen p1_is_constant_size_without_actions p1 s1 f (Some sa) s2)
+= match rr1 with
+  | Some rr1 ->
+    if
+      (p1_is_constant_size_without_actions &&
+       (k1.LP.parser_kind_high = Some k1.LP.parser_kind_low) &&
+       (k1.LP.parser_kind_low > 0) &&
+       (k1.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal) &&
+       (k1.LP.parser_kind_low < 4294967296))
+    then
+      validate_dep_pair_with_refinement_and_action_total_constant_size_with_error_handler error_handler_macro typename fieldname name1 c1 #_ #_ #_ #_ #_ #_ #s1 rr1
+        (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t k1.LP.parser_kind_low)) () f err a v2
+    else
+      validate_dep_pair_with_refinement_and_action p1_is_constant_size_without_actions name1
+        (validate_with_error_handler_no_read error_handler_macro typename fieldname v1) r1 f err a v2
+  | None ->
+    validate_dep_pair_with_refinement_and_action p1_is_constant_size_without_actions name1
+        (validate_with_error_handler_no_read error_handler_macro typename fieldname v1) r1 f err a v2
+
 inline_for_extraction noextract
 fn validate_unit_no_read
   (#base_t #len_t #pos_t: Type0)

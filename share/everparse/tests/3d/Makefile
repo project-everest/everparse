@@ -262,7 +262,7 @@ pulse-renamelet-test: pulse-batch
 	grep -q 'hasBytesForRequestId' $(OUT_DIR)/Demo.c
 	grep -q 'majorConstraintIsOk' $(OUT_DIR)/Demo.c
 	grep -q 'uint32_t major = ' $(OUT_DIR)/Demo.c
-	grep -q 'resultAfterXx' $(OUT_DIR)/TestActions1.c
+	grep -q 'hasBytesForXx' $(OUT_DIR)/TestActions1.c
 	grep -q 'xxConstraintIsOk' $(OUT_DIR)/TestActions1.c
 
 # The in-place hash is embedded in the generated header, so that a consumer can

@@ -1647,6 +1647,145 @@ val validate_dep_pair_with_action_with_error_handler
       use_error_handler
       (S.vspec_dep_pair_with_action p1 s1 sa s2)
 
+inline_for_extraction noextract
+val validate_with_dep_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
+
+inline_for_extraction noextract
+val validate_with_dep_vaction_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (a:(x: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
+
+inline_for_extraction noextract
+val validate_filter_with_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p_is_constant_size_without_actions: bool)
+      (name: string)
+      (#nz:_)
+      (#k:parser_kind nz WeakKindStrongPrefix)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
+      (#has_action:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s: S.vspec extra_state)
+      (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
+      (r: leaf_reader #base_t #len_t #pos_t p)
+      (rr: option (P.reader p))
+      (c: option string)
+      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s i x == S.vspec_of_parser p i x)))
+      (f:t -> bool)
+      (err: t -> constraint_error_code)
+      (cr:string)
+      (cf:string)
+      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
+  : validate_with_action_read #base_t #len_t #pos_t (p `parse_filter` f) extra_state true use_error_handler (S.vspec_filter p s f (Some sa))
+
+inline_for_extraction noextract
+val validate_dep_pair_with_refinement_and_action_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (p1_is_constant_size_without_actions: bool)
+      (name1: string)
+      (#nz1:_)
+      (#k1:parser_kind nz1 WeakKindStrongPrefix)
+      (#t1:Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
+      (#has_action1:bool)
+      (#use_error_handler:bool)
+      (#[@@@erasable] s1: S.vspec extra_state)
+      (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
+      (r1: leaf_reader #base_t #len_t #pos_t p1)
+      (rr1: option (P.reader p1))
+      (c1: option string)
+      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+        (forall (i: S.vinput) (x: forevery_values extra_state) .
+          Seq.length i.S.rest <= Seq.length i.S.contents ==>
+          s1 i x == S.vspec_of_parser p1 i x)))
+      (f: t1 -> bool)
+      (err: t1 -> constraint_error_code)
+      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
+      (#nz2:_)
+      (#wk2: _)
+      (#k2:parser_kind nz2 wk2)
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#has_action2:bool)
+      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
+  : validate_with_action_read
+      #base_t #len_t #pos_t
+      ((p1 `parse_filter` f) `parse_dep_pair` p2)
+      extra_state
+      true
+      use_error_handler (S.vspec_dep_pair_with_refinement_gen p1_is_constant_size_without_actions p1 s1 f (Some sa) s2)
+
 (* Versions polymorphic in `allow_reading`, for the interpreter. The `match ...
    returns` makes the choice reduce definitionally, so no SMT reasoning about
    type equality is involved. *)

@@ -1967,19 +1967,22 @@ let rec as_validator
           f err "reading field_value" "checking constraint" in
       v2
 
-    | T_refine_with_action fldname t f err a ->
+    | T_refine_with_action fldname #_ #_ #ha1 t f err a ->
       assert_norm (as_type (T_refine_with_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname t f err a) == P.refine (dtyp_as_type t) f);
       assert_norm (as_parser (T_refine_with_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname t f err a) == P.parse_filter (dtyp_as_parser t) f);
       assert_norm (as_vspec typename (T_refine_with_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname t f err a) ==
                    S.vspec_filter (dtyp_as_parser t) (dtyp_as_vspec t) f (Some (fun x -> action_as_spec (a x))));
       let v2 : A.validate_with_action_read (P.parse_filter (dtyp_as_parser t) f) d true use_error_handler
                  (S.vspec_filter (dtyp_as_parser t) (dtyp_as_vspec t) f (Some (fun x -> action_as_spec (a x)))) =
-        A.validate_filter_with_action fldname
+        A.validate_filter_with_action_with_error_handler ehm typename fldname (not ha1) fldname
           (dtyp_as_validator_no_read fldname t)
           (dtyp_as_leaf_reader t)
+          (dtyp_as_reader t)
+          (dtyp_space_comment t)
+          (dtyp_vspec_pure t)
           f err "reading field_value" "checking constraint"
           (fun x -> action_as_action (a x)) in
-      A.validate_with_error_handler ehm typename fldname v2
+      v2
 
     | T_dep_pair_with_refinement fldname #_ #_ #ha1 #_ #_ #_ #_ #_ base refinement err k ->
       assert_norm (as_type (T_dep_pair_with_refinement #base_t #len_t #pos_t #inst #d #use_error_handler fldname base refinement err k) ==
@@ -2030,10 +2033,12 @@ let rec as_validator
       let v2 : A.validate_with_action_read P.((dtyp_as_parser base `parse_filter` refinement) `parse_dep_pair` (fun x -> as_parser (k x))) d true use_error_handler
                  (S.vspec_dep_pair_with_refinement_gen (not ha1) (dtyp_as_parser base) (dtyp_as_vspec base) refinement
                      (Some (fun x -> action_as_spec (act x))) (fun x -> as_vspec typename (k x))) =
-        A.validate_dep_pair_with_refinement_and_action (not ha1) fldname
-            (A.validate_with_error_handler_no_read ehm typename fldname
-              (dtyp_as_validator_no_read fldname base))
+        A.validate_dep_pair_with_refinement_and_action_with_error_handler ehm typename fldname (not ha1) fldname
+            (dtyp_as_validator_no_read fldname base)
             (dtyp_as_leaf_reader base)
+            (dtyp_as_reader base)
+            (dtyp_space_comment base)
+            (dtyp_vspec_pure base)
             refinement err
             (fun x -> action_as_action (act x))
             (fun x -> as_validator_read ehm typename (k x) (as_validator ehm typename (k x))) in
@@ -2076,25 +2081,35 @@ let rec as_validator
           (as_validator_read ehm typename t (as_validator ehm typename t))
           (action_as_action a))
 
-    | T_with_dep_action fldname i a ->
+    | T_with_dep_action fldname #_ #_ #ha1 i a ->
       assert_norm (as_type (T_with_dep_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname i a) == dtyp_as_type i);
       assert_norm (as_parser (T_with_dep_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname i a) == dtyp_as_parser i);
       assert_norm (as_vspec typename (T_with_dep_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname i a) == S.vspec_with_dep_action (dtyp_as_parser i) (dtyp_as_vspec i) (fun x -> action_as_spec (a typename x)));
-      A.validate_with_error_handler ehm typename fldname
-        (A.validate_with_dep_action fldname
+      let v2 : A.validate_with_action_read (dtyp_as_parser i) d true use_error_handler
+                 (S.vspec_with_dep_action (dtyp_as_parser i) (dtyp_as_vspec i) (fun x -> action_as_spec (a typename x))) =
+        A.validate_with_dep_action_with_error_handler ehm typename fldname (not ha1) fldname
             (dtyp_as_validator_no_read fldname i)
             (dtyp_as_leaf_reader i)
-            (fun x -> action_as_action (a typename x)))
+            (dtyp_as_reader i)
+            (dtyp_space_comment i)
+            (dtyp_vspec_pure i)
+            (fun x -> action_as_action (a typename x)) in
+      v2
 
-    | T_with_dep_vaction fldname i #sp a ->
+    | T_with_dep_vaction fldname #_ #_ #ha1 i #sp a ->
       assert_norm (as_type (T_with_dep_vaction #base_t #len_t #pos_t #inst #d #use_error_handler fldname i #sp a) == dtyp_as_type i);
       assert_norm (as_parser (T_with_dep_vaction #base_t #len_t #pos_t #inst #d #use_error_handler fldname i #sp a) == dtyp_as_parser i);
       assert_norm (as_vspec typename (T_with_dep_vaction #base_t #len_t #pos_t #inst #d #use_error_handler fldname i #sp a) == S.vspec_with_dep_vaction (dtyp_as_parser i) (dtyp_as_vspec i) sp);
-      A.validate_with_error_handler ehm typename fldname
-        (A.validate_with_dep_vaction fldname
+      let v2 : A.validate_with_action_read (dtyp_as_parser i) d true use_error_handler
+                 (S.vspec_with_dep_vaction (dtyp_as_parser i) (dtyp_as_vspec i) sp) =
+        A.validate_with_dep_vaction_with_error_handler ehm typename fldname (not ha1) fldname
             (dtyp_as_validator_no_read fldname i)
             (dtyp_as_leaf_reader i)
-            (a typename))
+            (dtyp_as_reader i)
+            (dtyp_space_comment i)
+            (dtyp_vspec_pure i)
+            (a typename) in
+      v2
 
     | T_drop t ->
       assert_norm (as_type (T_drop #base_t #len_t #pos_t #inst #d #use_error_handler t) == as_type t);
