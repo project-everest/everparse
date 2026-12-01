@@ -305,6 +305,7 @@ instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
   scan_fits = U64.fits;
   scan_zero = 0UL;
   scan_add = scan_add;
+  scan_of_sizet = I.native_scan_to_u64;
   scan_to_u64 = (fun x -> x);
   pts_to_is_suffix_of = stream_pts_to_is_suffix_of;
   position_t = U64.t;

@@ -164,6 +164,13 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
     (requires scan_fits (scan_v x + SZ.v n))
     (ensures fun y -> scan_v y == scan_v x + SZ.v n);
 
+  (* A constant byte count, e.g. the size of a fixed-size field, as a
+     scan offset (for [skip].) *)
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  scan_of_sizet: n:SZ.t -> Pure scan_t
+    (requires True)
+    (ensures fun y -> scan_v y == SZ.v n);
+
   [@@@FStar.Tactics.Typeclasses.no_method]
   scan_to_u64: x:scan_t -> Pure U64.t
     (requires True)

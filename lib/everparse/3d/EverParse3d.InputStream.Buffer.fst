@@ -293,6 +293,7 @@ instance input_stream_buffer : I.input_stream_inst base_t len_t pos_t = {
   scan_fits = SZ.fits;
   scan_zero = 0sz;
   scan_add = SZ.add;
+  scan_of_sizet = (fun x -> x);
   scan_to_u64 = I.native_scan_to_u64;
   pts_to_is_suffix_of = stream_pts_to_is_suffix_of;
   position_t = SZ.t;

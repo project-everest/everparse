@@ -2802,6 +2802,52 @@ fn validate_drop
   }
 }
 
+(* The consuming counterpart of [validate_total_constant_size_no_read]: check
+   that [sz] bytes are available and skip them. Unlike
+   [validate_drop (validate_total_constant_size_no_read ...)], it needs no
+   scan offset, which saves its C locals. *)
+inline_for_extraction noextract
+fn validate_total_constant_size
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+      (name: string)
+      (#nz:bool)
+      (#wk: _)
+      (#k:parser_kind nz wk)
+      (#[@@@erasable] t:Type0)
+      ([@@@erasable] p:parser k t)
+      (sz: SZ.t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_low == SZ.v sz /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal
+      ))
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+: validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
+=
+  (ctxt: _)
+  (errorHandlerFn: _)
+  (slBase: _)
+  (slLen: _)
+  (slPos: _)
+  (extra: _)
+  (contents_sl: _)
+  (v_sl: _)
+{
+  LP.parser_kind_prop_equiv k p;
+  let [@@@rename_let ("hasBytesFor" ^ pascal_case name)] hasBytes = I.has name slBase slLen slPos sz contents_sl v_sl;
+  if (hasBytes) {
+    I.skip slBase slLen slPos (inst.scan_of_sizet sz) contents_sl v_sl;
+    seq_slice_is_suffix_of v_sl (SZ.v sz);
+    validator_success
+  } else {
+    seq_is_suffix_of_refl (Ghost.reveal v_sl);
+    validator_error_not_enough_data
+  }
+}
+
 (* "Length-only" fast path: when both fields are constant-size, total and
    action-free, fuse them into a single length check, erasing v1 and v2 (and any
    per-field error handlers they carried). Re-wrap the fused check with an error
@@ -2835,9 +2881,9 @@ let validate_pair_total_constant_size
        ))
        (#[@@@erasable] extra_state: state_dict)
        (#use_error_handler:bool)
-: validate_with_action_no_read #base_t #len_t #pos_t
+: validate_with_action_read #base_t #len_t #pos_t
     (p1 `parse_pair` p2) extra_state false use_error_handler (S.vspec_of_parser (p1 `parse_pair` p2))
-= validate_total_constant_size_no_read
+= validate_total_constant_size
     #base_t #len_t #pos_t
     name
     (p1 `parse_pair` p2)
@@ -2888,7 +2934,7 @@ let validate_pair
      k1.LP.parser_kind_low + k2.LP.parser_kind_low < 4294967296
   then
     validate_with_error_handler error_handler_macro typename name1
-      (validate_drop (validate_pair_total_constant_size #base_t #len_t #pos_t #inst #_extra name1 #nz1 #k1 #t1 #p1 #nz2 #wk2 #k2 #t2 #p2 () #extra_state #use_error_handler))
+      (validate_pair_total_constant_size #base_t #len_t #pos_t #inst #_extra name1 #nz1 #k1 #t1 #p1 #nz2 #wk2 #k2 #t2 #p2 () #extra_state #use_error_handler)
   else
     validate_pair_slow typename name1 k1_const v1 k2_const v2
 
@@ -3523,6 +3569,50 @@ let validate_nlist_total_constant_size_mod_ok
     #use_error_handler)
     ()
 
+(* The consuming counterpart of [validate_nlist_total_constant_size_mod_ok],
+   used when the divisibility of [n] is known statically. *)
+inline_for_extraction noextract
+let validate_nlist_total_constant_size_mod_ok_consume
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+      (n:U32.t)
+      (n_is_const:option nat { memoizes_n_as_const n_is_const n})
+      (#wk: _)
+      (#k:parser_kind true wk)
+      (#[@@@erasable] t:Type0)
+      ([@@@erasable] p:parser k t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        k.LP.parser_kind_low < 4294967296 /\
+        U32.v n % k.LP.parser_kind_low == 0
+      ))
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+: validate_with_action_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
+= [@inline_let] let _ = parse_nlist_total_fixed_size_kind_correct n n_is_const p in
+  [@inline_let]
+  let k' : parser_kind false WeakKindStrongPrefix =
+    LP.total_constant_size_parser_kind (U32.v n)
+  in
+  [@inline_let]
+  let p' : parser k' (nlist n t) =
+    LP.strengthen k' (parse_nlist n n_is_const p)
+  in
+  validate_with_action_read_ext
+    (S.vspec_of_parser (parse_nlist n n_is_const p))
+    (validate_total_constant_size
+    #base_t #len_t #pos_t
+    ""
+    p'
+    (SZ.uint32_to_sizet n)
+    ()
+    #extra_state
+    #use_error_handler)
+    ()
+
 (* If [n] is not a multiple of the (constant) size of the payload, then no
    list of payloads can span exactly [n] bytes, so the parser always fails. *)
 let parse_nlist_size_not_multiple
@@ -3695,8 +3785,18 @@ let validate_nlist_constant_size_without_actions
        k.LP.parser_kind_high = Some k.LP.parser_kind_low &&
        k.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal &&
        k.LP.parser_kind_low < 4294967296)
-    then
-      validate_drop (validate_nlist_total_constant_size n n_is_const p ())
+    then begin
+      if
+        (if k.LP.parser_kind_low = 1
+         then true
+         else match n_is_const with
+              | Some n -> n % k.LP.parser_kind_low = 0
+              | _ -> false)
+      then
+        validate_nlist_total_constant_size_mod_ok_consume n n_is_const p ()
+      else
+        validate_drop (validate_nlist_total_constant_size n n_is_const p ())
+    end
     else
       validate_nlist n n_is_const v
   end

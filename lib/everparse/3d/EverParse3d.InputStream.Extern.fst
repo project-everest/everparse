@@ -653,6 +653,7 @@ instance input_stream_extern : I.input_stream_inst base_t len_t pos_t = {
   scan_fits = SZ.fits;
   scan_zero = 0sz;
   scan_add = SZ.add;
+  scan_of_sizet = (fun x -> x);
   scan_to_u64 = I.native_scan_to_u64;
   pts_to_inst = pts_to_inst;
   error_handler_t = EH.error_handler;
