@@ -4051,7 +4051,7 @@ fn validate_with_error_handler_no_read
   // starts at [get_position sl + !pos].
   let [@@@rename_let ("streamPositionAt" ^ pascal_case fieldname)] view_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("offsetOf" ^ pascal_case fieldname)] field_off = !pos;
-  let [@@@rename_let ("resultOf" ^ pascal_case fieldname)] res = v1 ctxt errorHandlerFn slBase slLen slPos pos extra contents_sl v_sl v_pos;
+  let [@@@rename_let ("resultAfter" ^ pascal_case fieldname)] res = v1 ctxt errorHandlerFn slBase slLen slPos pos extra contents_sl v_sl v_pos;
   // A non-terminal `if`, as in [validate_with_error_handler]. The start
   // position is computed in the call rather than bound, which would cost a
   // C local.
