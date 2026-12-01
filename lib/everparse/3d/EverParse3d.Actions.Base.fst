@@ -3407,6 +3407,7 @@ fn validate_total_constant_size_from
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
       (name: string)
+      (c: option string)
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
@@ -3433,6 +3434,7 @@ fn validate_total_constant_size_from
   (v_sl: _)
 {
   LP.parser_kind_prop_equiv k p;
+  comment_opt c;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name)] hasBytes = I.has_from name slBase slLen slPos p0 sz contents_sl v_sl;
   if (hasBytes) {
     I.skip_from slBase slLen slPos p0 sz contents_sl v_sl;
@@ -3483,6 +3485,7 @@ let validate_pair_total_constant_size
 = validate_total_constant_size_from
     #base_t #len_t #pos_t
     name
+    None
     (p1 `parse_pair` p2)
     (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t (k1.LP.parser_kind_low + k2.LP.parser_kind_low)))
     ()
@@ -3534,6 +3537,32 @@ let validate_pair
       (validate_pair_total_constant_size #base_t #len_t #pos_t #inst #_extra name1 #nz1 #k1 #t1 #p1 #nz2 #wk2 #k2 #t2 #p2 () #extra_state #use_error_handler)
   else
     validate_pair_slow typename name1 k1_const v1 k2_const v2
+
+inline_for_extraction noextract
+let validate_total_constant_size_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (c: option string)
+      (#nz:bool)
+      (#wk: _)
+      (#k:parser_kind nz wk)
+      (#[@@@erasable] t:Type0)
+      ([@@@erasable] p:parser k t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        k.LP.parser_kind_low < 4294967296
+      ))
+      (#[@@@erasable] extra_state: state_dict)
+      (#use_error_handler:bool)
+: validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
+= validate_with_error_handler_from error_handler_macro typename fieldname
+    (validate_total_constant_size_from fieldname c p
+      (SZ.uint32_to_sizet (FStar.UInt32.uint_to_t k.LP.parser_kind_low)) ())
 
 inline_for_extraction noextract
 let validate_without_reading
@@ -4204,6 +4233,7 @@ let validate_nlist_total_constant_size_mod_ok_consume_from
     (validate_total_constant_size_from
     #base_t #len_t #pos_t
     ""
+    None
     p'
     (SZ.uint32_to_sizet n)
     ()
@@ -4989,7 +5019,7 @@ fn validate_dep_pair_with_action_total_constant_size_from
   comment_opt c1;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos p0 sz contents_sl v_sl;
   if (hasBytes) {
-    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
+    let valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
     let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
     if (res_action) {
       v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;

@@ -1106,6 +1106,34 @@ val validate_pair
       use_error_handler
       (S.vspec_pair p1 k1_const has_action1 s1 p2 k2_const has_action2 s2)
 
+(* [validate_with_error_handler error_handler_macro typename fieldname
+   (validate_drop (validate_with_error_handler_no_read error_handler_macro
+   typename fieldname v))] where [v] validates a total constant-size field
+   without actions: check that the field fits from its start position and
+   skip it. *)
+inline_for_extraction noextract
+val validate_total_constant_size_with_error_handler
+  (#base_t #len_t #pos_t: Type0)
+  {| inst: I.input_stream_inst base_t len_t pos_t  |}
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+  (error_handler_macro: error_handler #base_t #len_t #pos_t)
+      (typename: string)
+      (fieldname: string)
+      (c: option string)
+      (#nz:bool)
+      (#wk: _)
+      (#k:parser_kind nz wk)
+      (#t:Type0)
+      (p:parser k t)
+      ([@@@erasable] u: squash (
+        k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+        k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
+        k.LP.parser_kind_low < 4294967296
+      ))
+      (#extra_state: state_dict)
+      (#use_error_handler:bool)
+: validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
+
 inline_for_extraction noextract
 val validate_without_reading
   (#base_t #len_t #pos_t: Type0)

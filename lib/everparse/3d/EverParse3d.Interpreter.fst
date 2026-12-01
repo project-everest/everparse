@@ -74,6 +74,7 @@ module S = EverParse3d.Actions.Spec
 module VS = EverParse3d.Actions.ValueSpec
 module E = EverParse3d.ErrorCode
 module P = EverParse3d.Prelude
+module LP = LowParse.Spec.Base
 module T = FStar.Tactics
 module I = EverParse3d.InputStream.Base
 module CP = EverParse3d.CopyBuffer
@@ -1833,6 +1834,62 @@ let as_vspec_wf_weaken
   = as_vspec_wf typename t;
     VS.wf_weaken ha (as_parser t) (as_vspec typename t) (as_value_spec typename t) d2 sq
 
+(* [A.validate_without_reading_gen _ v], where [v] is [as_validator ehm
+   typename t]. If [t] is a single integer field, possibly with a comment, it
+   is instead checked and skipped from its start position, with the same
+   error handler call, which needs no scan offset. *)
+[@@specialize]
+let as_validator_read
+          (#base_t #len_t #pos_t: Type0)
+          (#inst: I.input_stream_inst base_t len_t pos_t)
+  (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
+          (#[@@@erasable] d: state_dict)
+          (#use_error_handler:bool)
+          (ehm: error_handler #base_t #len_t #pos_t #inst)
+          (typename:string)
+          #nz #wk (#pk:P.parser_kind nz wk)
+          #ha #b
+          (t:typ base_t len_t pos_t inst d use_error_handler pk ha b)
+          (v: A.validate_with_action_t #base_t #len_t #pos_t #inst #nz #wk #pk #(as_type t)
+            (as_parser t)
+            d
+            ha b use_error_handler
+            (as_vspec typename t))
+  : Tot (A.validate_with_action_read #base_t #len_t #pos_t #inst #nz #wk #pk #(as_type t)
+            (as_parser t)
+            d
+            ha use_error_handler
+            (as_vspec typename t))
+  = // Match on [t] and test that [i] is an integer type before testing
+    // [pk], which may not reduce otherwise.
+    match t with
+    | T_denoted fldname (DT_IType i) ->
+      if parser_kind_nz_of_itype i &&
+         not ha &&
+         pk.LP.parser_kind_high = Some pk.LP.parser_kind_low &&
+         pk.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal &&
+         pk.LP.parser_kind_low < 4294967296
+      then
+        let v2 : A.validate_with_action_read (as_parser t) d ha use_error_handler (as_vspec typename t) =
+          A.validate_total_constant_size_with_error_handler ehm typename fldname
+            (itype_space_comment i) (as_parser t) () in
+        v2
+      else A.validate_without_reading_gen _ v
+    | T_with_comment _ (T_denoted fldname (DT_IType i)) c ->
+      if parser_kind_nz_of_itype i &&
+         not ha &&
+         pk.LP.parser_kind_high = Some pk.LP.parser_kind_low &&
+         pk.LP.parser_kind_metadata = Some LP.ParserKindMetadataTotal &&
+         pk.LP.parser_kind_low < 4294967296
+      then
+        let v2 : A.validate_with_action_read (as_parser t) d ha use_error_handler (as_vspec typename t) =
+          A.validate_with_comment c
+            (A.validate_total_constant_size_with_error_handler ehm typename fldname
+              (itype_space_comment i) (as_parser t) ()) in
+        v2
+      else A.validate_without_reading_gen _ v
+    | _ -> A.validate_without_reading_gen _ v
+
 (* The main result: a validator denotation of `typ`, related by construction
    to the parser and type denotations. *)
 #push-options "--z3rlimit_factor 4 --z3cliopt 'smt.qi.eager_threshold=100'"
@@ -1876,9 +1933,9 @@ let rec as_validator
       assert_norm (as_parser (T_pair #base_t #len_t #pos_t #inst #d #use_error_handler fldname k1_const t1 k2_const t2) == P.parse_pair (as_parser t1) (as_parser t2));
       A.validate_pair ehm typename fldname
           k1_const
-          (A.validate_without_reading_gen _ (as_validator ehm typename t1))
+          (as_validator_read ehm typename t1 (as_validator ehm typename t1))
           k2_const
-          (A.validate_without_reading_gen _ (as_validator ehm typename t2))
+          (as_validator_read ehm typename t2 (as_validator ehm typename t2))
 
     | T_dep_pair fldname #_ #_ #ha1 i t ->
       assert_norm (as_type (T_dep_pair #base_t #len_t #pos_t #inst #d #use_error_handler fldname i t) == x:dtyp_as_type i & as_type (t x));
@@ -1894,7 +1951,7 @@ let rec as_validator
           (dtyp_as_reader i)
           (dtyp_space_comment i)
           (dtyp_vspec_pure i)
-          (fun x -> A.validate_without_reading_gen _ (as_validator ehm typename (t x))) in
+          (fun x -> as_validator_read ehm typename (t x) (as_validator ehm typename (t x))) in
       v2
 
     | T_refine fldname #_ #_ #ha1 t f err ->
@@ -1940,7 +1997,7 @@ let rec as_validator
             (dtyp_space_comment base)
             (dtyp_vspec_pure base)
             refinement err
-            (fun x -> A.validate_without_reading_gen _ (as_validator ehm typename (k x))) in
+            (fun x -> as_validator_read ehm typename (k x) (as_validator ehm typename (k x))) in
       v2
 
     | T_dep_pair_with_action fldname #_ #_ #ha1 base t act ->
@@ -1959,7 +2016,7 @@ let rec as_validator
             (dtyp_space_comment base)
             (dtyp_vspec_pure base)
             (fun x -> action_as_action (act x))
-            (fun x -> A.validate_without_reading_gen _ (as_validator ehm typename (t x))) in
+            (fun x -> as_validator_read ehm typename (t x) (as_validator ehm typename (t x))) in
       v2
 
     | T_dep_pair_with_refinement_and_action fldname #_ #_ #ha1 #_ #_ #_ #_ #_ #_ #_ base refinement err k act ->
@@ -1979,7 +2036,7 @@ let rec as_validator
             (dtyp_as_leaf_reader base)
             refinement err
             (fun x -> action_as_action (act x))
-            (fun x -> A.validate_without_reading_gen _ (as_validator ehm typename (k x))) in
+            (fun x -> as_validator_read ehm typename (k x) (as_validator ehm typename (k x))) in
       v2
 
     | T_if_else b t0 t1 ->
@@ -1989,10 +2046,10 @@ let rec as_validator
       assert_norm (as_parser (T_if_else #base_t #len_t #pos_t #inst #d #use_error_handler b t0 t1) == P.parse_ite b p0 p1);
       assert_norm (as_vspec typename (T_if_else #base_t #len_t #pos_t #inst #d #use_error_handler b t0 t1) == S.vspec_ite b (fun _ -> as_vspec typename (t0 ())) (fun _ -> as_vspec typename (t1 ())));
       let v0 (_:squash b) =
-        A.validate_weaken_right (A.validate_without_reading_gen _ (as_validator ehm typename (t0()))) _
+        A.validate_weaken_right (as_validator_read ehm typename (t0()) (as_validator ehm typename (t0()))) _
       in
       let v1 (_:squash (not b)) =
-        A.validate_weaken_left (A.validate_without_reading_gen _ (as_validator ehm typename (t1()))) _
+        A.validate_weaken_left (as_validator_read ehm typename (t1()) (as_validator ehm typename (t1()))) _
       in
       A.validate_ite b p0 v0 p1 v1
 
@@ -2003,10 +2060,10 @@ let rec as_validator
       assert_norm (as_parser (T_cases #base_t #len_t #pos_t #inst #d #use_error_handler b t0 t1) == P.parse_ite b p0 p1);
       assert_norm (as_vspec typename (T_cases #base_t #len_t #pos_t #inst #d #use_error_handler b t0 t1) == S.vspec_ite b (fun _ -> as_vspec typename t0) (fun _ -> as_vspec typename t1));
       let v0 (_:squash b) =
-        A.validate_weaken_right (A.validate_without_reading_gen _ (as_validator ehm typename t0)) _
+        A.validate_weaken_right (as_validator_read ehm typename t0 (as_validator ehm typename t0)) _
       in
       let v1 (_:squash (not b)) =
-        A.validate_weaken_left (A.validate_without_reading_gen _ (as_validator ehm typename t1)) _
+        A.validate_weaken_left (as_validator_read ehm typename t1 (as_validator ehm typename t1)) _
       in
       A.validate_ite b p0 v0 p1 v1
 
@@ -2016,7 +2073,7 @@ let rec as_validator
       assert_norm (as_vspec typename (T_with_action #base_t #len_t #pos_t #inst #d #use_error_handler fldname t a) == S.vspec_with_success_action (as_parser t) (as_vspec typename t) (action_as_spec a));
       A.validate_with_error_handler ehm typename fldname
         (A.validate_with_success_action fldname
-          (A.validate_without_reading_gen _ (as_validator ehm typename t))
+          (as_validator_read ehm typename t (as_validator ehm typename t))
           (action_as_action a))
 
     | T_with_dep_action fldname i a ->
@@ -2043,7 +2100,7 @@ let rec as_validator
       assert_norm (as_type (T_drop #base_t #len_t #pos_t #inst #d #use_error_handler t) == as_type t);
       assert_norm (as_parser (T_drop #base_t #len_t #pos_t #inst #d #use_error_handler t) == as_parser t);
       assert_norm (as_vspec typename (T_drop #base_t #len_t #pos_t #inst #d #use_error_handler t) == as_vspec typename t);
-      A.validate_without_reading_gen _ (as_validator ehm typename t)
+      as_validator_read ehm typename t (as_validator ehm typename t)
 
     | T_with_comment fldname t c ->
       assert_norm (as_type (T_with_comment #base_t #len_t #pos_t #inst #d #use_error_handler fldname t c) == as_type t);
@@ -2055,7 +2112,7 @@ let rec as_validator
       assert_norm (as_type (T_nlist #base_t #len_t #pos_t #inst #d #use_error_handler fldname n n_is_const payload_is_constant_size t) == P.nlist n (as_type t));
       assert_norm (as_parser (T_nlist #base_t #len_t #pos_t #inst #d #use_error_handler fldname n n_is_const payload_is_constant_size t) == P.parse_nlist n n_is_const (as_parser t));
       assert_norm (as_vspec typename (T_nlist #base_t #len_t #pos_t #inst #d #use_error_handler fldname n n_is_const payload_is_constant_size t) == S.vspec_nlist ha n n_is_const (as_parser t) (as_vspec typename t));
-      let body = A.validate_without_reading_gen _ (as_validator ehm typename t) in
+      let body = as_validator_read ehm typename t (as_validator ehm typename t) in
       (match ha
       returns (A.validate_with_action_read #base_t #len_t #pos_t (P.parse_nlist n n_is_const (as_parser t)) d ha use_error_handler (S.vspec_nlist ha n n_is_const (as_parser t) (as_vspec typename t)))
       with
@@ -2068,14 +2125,14 @@ let rec as_validator
       assert_norm (as_parser (T_at_most #base_t #len_t #pos_t #inst #d #use_error_handler fldname n t) == P.parse_t_at_most n (as_parser t));
       assert_norm (as_vspec typename (T_at_most #base_t #len_t #pos_t #inst #d #use_error_handler fldname n t) == S.vspec_t_at_most n (as_vspec typename t));
       A.validate_with_error_handler ehm typename fldname
-        (A.validate_t_at_most n (A.validate_without_reading_gen _ (as_validator ehm typename t)))
+        (A.validate_t_at_most n (as_validator_read ehm typename t (as_validator ehm typename t)))
 
     | T_exact fldname n t ->
       assert_norm (as_type (T_exact #base_t #len_t #pos_t #inst #d #use_error_handler fldname n t) == P.t_exact n (as_type t));
       assert_norm (as_parser (T_exact #base_t #len_t #pos_t #inst #d #use_error_handler fldname n t) == P.parse_t_exact n (as_parser t));
       assert_norm (as_vspec typename (T_exact #base_t #len_t #pos_t #inst #d #use_error_handler fldname n t) == S.vspec_t_exact n (as_parser t) (as_vspec typename t));
       A.validate_with_error_handler ehm typename fldname
-        (A.validate_t_exact n (A.validate_without_reading_gen _ (as_validator ehm typename t)))
+        (A.validate_t_exact n (as_validator_read ehm typename t (as_validator ehm typename t)))
 
     | T_string fldname elt_t terminator ->
       assert_norm (as_type (T_string #base_t #len_t #pos_t #inst #d #use_error_handler fldname elt_t terminator) == P.cstring (dtyp_as_type elt_t) terminator);

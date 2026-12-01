@@ -48,7 +48,7 @@ def main():
         root = pathlib.Path(directory)
         source = root / "ApiChoice.3d"
         source.write_text(
-            "entrypoint typedef struct _T { UINT8 x; } T;\n"
+            "entrypoint typedef struct _T { UINT8 x; UINT8 y { x <= y }; } T;\n"
             "entrypoint typedef struct _T_core { UINT8 x; } T_core;\n",
             encoding="utf-8",
         )
