@@ -84,7 +84,11 @@ static uint8_t TaggedUnionValidateIntegerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartInteger = slPos[0];
   bool hasBytesForSize = ((size_t)4 <= (slLen - fieldStartInteger));
-  if (hasBytesForSize) {
+  if (!(hasBytesForSize)) {
+    (void)(errorHandlerFn("_integer", "size", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartInteger));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartInteger + (size_t)4);
     uint32_t size = EverParse3dReadUint32(slBase, fieldStartInteger);
     /* Validating field payload */
@@ -94,10 +98,6 @@ static uint8_t TaggedUnionValidateIntegerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
       (void)(errorHandlerFn("_integer", "payload", EverParse3dErrorReasonOfResult(resultAfterInteger), EverParse3dLegacyKind(resultAfterInteger), ctxt, slBase, (uint64_t)fieldStartInteger1));
     }
     return resultAfterInteger;
-  }
-  else {
-    (void)(errorHandlerFn("_integer", "size", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartInteger));
-    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
 }
 

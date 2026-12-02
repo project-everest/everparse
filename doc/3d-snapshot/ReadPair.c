@@ -25,7 +25,10 @@ static uint8_t ReadPairValidatePairCore(uint32_t *x, uint32_t *y, EVERPARSE_APP_
   if (resultAfterPair != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_Pair", "first", EverParse3dErrorReasonOfResult(resultAfterPair), EverParse3dLegacyKind(resultAfterPair), ctxt, slBase, (uint64_t)fieldStartPair));
   }
-  if (resultAfterPair == EVERPARSE_STATUS_SUCCESS) {
+  if (resultAfterPair != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterPair;
+  }
+  else {
     /* Validating field second */
     size_t fieldStartPair1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
@@ -49,9 +52,6 @@ static uint8_t ReadPairValidatePairCore(uint32_t *x, uint32_t *y, EVERPARSE_APP_
       (void)(errorHandlerFn("_Pair", "second", EverParse3dErrorReasonOfResult(resultAfterPair1), EverParse3dLegacyKind(resultAfterPair1), ctxt, slBase, (uint64_t)fieldStartPair1));
     }
     return resultAfterPair1;
-  }
-  else {
-    return resultAfterPair;
   }
 }
 

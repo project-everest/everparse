@@ -683,10 +683,10 @@ fn validate_pair_slow
 {
   LowParse.Spec.Combinators.nondep_then_eq p1 p2 v_sl;
   let [@@@rename_let ("resultAfter" ^ pascal_case name1)] res1 = v1 ctxt errorHandlerFn slBase slLen slPos _ _ _;
-  if (res1 = validator_success) {
-    v2 ctxt errorHandlerFn slBase slLen slPos _ _ _
-  } else {
+  if (res1 <> validator_success) {
     res1
+  } else {
+    v2 ctxt errorHandlerFn slBase slLen slPos _ _ _
   }
 }
 
@@ -742,21 +742,21 @@ fn validate_dep_pair_with_refinement_and_action'
   let [@@@rename_let ("fieldStart" ^ pascal_case name1)] field_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let mut [@@@rename_let ("offsetIn" ^ pascal_case name1)] pos = inst.scan_zero;
   let [@@@rename_let ("resultAfter" ^ pascal_case name1)] resKey = v1 ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
-  if (resKey = validator_success) {
+  if (resKey <> validator_success) {
+    resKey
+  } else {
     let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
     let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-    if (ok) {
-      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
-      if (res_action) {
-      	 v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-      } else {
-        validator_error_action_failed
-      }
-    } else {
+    if (not ok) {
       err valKey
+    } else {
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
+      if (not res_action) {
+        validator_error_action_failed
+      } else {
+      	 v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+      }
     }
-  } else {
-    resKey
   }
 }
 
@@ -814,15 +814,15 @@ fn validate_dep_pair_with_refinement_and_action_total_zero_parser'
   Comment.comment (normalize_term ("Validating field " ^ name1));
   let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
   let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-  if (ok) {
-    let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
-    if (res_action) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
-      validator_error_action_failed
-    }
-  } else {
+  if (not ok) {
     err valKey
+  } else {
+    let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
+    if (not res_action) {
+      validator_error_action_failed
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+    }
   }
 }
 
@@ -2522,11 +2522,11 @@ fn validate_dep_pair
   LowParse.Spec.Combinators.parse_dtuple2_eq p1 p2 v_sl;
   let mut [@@@rename_let ("offsetIn" ^ pascal_case name1)] pos = inst.scan_zero;
   let [@@@rename_let ("resultAfter" ^ pascal_case name1)] resKey = v1 ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
-  if (resKey = validator_success) {
+  if (resKey <> validator_success) {
+    resKey
+  } else {
     let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
     v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-  } else {
-    resKey
   }
 }
 
@@ -2575,16 +2575,16 @@ fn validate_dep_pair_with_action
   let field_start = I.get_position slBase slLen slPos contents_sl v_sl;
   let mut [@@@rename_let "scanOffset"] pos = inst.scan_zero;
   let resKey = v1 ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
-  if (resKey = validator_success) {
+  if (resKey <> validator_success) {
+    resKey
+  } else {
     let valKey = r1 "" slBase slLen slPos _ _;
     let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
-    if (res_action) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
+    if (not res_action) {
       validator_error_action_failed
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
     }
-  } else {
-    resKey
   }
 }
 
@@ -2633,16 +2633,16 @@ fn validate_dep_pair_with_refinement'
   LowParse.Spec.Combinators.parse_filter_eq p1 f v_sl;
   let mut [@@@rename_let ("offsetIn" ^ pascal_case name1)] pos = inst.scan_zero;
   let [@@@rename_let ("resultAfter" ^ pascal_case name1)] resKey = v1 ctxt errorHandlerFn slBase slLen slPos pos _ _ _ _;
-  if (resKey = validator_success) {
+  if (resKey <> validator_success) {
+    resKey
+  } else {
     let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
     let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-    if (ok) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
+    if (not ok) {
       err valKey
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
     }
-  } else {
-    resKey
   }
 }
 
@@ -2696,10 +2696,10 @@ fn validate_dep_pair_with_refinement_total_zero_parser'
   Comment.comment (normalize_term ("Validating field " ^ name1));
   let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
   let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-  if (ok) {
-    v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-  } else {
+  if (not ok) {
     err valKey
+  } else {
+    v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
   }
 }
 
@@ -2763,17 +2763,17 @@ fn validate_dep_pair_with_refinement_total_constant_size'
   I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
   comment_opt c1;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has name1 slBase slLen slPos sz contents_sl v_sl;
-  if (hasBytes) {
-    let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
-    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-    if (ok) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
-      err valKey
-    }
-  } else {
+  if (not hasBytes) {
     seq_is_suffix_of_refl (Ghost.reveal v_sl);
     validator_error_not_enough_data
+  } else {
+    let [@@@rename_let ("" ^ camel_case name1)] valKey = r1 name1 slBase slLen slPos _ _;
+    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
+    if (not ok) {
+      err valKey
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+    }
   }
 }
 
@@ -2892,17 +2892,17 @@ fn validate_dep_pair_with_refinement_total_constant_size_from
   I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
   comment_opt c1;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos p0 sz contents_sl v_sl;
-  if (hasBytes) {
-    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
-    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-    if (ok) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
-      err valKey
-    }
-  } else {
+  if (not hasBytes) {
     seq_is_suffix_of_refl (Ghost.reveal v_sl);
     validator_error_not_enough_data
+  } else {
+    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
+    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
+    if (not ok) {
+      err valKey
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+    }
   }
 }
 
@@ -4892,13 +4892,13 @@ fn validate_dep_pair_total_constant_size_with_error_handler
   let [@@@rename_let ("fieldStart" ^ pascal_case typename)] field_start =
     I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos field_start sz contents_sl v_sl;
-  if (hasBytes) {
-    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos field_start sz contents_sl v_sl;
-    v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-  } else {
+  if (not hasBytes) {
     seq_is_suffix_of_refl (Ghost.reveal v_sl);
     (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result validator_error_not_enough_data) validator_error_not_enough_data ctxt slBase slLen slPos (inst.position_to_u64 field_start);
     validator_error_not_enough_data
+  } else {
+    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos field_start sz contents_sl v_sl;
+    v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
   }
 }
 
@@ -5018,17 +5018,17 @@ fn validate_dep_pair_with_action_total_constant_size_from
   I.pts_to_is_suffix_of slBase slLen slPos contents_sl v_sl;
   comment_opt c1;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos p0 sz contents_sl v_sl;
-  if (hasBytes) {
-    let valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
-    let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
-    if (res_action) {
-      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-    } else {
-      validator_error_action_failed
-    }
-  } else {
+  if (not hasBytes) {
     seq_is_suffix_of_refl (Ghost.reveal v_sl);
     validator_error_not_enough_data
+  } else {
+    let valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos p0 sz contents_sl v_sl;
+    let res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 p0) _;
+    if (not res_action) {
+      validator_error_action_failed
+    } else {
+      v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+    }
   }
 }
 
@@ -5497,23 +5497,23 @@ fn validate_dep_pair_with_refinement_and_action_total_constant_size_with_error_h
   let [@@@rename_let ("fieldStart" ^ pascal_case name1)] field_start =
     I.get_position slBase slLen slPos contents_sl v_sl;
   let [@@@rename_let ("hasBytesFor" ^ pascal_case name1)] hasBytes = I.has_from name1 slBase slLen slPos field_start sz contents_sl v_sl;
-  if (hasBytes) {
-    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos field_start sz contents_sl v_sl;
-    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
-    if (ok) {
-      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
-      if (res_action) {
-        v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
-      } else {
-        validator_error_action_failed
-      }
-    } else {
-      err valKey
-    }
-  } else {
+  if (not hasBytes) {
     seq_is_suffix_of_refl (Ghost.reveal v_sl);
     (error_handler_arrow_of #base_t #len_t #pos_t #inst ((if use_error_handler then errorHandlerFn else error_handler_macro) <: error_handler #base_t #len_t #pos_t #inst)) typename fieldname (error_reason_of_result validator_error_not_enough_data) validator_error_not_enough_data ctxt slBase slLen slPos (inst.position_to_u64 field_start);
     validator_error_not_enough_data
+  } else {
+    let [@@@rename_let ("" ^ camel_case name1)] valKey = I.read_from name1 t1 k1 p1 r1 slBase slLen slPos field_start sz contents_sl v_sl;
+    let [@@@rename_let (camel_case name1 ^ "ConstraintIsOk")] ok = f valKey;
+    if (not ok) {
+      err valKey
+    } else {
+      let [@@@rename_let ("actionSuccess" ^ pascal_case name1)] res_action = a valKey ctxt errorHandlerFn slBase slLen slPos _ _ (inst.position_to_u64 field_start) _;
+      if (not res_action) {
+        validator_error_action_failed
+      } else {
+        v2 valKey ctxt errorHandlerFn slBase slLen slPos _ _ _;
+      }
+    }
   }
 }
 

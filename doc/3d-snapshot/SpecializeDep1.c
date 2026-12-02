@@ -210,18 +210,28 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
   /* Checking that we have enough space for a UINT8, i.e., 1 byte */
   size_t fieldStartTlv = slPos[0];
   bool hasBytesForTag = ((size_t)1 <= (slLen - fieldStartTlv));
-  if (hasBytesForTag) {
+  if (!(hasBytesForTag)) {
+    (void)(errorHandlerFn("_TLV", "tag", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartTlv));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartTlv + (size_t)1);
     uint8_t tag = EverParse3dReadUint8(slBase, fieldStartTlv);
     size_t fieldStartTlv1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
     bool hasBytesForLength = ((size_t)4 <= (slLen - fieldStartTlv1));
     uint8_t resultAfterTlv;
-    if (hasBytesForLength) {
+    if (!(hasBytesForLength)) {
+      resultAfterTlv = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+    }
+    else {
       slPos[0] = (fieldStartTlv1 + (size_t)4);
       uint32_t length = EverParse3dReadUint32(slBase, fieldStartTlv1);
       bool lengthConstraintIsOk = (length == (uint32_t)___Len);
-      if (lengthConstraintIsOk) {
+      if (!(lengthConstraintIsOk)) {
+        resultAfterTlv = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+      }
+      else {
         /* Validating field payload */
         size_t fieldStartTlv2 = slPos[0];
         size_t nSz = (size_t)(uint32_t)___Len;
@@ -266,21 +276,11 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
         }
         resultAfterTlv = resultAfterTlv_1;
       }
-      else {
-        resultAfterTlv = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
-      }
-    }
-    else {
-      resultAfterTlv = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
     if (resultAfterTlv != EVERPARSE_STATUS_SUCCESS) {
       (void)(errorHandlerFn("_TLV", "length", EverParse3dErrorReasonOfResult(resultAfterTlv), EverParse3dLegacyKind(resultAfterTlv), ctxt, slBase, (uint64_t)fieldStartTlv1));
     }
     return resultAfterTlv;
-  }
-  else {
-    (void)(errorHandlerFn("_TLV", "tag", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartTlv));
-    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
 }
 
@@ -289,7 +289,10 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
   /* Validating field __precondition */
   bool preconditionConstraintIsOk = (___Len > (uint16_t)5);
   uint8_t resultAfterSpecializedWrapper32;
-  if (preconditionConstraintIsOk) {
+  if (!(preconditionConstraintIsOk)) {
+    resultAfterSpecializedWrapper32 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+  }
+  else {
     size_t fieldStartSpecializedWrapper321 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
     bool hasBytesForTlv = ((size_t)4 <= (slLen - fieldStartSpecializedWrapper321));
@@ -344,9 +347,6 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
     }
     resultAfterSpecializedWrapper32 = resultAfterSpecializedWrapper32_1;
   }
-  else {
-    resultAfterSpecializedWrapper32 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
-  }
   if (resultAfterSpecializedWrapper32 != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("___specialized_WRAPPER_32", "__precondition", EverParse3dErrorReasonOfResult(resultAfterSpecializedWrapper32), EverParse3dLegacyKind(resultAfterSpecializedWrapper32), ctxt, slBase, (uint64_t)fieldStartSpecializedWrapper32));
   }
@@ -358,7 +358,10 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
   /* Validating field __precondition */
   bool preconditionConstraintIsOk = (___Len > (uint16_t)5);
   uint8_t resultAfterWrapper;
-  if (preconditionConstraintIsOk) {
+  if (!(preconditionConstraintIsOk)) {
+    resultAfterWrapper = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+  }
+  else {
     size_t fieldStartWrapper1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
     bool hasBytesForTlv = ((size_t)8 <= (slLen - fieldStartWrapper1));
@@ -411,9 +414,6 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
       (void)(errorHandlerFn("_WRAPPER", "tlv", EverParse3dErrorReasonOfResult(resultAfterWrapper_1), EverParse3dLegacyKind(resultAfterWrapper_1), ctxt, slBase, (uint64_t)fieldStartWrapper1));
     }
     resultAfterWrapper = resultAfterWrapper_1;
-  }
-  else {
-    resultAfterWrapper = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
   }
   if (resultAfterWrapper != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_WRAPPER", "__precondition", EverParse3dErrorReasonOfResult(resultAfterWrapper), EverParse3dLegacyKind(resultAfterWrapper), ctxt, slBase, (uint64_t)fieldStartWrapper));

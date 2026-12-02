@@ -28,7 +28,10 @@ static uint8_t ColorValidateColoredPointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_
   if (resultAfterColoredPoint != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_coloredPoint", "col.refinement", EverParse3dErrorReasonOfResult(resultAfterColoredPoint), EverParse3dLegacyKind(resultAfterColoredPoint), ctxt, slBase, (uint64_t)fieldStartColoredPoint));
   }
-  if (resultAfterColoredPoint == EVERPARSE_STATUS_SUCCESS) {
+  if (resultAfterColoredPoint != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterColoredPoint;
+  }
+  else {
     size_t fieldStartColoredPoint1 = slPos[0];
     bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartColoredPoint1));
     uint8_t resultAfterColoredPoint1;
@@ -43,9 +46,6 @@ static uint8_t ColorValidateColoredPointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_
       (void)(errorHandlerFn("_coloredPoint", "x", EverParse3dErrorReasonOfResult(resultAfterColoredPoint1), EverParse3dLegacyKind(resultAfterColoredPoint1), ctxt, slBase, (uint64_t)fieldStartColoredPoint1));
     }
     return resultAfterColoredPoint1;
-  }
-  else {
-    return resultAfterColoredPoint;
   }
 }
 

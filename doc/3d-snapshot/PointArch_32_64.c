@@ -52,7 +52,10 @@ static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
   if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_POINT", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, (uint64_t)fieldStartPoint));
   }
-  if (resultAfterPoint == EVERPARSE_STATUS_SUCCESS) {
+  if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterPoint;
+  }
+  else {
     /* Validating field y */
     size_t fieldStartPoint1 = slPos[0];
     uint8_t resultAfterPoint1 = PointArch3264ValidateIntCore(ctxt, errorHandlerFn, slBase, slLen, slPos);
@@ -60,9 +63,6 @@ static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
       (void)(errorHandlerFn("_POINT", "y", EverParse3dErrorReasonOfResult(resultAfterPoint1), EverParse3dLegacyKind(resultAfterPoint1), ctxt, slBase, (uint64_t)fieldStartPoint1));
     }
     return resultAfterPoint1;
-  }
-  else {
-    return resultAfterPoint;
   }
 }
 

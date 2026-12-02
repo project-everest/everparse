@@ -7,11 +7,17 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   bool hasBytesForCol = ((size_t)4 <= (slLen - fieldStartEnumConstraint));
   uint8_t resultAfterEnumConstraint;
-  if (hasBytesForCol) {
+  if (!(hasBytesForCol)) {
+    resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartEnumConstraint + (size_t)4);
     uint32_t col = EverParse3dReadUint32(slBase, fieldStartEnumConstraint);
     bool colConstraintIsOk = (((col == ENUMCONSTRAINT_RED) || (col == ENUMCONSTRAINT_GREEN)) || (col == ENUMCONSTRAINT_BLUE));
-    if (colConstraintIsOk) {
+    if (!(colConstraintIsOk)) {
+      resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+    }
+    else {
       /* Validating field x */
       size_t fieldStartEnumConstraint1 = slPos[0];
       /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
@@ -39,12 +45,6 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
       }
       resultAfterEnumConstraint = resultAfterEnumConstraint_1;
     }
-    else {
-      resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
-    }
-  }
-  else {
-    resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   if (resultAfterEnumConstraint != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_enum_constraint", "col", EverParse3dErrorReasonOfResult(resultAfterEnumConstraint), EverParse3dLegacyKind(resultAfterEnumConstraint), ctxt, slBase, (uint64_t)fieldStartEnumConstraint));

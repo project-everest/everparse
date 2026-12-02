@@ -7,11 +7,17 @@ static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   bool hasBytesForAge = ((size_t)4 <= (slLen - fieldStartSmoker));
   uint8_t resultAfterSmoker;
-  if (hasBytesForAge) {
+  if (!(hasBytesForAge)) {
+    resultAfterSmoker = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartSmoker + (size_t)4);
     uint32_t age = EverParse3dReadUint32(slBase, fieldStartSmoker);
     bool ageConstraintIsOk = (age >= (uint32_t)21);
-    if (ageConstraintIsOk) {
+    if (!(ageConstraintIsOk)) {
+      resultAfterSmoker = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+    }
+    else {
       /* Validating field cigarettesConsumed */
       size_t fieldStartSmoker1 = slPos[0];
       /* Checking that we have enough space for a UINT8, i.e., 1 byte */
@@ -29,12 +35,6 @@ static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
       }
       resultAfterSmoker = resultAfterSmoker_1;
     }
-    else {
-      resultAfterSmoker = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
-    }
-  }
-  else {
-    resultAfterSmoker = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   if (resultAfterSmoker != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_smoker", "age", EverParse3dErrorReasonOfResult(resultAfterSmoker), EverParse3dLegacyKind(resultAfterSmoker), ctxt, slBase, (uint64_t)fieldStartSmoker));

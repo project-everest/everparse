@@ -6,7 +6,11 @@ static uint8_t OrderedPairValidateOrderedPairCore(EVERPARSE_APP_CTXT ctxt, EVERP
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartOrderedPair = slPos[0];
   bool hasBytesForLesser = ((size_t)4 <= (slLen - fieldStartOrderedPair));
-  if (hasBytesForLesser) {
+  if (!(hasBytesForLesser)) {
+    (void)(errorHandlerFn("_orderedPair", "lesser", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartOrderedPair));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartOrderedPair + (size_t)4);
     uint32_t lesser = EverParse3dReadUint32(slBase, fieldStartOrderedPair);
     /* Validating field greater */
@@ -35,10 +39,6 @@ static uint8_t OrderedPairValidateOrderedPairCore(EVERPARSE_APP_CTXT ctxt, EVERP
       (void)(errorHandlerFn("_orderedPair", "greater.refinement", EverParse3dErrorReasonOfResult(resultAfterOrderedPair), EverParse3dLegacyKind(resultAfterOrderedPair), ctxt, slBase, (uint64_t)fieldStartOrderedPair1));
     }
     return resultAfterOrderedPair;
-  }
-  else {
-    (void)(errorHandlerFn("_orderedPair", "lesser", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartOrderedPair));
-    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
 }
 

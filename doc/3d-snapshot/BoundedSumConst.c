@@ -6,7 +6,11 @@ static uint8_t BoundedSumConstValidateBoundedSumCore(EVERPARSE_APP_CTXT ctxt, EV
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartBoundedSum = slPos[0];
   bool hasBytesForLeft = ((size_t)4 <= (slLen - fieldStartBoundedSum));
-  if (hasBytesForLeft) {
+  if (!(hasBytesForLeft)) {
+    (void)(errorHandlerFn("_boundedSum", "left", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartBoundedSum));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
     slPos[0] = (fieldStartBoundedSum + (size_t)4);
     uint32_t left = EverParse3dReadUint32(slBase, fieldStartBoundedSum);
     /* Validating field right */
@@ -35,10 +39,6 @@ static uint8_t BoundedSumConstValidateBoundedSumCore(EVERPARSE_APP_CTXT ctxt, EV
       (void)(errorHandlerFn("_boundedSum", "right.refinement", EverParse3dErrorReasonOfResult(resultAfterBoundedSum), EverParse3dLegacyKind(resultAfterBoundedSum), ctxt, slBase, (uint64_t)fieldStartBoundedSum1));
     }
     return resultAfterBoundedSum;
-  }
-  else {
-    (void)(errorHandlerFn("_boundedSum", "left", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartBoundedSum));
-    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
 }
 

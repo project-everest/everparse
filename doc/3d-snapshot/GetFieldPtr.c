@@ -18,7 +18,10 @@ static uint8_t GetFieldPtrValidateTCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, 
   if (resultAfterT != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_T", "f1", EverParse3dErrorReasonOfResult(resultAfterT), EverParse3dLegacyKind(resultAfterT), ctxt, slBase, (uint64_t)fieldStartT));
   }
-  if (resultAfterT == EVERPARSE_STATUS_SUCCESS) {
+  if (resultAfterT != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterT;
+  }
+  else {
     /* Validating field f2 */
     size_t fieldStartT1 = slPos[0];
     size_t fieldStartF2 = slPos[0];
@@ -55,9 +58,6 @@ static uint8_t GetFieldPtrValidateTCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, 
     }
     return resultAfterT2;
   }
-  else {
-    return resultAfterT;
-  }
 }
 
 uint64_t GetFieldPtrValidateT(uint8_t **out, uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8_t *input, uint64_t length, uint64_t start) {
@@ -84,7 +84,10 @@ static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctx
   if (resultAfterTact != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_TAct", "f1", EverParse3dErrorReasonOfResult(resultAfterTact), EverParse3dLegacyKind(resultAfterTact), ctxt, slBase, (uint64_t)fieldStartTact));
   }
-  if (resultAfterTact == EVERPARSE_STATUS_SUCCESS) {
+  if (resultAfterTact != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterTact;
+  }
+  else {
     /* Validating field f2 */
     size_t fieldStartTact1 = slPos[0];
     size_t fieldStartF2 = slPos[0];
@@ -120,9 +123,6 @@ static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctx
       (void)(errorHandlerFn("_TAct", "f2", EverParse3dErrorReasonOfResult(resultAfterTact2), EverParse3dLegacyKind(resultAfterTact2), ctxt, slBase, (uint64_t)fieldStartTact1));
     }
     return resultAfterTact2;
-  }
-  else {
-    return resultAfterTact;
   }
 }
 
