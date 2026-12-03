@@ -126,211 +126,95 @@ static void Specialize1standaloneSpecialized32ProbeS64(uint32_t bound, const cha
 }
 
 static inline uint8_t Specialize1standaloneValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t scanOffset = 0;
   /* Validating field t1 */
-  size_t currentPosition = slPos[0];
-  uint64_t streamPositionAtT1 = (uint64_t)currentPosition;
-  size_t offsetOfT1 = scanOffset;
-  uint64_t startPositionOfT1 = (streamPositionAtT1 + (uint64_t)offsetOfT1);
+  size_t fieldStartT = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t offsetBeforeT1 = scanOffset;
-  size_t positionBeforeT1 = slPos[0];
-  size_t bytesRemainingBeforeT1 = (slLen - positionBeforeT1);
-  bool hasBytesForT1;
-  if (offsetBeforeT1 <= bytesRemainingBeforeT1) {
-    hasBytesForT1 = (4 <= (bytesRemainingBeforeT1 - offsetBeforeT1));
-  }
-  else {
-    hasBytesForT1 = false;
-  }
-  uint8_t resultOfT1;
+  bool hasBytesForT1 = ((size_t)4 <= (slLen - fieldStartT));
+  uint8_t resultAfterT;
   if (hasBytesForT1) {
-    scanOffset = (offsetBeforeT1 + 4);
-    resultOfT1 = EVERPARSE_STATUS_SUCCESS;
+    slPos[0] = (fieldStartT + (size_t)4);
+    resultAfterT = EVERPARSE_STATUS_SUCCESS;
   }
   else {
-    resultOfT1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+    resultAfterT = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
-  uint8_t res;
-  if (resultOfT1 == EVERPARSE_STATUS_SUCCESS) {
-    res = resultOfT1;
+  if (resultAfterT != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_T", "t1", EverParse3dErrorReasonOfResult(resultAfterT), EverParse3dLegacyKind(resultAfterT), ctxt, slBase, (uint64_t)fieldStartT));
   }
-  else {
-    (void)(errorHandlerFn("_T", "t1", EverParse3dErrorReasonOfResult(resultOfT1), EverParse3dLegacyKind(resultOfT1), ctxt, slBase, startPositionOfT1));
-    res = resultOfT1;
-  }
-  uint8_t resultAfterT1;
-  if (res == EVERPARSE_STATUS_SUCCESS) {
-    size_t currentPosition1 = slPos[0];
-    size_t newPosition = (currentPosition1 + scanOffset);
-    slPos[0] = newPosition;
-    resultAfterT1 = EVERPARSE_STATUS_SUCCESS;
+  if (resultAfterT != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterT;
   }
   else {
-    resultAfterT1 = res;
-  }
-  if (resultAfterT1 == EVERPARSE_STATUS_SUCCESS) {
     /* Validating field t2 */
-    size_t currentPosition1_1 = slPos[0];
-    uint64_t fieldStartT = (uint64_t)currentPosition1_1;
-    size_t offsetInT2Refinement = 0;
+    size_t fieldStartT1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    size_t offsetBeforeT2Refinement = offsetInT2Refinement;
-    size_t positionBeforeT2Refinement = slPos[0];
-    size_t bytesRemainingBeforeT2Refinement = (slLen - positionBeforeT2Refinement);
-    bool hasBytesForT2Refinement;
-    if (offsetBeforeT2Refinement <= bytesRemainingBeforeT2Refinement) {
-      hasBytesForT2Refinement = (4 <= (bytesRemainingBeforeT2Refinement - offsetBeforeT2Refinement));
-    }
-    else {
-      hasBytesForT2Refinement = false;
-    }
-    uint8_t resultAfterT2Refinement;
+    bool hasBytesForT2Refinement = ((size_t)4 <= (slLen - fieldStartT1));
+    uint8_t resultAfterT1;
     if (hasBytesForT2Refinement) {
-      offsetInT2Refinement = (offsetBeforeT2Refinement + 4);
-      resultAfterT2Refinement = EVERPARSE_STATUS_SUCCESS;
-    }
-    else {
-      resultAfterT2Refinement = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-    }
-    uint8_t resultAfterT;
-    if (resultAfterT2Refinement == EVERPARSE_STATUS_SUCCESS) {
       /* reading field_value */
-      size_t positionOfT2Refinement = slPos[0];
-      size_t positionAfterT2Refinement = (positionOfT2Refinement + 4);
-      uint8_t *bytesOfT2Refinement = (slBase + positionOfT2Refinement);
-      slPos[0] = positionAfterT2Refinement;
-      uint32_t t2Refinement = EverParse3dReadUint32(bytesOfT2Refinement);
+      slPos[0] = (fieldStartT1 + (size_t)4);
+      uint32_t t2Refinement = EverParse3dReadUint32(slBase, fieldStartT1);
       /* start: checking constraint */
       bool t2RefinementConstraintIsOk = (t2Refinement <= bound);
       /* end: checking constraint */
       if (t2RefinementConstraintIsOk) {
-        resultAfterT = EVERPARSE_STATUS_SUCCESS;
+        resultAfterT1 = EVERPARSE_STATUS_SUCCESS;
       }
       else {
-        resultAfterT = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+        resultAfterT1 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
       }
     }
     else {
-      resultAfterT = resultAfterT2Refinement;
+      resultAfterT1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
-    if (resultAfterT == EVERPARSE_STATUS_SUCCESS) {
-      return resultAfterT;
+    if (resultAfterT1 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("_T", "t2.refinement", EverParse3dErrorReasonOfResult(resultAfterT1), EverParse3dLegacyKind(resultAfterT1), ctxt, slBase, (uint64_t)fieldStartT1));
     }
-    else {
-      (void)(errorHandlerFn("_T", "t2.refinement", EverParse3dErrorReasonOfResult(resultAfterT), EverParse3dLegacyKind(resultAfterT), ctxt, slBase, fieldStartT));
-      return resultAfterT;
-    }
-  }
-  else {
     return resultAfterT1;
   }
 }
 
 static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), uint32_t bound, EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartS64 = (uint64_t)currentPosition;
-  size_t offsetInS1 = 0;
+  size_t fieldStartS64 = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t offsetBeforeS1 = offsetInS1;
-  size_t positionBeforeS1 = slPos[0];
-  size_t bytesRemainingBeforeS1 = (slLen - positionBeforeS1);
-  bool hasBytesForS1;
-  if (offsetBeforeS1 <= bytesRemainingBeforeS1) {
-    hasBytesForS1 = (4 <= (bytesRemainingBeforeS1 - offsetBeforeS1));
-  }
-  else {
-    hasBytesForS1 = false;
-  }
-  uint8_t resultAfterS1;
-  if (hasBytesForS1) {
-    offsetInS1 = (offsetBeforeS1 + 4);
-    resultAfterS1 = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    resultAfterS1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
+  bool hasBytesForS1 = ((size_t)4 <= (slLen - fieldStartS64));
   uint8_t resultAfterS64;
-  if (resultAfterS1 == EVERPARSE_STATUS_SUCCESS) {
-    size_t positionOfS1 = slPos[0];
-    size_t positionAfterS1 = (positionOfS1 + 4);
-    uint8_t *bytesOfS1 = (slBase + positionOfS1);
-    slPos[0] = positionAfterS1;
-    uint32_t s1 = EverParse3dReadUint32(bytesOfS1);
+  if (!(hasBytesForS1)) {
+    resultAfterS64 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+  }
+  else {
+    slPos[0] = (fieldStartS64 + (size_t)4);
+    uint32_t s1 = EverParse3dReadUint32(slBase, fieldStartS64);
     bool s1ConstraintIsOk = (s1 <= bound);
-    if (s1ConstraintIsOk) {
+    if (!(s1ConstraintIsOk)) {
+      resultAfterS64 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
+    }
+    else {
       /* Validating field ___alignment_padding_7 */
-      size_t currentPosition1 = slPos[0];
-      uint64_t fieldStartS641 = (uint64_t)currentPosition1;
-      size_t scanOffset = 0;
-      size_t offsetBefore = scanOffset;
-      size_t positionBefore = slPos[0];
-      size_t bytesRemainingBefore = (slLen - positionBefore);
-      bool hasBytesFor;
-      if (offsetBefore <= bytesRemainingBefore) {
-        hasBytesFor = ((size_t)4 <= (bytesRemainingBefore - offsetBefore));
-      }
-      else {
-        hasBytesFor = false;
-      }
-      uint8_t res;
-      if (hasBytesFor) {
-        scanOffset = (offsetBefore + (size_t)4);
-        res = EVERPARSE_STATUS_SUCCESS;
-      }
-      else {
-        res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-      }
+      size_t fieldStartS641 = slPos[0];
+      bool hasBytesFor = ((size_t)4 <= (slLen - fieldStartS641));
       uint8_t resultAfterS64_1;
-      if (res == EVERPARSE_STATUS_SUCCESS) {
-        size_t currentPosition2 = slPos[0];
-        size_t newPosition = (currentPosition2 + scanOffset);
-        slPos[0] = newPosition;
+      if (hasBytesFor) {
+        slPos[0] = (fieldStartS641 + (size_t)4);
         resultAfterS64_1 = EVERPARSE_STATUS_SUCCESS;
       }
       else {
-        resultAfterS64_1 = res;
+        resultAfterS64_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
       }
-      uint8_t resultAfterAlignmentPadding7;
-      if (resultAfterS64_1 == EVERPARSE_STATUS_SUCCESS) {
-        resultAfterAlignmentPadding7 = resultAfterS64_1;
+      if (resultAfterS64_1 != EVERPARSE_STATUS_SUCCESS) {
+        (void)(errorHandlerFn("_S64", "___alignment_padding_7", EverParse3dErrorReasonOfResult(resultAfterS64_1), EverParse3dLegacyKind(resultAfterS64_1), ctxt, slBase, (uint64_t)fieldStartS641));
+      }
+      if (resultAfterS64_1 != EVERPARSE_STATUS_SUCCESS) {
+        resultAfterS64 = resultAfterS64_1;
       }
       else {
-        (void)(errorHandlerFn("_S64", "___alignment_padding_7", EverParse3dErrorReasonOfResult(resultAfterS64_1), EverParse3dLegacyKind(resultAfterS64_1), ctxt, slBase, fieldStartS641));
-        resultAfterAlignmentPadding7 = resultAfterS64_1;
-      }
-      if (resultAfterAlignmentPadding7 == EVERPARSE_STATUS_SUCCESS) {
-        size_t currentPosition2_1 = slPos[0];
-        uint64_t fieldStartS642 = (uint64_t)currentPosition2_1;
-        size_t currentPosition3 = slPos[0];
-        uint64_t fieldStartPtrT = (uint64_t)currentPosition3;
-        size_t offsetInPtrT = 0;
+        size_t fieldStartS642 = slPos[0];
         /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-        size_t offsetBeforePtrT = offsetInPtrT;
-        size_t positionBeforePtrT = slPos[0];
-        size_t bytesRemainingBeforePtrT = (slLen - positionBeforePtrT);
-        bool hasBytesForPtrT;
-        if (offsetBeforePtrT <= bytesRemainingBeforePtrT) {
-          hasBytesForPtrT = (8 <= (bytesRemainingBeforePtrT - offsetBeforePtrT));
-        }
-        else {
-          hasBytesForPtrT = false;
-        }
-        uint8_t resultAfterPtrT;
-        if (hasBytesForPtrT) {
-          offsetInPtrT = (offsetBeforePtrT + 8);
-          resultAfterPtrT = EVERPARSE_STATUS_SUCCESS;
-        }
-        else {
-          resultAfterPtrT = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-        }
+        bool hasBytesForPtrT = ((size_t)8 <= (slLen - fieldStartS642));
         uint8_t resultAfterS641;
-        if (resultAfterPtrT == EVERPARSE_STATUS_SUCCESS) {
-          size_t positionOfPtrT = slPos[0];
-          size_t positionAfterPtrT = (positionOfPtrT + 8);
-          uint8_t *bytesOfPtrT = (slBase + positionOfPtrT);
-          slPos[0] = positionAfterPtrT;
-          uint64_t ptrT = EverParse3dReadUint64(bytesOfPtrT);
+        if (hasBytesForPtrT) {
+          slPos[0] = (fieldStartS642 + (size_t)8);
+          uint64_t ptrT = EverParse3dReadUint64(slBase, fieldStartS642);
           uint64_t readOffset = 0;
           uint64_t writeOffset = 0;
           BOOLEAN failed = ((uint8_t)0U);
@@ -355,11 +239,11 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
             uint8_t *base = (uint8_t *)(EverParseStreamOf(dest));
             size_t len = (size_t)(EverParseStreamLen(dest));
             size_t cursor = 0;
-            uint8_t res1 = Specialize1standaloneValidateTCore(s1, ctxt, errorHandlerFn, base, len, &cursor);
-            actionSuccessPtrT = (res1 == EVERPARSE_STATUS_SUCCESS);
+            uint8_t res = Specialize1standaloneValidateTCore(s1, ctxt, errorHandlerFn, base, len, &cursor);
+            actionSuccessPtrT = (res == EVERPARSE_STATUS_SUCCESS);
           }
           else {
-            (void)(errorHandlerFn("_S64", "ptrT", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, fieldStartPtrT));
+            (void)(errorHandlerFn("_S64", "ptrT", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartS642));
             actionSuccessPtrT = false;
           }
           if (actionSuccessPtrT) {
@@ -370,78 +254,37 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
           }
         }
         else {
-          resultAfterS641 = resultAfterPtrT;
+          resultAfterS641 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
         }
-        uint8_t resultAfterPtrT1;
-        if (resultAfterS641 == EVERPARSE_STATUS_SUCCESS) {
-          resultAfterPtrT1 = resultAfterS641;
+        if (resultAfterS641 != EVERPARSE_STATUS_SUCCESS) {
+          (void)(errorHandlerFn("_S64", "ptrT", EverParse3dErrorReasonOfResult(resultAfterS641), EverParse3dLegacyKind(resultAfterS641), ctxt, slBase, (uint64_t)fieldStartS642));
+        }
+        if (resultAfterS641 != EVERPARSE_STATUS_SUCCESS) {
+          resultAfterS64 = resultAfterS641;
         }
         else {
-          (void)(errorHandlerFn("_S64", "ptrT", EverParse3dErrorReasonOfResult(resultAfterS641), EverParse3dLegacyKind(resultAfterS641), ctxt, slBase, fieldStartS642));
-          resultAfterPtrT1 = resultAfterS641;
-        }
-        if (resultAfterPtrT1 == EVERPARSE_STATUS_SUCCESS) {
-          size_t currentPosition4 = slPos[0];
-          uint64_t fieldStartS643 = (uint64_t)currentPosition4;
-          size_t scanOffset1 = 0;
-          size_t offsetBeforeS2 = scanOffset1;
-          size_t positionBeforeS2 = slPos[0];
-          size_t bytesRemainingBeforeS2 = (slLen - positionBeforeS2);
-          bool hasBytesForS2;
-          if (offsetBeforeS2 <= bytesRemainingBeforeS2) {
-            hasBytesForS2 = ((size_t)8 <= (bytesRemainingBeforeS2 - offsetBeforeS2));
-          }
-          else {
-            hasBytesForS2 = false;
-          }
-          uint8_t res1_1;
-          if (hasBytesForS2) {
-            scanOffset1 = (offsetBeforeS2 + (size_t)8);
-            res1_1 = EVERPARSE_STATUS_SUCCESS;
-          }
-          else {
-            res1_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-          }
+          size_t fieldStartS643 = slPos[0];
+          bool hasBytesForS2 = ((size_t)8 <= (slLen - fieldStartS643));
           uint8_t resultAfterS642;
-          if (res1_1 == EVERPARSE_STATUS_SUCCESS) {
-            size_t currentPosition5 = slPos[0];
-            size_t newPosition_1 = (currentPosition5 + scanOffset1);
-            slPos[0] = newPosition_1;
+          if (hasBytesForS2) {
+            slPos[0] = (fieldStartS643 + (size_t)8);
             resultAfterS642 = EVERPARSE_STATUS_SUCCESS;
           }
           else {
-            resultAfterS642 = res1_1;
+            resultAfterS642 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
           }
-          if (resultAfterS642 == EVERPARSE_STATUS_SUCCESS) {
-            resultAfterS64 = resultAfterS642;
+          if (resultAfterS642 != EVERPARSE_STATUS_SUCCESS) {
+            (void)(errorHandlerFn("_S64", "s2", EverParse3dErrorReasonOfResult(resultAfterS642), EverParse3dLegacyKind(resultAfterS642), ctxt, slBase, (uint64_t)fieldStartS643));
           }
-          else {
-            (void)(errorHandlerFn("_S64", "s2", EverParse3dErrorReasonOfResult(resultAfterS642), EverParse3dLegacyKind(resultAfterS642), ctxt, slBase, fieldStartS643));
-            resultAfterS64 = resultAfterS642;
-          }
-        }
-        else {
-          resultAfterS64 = resultAfterPtrT1;
+          resultAfterS64 = resultAfterS642;
         }
       }
-      else {
-        resultAfterS64 = resultAfterAlignmentPadding7;
-      }
-    }
-    else {
-      resultAfterS64 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
     }
   }
-  else {
-    resultAfterS64 = resultAfterS1;
+  if (resultAfterS64 != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_S64", "s1", EverParse3dErrorReasonOfResult(resultAfterS64), EverParse3dLegacyKind(resultAfterS64), ctxt, slBase, (uint64_t)fieldStartS64));
   }
-  if (resultAfterS64 == EVERPARSE_STATUS_SUCCESS) {
-    return resultAfterS64;
-  }
-  else {
-    (void)(errorHandlerFn("_S64", "s1", EverParse3dErrorReasonOfResult(resultAfterS64), EverParse3dLegacyKind(resultAfterS64), ctxt, slBase, fieldStartS64));
-    return resultAfterS64;
-  }
+  return resultAfterS64;
 }
 
 static void Specialize1standaloneSpecialized32ProbeT(uint32_t bound, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
@@ -454,75 +297,23 @@ static void Specialize1standaloneSpecialized32ProbeT(uint32_t bound, const char 
 }
 
 static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t offsetInR1 = 0;
-  size_t currentPosition = slPos[0];
-  uint64_t streamPositionAtR1 = (uint64_t)currentPosition;
-  size_t offsetOfR1 = offsetInR1;
-  uint64_t startPositionOfR1 = (streamPositionAtR1 + (uint64_t)offsetOfR1);
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t offsetBeforeR1 = offsetInR1;
-  size_t positionBeforeR1 = slPos[0];
-  size_t bytesRemainingBeforeR1 = (slLen - positionBeforeR1);
-  bool hasBytesForR1;
-  if (offsetBeforeR1 <= bytesRemainingBeforeR1) {
-    hasBytesForR1 = (4 <= (bytesRemainingBeforeR1 - offsetBeforeR1));
+  size_t fieldStartSpecializedR32 = slPos[0];
+  bool hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartSpecializedR32));
+  if (!(hasBytesForR1)) {
+    (void)(errorHandlerFn("___specialized_R32", "r1", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartSpecializedR32));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   else {
-    hasBytesForR1 = false;
-  }
-  uint8_t resultOfR1;
-  if (hasBytesForR1) {
-    offsetInR1 = (offsetBeforeR1 + 4);
-    resultOfR1 = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    resultOfR1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
-  uint8_t resultAfterR1;
-  if (resultOfR1 == EVERPARSE_STATUS_SUCCESS) {
-    resultAfterR1 = resultOfR1;
-  }
-  else {
-    (void)(errorHandlerFn("___specialized_R32", "r1", EverParse3dErrorReasonOfResult(resultOfR1), EverParse3dLegacyKind(resultOfR1), ctxt, slBase, startPositionOfR1));
-    resultAfterR1 = resultOfR1;
-  }
-  if (resultAfterR1 == EVERPARSE_STATUS_SUCCESS) {
-    size_t positionOfR1 = slPos[0];
-    size_t positionAfterR1 = (positionOfR1 + 4);
-    uint8_t *bytesOfR1 = (slBase + positionOfR1);
-    slPos[0] = positionAfterR1;
-    uint32_t r1 = EverParse3dReadUint32(bytesOfR1);
-    size_t currentPosition1 = slPos[0];
-    uint64_t fieldStartSpecializedR32 = (uint64_t)currentPosition1;
-    size_t currentPosition2 = slPos[0];
-    uint64_t fieldStartPtrS = (uint64_t)currentPosition2;
-    size_t offsetInPtrS = 0;
+    slPos[0] = (fieldStartSpecializedR32 + (size_t)4);
+    uint32_t r1 = EverParse3dReadUint32(slBase, fieldStartSpecializedR32);
+    size_t fieldStartSpecializedR321 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    size_t offsetBeforePtrS = offsetInPtrS;
-    size_t positionBeforePtrS = slPos[0];
-    size_t bytesRemainingBeforePtrS = (slLen - positionBeforePtrS);
-    bool hasBytesForPtrS;
-    if (offsetBeforePtrS <= bytesRemainingBeforePtrS) {
-      hasBytesForPtrS = (4 <= (bytesRemainingBeforePtrS - offsetBeforePtrS));
-    }
-    else {
-      hasBytesForPtrS = false;
-    }
-    uint8_t resultAfterPtrS;
-    if (hasBytesForPtrS) {
-      offsetInPtrS = (offsetBeforePtrS + 4);
-      resultAfterPtrS = EVERPARSE_STATUS_SUCCESS;
-    }
-    else {
-      resultAfterPtrS = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-    }
+    bool hasBytesForPtrS = ((size_t)4 <= (slLen - fieldStartSpecializedR321));
     uint8_t resultAfterSpecializedR32;
-    if (resultAfterPtrS == EVERPARSE_STATUS_SUCCESS) {
-      size_t positionOfPtrS = slPos[0];
-      size_t positionAfterPtrS = (positionOfPtrS + 4);
-      uint8_t *bytesOfPtrS = (slBase + positionOfPtrS);
-      slPos[0] = positionAfterPtrS;
-      uint32_t ptrS = EverParse3dReadUint32(bytesOfPtrS);
+    if (hasBytesForPtrS) {
+      slPos[0] = (fieldStartSpecializedR321 + (size_t)4);
+      uint32_t ptrS = EverParse3dReadUint32(slBase, fieldStartSpecializedR321);
       uint64_t src64 = (UlongToPtr(ptrS));
       uint64_t readOffset = 0;
       uint64_t writeOffset = 0;
@@ -552,7 +343,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
         actionSuccessPtrS = (res == EVERPARSE_STATUS_SUCCESS);
       }
       else {
-        (void)(errorHandlerFn("___specialized_R32", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, fieldStartPtrS));
+        (void)(errorHandlerFn("___specialized_R32", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartSpecializedR321));
         actionSuccessPtrS = false;
       }
       if (actionSuccessPtrS) {
@@ -563,132 +354,51 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
       }
     }
     else {
-      resultAfterSpecializedR32 = resultAfterPtrS;
+      resultAfterSpecializedR32 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
-    if (resultAfterSpecializedR32 == EVERPARSE_STATUS_SUCCESS) {
-      return resultAfterSpecializedR32;
+    if (resultAfterSpecializedR32 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("___specialized_R32", "ptrS", EverParse3dErrorReasonOfResult(resultAfterSpecializedR32), EverParse3dLegacyKind(resultAfterSpecializedR32), ctxt, slBase, (uint64_t)fieldStartSpecializedR321));
     }
-    else {
-      (void)(errorHandlerFn("___specialized_R32", "ptrS", EverParse3dErrorReasonOfResult(resultAfterSpecializedR32), EverParse3dLegacyKind(resultAfterSpecializedR32), ctxt, slBase, fieldStartSpecializedR32));
-      return resultAfterSpecializedR32;
-    }
-  }
-  else {
-    return resultAfterR1;
+    return resultAfterSpecializedR32;
   }
 }
 
 static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_0)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), void (*___probe_ptrS)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t offsetInR1 = 0;
-  size_t currentPosition = slPos[0];
-  uint64_t streamPositionAtR1 = (uint64_t)currentPosition;
-  size_t offsetOfR1 = offsetInR1;
-  uint64_t startPositionOfR1 = (streamPositionAtR1 + (uint64_t)offsetOfR1);
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t offsetBeforeR1 = offsetInR1;
-  size_t positionBeforeR1 = slPos[0];
-  size_t bytesRemainingBeforeR1 = (slLen - positionBeforeR1);
-  bool hasBytesForR1;
-  if (offsetBeforeR1 <= bytesRemainingBeforeR1) {
-    hasBytesForR1 = (4 <= (bytesRemainingBeforeR1 - offsetBeforeR1));
+  size_t fieldStartR64 = slPos[0];
+  bool hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartR64));
+  if (!(hasBytesForR1)) {
+    (void)(errorHandlerFn("_R64", "r1", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartR64));
+    return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   else {
-    hasBytesForR1 = false;
-  }
-  uint8_t resultOfR1;
-  if (hasBytesForR1) {
-    offsetInR1 = (offsetBeforeR1 + 4);
-    resultOfR1 = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    resultOfR1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
-  uint8_t resultAfterR1;
-  if (resultOfR1 == EVERPARSE_STATUS_SUCCESS) {
-    resultAfterR1 = resultOfR1;
-  }
-  else {
-    (void)(errorHandlerFn("_R64", "r1", EverParse3dErrorReasonOfResult(resultOfR1), EverParse3dLegacyKind(resultOfR1), ctxt, slBase, startPositionOfR1));
-    resultAfterR1 = resultOfR1;
-  }
-  if (resultAfterR1 == EVERPARSE_STATUS_SUCCESS) {
-    size_t positionOfR1 = slPos[0];
-    size_t positionAfterR1 = (positionOfR1 + 4);
-    uint8_t *bytesOfR1 = (slBase + positionOfR1);
-    slPos[0] = positionAfterR1;
-    uint32_t r1 = EverParse3dReadUint32(bytesOfR1);
+    slPos[0] = (fieldStartR64 + (size_t)4);
+    uint32_t r1 = EverParse3dReadUint32(slBase, fieldStartR64);
     /* Validating field ___alignment_padding_9 */
-    size_t currentPosition1 = slPos[0];
-    uint64_t fieldStartR64 = (uint64_t)currentPosition1;
-    size_t scanOffset = 0;
-    size_t offsetBefore = scanOffset;
-    size_t positionBefore = slPos[0];
-    size_t bytesRemainingBefore = (slLen - positionBefore);
-    bool hasBytesFor;
-    if (offsetBefore <= bytesRemainingBefore) {
-      hasBytesFor = ((size_t)4 <= (bytesRemainingBefore - offsetBefore));
-    }
-    else {
-      hasBytesFor = false;
-    }
-    uint8_t res;
-    if (hasBytesFor) {
-      scanOffset = (offsetBefore + (size_t)4);
-      res = EVERPARSE_STATUS_SUCCESS;
-    }
-    else {
-      res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-    }
+    size_t fieldStartR641 = slPos[0];
+    bool hasBytesFor = ((size_t)4 <= (slLen - fieldStartR641));
     uint8_t resultAfterR64;
-    if (res == EVERPARSE_STATUS_SUCCESS) {
-      size_t currentPosition2 = slPos[0];
-      size_t newPosition = (currentPosition2 + scanOffset);
-      slPos[0] = newPosition;
+    if (hasBytesFor) {
+      slPos[0] = (fieldStartR641 + (size_t)4);
       resultAfterR64 = EVERPARSE_STATUS_SUCCESS;
     }
     else {
-      resultAfterR64 = res;
+      resultAfterR64 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
-    uint8_t resultAfterAlignmentPadding9;
-    if (resultAfterR64 == EVERPARSE_STATUS_SUCCESS) {
-      resultAfterAlignmentPadding9 = resultAfterR64;
+    if (resultAfterR64 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("_R64", "___alignment_padding_9", EverParse3dErrorReasonOfResult(resultAfterR64), EverParse3dLegacyKind(resultAfterR64), ctxt, slBase, (uint64_t)fieldStartR641));
+    }
+    if (resultAfterR64 != EVERPARSE_STATUS_SUCCESS) {
+      return resultAfterR64;
     }
     else {
-      (void)(errorHandlerFn("_R64", "___alignment_padding_9", EverParse3dErrorReasonOfResult(resultAfterR64), EverParse3dLegacyKind(resultAfterR64), ctxt, slBase, fieldStartR64));
-      resultAfterAlignmentPadding9 = resultAfterR64;
-    }
-    if (resultAfterAlignmentPadding9 == EVERPARSE_STATUS_SUCCESS) {
-      size_t currentPosition2_1 = slPos[0];
-      uint64_t fieldStartR641 = (uint64_t)currentPosition2_1;
-      size_t currentPosition3 = slPos[0];
-      uint64_t fieldStartPtrS = (uint64_t)currentPosition3;
-      size_t offsetInPtrS = 0;
+      size_t fieldStartR642 = slPos[0];
       /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-      size_t offsetBeforePtrS = offsetInPtrS;
-      size_t positionBeforePtrS = slPos[0];
-      size_t bytesRemainingBeforePtrS = (slLen - positionBeforePtrS);
-      bool hasBytesForPtrS;
-      if (offsetBeforePtrS <= bytesRemainingBeforePtrS) {
-        hasBytesForPtrS = (8 <= (bytesRemainingBeforePtrS - offsetBeforePtrS));
-      }
-      else {
-        hasBytesForPtrS = false;
-      }
-      uint8_t resultAfterPtrS;
-      if (hasBytesForPtrS) {
-        offsetInPtrS = (offsetBeforePtrS + 8);
-        resultAfterPtrS = EVERPARSE_STATUS_SUCCESS;
-      }
-      else {
-        resultAfterPtrS = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-      }
+      bool hasBytesForPtrS = ((size_t)8 <= (slLen - fieldStartR642));
       uint8_t resultAfterR641;
-      if (resultAfterPtrS == EVERPARSE_STATUS_SUCCESS) {
-        size_t positionOfPtrS = slPos[0];
-        size_t positionAfterPtrS = (positionOfPtrS + 8);
-        uint8_t *bytesOfPtrS = (slBase + positionOfPtrS);
-        slPos[0] = positionAfterPtrS;
-        uint64_t ptrS = EverParse3dReadUint64(bytesOfPtrS);
+      if (hasBytesForPtrS) {
+        slPos[0] = (fieldStartR642 + (size_t)8);
+        uint64_t ptrS = EverParse3dReadUint64(slBase, fieldStartR642);
         uint64_t readOffset = 0;
         uint64_t writeOffset = 0;
         BOOLEAN failed = ((uint8_t)0U);
@@ -713,11 +423,11 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
           uint8_t *base = (uint8_t *)(EverParseStreamOf(destS));
           size_t len = (size_t)(EverParseStreamLen(destS));
           size_t cursor = 0;
-          uint8_t res1 = Specialize1standaloneValidateS64Core(___probe__S64_0, r1, destT, ctxt, errorHandlerFn, base, len, &cursor);
-          actionSuccessPtrS = (res1 == EVERPARSE_STATUS_SUCCESS);
+          uint8_t res = Specialize1standaloneValidateS64Core(___probe__S64_0, r1, destT, ctxt, errorHandlerFn, base, len, &cursor);
+          actionSuccessPtrS = (res == EVERPARSE_STATUS_SUCCESS);
         }
         else {
-          (void)(errorHandlerFn("_R64", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, fieldStartPtrS));
+          (void)(errorHandlerFn("_R64", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartR642));
           actionSuccessPtrS = false;
         }
         if (actionSuccessPtrS) {
@@ -728,22 +438,13 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
         }
       }
       else {
-        resultAfterR641 = resultAfterPtrS;
+        resultAfterR641 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
       }
-      if (resultAfterR641 == EVERPARSE_STATUS_SUCCESS) {
-        return resultAfterR641;
+      if (resultAfterR641 != EVERPARSE_STATUS_SUCCESS) {
+        (void)(errorHandlerFn("_R64", "ptrS", EverParse3dErrorReasonOfResult(resultAfterR641), EverParse3dLegacyKind(resultAfterR641), ctxt, slBase, (uint64_t)fieldStartR642));
       }
-      else {
-        (void)(errorHandlerFn("_R64", "ptrS", EverParse3dErrorReasonOfResult(resultAfterR641), EverParse3dLegacyKind(resultAfterR641), ctxt, slBase, fieldStartR641));
-        return resultAfterR641;
-      }
+      return resultAfterR641;
     }
-    else {
-      return resultAfterAlignmentPadding9;
-    }
-  }
-  else {
-    return resultAfterR1;
   }
 }
 
@@ -792,29 +493,21 @@ static void Specialize1standaloneRProbeFieldR641S64(uint32_t ____arg0, const cha
 static uint8_t Specialize1standaloneValidateRCore(bool requestor32, EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   if (requestor32) {
     /* Validating field r32 */
-    size_t currentPosition = slPos[0];
-    uint64_t fieldStartR = (uint64_t)currentPosition;
+    size_t fieldStartR = slPos[0];
     uint8_t resultAfterR = Specialize1standaloneValidateSpecializedR32Core(destS, destT, ctxt, errorHandlerFn, slBase, slLen, slPos);
-    if (resultAfterR == EVERPARSE_STATUS_SUCCESS) {
-      return resultAfterR;
+    if (resultAfterR != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("___R", "r32", EverParse3dErrorReasonOfResult(resultAfterR), EverParse3dLegacyKind(resultAfterR), ctxt, slBase, (uint64_t)fieldStartR));
     }
-    else {
-      (void)(errorHandlerFn("___R", "r32", EverParse3dErrorReasonOfResult(resultAfterR), EverParse3dLegacyKind(resultAfterR), ctxt, slBase, fieldStartR));
-      return resultAfterR;
-    }
+    return resultAfterR;
   }
   else {
     /* Validating field r64 */
-    size_t currentPosition_1 = slPos[0];
-    uint64_t fieldStartR_1 = (uint64_t)currentPosition_1;
+    size_t fieldStartR_1 = slPos[0];
     uint8_t resultAfterR_1 = Specialize1standaloneValidateR64Core(Specialize1standaloneRProbeFieldR640T, Specialize1standaloneRProbeFieldR641S64, destS, destT, ctxt, errorHandlerFn, slBase, slLen, slPos);
-    if (resultAfterR_1 == EVERPARSE_STATUS_SUCCESS) {
-      return resultAfterR_1;
+    if (resultAfterR_1 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("___R", "r64", EverParse3dErrorReasonOfResult(resultAfterR_1), EverParse3dLegacyKind(resultAfterR_1), ctxt, slBase, (uint64_t)fieldStartR_1));
     }
-    else {
-      (void)(errorHandlerFn("___R", "r64", EverParse3dErrorReasonOfResult(resultAfterR_1), EverParse3dLegacyKind(resultAfterR_1), ctxt, slBase, fieldStartR_1));
-      return resultAfterR_1;
-    }
+    return resultAfterR_1;
   }
 }
 
