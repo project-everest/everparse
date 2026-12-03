@@ -14,7 +14,9 @@ include $(EVERPARSE_HOME)/lib/everparse/fstar.Makefile
 3D_MODULES=$(basename $(3D_FILES) $(3D_FILES_WITH_CONFIG))
 3D_MODULES_AND_WRAPPERS=$(3D_MODULES) $(addsuffix Wrapper,$(3D_MODULES))
 3D_STATIC_ASSERTIONS=$(addsuffix StaticAssertions.c,AlignAuto Align Specialize1StandaloneAuto)
-3D_C_AND_H_FILES=$(filter-out BaseWrapper.c BaseWrapper.h,$(addsuffix .c,$(3D_MODULES_AND_WRAPPERS)) $(addsuffix .h,$(3D_MODULES_AND_WRAPPERS))) $(3D_STATIC_ASSERTIONS)
+# The modules declaring probes or extern functions also get M_ExternalAPI.h.
+3D_EXTERNAL_API=$(addsuffix _ExternalAPI.h,Probe Specialize1 Specialize1Standalone SpecializeDep1)
+3D_C_AND_H_FILES=$(filter-out BaseWrapper.c BaseWrapper.h,$(addsuffix .c,$(3D_MODULES_AND_WRAPPERS)) $(addsuffix .h,$(3D_MODULES_AND_WRAPPERS))) $(3D_STATIC_ASSERTIONS) $(3D_EXTERNAL_API)
 
 # Files 3d emits itself, as opposed to the ones KaRaMeL extracts. KaRaMeL's
 # Makefile.basic took ALL_C_FILES from the Makefile.include it generated
