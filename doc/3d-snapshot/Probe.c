@@ -1,4 +1,6 @@
 #include "Probe.h"
+#include "Probe_ExternalAPI.h"
+
 
 static inline uint8_t ProbeValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 static uint8_t ProbeValidateSCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);

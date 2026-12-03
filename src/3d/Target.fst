@@ -913,9 +913,11 @@ let pascal_case name : ML string =
 
 let uppercase (name:string) : string = String.uppercase name
 
+(* No custard_declare_in_c_header: Batch extracts the prototypes of these
+   callbacks into M_ExternalAPI.h, which M.c then includes. *)
 let print_c_function_attr (name:string) : ML string =
   Printf.sprintf
-    "[@@FStar.Attributes.rename_let \"%s\"; FStar.Attributes.custard_declare_in_c_header]\n"
+    "[@@FStar.Attributes.rename_let \"%s\"]\n"
     (pascal_case name)
 
 let rec print_as_c_type (t:typ) : ML string =
