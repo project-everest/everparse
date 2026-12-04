@@ -81,7 +81,7 @@ pub fn mk_phdrs <'a>(
                 { v: alg· }
             },
             intkey2:
-            crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None,
+            crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None,
             intkey3:
             crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int::None,
             intkey4: crate::coseformat::option__Pulse_Lib_Slice_slice·uint8_t::None,
@@ -98,7 +98,7 @@ pub fn mk_phdrs <'a>(
                 }
             },
             _x1:
-            crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+            crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
             { v: rest2 }
         }
     }
@@ -132,7 +132,7 @@ pub fn sign1 <'a>(
                     { v: alg· }
                 },
                 intkey2:
-                crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None,
+                crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None,
                 intkey3:
                 crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int::None,
                 intkey4: crate::coseformat::option__Pulse_Lib_Slice_slice·uint8_t::None,
@@ -149,7 +149,7 @@ pub fn sign1 <'a>(
                     }
                 },
                 _x1:
-                crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+                crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
                 { v: rest2 }
             }
         };
@@ -190,7 +190,7 @@ pub fn sign1_simple <'a>(privkey: &'a [u8], payload: &'a [u8], outbuf: &'a mut [
             intkey1:
             crate::coseformat::option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t::None,
             intkey2:
-            crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None,
+            crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None,
             intkey3:
             crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int::None,
             intkey4: crate::coseformat::option__Pulse_Lib_Slice_slice·uint8_t::None,
@@ -207,7 +207,7 @@ pub fn sign1_simple <'a>(privkey: &'a [u8], payload: &'a [u8], outbuf: &'a mut [
                 }
             },
             _x1:
-            crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+            crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
             { v: rest2 }
         };
     let aadbuf: [u8; 0] = [0u8; 0usize];
@@ -231,7 +231,7 @@ pub fn sign1_simple <'a>(privkey: &'a [u8], payload: &'a [u8], outbuf: &'a mut [
                     { v: alg· }
                 },
                 intkey2:
-                crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None,
+                crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None,
                 intkey3:
                 crate::coseformat::option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int::None,
                 intkey4: crate::coseformat::option__Pulse_Lib_Slice_slice·uint8_t::None,
@@ -248,7 +248,7 @@ pub fn sign1_simple <'a>(privkey: &'a [u8], payload: &'a [u8], outbuf: &'a mut [
                     }
                 },
                 _x1:
-                crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+                crate::coseformat::either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
                 { v: rest21 }
             }
         };

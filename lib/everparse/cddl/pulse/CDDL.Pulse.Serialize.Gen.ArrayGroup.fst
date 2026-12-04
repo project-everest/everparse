@@ -1722,7 +1722,7 @@ let impl_serialize_array_group_zero_or_more_iterator_t
       array_group_concat_unique_strong t1 t1
     ))
 =
-  impl_serialize_array_group lmin lmax #_ #(list tgt1) #_ (ag_spec_zero_or_more ps1) #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1))
+  impl_serialize_array_group lmin lmax #_ #(list tgt1) #_ (ag_spec_zero_or_more ps1) #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)))
 
 #push-options "--z3rlimit_factor 16 --fuel 1 --ifuel 1"
 #restart-solver
@@ -1746,6 +1746,8 @@ fn impl_serialize_array_group_zero_or_more_iterator
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
@@ -1767,27 +1769,27 @@ fn impl_serialize_array_group_zero_or_more_iterator
   with count0 . assert (pts_to out_count count0);
   let mut pres = true;
   ag_spec_zero_or_more_serializer_nil ps1;
-  Trade.refl (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c0 v);
+  Trade.refl (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c0 v);
   let mut pmeasure = Ghost.hide (List.Tot.length (Ghost.reveal v)); // fstar2 only
   while (
-    with gc l2 . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) gc l2);
+    with gc l2 . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) gc l2);
     let c = !pc;
     rewrite each gc as c;
-    let em = cddl_array_iterator_is_empty is_empty impl_tgt1 _ c;
+    let em = cddl_array_iterator_is_empty is_empty impl_tgt1 (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c;
     let res = !pres;
     (res && not em)
   ) invariant exists* l1 c res l2 w count size m . (
     GR.pts_to pl1 l1 **
     pts_to pc c **
-    rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c l2 **
+    rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c l2 **
     pts_to pres res **
     pts_to out w **
     pts_to out_count count **
     pts_to out_size size **
     pts_to pmeasure m ** // fstar2 only
     Trade.trade
-      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c l2)
-      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c0 v)
+      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c l2)
+      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c0 v)
       **
     pure (
       Ghost.reveal m == List.Tot.length l2 /\ // fstar2 only
@@ -1806,13 +1808,13 @@ fn impl_serialize_array_group_zero_or_more_iterator
   )
     decreases (Ghost.reveal (!pmeasure)) // fstar2 only
   {
-    with gc l2 . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) gc l2);
-    let x : impl_tgt1 = cddl_array_iterator_next length share gather truncate impl_tgt1 _ pc;
-    with gc' l2' . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) gc' l2');
+    with gc l2 . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) gc l2);
+    let x : impl_tgt1 = cddl_array_iterator_next length share gather truncate #impl_tgt1 #tgt1 #r1 #t1 va1 #(Ghost.hide (Ghost.reveal ps1).ag_size) #(Ghost.hide (Ghost.reveal ps1).ag_serializable) #(Ghost.hide (Ghost.reveal ps1).ag_parser) pa1 pc;
+    with gc' l2' . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) gc' l2');
     with mm . assert (pts_to pmeasure mm); // fstar2 only
     pmeasure := Ghost.hide (Ghost.reveal mm - 1); // fstar2 only
     let z : Ghost.erased tgt1 = Ghost.hide (List.Tot.hd l2);
-    Trade.rewrite_with_trade (dsnd (Iterator.mk_spec r1) _ _) (r1 x z);
+    Trade.rewrite_with_trade (r1 x _) (r1 x z);
     Trade.trans_hyp_l (r1 x z) _ _ _;
     with l1 . assert (GR.pts_to pl1 l1);
     with w_inv . assert (pts_to out w_inv);
@@ -1829,7 +1831,7 @@ fn impl_serialize_array_group_zero_or_more_iterator
       let l1' = Ghost.hide (List.Tot.append l1 [Ghost.reveal z]);
       GR.op_Colon_Equals pl1 l1';
       Trade.elim_hyp_l (r1 _ _) _ _;
-      Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c0 v);
+      Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c0 v);
       with gcount . assert (pts_to out_count gcount);
       with gsize . assert (pts_to out_size gsize);
       impl_serialize_array_group_post_zero_or_more_extend lmin lmax l ps1 l1 (Ghost.reveal z) gcount gsize size_inv count_inv size_before w0 w_inv w_new;
@@ -1841,7 +1843,7 @@ fn impl_serialize_array_group_zero_or_more_iterator
       ()
     } else {
       Trade.elim_hyp_l (r1 _ _) _ _;
-      Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c0 v);
+      Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c0 v);
       with gcount . assert (pts_to out_count gcount);
       with gsize . assert (pts_to out_size gsize);
       assert (pure (Cons? l2));
@@ -1850,7 +1852,7 @@ fn impl_serialize_array_group_zero_or_more_iterator
     }
   };
   with l1_g . assert (GR.pts_to pl1 l1_g);
-  with gc_g l2_g . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) gc_g l2_g);
+  with gc_g l2_g . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) gc_g l2_g);
   Trade.elim _ _;
   GR.free pl1;
   with w_post . assert (pts_to out w_post);
@@ -1933,14 +1935,16 @@ let impl_serialize_array_group_zero_or_more
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
     ))
-: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_zero_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_zero_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser))))
 = impl_serialize_array_group_either_left
     (impl_serialize_array_group_zero_or_more_slice i1 sq)
-    (impl_serialize_array_group_zero_or_more_iterator is_empty length share gather truncate i1 sq)
+    (impl_serialize_array_group_zero_or_more_iterator is_empty length share gather truncate i1 va1 pa1 sq)
 
 (* impl_serialize_array_group_one_or_more *)
 
@@ -2054,7 +2058,7 @@ let impl_serialize_array_group_one_or_more_iterator_t
       array_group_concat_unique_strong t1 t1
     ))
 =
-  impl_serialize_array_group lmin lmax #_ #(list tgt1) #_ (ag_spec_one_or_more ps1) #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1))
+  impl_serialize_array_group lmin lmax #_ #(list tgt1) #_ (ag_spec_one_or_more ps1) #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)))
 
 #push-options "--fuel 1 --ifuel 1 --z3rlimit_factor 8"
 #restart-solver
@@ -2078,6 +2082,8 @@ fn impl_serialize_array_group_one_or_more_iterator
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
@@ -2095,9 +2101,9 @@ fn impl_serialize_array_group_one_or_more_iterator
 {
   let v' : Ghost.erased (list (dfst (Iterator.mk_spec r1))) = v;
   Trade.rewrite_with_trade
-    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c v)
-    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) c v');
-  let em = cddl_array_iterator_is_empty is_empty impl_tgt1 _ c;
+    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c v)
+    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c v');
+  let em = cddl_array_iterator_is_empty is_empty impl_tgt1 (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser)) c;
   Trade.elim _ _;
   if (em) {
     with w_curr . assert (pts_to out w_curr);
@@ -2106,7 +2112,7 @@ fn impl_serialize_array_group_one_or_more_iterator
     impl_serialize_array_group_one_or_more_empty lmin lmax count_curr size_curr size_before l ps1 w0 w_curr;
     false
   } else {
-    let res = impl_serialize_array_group_zero_or_more_iterator is_empty length share gather truncate i1 sq c out out_count out_size l;
+    let res = impl_serialize_array_group_zero_or_more_iterator is_empty length share gather truncate i1 va1 pa1 sq c out out_count out_size l;
     with w_post . assert (pts_to out w_post);
     with count_post . assert (pts_to out_count count_post);
     with size_post . assert (pts_to out_size size_post);
@@ -2136,11 +2142,13 @@ let impl_serialize_array_group_one_or_more
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
     ))
-: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_one_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_one_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser))))
 = impl_serialize_array_group_either_left
     (impl_serialize_array_group_one_or_more_slice i1 sq)
-    (impl_serialize_array_group_one_or_more_iterator is_empty length share gather truncate i1 sq)
+    (impl_serialize_array_group_one_or_more_iterator is_empty length share gather truncate i1 va1 pa1 sq)

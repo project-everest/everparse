@@ -601,7 +601,6 @@ ensures
     (rel_derive_context_input_args x w);
   destruct_rel_fun _ _ _ _ _;
   Trade.trade_compose _ _ (rel_derive_context_input_args x w);
-  fold_last_relation (`%tstr_any) tstr_any;  
   let rest_12 = fst_pair _ _ _ _ _;
   let rest_11 = fst_pair _ _ _ _ _;
   let rest_10 = fst_pair _ _ _ _ _;

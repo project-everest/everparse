@@ -277,5 +277,54 @@ let bundle_map_zero_or_more
   mb_impl_type = _;
   mb_rel = _;
   mb_parser = impl_zero_copy_map_zero_or_more map_iterator_start map_share map_gather b_spec_type_eq1 b_spec1 va1 b_parser1 b_spec2 va2 b_parser2  va_ex;
-  mb_serializer = impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather parse mk_map_entry insert #b_typ1 #b_spec_type1 b_spec_type_eq1 #b_spec1 #b_impl_type1 #b_rel1 b_serializer1 b_serializer2 va_ex;
+  mb_serializer = impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather parse mk_map_entry insert #b_typ1 #b_spec_type1 b_spec_type_eq1 #b_spec1 #b_impl_type1 #b_rel1 b_serializer1 b_serializer2 va_ex va1 b_parser1 va2 b_parser2 va_ex;
 }
+
+(* First-order map iterator operations, specialized to the key and value
+   bundles, their validators, and the `except` checker. The EverCDDL frontend
+   generates one top-level instance of each for every table group. *)
+
+inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
+let bundle_map_iterator_is_empty
+  (#ty: Type0)
+  (#vmatch: perm -> ty -> cbor -> slprop)
+  (#cbor_map_iterator_t: Type0)
+  (#cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
+  (#ty2: Type0) (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
+  (map_is_empty: map_iterator_is_empty_t cbor_map_iterator_match)
+  (map_next: map_iterator_next_t vmatch2 cbor_map_iterator_match)
+  (map_entry_key: map_entry_key_t vmatch2 vmatch)
+  (map_entry_value: map_entry_value_t vmatch2 vmatch)
+  (#t1: Ghost.erased typ)
+  (va1: impl_typ vmatch t1)
+  (key: bundle vmatch { Ghost.reveal key.b_typ == Ghost.reveal t1 })
+  (#t2: Ghost.erased typ)
+  (va2: impl_typ vmatch t2)
+  (value: bundle vmatch { Ghost.reveal value.b_typ == Ghost.reveal t2 })
+  (#[@@@erasable] except: Ghost.erased map_constraint)
+  (va_ex: impl_map_entry_cond vmatch2 except)
+= cddl_map_iterator_is_empty map_is_empty map_next map_entry_key map_entry_value key.b_spec_type_eq key.b_spec va1 key.b_parser value.b_spec va2 value.b_parser va_ex
+
+inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
+let bundle_map_iterator_next
+  (#ty: Type0)
+  (#vmatch: perm -> ty -> cbor -> slprop)
+  (#cbor_map_iterator_t: Type0)
+  (#cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
+  (#ty2: Type0) (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
+  (map_share: share_t cbor_map_iterator_match)
+  (map_gather: gather_t cbor_map_iterator_match)
+  (map_next: map_iterator_next_t vmatch2 cbor_map_iterator_match)
+  (map_entry_key: map_entry_key_t vmatch2 vmatch)
+  (map_entry_value: map_entry_value_t vmatch2 vmatch)
+  (map_entry_share: share_t vmatch2)
+  (map_entry_gather: gather_t vmatch2)
+  (#t1: Ghost.erased typ)
+  (va1: impl_typ vmatch t1)
+  (key: bundle vmatch { Ghost.reveal key.b_typ == Ghost.reveal t1 })
+  (#t2: Ghost.erased typ)
+  (va2: impl_typ vmatch t2)
+  (value: bundle vmatch { Ghost.reveal value.b_typ == Ghost.reveal t2 })
+  (#[@@@erasable] except: Ghost.erased map_constraint)
+  (va_ex: impl_map_entry_cond vmatch2 except)
+= cddl_map_iterator_next map_share map_gather map_next map_entry_key map_entry_value map_entry_share map_entry_gather key.b_spec_type_eq key.b_spec va1 key.b_parser value.b_spec va2 value.b_parser va_ex

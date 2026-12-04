@@ -53,23 +53,23 @@ fn impl_serialize_map_zero_or_more_loop_body
     (pa2: impl_serialize minl maxl sp2 r2)
     (#[@@@erasable]except: Ghost.erased map_constraint { Ghost.reveal inj \/ map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
-    (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec ikey) -> [@@@erasable] Ghost.erased (Iterator.type_spec ivalue) -> Type0))
-    (r: (spec1: Ghost.erased (Iterator.type_spec ikey)) -> (spec2: Ghost.erased (Iterator.type_spec ivalue)) -> rel (iterator spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2))))
-    (is_empty: cddl_map_iterator_is_empty_gen_t _ _ iterator r)
-    (next: cddl_map_iterator_next_gen_t _ _ iterator r)
-    (rel_len: rel_map_iterator_length _ _ iterator r)
-    (c0: iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (iterator: Type0)
+    (r: rel iterator (Map.t (dfst (Iterator.mk_spec r1)) (list (dfst (Iterator.mk_spec r2)))))
+    (is_empty: cddl_map_iterator_is_empty_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (next: cddl_map_iterator_next_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (rel_len: rel_map_iterator_length (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (c0: iterator)
     (#v0: Ghost.erased (Map.t tkey (list tvalue)))
     (out: S.slice U8.t)
     (out_count: R.ref U64.t)
     (out_size: R.ref SZ.t)
     (pres: R.ref bool)
-    (pc: R.ref (iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
+    (pc: R.ref (iterator))
     (pem: R.ref bool)
     (gm: GR.ref cbor_map)
     (gmin: GR.ref nat)
     (gmax: GR.ref (option nat))
-    (c: Ghost.erased (iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
+    (c: Ghost.erased (iterator))
     (v: Ghost.erased (Map.t tkey (list tvalue)))
     (em: Ghost.erased bool)
     (res: Ghost.erased bool)
@@ -83,8 +83,8 @@ fn impl_serialize_map_zero_or_more_loop_body
 requires
       pts_to out vout **
       pts_to pc c **
-      r _ _ c v **
-      Trade.trade (r _ _ c v) (r _ _ c0 v0) **
+      r c v **
+      Trade.trade (r c v) (r c0 v0) **
       pts_to pem em **
       pts_to pres res **
       GR.pts_to gm m **
@@ -99,8 +99,8 @@ requires
 ensures exists* c v em res_new vout size count_new m min max .
       pts_to out vout **
       pts_to pc c **
-      r _ _ c v **
-      Trade.trade (r _ _ c v) (r _ _ c0 v0) **
+      r c v **
+      Trade.trade (r c v) (r c0 v0) **
       pts_to pem em **
       pts_to pres res_new **
       GR.pts_to gm m **
@@ -123,7 +123,7 @@ ensures exists* c v em res_new vout size count_new m min max .
       with m_ . assert (GR.pts_to gm m_);
       with min_ . assert (GR.pts_to gmin min_);
       with max_ . assert (GR.pts_to gmax max_);
-      with c_ v_ . assert (r _ _ c_ v_);
+      with c_ v_ . assert (r c_ v_);
       invariant_count_overflow p key tkey sp1 value tvalue inj sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ l;
       assert pure (impl_serialize_map_zero_or_more_iterator_gen_invariant p sp1 sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ false l);
     } else {
@@ -132,15 +132,15 @@ ensures exists* c v em res_new vout size count_new m min max .
       with w0 . assert (pts_to out w0);
       with min . assert (GR.pts_to gmin min);
       with max . assert (GR.pts_to gmax max);
-      let (ek, ev) = next _ _ pc;
-      Trade.trans _ _ (r _ _ c0 v0);
+      let (ek, ev) = next pc;
+      Trade.trans _ _ (r c0 v0);
       with gk . assert (dsnd (Iterator.mk_spec r1) (fst (ek, ev)) gk);
       with gv . assert (dsnd (Iterator.mk_spec r2) (snd (ek, ev)) gv);
       GR.op_Colon_Equals gmin (impl_serialize_map_zero_or_more_iterator_gen_update_min minl sp1 sp2 except min gk gv);
       GR.op_Colon_Equals gmax (impl_serialize_map_zero_or_more_iterator_gen_update_max maxl sp1 sp2 except max gk gv);
       with min' . assert (GR.pts_to gmin min');
       with max' . assert (GR.pts_to gmax max');
-      with c' v' . assert (r _ _ c' v');
+      with c' v' . assert (r c' v');
       rel_len c' v';
       assert pure (impl_serialize_map_zero_or_more_iterator_gen_invariant_min p sp1 sp2 except min' v0 v');
       assert pure (impl_serialize_map_zero_or_more_iterator_gen_invariant_max p sp1 sp2 except max' v0 v');
@@ -163,7 +163,7 @@ ensures exists* c v em res_new vout size count_new m min max .
         with m_ . assert (GR.pts_to gm m_);
         with min_ . assert (GR.pts_to gmin min_);
         with max_ . assert (GR.pts_to gmax max_);
-        with c_ v_ . assert (r _ _ c_ v_);
+        with c_ v_ . assert (r c_ v_);
         S.pts_to_len out;
         invariant_key_ser_fail p key tkey sp1 value tvalue inj sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ w0 gk gv min max l;
         assert pure (impl_serialize_map_zero_or_more_iterator_gen_invariant p sp1 sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ false l);
@@ -189,7 +189,7 @@ ensures exists* c v em res_new vout size count_new m min max .
           with m_ . assert (GR.pts_to gm m_);
           with min_ . assert (GR.pts_to gmin min_);
           with max_ . assert (GR.pts_to gmax max_);
-          with c_ v_ . assert (r _ _ c_ v_);
+          with c_ v_ . assert (r c_ v_);
           S.pts_to_len out;
           invariant_value_ser_fail p key tkey sp1 value tvalue inj sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ w0 gk gv min max (SZ.v size1) l;
           assert pure (impl_serialize_map_zero_or_more_iterator_gen_invariant p sp1 sp2 except em_ out vout_ size_ count_ m_ v0 v_ min_ max_ false l);

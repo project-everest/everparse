@@ -3896,79 +3896,35 @@ option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_ever
 }
 
 #[derive(PartialEq, Clone, Copy)]
-pub struct
-array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-<'a>
-{
-    pub cddl_array_iterator_contents:
-    crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>,
-    pub cddl_array_iterator_impl_validate:
-    fn (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw]) -> bool,
-    pub cddl_array_iterator_impl_parse:
-    for<'a1>
-    fn
-    (crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a1>)
-    ->
-    aux_env29_type_1
-    <'a1>
-}
-
-#[derive(PartialEq, Clone, Copy)]
 pub enum
-either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     Inl { v: &'a [aux_env29_type_1 <'a>] },
-    Inr
-    {
-        v:
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-        <'a>
-    }
+    Inr { v: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a> }
 }
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum
-option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     None,
     Some
     {
         v:
-        either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+        either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
         <'a>
     }
-}
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct
-map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-<'a>
-{
-    pub cddl_map_iterator_contents:
-    crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry <'a>,
-    pub cddl_map_iterator_impl_validate1: fn (crate::cbordetveraux::cbor_raw) -> bool,
-    pub cddl_map_iterator_impl_parse1:
-    for<'a1> fn (crate::cbordetveraux::cbor_raw <'a1>) -> evercddl_label <'a1>,
-    pub cddl_map_iterator_impl_validate_ex: fn (crate::cbordetveraux::cbor_map_entry) -> bool,
-    pub cddl_map_iterator_impl_validate2: fn (crate::cbordetveraux::cbor_raw) -> bool,
-    pub cddl_map_iterator_impl_parse2:
-    for<'a1> fn (crate::cbordetveraux::cbor_raw <'a1>) -> crate::cbordetveraux::cbor_raw <'a1>
 }
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum
-either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
 <'a>
 {
     Inl { v: &'a [(evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)] },
-    Inr
-    {
-        v:
-        map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-        <'a>
-    }
+    Inr { v: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry <'a> }
 }
 
 #[derive(PartialEq, Clone, Copy)]
@@ -3979,11 +3935,11 @@ pub struct cose_key_generic <'a>
     pub intkey3:
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int <'a>,
     pub intkey4:
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>,
     pub intkey5: option__Pulse_Lib_Slice_slice·uint8_t <'a>,
     pub _x0:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>
 }
 
@@ -3995,11 +3951,11 @@ fn cose_key_generic_right <'a>(
     <'a>),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int
     <'a>),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>),
     option__Pulse_Lib_Slice_slice·uint8_t
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 ) ->
     cose_key_generic
@@ -4020,11 +3976,11 @@ fn cose_key_generic_left <'a>(x14: cose_key_generic <'a>) ->
     <'a>),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int
     <'a>),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>),
     option__Pulse_Lib_Slice_slice·uint8_t
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 { (((((x14.intkey1,x14.intkey2),x14.intkey3),x14.intkey4),x14.intkey5),x14._x0) }
 
@@ -4333,7 +4289,7 @@ parse_cose_key_generic
         match test12 { crate::cbordetveraux::impl_map_group_result::MGOK => true, _ => false };
     let
     w22:
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     =
         if sw1
         {
@@ -4351,7 +4307,7 @@ parse_cose_key_generic
                 };
             let
             w13:
-            either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+            either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
             =
                 match ow1
                 {
@@ -4368,41 +4324,24 @@ parse_cose_key_generic
                                     crate::cbordetver::cbor_det_array_iterator_start(a),
                                   _ => panic!("Incomplete pattern matching")
                               };
-                          let
-                          i:
-                          array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-                          =
-                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-                              {
-                                  cddl_array_iterator_contents: ar,
-                                  cddl_array_iterator_impl_validate:
-                                  aux_env29_validate_1
-                                  as
-                                  fn
-                                  (&mut
-                                  [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw])
-                                  ->
-                                  bool,
-                                  cddl_array_iterator_impl_parse: aux_env29_parse_1
-                              };
-                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::Inr
-                          { v: i }
+                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
+                          { v: ar }
                       },
                     _ => panic!("Incomplete pattern matching")
                 };
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::Some
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Some
             { v: w13 }
         }
         else
         {
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::None
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None
         };
     let
     w13:
     (((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1)
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
     =
         (w12,w22);
     let dummy3: [u64; 1] = [0u64; 1usize];
@@ -4465,12 +4404,12 @@ parse_cose_key_generic
     ((((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
         (w13,w23);
     let v: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+    let rres: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         match v
         {
             crate::cbordetver::cbor_det_view::Map { _0: a } =>
@@ -4478,35 +4417,19 @@ parse_cose_key_generic
             _ => panic!("Incomplete pattern matching")
         };
     let
-    rres:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    =
-        map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-        {
-            cddl_map_iterator_contents: i,
-            cddl_map_iterator_impl_validate1:
-            validate_evercddl_label as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse1: parse_evercddl_label,
-            cddl_map_iterator_impl_validate_ex:
-            aux_env29_map_constraint_2 as fn (crate::cbordetveraux::cbor_map_entry) -> bool,
-            cddl_map_iterator_impl_validate2:
-            validate_values as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse2: parse_values
-        };
-    let
     w24:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     =
-        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
         { v: rres };
     let
     res1:
     (((((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__Pulse_Lib_Slice_slice·uint8_t),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         (w14,w24);
     cose_key_generic_right(res1)
@@ -4526,9 +4449,9 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
     (((((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__Pulse_Lib_Slice_slice·uint8_t),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         cose_key_generic_left(c);
     let res: bool =
@@ -4538,13 +4461,13 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
             ((((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
             option__Pulse_Lib_Slice_slice·uint8_t),
             option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1),
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
             option__Pulse_Lib_Slice_slice·uint8_t)
             =
                 _letpattern.0;
             let
             c2:
-            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
                 _letpattern.1;
             let res1: bool =
@@ -4554,7 +4477,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                     (((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
                     option__Pulse_Lib_Slice_slice·uint8_t),
                     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
-                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1)
+                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
                     =
                         c1.0;
                     let c21: option__Pulse_Lib_Slice_slice·uint8_t = c1.1;
@@ -4569,7 +4492,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                 c11.0;
                             let
                             c22:
-                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                             =
                                 c11.1;
                             let res1: bool =
@@ -4907,7 +4830,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                             {
                                 match c22
                                 {
-                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::Some
+                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Some
                                     { v: c13 }
                                     =>
                                       {
@@ -4947,7 +4870,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                   let res2: bool =
                                                       match c13
                                                       {
-                                                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::Inl
+                                                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
                                                           { v: c14 }
                                                           =>
                                                             if c14.len() == 0usize
@@ -4988,13 +4911,13 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                 };
                                                                 (&pres)[0usize]
                                                             },
-                                                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::Inr
+                                                          either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
                                                           { v: c23 }
                                                           =>
                                                             {
                                                                 let em: bool =
                                                                     crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                        c23.cddl_array_iterator_contents
+                                                                        c23
                                                                     );
                                                                 if em
                                                                 { false }
@@ -5003,7 +4926,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                     let
                                                                     mut
                                                                     pc:
-                                                                    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1;
+                                                                    [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                                                     1]
                                                                     =
                                                                         [c23; 1usize];
@@ -5014,12 +4937,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                     {
                                                                         let
                                                                         c4:
-                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                         =
                                                                             (&pc)[0usize];
                                                                         let em1: bool =
                                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                                c4.cddl_array_iterator_contents
+                                                                                c4
                                                                             );
                                                                         let res2: bool =
                                                                             (&pres)[0usize];
@@ -5027,12 +4950,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                         { break };
                                                                         let
                                                                         i:
-                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                         =
                                                                             (&pc)[0usize];
                                                                         let len0: u64 =
                                                                             crate::cbordetver::cbor_det_array_iterator_length(
-                                                                                i.cddl_array_iterator_contents
+                                                                                i
                                                                             );
                                                                         let
                                                                         mut
@@ -5040,10 +4963,9 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                         [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                                                         1]
                                                                         =
-                                                                            [i.cddl_array_iterator_contents;
-                                                                                1usize];
+                                                                            [i; 1usize];
                                                                         let _test: bool =
-                                                                            (i.cddl_array_iterator_impl_validate)(
+                                                                            aux_env29_validate_1(
                                                                                 &mut pj
                                                                             );
                                                                         crate::lowstar::ignore::ignore::<bool>(
@@ -5058,34 +4980,19 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                             crate::cbordetver::cbor_det_array_iterator_length(
                                                                                 ji
                                                                             );
-                                                                        let
-                                                                        j:
-                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-                                                                        =
-                                                                            array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-                                                                            {
-                                                                                cddl_array_iterator_contents:
-                                                                                ji,
-                                                                                cddl_array_iterator_impl_validate:
-                                                                                i.cddl_array_iterator_impl_validate,
-                                                                                cddl_array_iterator_impl_parse:
-                                                                                i.cddl_array_iterator_impl_parse
-                                                                            };
-                                                                        (&mut pc)[0usize] = j;
+                                                                        (&mut pc)[0usize] = ji;
                                                                         let
                                                                         tri:
                                                                         crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                         =
                                                                             crate::cbordetver::cbor_det_array_iterator_truncate(
-                                                                                i.cddl_array_iterator_contents,
+                                                                                i,
                                                                                 len0.wrapping_sub(
                                                                                     len1
                                                                                 )
                                                                             );
                                                                         let x: aux_env29_type_1 =
-                                                                            (i.cddl_array_iterator_impl_parse)(
-                                                                                tri
-                                                                            );
+                                                                            aux_env29_parse_1(tri);
                                                                         let res20: bool =
                                                                             aux_env29_serialize_1(
                                                                                 x,
@@ -5150,7 +5057,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                           else
                                           { false }
                                       },
-                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1::None
+                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None
                                     => true,
                                     _ => panic!("Incomplete pattern matching")
                                 }
@@ -5235,7 +5142,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
             {
                 match c2
                 {
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
                     { v: c11 }
                     =>
                       {
@@ -5444,7 +5351,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                           };
                           (&pres)[0usize]
                       },
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
                     { v: c21 }
                     =>
                       {
@@ -5452,7 +5359,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                           let
                           mut
                           pc:
-                          [map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw;
+                          [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
                               [c21; 1usize];
@@ -5462,7 +5369,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
-                              [c21.cddl_map_iterator_contents; 1usize];
+                              [c21; 1usize];
                           let mut pres1: [bool; 1] = [true; 1usize];
                           while
                           true
@@ -5479,16 +5386,15 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
                                   crate::cbordetver::cbor_det_map_entry_key(elt);
-                              let test_key: bool = (c21.cddl_map_iterator_impl_validate1)(elt_key);
+                              let test_key: bool = validate_evercddl_label(elt_key);
                               if test_key
                               {
-                                  let test_ex: bool = (c21.cddl_map_iterator_impl_validate_ex)(elt);
+                                  let test_ex: bool = aux_env29_map_constraint_2(elt);
                                   if ! test_ex
                                   {
                                       let elt_value: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(elt);
-                                      let test_value: bool =
-                                          (c21.cddl_map_iterator_impl_validate2)(elt_value);
+                                      let test_value: bool = validate_values(elt_value);
                                       (&mut pres1)[0usize] = ! test_value
                                   }
                               }
@@ -5509,7 +5415,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
                                   i:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pc)[0usize];
                                   let
@@ -5518,18 +5424,18 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i.cddl_map_iterator_contents; 1usize];
+                                      [i; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
                                       [hd0; 1usize];
                                   let hk0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd0);
-                                  let tk0: bool = (i.cddl_map_iterator_impl_validate1)(hk0);
+                                  let tk0: bool = validate_evercddl_label(hk0);
                                   let hv0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd0);
-                                  let tv0: bool = (i.cddl_map_iterator_impl_validate2)(hv0);
-                                  let te0: bool = (i.cddl_map_iterator_impl_validate_ex)(hd0);
+                                  let tv0: bool = validate_values(hv0);
+                                  let te0: bool = aux_env29_map_constraint_2(hd0);
                                   let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
                                   while
                                   (&pcont)[0usize]
@@ -5539,46 +5445,27 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                       (&mut phd)[0usize] = hd;
                                       let hk: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_key(hd);
-                                      let tk: bool = (i.cddl_map_iterator_impl_validate1)(hk);
+                                      let tk: bool = validate_evercddl_label(hk);
                                       let hv: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(hd);
-                                      let tv: bool = (i.cddl_map_iterator_impl_validate2)(hv);
-                                      let te: bool = (i.cddl_map_iterator_impl_validate_ex)(hd);
+                                      let tv: bool = validate_values(hv);
+                                      let te: bool = aux_env29_map_constraint_2(hd);
                                       (&mut pcont)[0usize] = ! tk || ! tv || te
                                   };
                                   let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
                                   let hd_key: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd);
-                                  let hd_key_res: evercddl_label =
-                                      (i.cddl_map_iterator_impl_parse1)(hd_key);
+                                  let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
                                   let hd_value: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd);
                                   let hd_value_res: crate::cbordetveraux::cbor_raw =
-                                      (i.cddl_map_iterator_impl_parse2)(hd_value);
+                                      parse_values(hd_value);
                                   let
                                   j:
                                   crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pj1)[0usize];
-                                  let
-                                  i·:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                  =
-                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                      {
-                                          cddl_map_iterator_contents: j,
-                                          cddl_map_iterator_impl_validate1:
-                                          i.cddl_map_iterator_impl_validate1,
-                                          cddl_map_iterator_impl_parse1:
-                                          i.cddl_map_iterator_impl_parse1,
-                                          cddl_map_iterator_impl_validate_ex:
-                                          i.cddl_map_iterator_impl_validate_ex,
-                                          cddl_map_iterator_impl_validate2:
-                                          i.cddl_map_iterator_impl_validate2,
-                                          cddl_map_iterator_impl_parse2:
-                                          i.cddl_map_iterator_impl_parse2
-                                      };
-                                  (&mut pc)[0usize] = i·;
+                                  (&mut pc)[0usize] = j;
                                   let
                                   _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
                                   =
@@ -5716,7 +5603,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                   {
                                                                       let
                                                                       __anf00:
-                                                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                                                       =
                                                                           (&pc)[0usize];
                                                                       let
@@ -5725,8 +5612,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00.cddl_map_iterator_contents;
-                                                                              1usize];
+                                                                          [__anf00; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
@@ -5760,13 +5646,13 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                                   elt
                                                                               );
                                                                           let test_key: bool =
-                                                                              (__anf00.cddl_map_iterator_impl_validate1)(
+                                                                              validate_evercddl_label(
                                                                                   elt_key
                                                                               );
                                                                           if test_key
                                                                           {
                                                                               let test_ex: bool =
-                                                                                  (__anf00.cddl_map_iterator_impl_validate_ex)(
+                                                                                  aux_env29_map_constraint_2(
                                                                                       elt
                                                                                   );
                                                                               if ! test_ex
@@ -5781,7 +5667,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                                   let
                                                                                   test_value: bool
                                                                                   =
-                                                                                      (__anf00.cddl_map_iterator_impl_validate2)(
+                                                                                      validate_values(
                                                                                           elt_value
                                                                                       );
                                                                                   (&mut pres2)[0usize] =
@@ -5868,61 +5754,38 @@ pub fn validate_and_parse_cose_key_generic <'a>(s: &'a [u8]) ->
 }
 
 pub fn is_empty_iterate_array_aux_env29_type_1(
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 ) ->
     bool
-{ crate::cbordetver::cbor_det_array_iterator_is_empty(i.cddl_array_iterator_contents) }
+{ crate::cbordetver::cbor_det_array_iterator_is_empty(i) }
 
-pub fn next_iterate_array_aux_env29_type_1 <'a>(
-    pi:
-    &'a mut
-    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-    <'a>]
+pub fn next_iterate_array_aux_env29_type_1 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>]
 ) ->
     aux_env29_type_1
     <'a>
 {
-    let
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-    =
-        pi[0usize];
-    let len0: u64 =
-        crate::cbordetver::cbor_det_array_iterator_length(i.cddl_array_iterator_contents);
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
+    let len0: u64 = crate::cbordetver::cbor_det_array_iterator_length(i);
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
-        [i.cddl_array_iterator_contents; 1usize];
-    let _test: bool = (i.cddl_array_iterator_impl_validate)(&mut pj);
+        [i; 1usize];
+    let _test: bool = aux_env29_validate_1(&mut pj);
     crate::lowstar::ignore::ignore::<bool>(_test);
     let ji: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pj)[0usize];
     let len1: u64 = crate::cbordetver::cbor_det_array_iterator_length(ji);
-    let
-    j:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_aux_env29_type_1
-        {
-            cddl_array_iterator_contents: ji,
-            cddl_array_iterator_impl_validate: i.cddl_array_iterator_impl_validate,
-            cddl_array_iterator_impl_parse: i.cddl_array_iterator_impl_parse
-        };
-    pi[0usize] = j;
+    pi[0usize] = ji;
     let tri: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-        crate::cbordetver::cbor_det_array_iterator_truncate(
-            i.cddl_array_iterator_contents,
-            len0.wrapping_sub(len1)
-        );
-    (i.cddl_array_iterator_impl_parse)(tri)
+        crate::cbordetver::cbor_det_array_iterator_truncate(i, len0.wrapping_sub(len1));
+    aux_env29_parse_1(tri)
 }
 
 pub fn is_empty_iterate_map_evercddl_label_and_values(
-    i:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
 ) ->
     bool
 {
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
-        [i.cddl_map_iterator_contents; 1usize];
+        [i; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
     true
@@ -5936,15 +5799,15 @@ pub fn is_empty_iterate_map_evercddl_label_and_values(
             crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
         let elt_key: crate::cbordetveraux::cbor_raw =
             crate::cbordetver::cbor_det_map_entry_key(elt);
-        let test_key: bool = (i.cddl_map_iterator_impl_validate1)(elt_key);
+        let test_key: bool = validate_evercddl_label(elt_key);
         if test_key
         {
-            let test_ex: bool = (i.cddl_map_iterator_impl_validate_ex)(elt);
+            let test_ex: bool = aux_env29_map_constraint_2(elt);
             if ! test_ex
             {
                 let elt_value: crate::cbordetveraux::cbor_raw =
                     crate::cbordetver::cbor_det_map_entry_value(elt);
-                let test_value: bool = (i.cddl_map_iterator_impl_validate2)(elt_value);
+                let test_value: bool = validate_values(elt_value);
                 (&mut pres)[0usize] = ! test_value
             }
         }
@@ -5952,29 +5815,23 @@ pub fn is_empty_iterate_map_evercddl_label_and_values(
     (&pres)[0usize]
 }
 
-pub fn next_iterate_map_evercddl_label_and_values <'a>(
-    pi:
-    &'a mut
-    [map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    <'a>]
+pub fn next_iterate_map_evercddl_label_and_values <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry <'a>]
 ) ->
     (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
 {
-    let
-    i:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    =
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         pi[0usize];
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
-        [i.cddl_map_iterator_contents; 1usize];
+        [i; 1usize];
     let hd0: crate::cbordetveraux::cbor_map_entry =
         crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
     let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
     let hk0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd0);
-    let tk0: bool = (i.cddl_map_iterator_impl_validate1)(hk0);
+    let tk0: bool = validate_evercddl_label(hk0);
     let hv0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd0);
-    let tv0: bool = (i.cddl_map_iterator_impl_validate2)(hv0);
-    let te0: bool = (i.cddl_map_iterator_impl_validate_ex)(hd0);
+    let tv0: bool = validate_values(hv0);
+    let te0: bool = aux_env29_map_constraint_2(hd0);
     let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
     while
     (&pcont)[0usize]
@@ -5983,33 +5840,20 @@ pub fn next_iterate_map_evercddl_label_and_values <'a>(
             crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
         (&mut phd)[0usize] = hd;
         let hk: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
-        let tk: bool = (i.cddl_map_iterator_impl_validate1)(hk);
+        let tk: bool = validate_evercddl_label(hk);
         let hv: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
-        let tv: bool = (i.cddl_map_iterator_impl_validate2)(hv);
-        let te: bool = (i.cddl_map_iterator_impl_validate_ex)(hd);
+        let tv: bool = validate_values(hv);
+        let te: bool = aux_env29_map_constraint_2(hd);
         (&mut pcont)[0usize] = ! tk || ! tv || te
     };
     let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
     let hd_key: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
-    let hd_key_res: evercddl_label = (i.cddl_map_iterator_impl_parse1)(hd_key);
+    let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
     let hd_value: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
-    let hd_value_res: crate::cbordetveraux::cbor_raw = (i.cddl_map_iterator_impl_parse2)(hd_value);
+    let hd_value_res: crate::cbordetveraux::cbor_raw = parse_values(hd_value);
     let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         (&pj)[0usize];
-    let
-    i·:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    =
-        map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-        {
-            cddl_map_iterator_contents: j,
-            cddl_map_iterator_impl_validate1: i.cddl_map_iterator_impl_validate1,
-            cddl_map_iterator_impl_parse1: i.cddl_map_iterator_impl_parse1,
-            cddl_map_iterator_impl_validate_ex: i.cddl_map_iterator_impl_validate_ex,
-            cddl_map_iterator_impl_validate2: i.cddl_map_iterator_impl_validate2,
-            cddl_map_iterator_impl_parse2: i.cddl_map_iterator_impl_parse2
-        };
-    pi[0usize] = i·;
+    pi[0usize] = j;
     (hd_key_res,hd_value_res)
 }
 
@@ -6152,24 +5996,6 @@ pub fn validate_cose_keyset(c: crate::cbordetveraux::cbor_raw) -> bool
 }
 
 #[derive(PartialEq, Clone, Copy)]
-pub struct
-array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-<'a>
-{
-    pub cddl_array_iterator_contents:
-    crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>,
-    pub cddl_array_iterator_impl_validate:
-    fn (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw]) -> bool,
-    pub cddl_array_iterator_impl_parse:
-    for<'a1>
-    fn
-    (crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a1>)
-    ->
-    cose_key_generic
-    <'a1>
-}
-
-#[derive(PartialEq, Clone, Copy)]
 enum cose_keyset_tags
 {
     Mkcose_keyset0,
@@ -6181,30 +6007,21 @@ pub enum cose_keyset <'a>
 {
     Mkcose_keyset0 { _x0: &'a [cose_key_generic <'a>] },
     Mkcose_keyset1
-    {
-        _x0:
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-        <'a>
-    }
+    { _x0: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a> }
 }
 
 #[derive(PartialEq, Clone, Copy)]
 enum
-either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     Inl { v: &'a [cose_key_generic <'a>] },
-    Inr
-    {
-        v:
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-        <'a>
-    }
+    Inr { v: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a> }
 }
 
 fn cose_keyset_right <'a>(
     x2:
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>
 ) ->
     cose_keyset
@@ -6212,10 +6029,10 @@ fn cose_keyset_right <'a>(
 {
     match x2
     {
-        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inl
+        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
         { v: x3 }
         => cose_keyset::Mkcose_keyset0 { _x0: x3 },
-        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inr
+        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
         { v: x4 }
         => cose_keyset::Mkcose_keyset1 { _x0: x4 },
         _ => panic!("Incomplete pattern matching")
@@ -6223,16 +6040,16 @@ fn cose_keyset_right <'a>(
 }
 
 fn cose_keyset_left <'a>(x8: cose_keyset <'a>) ->
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>
 {
     match x8
     {
         cose_keyset::Mkcose_keyset0 { _x0: x10 } =>
-          either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inl
+          either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
           { v: x10 },
         cose_keyset::Mkcose_keyset1 { _x0: x12 } =>
-          either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inr
+          either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
           { v: x12 },
         _ => panic!("Incomplete pattern matching")
     }
@@ -6256,27 +6073,11 @@ parse_cose_keyset
             _ => panic!("Incomplete pattern matching")
         };
     let
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-        {
-            cddl_array_iterator_contents: ar,
-            cddl_array_iterator_impl_validate:
-            aux_env30_validate_1
-            as
-            fn
-            (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw])
-            ->
-            bool,
-            cddl_array_iterator_impl_parse: aux_env30_parse_1
-        };
-    let
     res1:
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     =
-        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inr
-        { v: i };
+        either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
+        { v: ar };
     cose_keyset_right(res1)
 }
 
@@ -6292,7 +6093,7 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
     let res: bool =
         match cose_keyset_left(c)
         {
-            either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inl
+            either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
             { v: c1 }
             =>
               if c1.len() == 0usize
@@ -6321,14 +6122,11 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                   };
                   (&pres)[0usize]
               },
-            either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic::Inr
+            either__Pulse_Lib_Slice_slice·COSE_Format_cose_key_generic_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
             { v: c2 }
             =>
               {
-                  let em: bool =
-                      crate::cbordetver::cbor_det_array_iterator_is_empty(
-                          c2.cddl_array_iterator_contents
-                      );
+                  let em: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(c2);
                   if em
                   { false }
                   else
@@ -6336,8 +6134,7 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                       let
                       mut
                       pc:
-                      [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic;
-                      1]
+                      [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                       =
                           [c2; 1usize];
                       let mut pres: [bool; 1] = [true; 1usize];
@@ -6345,58 +6142,39 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                       true
                       {
                           let
-                          c1:
-                          array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+                          c1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                           =
                               (&pc)[0usize];
-                          let em1: bool =
-                              crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                  c1.cddl_array_iterator_contents
-                              );
+                          let em1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(c1);
                           let res: bool = (&pres)[0usize];
                           if ! (res && ! em1) { break };
                           let
-                          i:
-                          array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+                          i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                           =
                               (&pc)[0usize];
-                          let len0: u64 =
-                              crate::cbordetver::cbor_det_array_iterator_length(
-                                  i.cddl_array_iterator_contents
-                              );
+                          let len0: u64 = crate::cbordetver::cbor_det_array_iterator_length(i);
                           let
                           mut
                           pj:
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                           =
-                              [i.cddl_array_iterator_contents; 1usize];
-                          let _test: bool = (i.cddl_array_iterator_impl_validate)(&mut pj);
+                              [i; 1usize];
+                          let _test: bool = aux_env30_validate_1(&mut pj);
                           crate::lowstar::ignore::ignore::<bool>(_test);
                           let
                           ji: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                           =
                               (&pj)[0usize];
                           let len1: u64 = crate::cbordetver::cbor_det_array_iterator_length(ji);
-                          let
-                          j:
-                          array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-                          =
-                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-                              {
-                                  cddl_array_iterator_contents: ji,
-                                  cddl_array_iterator_impl_validate:
-                                  i.cddl_array_iterator_impl_validate,
-                                  cddl_array_iterator_impl_parse: i.cddl_array_iterator_impl_parse
-                              };
-                          (&mut pc)[0usize] = j;
+                          (&mut pc)[0usize] = ji;
                           let
                           tri: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                           =
                               crate::cbordetver::cbor_det_array_iterator_truncate(
-                                  i.cddl_array_iterator_contents,
+                                  i,
                                   len0.wrapping_sub(len1)
                               );
-                          let x: cose_key_generic = (i.cddl_array_iterator_impl_parse)(tri);
+                          let x: cose_key_generic = aux_env30_parse_1(tri);
                           let res0: bool = aux_env30_serialize_1(x, out, &mut pcount, &mut psize);
                           if ! res0 { (&mut pres)[0usize] = false }
                       };
@@ -6457,51 +6235,29 @@ pub fn validate_and_parse_cose_keyset <'a>(s: &'a [u8]) ->
 }
 
 pub fn is_empty_iterate_array_aux_env30_type_1(
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 ) ->
     bool
-{ crate::cbordetver::cbor_det_array_iterator_is_empty(i.cddl_array_iterator_contents) }
+{ crate::cbordetver::cbor_det_array_iterator_is_empty(i) }
 
-pub fn next_iterate_array_aux_env30_type_1 <'a>(
-    pi:
-    &'a mut
-    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-    <'a>]
+pub fn next_iterate_array_aux_env30_type_1 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>]
 ) ->
     cose_key_generic
     <'a>
 {
-    let
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-    =
-        pi[0usize];
-    let len0: u64 =
-        crate::cbordetver::cbor_det_array_iterator_length(i.cddl_array_iterator_contents);
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
+    let len0: u64 = crate::cbordetver::cbor_det_array_iterator_length(i);
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
-        [i.cddl_array_iterator_contents; 1usize];
-    let _test: bool = (i.cddl_array_iterator_impl_validate)(&mut pj);
+        [i; 1usize];
+    let _test: bool = aux_env30_validate_1(&mut pj);
     crate::lowstar::ignore::ignore::<bool>(_test);
     let ji: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pj)[0usize];
     let len1: u64 = crate::cbordetver::cbor_det_array_iterator_length(ji);
-    let
-    j:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_key_generic
-        {
-            cddl_array_iterator_contents: ji,
-            cddl_array_iterator_impl_validate: i.cddl_array_iterator_impl_validate,
-            cddl_array_iterator_impl_parse: i.cddl_array_iterator_impl_parse
-        };
-    pi[0usize] = j;
+    pi[0usize] = ji;
     let tri: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-        crate::cbordetver::cbor_det_array_iterator_truncate(
-            i.cddl_array_iterator_contents,
-            len0.wrapping_sub(len1)
-        );
-    (i.cddl_array_iterator_impl_parse)(tri)
+        crate::cbordetver::cbor_det_array_iterator_truncate(i, len0.wrapping_sub(len1));
+    aux_env30_parse_1(tri)
 }
 
 pub fn aux_env31_map_constraint_1(x: crate::cbordetveraux::cbor_map_entry) -> bool
@@ -7122,7 +6878,7 @@ pub struct cose_key_okp <'a>
     pub intkeyneg2: option__Pulse_Lib_Slice_slice·uint8_t <'a>,
     pub intkeyneg4: option__Pulse_Lib_Slice_slice·uint8_t <'a>,
     pub _x0:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>
 }
 
@@ -7133,7 +6889,7 @@ fn cose_key_okp_right <'a>(
     <'a>),
     option__Pulse_Lib_Slice_slice·uint8_t
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 ) ->
     cose_key_okp
@@ -7152,7 +6908,7 @@ fn cose_key_okp_left <'a>(x12: cose_key_okp <'a>) ->
     <'a>),
     option__Pulse_Lib_Slice_slice·uint8_t
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 { (((((),x12.intkeyneg1),x12.intkeyneg2),x12.intkeyneg4),x12._x0) }
 
@@ -7365,7 +7121,7 @@ parse_cose_key_okp
     =
         (w12,w22);
     let v: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+    let rres: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         match v
         {
             crate::cbordetver::cbor_det_view::Map { _0: a } =>
@@ -7373,33 +7129,17 @@ parse_cose_key_okp
             _ => panic!("Incomplete pattern matching")
         };
     let
-    rres:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    =
-        map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-        {
-            cddl_map_iterator_contents: i,
-            cddl_map_iterator_impl_validate1:
-            validate_evercddl_label as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse1: parse_evercddl_label,
-            cddl_map_iterator_impl_validate_ex:
-            aux_env31_map_constraint_1 as fn (crate::cbordetveraux::cbor_map_entry) -> bool,
-            cddl_map_iterator_impl_validate2:
-            validate_values as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse2: parse_values
-        };
-    let
     w23:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     =
-        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
         { v: rres };
     let
     res1:
     (((((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         (w13,w23);
     cose_key_okp_right(res1)
@@ -7419,7 +7159,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
     (((((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         cose_key_okp_left(c);
     let res: bool =
@@ -7433,7 +7173,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                 _letpattern.0;
             let
             c2:
-            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
                 _letpattern.1;
             let res1: bool =
@@ -7791,7 +7531,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
             {
                 match c2
                 {
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
                     { v: c11 }
                     =>
                       {
@@ -8000,7 +7740,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                           };
                           (&pres)[0usize]
                       },
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
                     { v: c21 }
                     =>
                       {
@@ -8008,7 +7748,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                           let
                           mut
                           pc:
-                          [map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw;
+                          [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
                               [c21; 1usize];
@@ -8018,7 +7758,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
-                              [c21.cddl_map_iterator_contents; 1usize];
+                              [c21; 1usize];
                           let mut pres1: [bool; 1] = [true; 1usize];
                           while
                           true
@@ -8035,16 +7775,15 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
                                   crate::cbordetver::cbor_det_map_entry_key(elt);
-                              let test_key: bool = (c21.cddl_map_iterator_impl_validate1)(elt_key);
+                              let test_key: bool = validate_evercddl_label(elt_key);
                               if test_key
                               {
-                                  let test_ex: bool = (c21.cddl_map_iterator_impl_validate_ex)(elt);
+                                  let test_ex: bool = aux_env31_map_constraint_1(elt);
                                   if ! test_ex
                                   {
                                       let elt_value: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(elt);
-                                      let test_value: bool =
-                                          (c21.cddl_map_iterator_impl_validate2)(elt_value);
+                                      let test_value: bool = validate_values(elt_value);
                                       (&mut pres1)[0usize] = ! test_value
                                   }
                               }
@@ -8065,7 +7804,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
                                   i:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pc)[0usize];
                                   let
@@ -8074,18 +7813,18 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i.cddl_map_iterator_contents; 1usize];
+                                      [i; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
                                       [hd0; 1usize];
                                   let hk0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd0);
-                                  let tk0: bool = (i.cddl_map_iterator_impl_validate1)(hk0);
+                                  let tk0: bool = validate_evercddl_label(hk0);
                                   let hv0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd0);
-                                  let tv0: bool = (i.cddl_map_iterator_impl_validate2)(hv0);
-                                  let te0: bool = (i.cddl_map_iterator_impl_validate_ex)(hd0);
+                                  let tv0: bool = validate_values(hv0);
+                                  let te0: bool = aux_env31_map_constraint_1(hd0);
                                   let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
                                   while
                                   (&pcont)[0usize]
@@ -8095,46 +7834,27 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                       (&mut phd)[0usize] = hd;
                                       let hk: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_key(hd);
-                                      let tk: bool = (i.cddl_map_iterator_impl_validate1)(hk);
+                                      let tk: bool = validate_evercddl_label(hk);
                                       let hv: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(hd);
-                                      let tv: bool = (i.cddl_map_iterator_impl_validate2)(hv);
-                                      let te: bool = (i.cddl_map_iterator_impl_validate_ex)(hd);
+                                      let tv: bool = validate_values(hv);
+                                      let te: bool = aux_env31_map_constraint_1(hd);
                                       (&mut pcont)[0usize] = ! tk || ! tv || te
                                   };
                                   let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
                                   let hd_key: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd);
-                                  let hd_key_res: evercddl_label =
-                                      (i.cddl_map_iterator_impl_parse1)(hd_key);
+                                  let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
                                   let hd_value: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd);
                                   let hd_value_res: crate::cbordetveraux::cbor_raw =
-                                      (i.cddl_map_iterator_impl_parse2)(hd_value);
+                                      parse_values(hd_value);
                                   let
                                   j:
                                   crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pj1)[0usize];
-                                  let
-                                  i·:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                  =
-                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                      {
-                                          cddl_map_iterator_contents: j,
-                                          cddl_map_iterator_impl_validate1:
-                                          i.cddl_map_iterator_impl_validate1,
-                                          cddl_map_iterator_impl_parse1:
-                                          i.cddl_map_iterator_impl_parse1,
-                                          cddl_map_iterator_impl_validate_ex:
-                                          i.cddl_map_iterator_impl_validate_ex,
-                                          cddl_map_iterator_impl_validate2:
-                                          i.cddl_map_iterator_impl_validate2,
-                                          cddl_map_iterator_impl_parse2:
-                                          i.cddl_map_iterator_impl_parse2
-                                      };
-                                  (&mut pc)[0usize] = i·;
+                                  (&mut pc)[0usize] = j;
                                   let
                                   _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
                                   =
@@ -8272,7 +7992,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                   {
                                                                       let
                                                                       __anf00:
-                                                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                                                       =
                                                                           (&pc)[0usize];
                                                                       let
@@ -8281,8 +8001,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00.cddl_map_iterator_contents;
-                                                                              1usize];
+                                                                          [__anf00; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
@@ -8316,13 +8035,13 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                                   elt
                                                                               );
                                                                           let test_key: bool =
-                                                                              (__anf00.cddl_map_iterator_impl_validate1)(
+                                                                              validate_evercddl_label(
                                                                                   elt_key
                                                                               );
                                                                           if test_key
                                                                           {
                                                                               let test_ex: bool =
-                                                                                  (__anf00.cddl_map_iterator_impl_validate_ex)(
+                                                                                  aux_env31_map_constraint_1(
                                                                                       elt
                                                                                   );
                                                                               if ! test_ex
@@ -8337,7 +8056,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                                   let
                                                                                   test_value: bool
                                                                                   =
-                                                                                      (__anf00.cddl_map_iterator_impl_validate2)(
+                                                                                      validate_values(
                                                                                           elt_value
                                                                                       );
                                                                                   (&mut pres2)[0usize] =
@@ -8421,6 +8140,84 @@ pub fn validate_and_parse_cose_key_okp <'a>(s: &'a [u8]) ->
           },
         _ => panic!("Incomplete pattern matching")
     }
+}
+
+pub fn is_empty_iterate_map_evercddl_label_and_values_except_aux_env31_map_constraint_1(
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
+) ->
+    bool
+{
+    let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
+        [i; 1usize];
+    let mut pres: [bool; 1] = [true; 1usize];
+    while
+    true
+    {
+        let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+            (&pj)[0usize];
+        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
+        let res: bool = (&pres)[0usize];
+        if ! (res && ! test) { break };
+        let elt: crate::cbordetveraux::cbor_map_entry =
+            crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+        let elt_key: crate::cbordetveraux::cbor_raw =
+            crate::cbordetver::cbor_det_map_entry_key(elt);
+        let test_key: bool = validate_evercddl_label(elt_key);
+        if test_key
+        {
+            let test_ex: bool = aux_env31_map_constraint_1(elt);
+            if ! test_ex
+            {
+                let elt_value: crate::cbordetveraux::cbor_raw =
+                    crate::cbordetver::cbor_det_map_entry_value(elt);
+                let test_value: bool = validate_values(elt_value);
+                (&mut pres)[0usize] = ! test_value
+            }
+        }
+    };
+    (&pres)[0usize]
+}
+
+pub fn next_iterate_map_evercddl_label_and_values_except_aux_env31_map_constraint_1 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry <'a>]
+) ->
+    (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
+{
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+        pi[0usize];
+    let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
+        [i; 1usize];
+    let hd0: crate::cbordetveraux::cbor_map_entry =
+        crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+    let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
+    let hk0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd0);
+    let tk0: bool = validate_evercddl_label(hk0);
+    let hv0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd0);
+    let tv0: bool = validate_values(hv0);
+    let te0: bool = aux_env31_map_constraint_1(hd0);
+    let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
+    while
+    (&pcont)[0usize]
+    {
+        let hd: crate::cbordetveraux::cbor_map_entry =
+            crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+        (&mut phd)[0usize] = hd;
+        let hk: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
+        let tk: bool = validate_evercddl_label(hk);
+        let hv: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
+        let tv: bool = validate_values(hv);
+        let te: bool = aux_env31_map_constraint_1(hd);
+        (&mut pcont)[0usize] = ! tk || ! tv || te
+    };
+    let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
+    let hd_key: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
+    let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
+    let hd_value: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
+    let hd_value_res: crate::cbordetveraux::cbor_raw = parse_values(hd_value);
+    let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+        (&pj)[0usize];
+    pi[0usize] = j;
+    (hd_key_res,hd_value_res)
 }
 
 pub fn validate_cose_key(c: crate::cbordetveraux::cbor_raw) -> bool
@@ -10005,47 +9802,24 @@ option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice�
 }
 
 #[derive(PartialEq, Clone, Copy)]
-pub struct
-array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-<'a>
-{
-    pub cddl_array_iterator_contents:
-    crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>,
-    pub cddl_array_iterator_impl_validate:
-    fn (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw]) -> bool,
-    pub cddl_array_iterator_impl_parse:
-    for<'a1>
-    fn
-    (crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a1>)
-    ->
-    evercddl_label
-    <'a1>
-}
-
-#[derive(PartialEq, Clone, Copy)]
 pub enum
-either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     Inl { v: &'a [evercddl_label <'a>] },
-    Inr
-    {
-        v:
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-        <'a>
-    }
+    Inr { v: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a> }
 }
 
 #[derive(PartialEq, Clone, Copy)]
 pub enum
-option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     None,
     Some
     {
         v:
-        either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+        either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
         <'a>
     }
 }
@@ -10094,7 +9868,7 @@ pub struct header_map <'a>
     pub intkey1:
     option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t <'a>,
     pub intkey2:
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>,
     pub intkey3:
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int <'a>,
@@ -10103,7 +9877,7 @@ pub struct header_map <'a>
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···
     <'a>,
     pub _x1:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>
 }
 
@@ -10111,7 +9885,7 @@ fn header_map_right <'a>(
     x6:
     (((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t
     <'a>,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int
     <'a>),
@@ -10119,7 +9893,7 @@ fn header_map_right <'a>(
     <'a>),
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 ) ->
     header_map
@@ -10135,7 +9909,7 @@ fn header_map_right <'a>(
 fn header_map_left <'a>(x14: header_map <'a>) ->
     (((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t
     <'a>,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int
     <'a>),
@@ -10143,7 +9917,7 @@ fn header_map_left <'a>(x14: header_map <'a>) ->
     <'a>),
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···
     <'a>),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     <'a>)
 { (((((x14.intkey1,x14.intkey2),x14.intkey3),x14.intkey4),x14._x0),x14._x1) }
 
@@ -10351,7 +10125,7 @@ parse_header_map
         match test11 { crate::cbordetveraux::impl_map_group_result::MGOK => true, _ => false };
     let
     w2:
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     =
         if sw0
         {
@@ -10369,7 +10143,7 @@ parse_header_map
                 };
             let
             w11:
-            either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+            either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
             =
                 match ow
                 {
@@ -10386,39 +10160,22 @@ parse_header_map
                                     crate::cbordetver::cbor_det_array_iterator_start(a),
                                   _ => panic!("Incomplete pattern matching")
                               };
-                          let
-                          i:
-                          array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-                          =
-                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-                              {
-                                  cddl_array_iterator_contents: ar,
-                                  cddl_array_iterator_impl_validate:
-                                  aux_env34_validate_1
-                                  as
-                                  fn
-                                  (&mut
-                                  [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw])
-                                  ->
-                                  bool,
-                                  cddl_array_iterator_impl_parse: aux_env34_parse_1
-                              };
-                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::Inr
-                          { v: i }
+                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
+                          { v: ar }
                       },
                     _ => panic!("Incomplete pattern matching")
                 };
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::Some
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Some
             { v: w11 }
         }
         else
         {
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None
         };
     let
     w11:
     (option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label)
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
     =
         (w1,w2);
     let dummy2: [u64; 1] = [0u64; 1usize];
@@ -10499,7 +10256,7 @@ parse_header_map
     let
     w12:
     ((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int)
     =
         (w11,w21);
@@ -10561,7 +10318,7 @@ parse_header_map
     let
     w13:
     (((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
@@ -11088,14 +10845,14 @@ parse_header_map
     let
     w14:
     ((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
     option__Pulse_Lib_Slice_slice·uint8_t),
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···)
     =
         (w13,w23);
     let v: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+    let rres: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         match v
         {
             crate::cbordetver::cbor_det_view::Map { _0: a } =>
@@ -11103,35 +10860,19 @@ parse_header_map
             _ => panic!("Incomplete pattern matching")
         };
     let
-    rres:
-    map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-    =
-        map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-        {
-            cddl_map_iterator_contents: i,
-            cddl_map_iterator_impl_validate1:
-            validate_evercddl_label as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse1: parse_evercddl_label,
-            cddl_map_iterator_impl_validate_ex:
-            aux_env34_map_constraint_2 as fn (crate::cbordetveraux::cbor_map_entry) -> bool,
-            cddl_map_iterator_impl_validate2:
-            validate_values as fn (crate::cbordetveraux::cbor_raw) -> bool,
-            cddl_map_iterator_impl_parse2: parse_values
-        };
-    let
     w24:
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
     =
-        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+        either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
         { v: rres };
     let
     res11:
     (((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
     option__Pulse_Lib_Slice_slice·uint8_t),
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         (w14,w24);
     header_map_right(res11)
@@ -11149,11 +10890,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
     let
     _letpattern:
     (((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
     option__Pulse_Lib_Slice_slice·uint8_t),
     either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···),
-    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw)
+    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
         header_map_left(c);
     let res: bool =
@@ -11161,7 +10902,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
             let
             c1:
             ((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
             option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
             option__Pulse_Lib_Slice_slice·uint8_t),
             either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···)
@@ -11169,7 +10910,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                 _letpattern.0;
             let
             c2:
-            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+            either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
                 _letpattern.1;
             let res1: bool =
@@ -11177,7 +10918,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                     let
                     c11:
                     (((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
                     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
                     option__Pulse_Lib_Slice_slice·uint8_t)
                     =
@@ -11192,7 +10933,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                             let
                             c12:
                             ((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label),
+                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
                             option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int)
                             =
                                 c11.0;
@@ -11202,7 +10943,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                     let
                                     c13:
                                     (option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
-                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label)
+                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
                                     =
                                         c12.0;
                                     let
@@ -11219,7 +10960,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                 c13.0;
                                             let
                                             c24:
-                                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+                                            option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                             =
                                                 c13.1;
                                             let res1: bool =
@@ -11352,7 +11093,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                             {
                                                 match c24
                                                 {
-                                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::Some
+                                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Some
                                                     { v: c15 }
                                                     =>
                                                       {
@@ -11418,7 +11159,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let res2: bool =
                                                                       match c15
                                                                       {
-                                                                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::Inl
+                                                                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
                                                                           { v: c16 }
                                                                           =>
                                                                             if c16.len() == 0usize
@@ -11485,13 +11226,13 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                 };
                                                                                 (&pres)[0usize]
                                                                             },
-                                                                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::Inr
+                                                                          either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
                                                                           { v: c25 }
                                                                           =>
                                                                             {
                                                                                 let em: bool =
                                                                                     crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                                        c25.cddl_array_iterator_contents
+                                                                                        c25
                                                                                     );
                                                                                 if em
                                                                                 { false }
@@ -11500,7 +11241,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                     let
                                                                                     mut
                                                                                     pc:
-                                                                                    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label;
+                                                                                    [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                                                                     1]
                                                                                     =
                                                                                         [c25;
@@ -11517,14 +11258,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                     {
                                                                                         let
                                                                                         c4:
-                                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+                                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                                         =
                                                                                             (&pc)[0usize];
                                                                                         let
                                                                                         em1: bool
                                                                                         =
                                                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                                                c4.cddl_array_iterator_contents
+                                                                                                c4
                                                                                             );
                                                                                         let
                                                                                         res2: bool
@@ -11538,14 +11279,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                         { break };
                                                                                         let
                                                                                         i:
-                                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+                                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                                         =
                                                                                             (&pc)[0usize];
                                                                                         let
                                                                                         len0: u64
                                                                                         =
                                                                                             crate::cbordetver::cbor_det_array_iterator_length(
-                                                                                                i.cddl_array_iterator_contents
+                                                                                                i
                                                                                             );
                                                                                         let
                                                                                         mut
@@ -11553,12 +11294,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                         [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                                                                         1]
                                                                                         =
-                                                                                            [i.cddl_array_iterator_contents;
+                                                                                            [i;
                                                                                                 1usize];
                                                                                         let
                                                                                         _test: bool
                                                                                         =
-                                                                                            (i.cddl_array_iterator_impl_validate)(
+                                                                                            aux_env34_validate_1(
                                                                                                 &mut
                                                                                                 pj
                                                                                             );
@@ -11576,27 +11317,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                             crate::cbordetver::cbor_det_array_iterator_length(
                                                                                                 ji
                                                                                             );
-                                                                                        let
-                                                                                        j:
-                                                                                        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-                                                                                        =
-                                                                                            array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-                                                                                            {
-                                                                                                cddl_array_iterator_contents:
-                                                                                                ji,
-                                                                                                cddl_array_iterator_impl_validate:
-                                                                                                i.cddl_array_iterator_impl_validate,
-                                                                                                cddl_array_iterator_impl_parse:
-                                                                                                i.cddl_array_iterator_impl_parse
-                                                                                            };
                                                                                         (&mut pc)[0usize] =
-                                                                                            j;
+                                                                                            ji;
                                                                                         let
                                                                                         tri:
                                                                                         crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                                                         =
                                                                                             crate::cbordetver::cbor_det_array_iterator_truncate(
-                                                                                                i.cddl_array_iterator_contents,
+                                                                                                i,
                                                                                                 len0.wrapping_sub(
                                                                                                     len1
                                                                                                 )
@@ -11605,7 +11333,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                         x:
                                                                                         evercddl_label
                                                                                         =
-                                                                                            (i.cddl_array_iterator_impl_parse)(
+                                                                                            aux_env34_parse_1(
                                                                                                 tri
                                                                                             );
                                                                                         let
@@ -11695,7 +11423,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           else
                                                           { false }
                                                       },
-                                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label::None
+                                                    option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::None
                                                     => true,
                                                     _ => panic!("Incomplete pattern matching")
                                                 }
@@ -12469,7 +12197,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
             {
                 match c2
                 {
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inl
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inl
                     { v: c11 }
                     =>
                       {
@@ -12678,7 +12406,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                           };
                           (&pres)[0usize]
                       },
-                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw::Inr
+                    either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::Inr
                     { v: c21 }
                     =>
                       {
@@ -12686,7 +12414,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                           let
                           mut
                           pc:
-                          [map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw;
+                          [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
                               [c21; 1usize];
@@ -12696,7 +12424,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                           1]
                           =
-                              [c21.cddl_map_iterator_contents; 1usize];
+                              [c21; 1usize];
                           let mut pres1: [bool; 1] = [true; 1usize];
                           while
                           true
@@ -12713,16 +12441,15 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
                                   crate::cbordetver::cbor_det_map_entry_key(elt);
-                              let test_key: bool = (c21.cddl_map_iterator_impl_validate1)(elt_key);
+                              let test_key: bool = validate_evercddl_label(elt_key);
                               if test_key
                               {
-                                  let test_ex: bool = (c21.cddl_map_iterator_impl_validate_ex)(elt);
+                                  let test_ex: bool = aux_env34_map_constraint_2(elt);
                                   if ! test_ex
                                   {
                                       let elt_value: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(elt);
-                                      let test_value: bool =
-                                          (c21.cddl_map_iterator_impl_validate2)(elt_value);
+                                      let test_value: bool = validate_values(elt_value);
                                       (&mut pres1)[0usize] = ! test_value
                                   }
                               }
@@ -12743,7 +12470,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
                                   i:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pc)[0usize];
                                   let
@@ -12752,18 +12479,18 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i.cddl_map_iterator_contents; 1usize];
+                                      [i; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
                                       [hd0; 1usize];
                                   let hk0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd0);
-                                  let tk0: bool = (i.cddl_map_iterator_impl_validate1)(hk0);
+                                  let tk0: bool = validate_evercddl_label(hk0);
                                   let hv0: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd0);
-                                  let tv0: bool = (i.cddl_map_iterator_impl_validate2)(hv0);
-                                  let te0: bool = (i.cddl_map_iterator_impl_validate_ex)(hd0);
+                                  let tv0: bool = validate_values(hv0);
+                                  let te0: bool = aux_env34_map_constraint_2(hd0);
                                   let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
                                   while
                                   (&pcont)[0usize]
@@ -12773,46 +12500,27 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                       (&mut phd)[0usize] = hd;
                                       let hk: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_key(hd);
-                                      let tk: bool = (i.cddl_map_iterator_impl_validate1)(hk);
+                                      let tk: bool = validate_evercddl_label(hk);
                                       let hv: crate::cbordetveraux::cbor_raw =
                                           crate::cbordetver::cbor_det_map_entry_value(hd);
-                                      let tv: bool = (i.cddl_map_iterator_impl_validate2)(hv);
-                                      let te: bool = (i.cddl_map_iterator_impl_validate_ex)(hd);
+                                      let tv: bool = validate_values(hv);
+                                      let te: bool = aux_env34_map_constraint_2(hd);
                                       (&mut pcont)[0usize] = ! tk || ! tv || te
                                   };
                                   let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
                                   let hd_key: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_key(hd);
-                                  let hd_key_res: evercddl_label =
-                                      (i.cddl_map_iterator_impl_parse1)(hd_key);
+                                  let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
                                   let hd_value: crate::cbordetveraux::cbor_raw =
                                       crate::cbordetver::cbor_det_map_entry_value(hd);
                                   let hd_value_res: crate::cbordetveraux::cbor_raw =
-                                      (i.cddl_map_iterator_impl_parse2)(hd_value);
+                                      parse_values(hd_value);
                                   let
                                   j:
                                   crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                   =
                                       (&pj1)[0usize];
-                                  let
-                                  i·:
-                                  map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                  =
-                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
-                                      {
-                                          cddl_map_iterator_contents: j,
-                                          cddl_map_iterator_impl_validate1:
-                                          i.cddl_map_iterator_impl_validate1,
-                                          cddl_map_iterator_impl_parse1:
-                                          i.cddl_map_iterator_impl_parse1,
-                                          cddl_map_iterator_impl_validate_ex:
-                                          i.cddl_map_iterator_impl_validate_ex,
-                                          cddl_map_iterator_impl_validate2:
-                                          i.cddl_map_iterator_impl_validate2,
-                                          cddl_map_iterator_impl_parse2:
-                                          i.cddl_map_iterator_impl_parse2
-                                      };
-                                  (&mut pc)[0usize] = i·;
+                                  (&mut pc)[0usize] = j;
                                   let
                                   _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
                                   =
@@ -12950,7 +12658,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   {
                                                                       let
                                                                       __anf00:
-                                                                      map_iterator_t__CBOR_Pulse_Raw_Type_cbor_raw_CBOR_Pulse_Raw_Type_cbor_map_entry_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry_COSE_Format_evercddl_label_CBOR_Pulse_Raw_Type_cbor_raw
+                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
                                                                       =
                                                                           (&pc)[0usize];
                                                                       let
@@ -12959,8 +12667,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00.cddl_map_iterator_contents;
-                                                                              1usize];
+                                                                          [__anf00; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
@@ -12994,13 +12701,13 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                   elt
                                                                               );
                                                                           let test_key: bool =
-                                                                              (__anf00.cddl_map_iterator_impl_validate1)(
+                                                                              validate_evercddl_label(
                                                                                   elt_key
                                                                               );
                                                                           if test_key
                                                                           {
                                                                               let test_ex: bool =
-                                                                                  (__anf00.cddl_map_iterator_impl_validate_ex)(
+                                                                                  aux_env34_map_constraint_2(
                                                                                       elt
                                                                                   );
                                                                               if ! test_ex
@@ -13015,7 +12722,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                   let
                                                                                   test_value: bool
                                                                                   =
-                                                                                      (__anf00.cddl_map_iterator_impl_validate2)(
+                                                                                      validate_values(
                                                                                           elt_value
                                                                                       );
                                                                                   (&mut pres2)[0usize] =
@@ -13102,51 +12809,107 @@ pub fn validate_and_parse_header_map <'a>(s: &'a [u8]) ->
 }
 
 pub fn is_empty_iterate_array_aux_env34_type_1(
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 ) ->
     bool
-{ crate::cbordetver::cbor_det_array_iterator_is_empty(i.cddl_array_iterator_contents) }
+{ crate::cbordetver::cbor_det_array_iterator_is_empty(i) }
 
-pub fn next_iterate_array_aux_env34_type_1 <'a>(
-    pi:
-    &'a mut
-    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-    <'a>]
+pub fn next_iterate_array_aux_env34_type_1 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>]
 ) ->
     evercddl_label
     <'a>
 {
-    let
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-    =
-        pi[0usize];
-    let len0: u64 =
-        crate::cbordetver::cbor_det_array_iterator_length(i.cddl_array_iterator_contents);
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
+    let len0: u64 = crate::cbordetver::cbor_det_array_iterator_length(i);
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
-        [i.cddl_array_iterator_contents; 1usize];
-    let _test: bool = (i.cddl_array_iterator_impl_validate)(&mut pj);
+        [i; 1usize];
+    let _test: bool = aux_env34_validate_1(&mut pj);
     crate::lowstar::ignore::ignore::<bool>(_test);
     let ji: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pj)[0usize];
     let len1: u64 = crate::cbordetver::cbor_det_array_iterator_length(ji);
-    let
-    j:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_evercddl_label
-        {
-            cddl_array_iterator_contents: ji,
-            cddl_array_iterator_impl_validate: i.cddl_array_iterator_impl_validate,
-            cddl_array_iterator_impl_parse: i.cddl_array_iterator_impl_parse
-        };
-    pi[0usize] = j;
+    pi[0usize] = ji;
     let tri: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-        crate::cbordetver::cbor_det_array_iterator_truncate(
-            i.cddl_array_iterator_contents,
-            len0.wrapping_sub(len1)
-        );
-    (i.cddl_array_iterator_impl_parse)(tri)
+        crate::cbordetver::cbor_det_array_iterator_truncate(i, len0.wrapping_sub(len1));
+    aux_env34_parse_1(tri)
+}
+
+pub fn is_empty_iterate_map_evercddl_label_and_values_except_aux_env34_map_constraint_2(
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
+) ->
+    bool
+{
+    let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
+        [i; 1usize];
+    let mut pres: [bool; 1] = [true; 1usize];
+    while
+    true
+    {
+        let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+            (&pj)[0usize];
+        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
+        let res: bool = (&pres)[0usize];
+        if ! (res && ! test) { break };
+        let elt: crate::cbordetveraux::cbor_map_entry =
+            crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+        let elt_key: crate::cbordetveraux::cbor_raw =
+            crate::cbordetver::cbor_det_map_entry_key(elt);
+        let test_key: bool = validate_evercddl_label(elt_key);
+        if test_key
+        {
+            let test_ex: bool = aux_env34_map_constraint_2(elt);
+            if ! test_ex
+            {
+                let elt_value: crate::cbordetveraux::cbor_raw =
+                    crate::cbordetver::cbor_det_map_entry_value(elt);
+                let test_value: bool = validate_values(elt_value);
+                (&mut pres)[0usize] = ! test_value
+            }
+        }
+    };
+    (&pres)[0usize]
+}
+
+pub fn next_iterate_map_evercddl_label_and_values_except_aux_env34_map_constraint_2 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry <'a>]
+) ->
+    (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
+{
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+        pi[0usize];
+    let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
+        [i; 1usize];
+    let hd0: crate::cbordetveraux::cbor_map_entry =
+        crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+    let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
+    let hk0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd0);
+    let tk0: bool = validate_evercddl_label(hk0);
+    let hv0: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd0);
+    let tv0: bool = validate_values(hv0);
+    let te0: bool = aux_env34_map_constraint_2(hd0);
+    let mut pcont: [bool; 1] = [! tk0 || ! tv0 || te0; 1usize];
+    while
+    (&pcont)[0usize]
+    {
+        let hd: crate::cbordetveraux::cbor_map_entry =
+            crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
+        (&mut phd)[0usize] = hd;
+        let hk: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
+        let tk: bool = validate_evercddl_label(hk);
+        let hv: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
+        let tv: bool = validate_values(hv);
+        let te: bool = aux_env34_map_constraint_2(hd);
+        (&mut pcont)[0usize] = ! tk || ! tv || te
+    };
+    let hd: crate::cbordetveraux::cbor_map_entry = (&phd)[0usize];
+    let hd_key: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_key(hd);
+    let hd_key_res: evercddl_label = parse_evercddl_label(hd_key);
+    let hd_value: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_map_entry_value(hd);
+    let hd_value_res: crate::cbordetveraux::cbor_raw = parse_values(hd_value);
+    let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
+        (&pj)[0usize];
+    pi[0usize] = j;
+    (hd_key_res,hd_value_res)
 }
 
 pub fn validate_empty_or_serialized_map(c: crate::cbordetveraux::cbor_raw) -> bool
@@ -15881,35 +15644,12 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
 }
 
 #[derive(PartialEq, Clone, Copy)]
-pub struct
-array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-<'a>
-{
-    pub cddl_array_iterator_contents:
-    crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>,
-    pub cddl_array_iterator_impl_validate:
-    fn (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw]) -> bool,
-    pub cddl_array_iterator_impl_parse:
-    for<'a1>
-    fn
-    (crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a1>)
-    ->
-    cose_signature
-    <'a1>
-}
-
-#[derive(PartialEq, Clone, Copy)]
 pub enum
-either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 <'a>
 {
     Inl { v: &'a [cose_signature <'a>] },
-    Inr
-    {
-        v:
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-        <'a>
-    }
+    Inr { v: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a> }
 }
 
 #[derive(PartialEq, Clone, Copy)]
@@ -15919,7 +15659,7 @@ pub struct cose_sign <'a>
     pub unprotected: header_map <'a>,
     pub payload: either__Pulse_Lib_Slice_slice·uint8_t_·· <'a>,
     pub signatures:
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>
 }
 
@@ -15928,7 +15668,7 @@ fn cose_sign_right <'a>(
     ((empty_or_serialized_map <'a>, header_map <'a>),
     (either__Pulse_Lib_Slice_slice·uint8_t_··
     <'a>,
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>))
 ) ->
     cose_sign
@@ -15945,7 +15685,7 @@ fn cose_sign_left <'a>(x10: cose_sign <'a>) ->
     ((empty_or_serialized_map <'a>, header_map <'a>),
     (either__Pulse_Lib_Slice_slice·uint8_t_··
     <'a>,
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     <'a>))
 { ((x10.protected,x10.unprotected),(x10.payload,x10.signatures)) }
 
@@ -16083,38 +15823,22 @@ parse_cose_sign
             _ => panic!("Incomplete pattern matching")
         };
     let
-    i3:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-        {
-            cddl_array_iterator_contents: ar1,
-            cddl_array_iterator_impl_validate:
-            aux_env41_validate_1
-            as
-            fn
-            (&mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw])
-            ->
-            bool,
-            cddl_array_iterator_impl_parse: aux_env41_parse_1
-        };
-    let
     w21:
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
     =
-        either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature::Inr
-        { v: i3 };
+        either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
+        { v: ar1 };
     let
     w22:
     (either__Pulse_Lib_Slice_slice·uint8_t_··,
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature)
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
     =
         (w12,w21);
     let
     res1:
     ((empty_or_serialized_map, header_map),
     (either__Pulse_Lib_Slice_slice·uint8_t_··,
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature))
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw))
     =
         (w11,w22);
     cose_sign_right(res1)
@@ -16133,7 +15857,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
     _letpattern:
     ((empty_or_serialized_map, header_map),
     (either__Pulse_Lib_Slice_slice·uint8_t_··,
-    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature))
+    either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw))
     =
         cose_sign_left(c);
     let res: bool =
@@ -16142,7 +15866,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
             let
             c2:
             (either__Pulse_Lib_Slice_slice·uint8_t_··,
-            either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature)
+            either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
             =
                 _letpattern.1;
             let res1: bool =
@@ -16199,7 +15923,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                 let c11: either__Pulse_Lib_Slice_slice·uint8_t_·· = c2.0;
                 let
                 c21:
-                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                 =
                     c2.1;
                 let count: u64 = (&pcount)[0usize];
@@ -16244,7 +15968,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                         let res: bool =
                             match c21
                             {
-                                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature::Inl
+                                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inl
                                 { v: c12 }
                                 =>
                                   if c12.len() == 0usize
@@ -16279,14 +16003,12 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                       };
                                       (&pres)[0usize]
                                   },
-                                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature::Inr
+                                either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::Inr
                                 { v: c22 }
                                 =>
                                   {
                                       let em: bool =
-                                          crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                              c22.cddl_array_iterator_contents
-                                          );
+                                          crate::cbordetver::cbor_det_array_iterator_is_empty(c22);
                                       if em
                                       { false }
                                       else
@@ -16294,7 +16016,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                           let
                                           mut
                                           pc:
-                                          [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature;
+                                          [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                           1]
                                           =
                                               [c22; 1usize];
@@ -16304,23 +16026,23 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                           {
                                               let
                                               c3:
-                                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+                                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                               =
                                                   (&pc)[0usize];
                                               let em1: bool =
                                                   crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                      c3.cddl_array_iterator_contents
+                                                      c3
                                                   );
                                               let res: bool = (&pres)[0usize];
                                               if ! (res && ! em1) { break };
                                               let
                                               i:
-                                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+                                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                               =
                                                   (&pc)[0usize];
                                               let len0: u64 =
                                                   crate::cbordetver::cbor_det_array_iterator_length(
-                                                      i.cddl_array_iterator_contents
+                                                      i
                                                   );
                                               let
                                               mut
@@ -16328,9 +16050,8 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                               [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                                               1]
                                               =
-                                                  [i.cddl_array_iterator_contents; 1usize];
-                                              let _test: bool =
-                                                  (i.cddl_array_iterator_impl_validate)(&mut pj);
+                                                  [i; 1usize];
+                                              let _test: bool = aux_env41_validate_1(&mut pj);
                                               crate::lowstar::ignore::ignore::<bool>(_test);
                                               let
                                               ji:
@@ -16341,29 +16062,16 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                                   crate::cbordetver::cbor_det_array_iterator_length(
                                                       ji
                                                   );
-                                              let
-                                              j:
-                                              array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-                                              =
-                                                  array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-                                                  {
-                                                      cddl_array_iterator_contents: ji,
-                                                      cddl_array_iterator_impl_validate:
-                                                      i.cddl_array_iterator_impl_validate,
-                                                      cddl_array_iterator_impl_parse:
-                                                      i.cddl_array_iterator_impl_parse
-                                                  };
-                                              (&mut pc)[0usize] = j;
+                                              (&mut pc)[0usize] = ji;
                                               let
                                               tri:
                                               crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                               =
                                                   crate::cbordetver::cbor_det_array_iterator_truncate(
-                                                      i.cddl_array_iterator_contents,
+                                                      i,
                                                       len0.wrapping_sub(len1)
                                                   );
-                                              let x: cose_signature =
-                                                  (i.cddl_array_iterator_impl_parse)(tri);
+                                              let x: cose_signature = aux_env41_parse_1(tri);
                                               let res0: bool =
                                                   aux_env41_serialize_1(
                                                       x,
@@ -16457,51 +16165,29 @@ pub fn validate_and_parse_cose_sign <'a>(s: &'a [u8]) ->
 }
 
 pub fn is_empty_iterate_array_aux_env41_type_1(
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
+    i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
 ) ->
     bool
-{ crate::cbordetver::cbor_det_array_iterator_is_empty(i.cddl_array_iterator_contents) }
+{ crate::cbordetver::cbor_det_array_iterator_is_empty(i) }
 
-pub fn next_iterate_array_aux_env41_type_1 <'a>(
-    pi:
-    &'a mut
-    [array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-    <'a>]
+pub fn next_iterate_array_aux_env41_type_1 <'b, 'a>(
+    pi: &'b mut [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw <'a>]
 ) ->
     cose_signature
     <'a>
 {
-    let
-    i:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-    =
-        pi[0usize];
-    let len0: u64 =
-        crate::cbordetver::cbor_det_array_iterator_length(i.cddl_array_iterator_contents);
+    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
+    let len0: u64 = crate::cbordetver::cbor_det_array_iterator_length(i);
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
-        [i.cddl_array_iterator_contents; 1usize];
-    let _test: bool = (i.cddl_array_iterator_impl_validate)(&mut pj);
+        [i; 1usize];
+    let _test: bool = aux_env41_validate_1(&mut pj);
     crate::lowstar::ignore::ignore::<bool>(_test);
     let ji: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pj)[0usize];
     let len1: u64 = crate::cbordetver::cbor_det_array_iterator_length(ji);
-    let
-    j:
-    array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-    =
-        array_iterator_t__CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw_COSE_Format_cose_signature
-        {
-            cddl_array_iterator_contents: ji,
-            cddl_array_iterator_impl_validate: i.cddl_array_iterator_impl_validate,
-            cddl_array_iterator_impl_parse: i.cddl_array_iterator_impl_parse
-        };
-    pi[0usize] = j;
+    pi[0usize] = ji;
     let tri: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-        crate::cbordetver::cbor_det_array_iterator_truncate(
-            i.cddl_array_iterator_contents,
-            len0.wrapping_sub(len1)
-        );
-    (i.cddl_array_iterator_impl_parse)(tri)
+        crate::cbordetver::cbor_det_array_iterator_truncate(i, len0.wrapping_sub(len1));
+    aux_env41_parse_1(tri)
 }
 
 pub fn validate_cose_sign_tagged(c: crate::cbordetveraux::cbor_raw) -> bool

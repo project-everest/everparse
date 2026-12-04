@@ -1,0 +1,17 @@
+; Nested iteration: each array and table type gets first-order
+; is_empty/next functions, including nested ones and tables that only
+; differ by their `except` constraint.
+
+nested_arrays = [* [* uint]]
+
+nested_maps = { * tstr => [* { * uint => bstr }] }
+
+two_tables = [
+  { * uint => bstr },
+  { 0 : bstr, * uint => bstr },
+]
+
+; Should this be in a prelude?
+uint = #0
+bstr = #2
+tstr = #3
