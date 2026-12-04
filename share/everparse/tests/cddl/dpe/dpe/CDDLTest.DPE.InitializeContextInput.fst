@@ -18,38 +18,6 @@ open CBOR.Spec.API.Type
 open CDDL.Spec.Base
 open CDDLTest.DPE.Common
 
-ghost
-fn unfold_rel_initialize_context_input_args
-    (x:initialize_context_input_args)
-    (y:spect_initialize_context_input_args)
-requires rel_initialize_context_input_args x y
-ensures 
-  rel_pair (rel_pair (rel_pair (rel_option rel_evercddl_bool)
-                (rel_option rel_evercddl_bool))
-            (rel_option rel_bytes))
-            tstr_any
-  (initialize_context_input_args_left x)
-  (spect_initialize_context_input_args_left y) **
-  Trade.trade
-    (rel_pair (rel_pair (rel_pair (rel_option rel_evercddl_bool)
-                (rel_option rel_evercddl_bool))
-            (rel_option rel_bytes))
-            tstr_any
-      (initialize_context_input_args_left x)
-      (spect_initialize_context_input_args_left y))
-  (rel_initialize_context_input_args x y)
-{
-  Trade.rewrite_with_trade
-    (rel_initialize_context_input_args x y)
-    (rel_pair (rel_pair (rel_pair (rel_option rel_evercddl_bool)
-                (rel_option rel_evercddl_bool))
-            (rel_option rel_bytes))
-            tstr_any
-      (initialize_context_input_args_left x)
-      (spect_initialize_context_input_args_left y));
-}
-
-
 let proj_1_4 (x:(('a & 'b) & 'c) & 'd) = fst (fst (fst x))
 let proj_2_4 (x:(('a & 'b) & 'c) & 'd) = snd (fst (fst x))
 let proj_3_4 (x:(('a & 'b) & 'c) & 'd) = snd (fst x)
@@ -172,7 +140,11 @@ ensures parsed_initialize_context_input s #p w x
     Some xrem -> {
       let (x, rem) = xrem;
       elim_validate_and_parse_post_some x rem;
-      unfold_rel_initialize_context_input_args _ _;
+      unfold_with_trade
+        (`%rel_initialize_context_input_args)
+        (rel_initialize_context_input_args x _);
+      destruct_rel_fun _ _ _ _ _;
+      Trade.trade_compose _ _ (rel_initialize_context_input_args x _);
       destruct_quad _ _ _ _ _ _;
       Trade.Util.elim_hyp_r _ _ (pts_to s #p w);
       with foo __ _wx12 . assert (trade foo (rel_initialize_context_input_args __

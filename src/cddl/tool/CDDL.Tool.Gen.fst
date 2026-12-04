@@ -47,6 +47,9 @@ let mk_parser_name (name: string) : string =
 let mk_serializer_name (name: string) : string =
   "serialize_" ^ sanitize_name name
 
+let mk_bundled_validator_name (validator: string) : string =
+  validator ^ "_bundled"
+
 let mk_bundle_name (name: string) : string =
   "bundle_" ^ sanitize_name name
 
@@ -93,15 +96,25 @@ let compute_ancillary_env env ancillary_index =
 
 module P = CDDL.Pulse.AST.Ancillaries
 
+(* names of the generated definitions for an ancillary (or named) type
+   or array group with a parser *)
+type ancillary_names = {
+  an_typename: string;
+  an_validator: string;
+  an_bundle: string;
+  an_facts: string; (* lemmas needed to typecheck the validator type *)
+}
+
 noeq
 type ancillaries_t (se: sem_env) = {
   validators: P.ancillary_validate_env_bool se.se_bound;
   parsers: P.ancillary_parse_env_bool se;
   array_parsers: P.ancillary_parse_array_group_env_bool se;
   map_constraint_checkers: P.ancillary_map_constraint_env_bool se.se_bound;
-  type_names: (t: typ) -> (t_wf: ast0_wf_typ t) -> option string;
-  map_iterators: list string;
-  array_names: (t: group) -> (t_wf: ast0_wf_array_group t) -> option string;
+  type_names: (t: typ) -> (t_wf: ast0_wf_typ t) -> option ancillary_names;
+  map_constraint_names: map_constraint -> option string;
+  map_iterators: list (string & string);
+  array_names: (t: group) -> (t_wf: ast0_wf_array_group t) -> option ancillary_names;
   array_iterators: list string;
 }
 
@@ -163,7 +176,7 @@ let produce_splice typename attrs = "
 "^attrs^" noeq
 %splice["^typename^"; "^typename^"_left; "^typename^"_right; "^typename^"_left_right; "^typename^"_right_left] (FStar.Tactics.PrettifyType.entry \""^typename^"\" (`%"^uglify typename^"))"
 
-let produce_parser0 nbe env env_anc' validator parser serializer typename bundle = "
+let produce_parser0 nbe env env_anc' facts validator parser serializer typename bundle = "
 [@@bundle_attr; bundle_get_impl_type_attr]
 let g"^bundle^"' : Ghost.erased (bundle Det.cbor_det_match) = Ghost.hide "^bundle^"'
 let _ : unit = _ by (FStar.Tactics.print (\"type\"); FStar.Tactics.exact (`()))
@@ -217,14 +230,17 @@ inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr; bundle_ge
 let "^bundle^" = bundle_set_parser_and_serializer g"^bundle^"'' "^typename^" (gteq"^bundle^"'' ()) spect_"^typename^" (gspecteq"^bundle^"'' ()) rel_"^typename^" (greleq"^bundle^" (); ()) "^parser^" (bundle_parser_eq_intro (peq"^bundle^" ())  "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_parser_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ()))) "^serializer^" (bundle_serializer_eq_intro (seq"^bundle^" ()) "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_serializer_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ())))
 let validate_and_"^parser^" = validate_and_parse Det.cbor_det_impl.cbor_det_parse "^validator^" () "^bundle^".b_parser () rel_"^typename^" () () ()
 inline_for_extraction noextract [@@noextract_to "^krml^"]
-let "^serializer^"' = CDDL.Pulse.Serialize.Base.impl_serialize_cast_rel "^bundle^".b_serializer rel_"^typename^" () () ()"
+let "^serializer^"' = CDDL.Pulse.Serialize.Base.impl_serialize_cast_rel "^bundle^".b_serializer rel_"^typename^" () () ()
+let _ : unit = _ by (FStar.Tactics.print (\"bundled validator\"); FStar.Tactics.exact (`()))
+inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr]
+let "^mk_bundled_validator_name validator^" : CDDL.Pulse.Base.impl_typ Det.cbor_det_match "^bundle^".b_typ = "^facts^validator
 
 let produce_parser nbe env env_anc' wf validator parser serializer typename bundle =
 produce_validator nbe env (wf^"'") validator^"
 let _ : unit = _ by (FStar.Tactics.print (\"bundle\"); FStar.Tactics.exact (`()))
 noextract [@@noextract_to "^krml^"; bundle_attr; bundle_get_impl_type_attr; "^opaque_to_smt^"]
 let "^bundle^"' = impl_bundle_wf_type' Det.cbor_det_impl "^env^" "^compute_ancillary_env0 env_anc'^" "^wf^" "^wf^"' ("^wf^"_eq ()) (_ by (FStar.Tactics.norm (nbe :: T.bundle_steps); T.trefl_or_trivial ()))"^
-produce_parser0 nbe env env_anc' validator parser serializer typename bundle
+produce_parser0 nbe env env_anc' "" validator parser serializer typename bundle
 
 let produce_ask_for_validator nbe env wf validator =
 "let _ : unit = _ by (FStar.Tactics.print (\"validator\"); FStar.Tactics.exact (`()))
@@ -243,12 +259,13 @@ produce_ask_for_validator nbe env wf validator^"
 let _ : unit = _ by (FStar.Tactics.print (\"bundle\"); FStar.Tactics.exact (`()))
 noextract [@@noextract_to "^krml^"; bundle_attr; bundle_get_impl_type_attr; "^opaque_to_smt^"]
 let "^bundle^"' = impl_bundle_wf_ask_for_guarded_type Det.cbor_det_impl "^env^" "^compute_ancillary_env0 env_anc'^" "^wf^" (_ by (FStar.Tactics.norm (nbe :: T.bundle_steps); T.trefl_or_trivial ())) (_ by (FStar.Tactics.norm (nbe :: T.bundle_steps); T.trefl_or_trivial ()))"^
-produce_parser0 nbe env env_anc' validator parser serializer typename bundle
+produce_parser0 nbe env env_anc' ("let _ = is_type_"^wf^" () in ") validator parser serializer typename bundle
 
 let produce_ask_for_array_validator nbe env wf validator = "
 let _ : unit = _ by (FStar.Tactics.print (\"validator\"); FStar.Tactics.exact (`()))
+let is_array_group_"^wf^" () : squash (Parse.option_ask_for_is_array_group "^wf^") = (_ by (FStar.Tactics.norm (nbe :: T.bundle_steps); T.trefl_or_trivial ()))
 [@@normalize_for_extraction ("^if_nbe nbe^"T.steps)]
-let "^validator^" = Parse.validate_ask_for_array_group Det.cbor_det_impl "^env^".be_v "^wf^" (_ by (FStar.Tactics.norm (nbe :: T.bundle_steps); T.trefl_or_trivial ()))"
+let "^validator^" = Parse.validate_ask_for_array_group Det.cbor_det_impl "^env^".be_v "^wf^" (is_array_group_"^wf^" ())"
 
 let produce_ask_for_array_parser nbe env env_anc' wf validator parser serializer typename bundle =
 produce_ask_for_array_validator nbe env wf validator^"
@@ -304,7 +321,10 @@ let "^parser^" = T.inline_coerce_eq (peq"^bundle^" ()) "^bundle^"''.ab_parser
 let "^serializer^" = T.inline_coerce_eq (seq"^bundle^" ()) "^bundle^"''.ab_serializer
 let _ : unit = _ by (FStar.Tactics.print (\"bundle'\"); FStar.Tactics.exact (`()))
 inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr; bundle_get_impl_type_attr]
-let "^bundle^" = array_bundle_set_parser_and_serializer g"^bundle^"'' "^typename^" (gteq"^bundle^"'' ()) spect_"^typename^" (gspecteq"^bundle^"'' ()) rel_"^typename^" (greleq"^bundle^" (); ()) "^parser^" (array_bundle_parser_eq_intro (peq"^bundle^" ())  "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_parser_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ()))) "^serializer^" (array_bundle_serializer_eq_intro (seq"^bundle^" ()) "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_serializer_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ())))"
+let "^bundle^" = array_bundle_set_parser_and_serializer g"^bundle^"'' "^typename^" (gteq"^bundle^"'' ()) spect_"^typename^" (gspecteq"^bundle^"'' ()) rel_"^typename^" (greleq"^bundle^" (); ()) "^parser^" (array_bundle_parser_eq_intro (peq"^bundle^" ())  "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_parser_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ()))) "^serializer^" (array_bundle_serializer_eq_intro (seq"^bundle^" ()) "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_serializer_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ())))
+let _ : unit = _ by (FStar.Tactics.print (\"bundled validator\"); FStar.Tactics.exact (`()))
+inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr]
+let "^mk_bundled_validator_name validator^" : CDDL.Pulse.ArrayGroup.impl_array_group Det.cbor_det_array_iterator_match "^bundle^".ab_typ = let _ = is_array_group_"^wf^" () in "^validator
 
 let rec compute_ancillaries_aux
   (#se: sem_env)
@@ -345,6 +365,7 @@ let aa"^anc_env'^" = aa" ^ anc_env
         anc = {
           anc.anc with
           map_constraint_checkers = (fun v -> if v = t then true else anc.anc.map_constraint_checkers v);
+          map_constraint_names = (fun v -> if v = t then Some map_constraint else anc.anc.map_constraint_names v);
         };
         env_index = env_index';
         output = anc.output ^ msg;
@@ -385,7 +406,7 @@ let aa"^anc_env'^" = aa" ^ anc_env
         anc = {
           anc.anc with
           parsers = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then true else anc.anc.parsers t' t_wf');
-          type_names = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then Some typename else anc.anc.type_names t' t_wf');
+          type_names = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then Some ({ an_typename = typename; an_validator = mk_bundled_validator_name validator; an_bundle = bundle; an_facts = ""; }) else anc.anc.type_names t' t_wf');
         };
         env_index = env_index';
         output = anc.output ^ msg;
@@ -407,7 +428,7 @@ let aa"^anc_env'^" = ancillary_array_bundle_env_set_ask_for aa"^anc_env^" "^wf^"
         anc = {
           anc.anc with
           array_parsers = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then true else anc.anc.array_parsers t' t_wf');
-          array_names = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then Some typename else anc.anc.array_names t' t_wf');
+          array_names = (fun t' t_wf' -> if t = t' && t_wf = t_wf' then Some ({ an_typename = typename; an_validator = mk_bundled_validator_name validator; an_bundle = bundle; an_facts = ""; }) else anc.anc.array_names t' t_wf');
         };
         env_index = env_index';
         output = anc.output ^ msg;
@@ -488,6 +509,7 @@ let extend_ancillaries_t
     parsers = (fun t t_wf -> if typ_bounded ne t && bounded_wf_typ ne _ t_wf then anc.parsers t t_wf else false);
     array_parsers = (fun t t_wf -> if group_bounded ne t && bounded_wf_array_group ne _ t_wf then anc.array_parsers t t_wf else false);
     map_constraint_checkers = (fun t -> if bounded_map_constraint ne t then anc.map_constraint_checkers t else false);
+    map_constraint_names = (fun t -> if bounded_map_constraint ne t then anc.map_constraint_names t else None);
     type_names = (fun t t_wf -> if typ_bounded ne t && bounded_wf_typ ne _ t_wf then anc.type_names t t_wf else None);
     map_iterators = anc.map_iterators;
     array_names = (fun t t_wf -> if group_bounded ne t && bounded_wf_array_group ne _ t_wf then anc.array_names t t_wf else None);
@@ -608,22 +630,19 @@ and produce_iterators_for_array_group
     let (anc2, accu2) = produce_iterators_for_array_group wenv anc accu s in
     begin match anc2.array_names _ s with
     | None ->
-      let _ = FStar.IO.print_string ("ancillary for group:" ^ CDDL.Spec.AST.Print.group_to_string g ^ " NOT FOUND\n") in
-      (anc2, accu2)
-    | Some b ->
-        let array_iterator = "iterate_array_" ^ b in
+      FStar.All.failwith ("produce_iterators_for_array_group: no ancillary array group parser found for group: " ^ CDDL.Spec.AST.Print.group_to_string g)
+    | Some names ->
+        let array_iterator = "iterate_array_" ^ names.an_typename in
         if List.Tot.mem array_iterator anc2.array_iterators
-        then
-          let _ = FStar.IO.print_string ("ancillary for group:" ^ CDDL.Spec.AST.Print.group_to_string g ^ " ALREADY PRODUCED\n") in
-          (anc2, accu2)
+        then (anc2, accu2)
         else
-          let _ = FStar.IO.print_string ("ancillary for group:" ^ CDDL.Spec.AST.Print.group_to_string g ^ " FOUND\n") in
           let anc3 = { anc2 with array_iterators = array_iterator :: anc2.array_iterators } in
           let accu3 = accu2 ^ "
 let _ : unit = _ by (FStar.Tactics.print (\"iterators\"); FStar.Tactics.exact (`()))
-[@@FStar.Tactics.postprocess_with (fun _ -> FStar.Tactics.norm (nbe :: T.bundle_get_impl_type_steps); FStar.Tactics.trefl ())]
-let is_empty_" ^ array_iterator ^ " = CDDL.Pulse.Parse.ArrayGroup.cddl_array_iterator_is_empty  Det.cbor_det_impl.cbor_array_iterator_is_done "^b^"
-let next_" ^ array_iterator ^ " = CDDL.Pulse.Parse.ArrayGroup.cddl_array_iterator_next Det.cbor_det_impl.cbor_array_iterator_length Det.cbor_det_impl.cbor_array_iterator_share Det.cbor_det_impl.cbor_array_iterator_gather Det.cbor_det_impl.cbor_array_iterator_truncate "^b
+[@@normalize_for_extraction (nbe :: T.bundle_steps)]
+let is_empty_" ^ array_iterator ^ " = "^names.an_facts^"CDDL.Pulse.Bundle.ArrayGroup.bundle_array_iterator_is_empty Det.cbor_det_impl.cbor_array_iterator_is_done "^names.an_bundle^"
+[@@normalize_for_extraction (nbe :: T.bundle_steps)]
+let next_" ^ array_iterator ^ " = "^names.an_facts^"CDDL.Pulse.Bundle.ArrayGroup.bundle_array_iterator_next Det.cbor_det_impl.cbor_array_iterator_length Det.cbor_det_impl.cbor_array_iterator_share Det.cbor_det_impl.cbor_array_iterator_gather Det.cbor_det_impl.cbor_array_iterator_truncate "^names.an_validator^" "^names.an_bundle
           in
           (anc3, accu3)
     end
@@ -644,37 +663,52 @@ and produce_iterators_for_map_group
 (ancillaries_t wenv & string)
   (decreases wf)
 = match wf with
-  | WfMZeroOrMore tk tv _ sk sv _ ->
+  | WfMZeroOrMore tk tv except sk sv _ ->
     let (anc1, accu1) = produce_iterators_for_typ wenv anc accu sk in
     let (anc2, accu2) = produce_iterators_for_typ wenv anc1 accu1 sv in
-    let need_iterator_for_key = match tk with
-    | TDef n -> Some (mk_parsertype_name n)
-    | _ -> anc2.type_names _ sk
+    let names_for (#t: typ) (tt: typ) (st: ast0_wf_typ t) : FStar.All.ML ancillary_names =
+      match tt with
+      | TNamed _ (TDef n)
+      | TDef n -> {
+          an_typename = mk_parsertype_name n;
+          an_validator = mk_bundled_validator_name (mk_validator_name n);
+          an_bundle = mk_bundle_name n;
+          an_facts = "";
+        }
+      | _ ->
+        begin match anc2.type_names _ st with
+        | Some names -> names
+        | None -> FStar.All.failwith ("produce_iterators_for_map_group: no ancillary parser found for type: " ^ CDDL.Spec.AST.Print.typ_to_string tt)
+        end
     in
-    begin match need_iterator_for_key  with
-    | None -> (anc2, accu2)
-    | Some bk ->
-      let need_iterator_for_value = match tv with
-      | TDef n -> Some (mk_parsertype_name n)
-      | _ -> anc2.type_names _ sv
+    let nk = names_for tk sk in
+    let nv = names_for tv sv in
+    let mc = match anc2.map_constraint_names except with
+    | Some mc -> mc
+    | None -> FStar.All.failwith "produce_iterators_for_map_group: no ancillary map constraint checker found"
+    in
+    let signature = nk.an_bundle ^ " " ^ nk.an_validator ^ " " ^ nv.an_bundle ^ " " ^ nv.an_validator ^ " " ^ mc in
+    let base_name = "iterate_map_" ^ nk.an_typename ^ "_and_" ^ nv.an_typename in
+    if List.Tot.existsb (fun (sg, _) -> sg = signature) anc2.map_iterators
+    then (anc2, accu2)
+    else
+      (* Map iterators with the same key and value types but different
+         validators or `except` constraints must be distinct functions,
+         since the iterator is pinned to its element parsers. *)
+      let map_iterator =
+        if List.Tot.existsb (fun (_, nm) -> nm = base_name) anc2.map_iterators
+        then base_name ^ "_except_" ^ mc
+        else base_name
       in
-      begin match need_iterator_for_value with
-      | None -> (anc2, accu2)
-      | Some bv ->
-        let map_iterator = "iterate_map_" ^ bk ^ "_and_" ^ bv in
-        if List.Tot.mem map_iterator anc2.map_iterators
-        then (anc2, accu2)
-        else
-          let anc3 = { anc2 with map_iterators = map_iterator :: anc2.map_iterators } in
-          let accu3 = accu2 ^ "
+      let anc3 = { anc2 with map_iterators = (signature, map_iterator) :: anc2.map_iterators } in
+      let accu3 = accu2 ^ "
 let _ : unit = _ by (FStar.Tactics.print (\"iterators\"); FStar.Tactics.exact (`()))
-[@@FStar.Tactics.postprocess_with (fun _ -> FStar.Tactics.norm (nbe :: T.bundle_get_impl_type_steps); FStar.Tactics.trefl ())]
-let is_empty_" ^ map_iterator ^ " = CDDL.Pulse.Parse.MapGroup.cddl_map_iterator_is_empty  Det.cbor_det_impl.cbor_map_iterator_is_empty Det.cbor_det_impl.cbor_map_iterator_next Det.cbor_det_impl.cbor_map_entry_key Det.cbor_det_impl.cbor_map_entry_value "^bk^" "^bv^"
-let next_" ^ map_iterator ^ " = CDDL.Pulse.Parse.MapGroup.cddl_map_iterator_next Det.cbor_det_impl.cbor_map_iterator_share Det.cbor_det_impl.cbor_map_iterator_gather Det.cbor_det_impl.cbor_map_iterator_next Det.cbor_det_impl.cbor_map_entry_key Det.cbor_det_impl.cbor_map_entry_value Det.cbor_det_impl.cbor_map_entry_share Det.cbor_det_impl.cbor_map_entry_gather "^bk^" "^bv
-          in
-          (anc3, accu3)
-       end
-    end
+[@@normalize_for_extraction (nbe :: T.bundle_steps)]
+let is_empty_" ^ map_iterator ^ " = "^nk.an_facts^nv.an_facts^"CDDL.Pulse.Bundle.MapGroup.bundle_map_iterator_is_empty Det.cbor_det_impl.cbor_map_iterator_is_empty Det.cbor_det_impl.cbor_map_iterator_next Det.cbor_det_impl.cbor_map_entry_key Det.cbor_det_impl.cbor_map_entry_value "^nk.an_validator^" "^nk.an_bundle^" "^nv.an_validator^" "^nv.an_bundle^" "^mc^"
+[@@normalize_for_extraction (nbe :: T.bundle_steps)]
+let next_" ^ map_iterator ^ " = "^nk.an_facts^nv.an_facts^"CDDL.Pulse.Bundle.MapGroup.bundle_map_iterator_next Det.cbor_det_impl.cbor_map_iterator_share Det.cbor_det_impl.cbor_map_iterator_gather Det.cbor_det_impl.cbor_map_iterator_next Det.cbor_det_impl.cbor_map_entry_key Det.cbor_det_impl.cbor_map_entry_value Det.cbor_det_impl.cbor_map_entry_share Det.cbor_det_impl.cbor_map_entry_gather "^nk.an_validator^" "^nk.an_bundle^" "^nv.an_validator^" "^nv.an_bundle^" "^mc
+      in
+      (anc3, accu3)
   | WfMChoice _ s1 _ s2
   | WfMConcat _ s1 _ s2 ->
     let (anc1, accu1) = produce_iterators_for_map_group wenv anc accu s1 in
@@ -818,6 +852,7 @@ let empty_ancillaries : ancillaries_t empty_sem_env = {
   array_parsers = (fun _ _ -> false);
   map_constraint_checkers = (fun _ -> false);
   type_names = (fun _ _ -> None);
+  map_constraint_names = (fun _ -> None);
   map_iterators = [];
   array_names = (fun _ _ -> None);
   array_iterators = [];
