@@ -2284,6 +2284,19 @@ ensures exists* v2 .
 (* parse_nlist_append_strong_prefix: if nondep_then (parse_nlist n1 p) (parse_nlist n2 p) parses w
    to (l1, l2), then parse_nlist (n1+n2) p also parses w to (append l1 l2) *)
 
+let parse_consumed_eq_serialize_length
+  (#k: parser_kind)
+  (#t: Type)
+  (#p: parser k t)
+  (s: serializer p)
+  (x: bytes)
+  (y: t)
+  (c: consumed_length x)
+: Lemma
+  (requires parse p x == Some (y, c))
+  (ensures Seq.length (serialize s y) == c)
+= parsed_data_is_serialize s x
+
 let parse_nlist_append_strong_prefix
   (#k: parser_kind)
   (#t: Type)
@@ -2324,10 +2337,8 @@ let parse_nlist_append_strong_prefix
   // and: ser_l2 ++ w2[consumed2..] `Seq.equal` w2
   // From the first: Seq.length ser_l1 + (Seq.length w - consumed1) == Seq.length w
   // hence Seq.length ser_l1 == consumed1
-  Seq.lemma_split w consumed1;
-  Seq.lemma_split w2 consumed2;
-  assert (Seq.length ser_l1 == consumed1);
-  assert (Seq.length ser_l2 == consumed2);
+  parse_consumed_eq_serialize_length (serialize_nlist n1 s) w l1 consumed1;
+  parse_consumed_eq_serialize_length (serialize_nlist n2 s) w2 l2 consumed2;
   serialize_nondep_then_eq (serialize_nlist n1 s) (serialize_nlist n2 s) (l1, l2);
   let ser_combined = serialize (serialize_nlist (n1 + n2) s) (List.Tot.append l1 l2) in
   assert (ser_combined `Seq.equal` Seq.append ser_l1 ser_l2);
