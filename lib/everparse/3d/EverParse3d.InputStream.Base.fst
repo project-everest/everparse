@@ -122,7 +122,7 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
      for the few places that call a handler.
      See EverParse3d.Actions.ErrorHandler.Buffer. *)
   [@@@FStar.Tactics.Typeclasses.no_method]
-  error_handler_t: Type0;
+  error_handler_t: Type u#4;
 
   (* The way back to the arrow type, for the few places that actually call a
      handler. This is the identity, but it must be a member rather than a
