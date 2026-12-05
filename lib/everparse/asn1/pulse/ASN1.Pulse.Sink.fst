@@ -436,6 +436,7 @@ let insert_v_post (lt: SI.lt_t) (v: SB.bytes) (p2 p1 p0: nat)
   (ensures (SI.insert_post lt v p2 p1 p0 (insert_v lt v p2 p1 p0)))
 = SI.ins_length lt (Seq.slice v p2 p1) (Seq.slice v p1 p0);
   let v' = insert_v lt v p2 p1 p0 in
+  assert (Seq.length v' == Seq.length v);
   assert (Seq.equal (Seq.slice v' p0 (Seq.length v)) (Seq.slice v p0 (Seq.length v)));
   assert (Seq.equal (Seq.slice v' p2 p0) (SI.ins lt (Seq.slice v p2 p1) (Seq.slice v p1 p0)))
 

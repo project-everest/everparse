@@ -171,10 +171,13 @@ let "^validator^" = Impl.validate_typ' Det.cbor_det_impl "^env^".be_v true _ "^w
 
 let uglify (s: string) = s ^ "_ugly"
 
+(* Inverse laws over iterator-valued fields need a larger SMT budget. *)
 let produce_splice typename attrs = "
 #restart-solver
+#push-options \"--z3rlimit 256\"
 "^attrs^" noeq
-%splice["^typename^"; "^typename^"_left; "^typename^"_right; "^typename^"_left_right; "^typename^"_right_left] (FStar.Tactics.PrettifyType.entry \""^typename^"\" (`%"^uglify typename^"))"
+%splice["^typename^"; "^typename^"_left; "^typename^"_right; "^typename^"_left_right; "^typename^"_right_left] (FStar.Tactics.PrettifyType.entry \""^typename^"\" (`%"^uglify typename^"))
+#pop-options"
 
 let produce_parser0 nbe env env_anc' facts validator parser serializer typename bundle = "
 [@@bundle_attr; bundle_get_impl_type_attr]
@@ -324,7 +327,11 @@ inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr; bundle_ge
 let "^bundle^" = array_bundle_set_parser_and_serializer g"^bundle^"'' "^typename^" (gteq"^bundle^"'' ()) spect_"^typename^" (gspecteq"^bundle^"'' ()) rel_"^typename^" (greleq"^bundle^" (); ()) "^parser^" (array_bundle_parser_eq_intro (peq"^bundle^" ())  "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_parser_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ()))) "^serializer^" (array_bundle_serializer_eq_intro (seq"^bundle^" ()) "^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%bundle_serializer_t]]; FStar.Tactics.trefl ())) g"^bundle^"'' (_ by (FStar.Tactics.norm [delta_only [`%g"^bundle^"'']; primops]; FStar.Tactics.trefl ())))
 let _ : unit = _ by (FStar.Tactics.print (\"bundled validator\"); FStar.Tactics.exact (`()))
 inline_for_extraction noextract [@@noextract_to "^krml^"; bundle_attr]
-let "^mk_bundled_validator_name validator^" : CDDL.Pulse.ArrayGroup.impl_array_group Det.cbor_det_array_iterator_match "^bundle^".ab_typ = let _ = is_array_group_"^wf^" () in "^validator
+let "^mk_bundled_validator_name validator^" : CDDL.Pulse.ArrayGroup.impl_array_group Det.cbor_det_array_iterator_match "^bundle^".ab_typ =
+  let _ = is_array_group_"^wf^" () in
+  Parse.option_ask_for_array_group_bounded "^env^".be_ast.e_sem_env "^wf^" ();
+  assert ("^bundle^".ab_typ == CDDL.Spec.AST.Base.array_group_sem "^env^".be_ast.e_sem_env (Parse.AskForArrayGroup?.t (Some?.v "^wf^")));
+  "^validator
 
 let rec compute_ancillaries_aux
   (#se: sem_env)
