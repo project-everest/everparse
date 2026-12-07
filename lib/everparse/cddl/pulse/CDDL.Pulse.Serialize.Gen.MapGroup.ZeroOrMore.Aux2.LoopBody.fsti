@@ -50,23 +50,23 @@ val impl_serialize_map_zero_or_more_loop_body
     (pa2: impl_serialize minl maxl sp2 r2)
     (#[@@@erasable]except: Ghost.erased map_constraint { Ghost.reveal inj \/ map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
-    (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec ikey) -> [@@@erasable] Ghost.erased (Iterator.type_spec ivalue) -> Type0))
-    (r: (spec1: Ghost.erased (Iterator.type_spec ikey)) -> (spec2: Ghost.erased (Iterator.type_spec ivalue)) -> rel (iterator spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2))))
-    (is_empty: cddl_map_iterator_is_empty_gen_t _ _ iterator r)
-    (next: cddl_map_iterator_next_gen_t _ _ iterator r)
-    (rel_len: rel_map_iterator_length _ _ iterator r)
-    (c0: iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (iterator: Type0)
+    (r: rel iterator (Map.t (dfst (Iterator.mk_spec r1)) (list (dfst (Iterator.mk_spec r2)))))
+    (is_empty: cddl_map_iterator_is_empty_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (next: cddl_map_iterator_next_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (rel_len: rel_map_iterator_length (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (c0: iterator)
     (#v0: Ghost.erased (Map.t tkey (list tvalue)))
     (out: S.slice U8.t)
     (out_count: R.ref U64.t)
     (out_size: R.ref SZ.t)
     (pres: R.ref bool)
-    (pc: R.ref (iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
+    (pc: R.ref (iterator))
     (pem: R.ref bool)
     (gm: GR.ref cbor_map)
     (gmin: GR.ref nat)
     (gmax: GR.ref (option nat))
-    (c: Ghost.erased (iterator (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
+    (c: Ghost.erased (iterator))
     (v: Ghost.erased (Map.t tkey (list tvalue)))
     (em: Ghost.erased bool)
     (res: Ghost.erased bool)
@@ -81,8 +81,8 @@ val impl_serialize_map_zero_or_more_loop_body
     (
       pts_to out vout **
       pts_to pc c **
-      r _ _ c v **
-      Trade.trade (r _ _ c v) (r _ _ c0 v0) **
+      r c v **
+      Trade.trade (r c v) (r c0 v0) **
       pts_to pem em **
       pts_to pres res **
       GR.pts_to gm m **
@@ -98,8 +98,8 @@ val impl_serialize_map_zero_or_more_loop_body
     (fun _ -> exists* c v em res_new vout size count_new m min max .
       pts_to out vout **
       pts_to pc c **
-      r _ _ c v **
-      Trade.trade (r _ _ c v) (r _ _ c0 v0) **
+      r c v **
+      Trade.trade (r c v) (r c0 v0) **
       pts_to pem em **
       pts_to pres res_new **
       GR.pts_to gm m **

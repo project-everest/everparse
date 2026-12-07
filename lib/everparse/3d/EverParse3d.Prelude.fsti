@@ -164,7 +164,7 @@ val parse_t_exact (n:U32.t) (#nz:bool) (#wk: _) (#k:parser_kind nz wk) (#t:_) (p
 ////////////////////////////////////////////////////////////////////////////////
 
 inline_for_extraction noextract
-val reader (#nz:_) (#k:parser_kind nz WeakKindStrongPrefix) (#t:Type0) (p:parser k t) : Type0
+val reader (#nz:_) (#k:parser_kind nz WeakKindStrongPrefix) (#t:Type0) (p:parser k t) : Type u#4
 
 
 /// Parse a zero-terminated string

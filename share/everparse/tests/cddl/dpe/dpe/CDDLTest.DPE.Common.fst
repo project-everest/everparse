@@ -11,22 +11,6 @@ open CBOR.Spec.API.Type
 open CDDL.Spec.Base
 open CDDLTest.Test
 
-let tstr_any = 
-  (rel_either_left (rel_slice_of_table (mk_eq_test_bij spect_evercddl_uint_right
-                      spect_evercddl_uint_left
-                      spect_evercddl_uint_left_right
-                      spect_evercddl_uint_right_left
-                      (EqTest.eqtype_eq UInt64.t))
-                  rel_evercddl_uint
-                  rel_any)
-              (rel_map_iterator CBOR.Pulse.API.Det.C.cbor_det_match
-                  CBOR.Pulse.API.Det.C.cbor_det_map_entry_match
-                  CBOR.Pulse.API.Det.C.cbor_det_map_iterator_match
-                  evercddl_uint
-                  any
-                  (CDDL.Pulse.Iterator.Base.mk_spec rel_evercddl_uint)
-                  (CDDL.Pulse.Iterator.Base.mk_spec rel_any)))
-
 let bytes_of_bytes (yy:Seq.seq UInt8.t) (ww:spect_bytes) =
   yy == spect_bstr_left (spect_bytes_left ww)
 

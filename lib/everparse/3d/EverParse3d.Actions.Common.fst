@@ -91,6 +91,10 @@ let error_handler_arrow_of
 : I.error_handler_arrow base_t len_t pos_t
 = inst.error_handler_arrow_of_t h
 
+(* Match the callback's universe while retaining an erased macro-mode argument. *)
+[@@erasable]
+noeq type no_error_handler_t : Type u#4 = | No_error_handler
+
 (*
 // The C macro used as the error handler when 3d is invoked with
 // `--use_error_handler_macro`. It lives here (rather than in

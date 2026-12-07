@@ -540,7 +540,7 @@ type atomic_probe_action
   (cbinst: CP.copy_buffer copy_buffer_t base_t len_t pos_t)
   (boolean_t: Type0)
   (boolean_inst: Bool.boolean_repr boolean_t)
-  : Type0 -> Type u#1 =
+  : Type0 -> Type u#4 =
   | Atomic_probe_and_copy :
       bytes_to_read : U64.t ->
       probe_fn: PA.probe_fn_incremental #copy_buffer_t #base_t #len_t #pos_t #inst #cbinst #boolean_t #boolean_inst ->
@@ -611,7 +611,7 @@ type probe_action
   (boolean_t: Type0)
   (boolean_inst: Bool.boolean_repr boolean_t)
   (use_error_handler:bool)
-  : bool -> Type u#1 =
+  : bool -> Type u#4 =
   | Probe_action_atomic :
       atomic_probe_action copy_buffer_t base_t len_t pos_t inst cbinst boolean_t boolean_inst unit ->
       probe_action copy_buffer_t base_t len_t pos_t inst cbinst boolean_t boolean_inst use_error_handler false
@@ -747,7 +747,7 @@ type atomic_action
   (inst: I.input_stream_inst base_t len_t pos_t)
   ([@@@erasable] d: state_dict)
   (use_error_handler:bool)
-  : bool -> bool -> Type0 -> Type u#1 =
+  : bool -> bool -> Type0 -> Type u#4 =
   | Action_return:
       #a:Type0 ->
       x:a ->
@@ -807,10 +807,9 @@ type atomic_action
       atomic_action base_t len_t pos_t inst d use_error_handler false false unit
 
   (* The escape hatch: an already-denoted action at the ambient dictionary.
-     External actions (via `mk_action_binding`) go through here. This
-     is what keeps `atomic_action` in universe 1: storing the callee's own
-     `state_dict` in the AST would raise it. The spec of the action is stored
-     along with it (`S.aspec_extern` for external actions.) *)
+     External actions (via `mk_action_binding`) go through here. This keeps
+     the callee's own `state_dict` out of the AST. The spec of the action is
+     stored along with it (`S.aspec_extern` for external actions.) *)
   | Action_call:
       #b:bool ->
       #t:Type0 ->
@@ -900,7 +899,7 @@ type action
   (inst: I.input_stream_inst base_t len_t pos_t)
   ([@@@erasable] d: state_dict)
   (use_error_handler:bool)
-  : bool -> bool -> Type0 -> Type u#1 =
+  : bool -> bool -> Type0 -> Type u#4 =
   | Atomic_action:
       #b:_ -> #rt:_ -> #t:_ ->
       atomic_action base_t len_t pos_t inst d use_error_handler b rt t ->
@@ -2221,8 +2220,8 @@ let with_vspec
    type lives at its own `state_dict` `es`, which must exclude the copy
    buffer's key, whereas the enclosing type lives at
    `state_dict_prod es (copy_buffer_state_dict dest_name dest)`. Storing `es`
-   in the AST would raise the universe of `atomic_action`; binding it here, at
-   the level of a top-level function, keeps everything in `Type u#1`.
+   in the AST is unnecessary; it is bound here at the level of a top-level
+   function instead.
 
    The disjointness argument `sq` is what rules out a nested probe reusing the
    same copy buffer: the inner type's dictionary would then already contain

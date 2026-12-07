@@ -73,6 +73,14 @@ let option_ask_for_is_array_group
   | Some (AskForArrayGroup _ _) -> True
   | _ -> False
 
+let option_ask_for_array_group_bounded
+  (se: sem_env)
+  (a: option_ask_for se)
+  (sq: squash (option_ask_for_is_array_group a))
+: Lemma (group_bounded se.se_bound (AskForArrayGroup?.t (Some?.v a)))
+= let Some (AskForArrayGroup g g_wf) = a in
+  bounded_wf_array_group_bounded se.se_bound g g_wf
+
 [@@base_attr]
 let option_ask_for_is_map_constraint
   (a: option ask_for')

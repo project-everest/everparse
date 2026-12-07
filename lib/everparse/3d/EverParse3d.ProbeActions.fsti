@@ -21,7 +21,7 @@ val probe_fn_incremental
   {| cb_inst: copy_buffer copy_buffer_t base_t len_t pos_t  |}
   (#boolean_t: Type0)
   {| boolean_inst: Bool.boolean_repr boolean_t |}
-: Type0
+: Type u#4
 
 inline_for_extraction
 noextract
@@ -32,7 +32,7 @@ val init_probe_dest_t
   {| cb_inst: copy_buffer copy_buffer_t base_t len_t pos_t  |}
   (#boolean_t: Type0)
   {| boolean_inst: Bool.boolean_repr boolean_t |}
-: Type0
+: Type u#4
 
 inline_for_extraction
 val write_at_offset_t
@@ -42,7 +42,7 @@ val write_at_offset_t
   {| cb_inst: copy_buffer copy_buffer_t base_t len_t pos_t  |}
   (#boolean_t: Type0)
   {| boolean_inst: Bool.boolean_repr boolean_t |}
-  (t:Type0) (n:U64.t) : Type0
+  (t:Type0) (n:U64.t) : Type u#4
 
 inline_for_extraction
 noextract
@@ -53,7 +53,7 @@ val probe_and_read_at_offset_t
   {| cb_inst: copy_buffer copy_buffer_t base_t len_t pos_t  |}
   (#boolean_t: Type0)
   {| boolean_inst: Bool.boolean_repr boolean_t |}
-(t:Type0) (size_t:U64.t) : Type0
+(t:Type0) (size_t:U64.t) : Type u#4
 
 inline_for_extraction
 let probe_and_read_at_offset_uint8
@@ -136,7 +136,7 @@ val probe_m
   {| cb_inst: copy_buffer copy_buffer_t base_t len_t pos_t  |}
   (#boolean_t: Type0)
   {| boolean_inst: Bool.boolean_repr boolean_t |}
-  (a:Type0) (requires_unread_dest:bool) (expect_zero_offsets:bool) (use_error_handler:bool) : Type0
+  (a:Type0) (requires_unread_dest:bool) (expect_zero_offsets:bool) (use_error_handler:bool) : Type u#4
 
 inline_for_extraction
 noextract
@@ -363,7 +363,7 @@ val run_probe_m
   (m:probe_m #_ #_ #_ #_ #inst #cb_inst #boolean_t #boolean_inst unit false any use_error_handler)
   (tn fieldName det:string)
   (ctxt:app_ctxt)
-  (err:(if use_error_handler then error_handler #base_t #len_t #pos_t #inst else unit))
+  (err:(if use_error_handler then error_handler #base_t #len_t #pos_t #inst else no_error_handler_t))
   (src:U64.t)
   (sz:U64.t)
   (dest:copy_buffer_t)

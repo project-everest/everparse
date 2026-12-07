@@ -30,7 +30,7 @@ uint64_t bigrand() {
 
 bool lookup1(BenchMap_map m, uint64_t key, uint64_t *val) {
   assert (val);
-  CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_API_Det_Type_cbor_det_t_CBOR_Pulse_API_Det_Type_cbor_det_map_entry_t_CBOR_Pulse_API_Det_Type_cbor_det_map_iterator_t_uint64_t_uint64_t
+  cbor_det_map_iterator_t
     it = m.case_Mkmap1;
 
   while (!BenchMap_is_empty_iterate_map_evercddl_uint_and_evercddl_uint(it)) {
@@ -53,7 +53,7 @@ bool lookup1(BenchMap_map m, uint64_t key, uint64_t *val) {
 
 bool lookup1_no_short(BenchMap_map m, uint64_t key, uint64_t *val) {
   assert (val);
-  CDDL_Pulse_Parse_MapGroup_map_iterator_t__CBOR_Pulse_API_Det_Type_cbor_det_t_CBOR_Pulse_API_Det_Type_cbor_det_map_entry_t_CBOR_Pulse_API_Det_Type_cbor_det_map_iterator_t_uint64_t_uint64_t
+  cbor_det_map_iterator_t
   it = m.case_Mkmap1;
 
   while (!BenchMap_is_empty_iterate_map_evercddl_uint_and_evercddl_uint(it)) {

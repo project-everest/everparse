@@ -442,11 +442,13 @@ val impl_serialize_array_group_zero_or_more
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
     ))
-: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_zero_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_zero_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser))))
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_array_group_one_or_more
@@ -467,8 +469,10 @@ val impl_serialize_array_group_one_or_more
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_array_group lmin lmax ps1 r1)
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1))
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match (Ghost.reveal ps1).ag_parser r1)
     (sq: squash (
       array_group_is_nonempty t1 /\
       array_group_concat_unique_strong t1 t1
     ))
-: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_one_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+: impl_serialize_array_group #_ lmin lmax #_ #_ #_ (ag_spec_one_or_more ps1) #_ (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 (Ghost.hide (Ghost.reveal ps1).ag_size) (Ghost.hide (Ghost.reveal ps1).ag_serializable) (Ghost.hide (Ghost.reveal ps1).ag_parser))))

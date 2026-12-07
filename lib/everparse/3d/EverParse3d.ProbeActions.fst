@@ -173,7 +173,7 @@ let probe_m
   fieldname:string ->
   fielddetail:string ->
   ctxt: app_ctxt ->
-  errorHandlerFn : (if use_error_handler then error_handler #_ #_ #_ #inst else unit) ->
+  errorHandlerFn : (if use_error_handler then error_handler #_ #_ #_ #inst else no_error_handler_t) ->
   readOffset:ref U64.t ->
   writeOffset:ref U64.t ->
   failed:ref boolean_t ->
@@ -227,7 +227,7 @@ fn handle_probe_error
       (#use_error_handler:bool)
       (report_error:bool)
       (error_handler_macro: error_handler #base_t #len_t #pos_t)
-      (err : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit))
+      (err : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t))
       (tn fieldName det:string)
       (ctxt:app_ctxt)
       (dest:copy_buffer_t)
@@ -864,7 +864,7 @@ fn run_probe_m
   (m:probe_m #copy_buffer_t #base_t #len_t #pos_t #inst #cb_inst #boolean_t #boolean_inst unit false any use_error_handler)
   (tn fieldName det:string)
   (ctxt:app_ctxt)
-  (err:(if use_error_handler then error_handler #base_t #len_t #pos_t #inst else unit))
+  (err:(if use_error_handler then error_handler #base_t #len_t #pos_t #inst else no_error_handler_t))
   (src:U64.t)
   (sz:U64.t)
   (dest:copy_buffer_t)

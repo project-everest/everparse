@@ -19,6 +19,7 @@ module U64 = FStar.UInt64
 module E = EverParse3d.Lowstar.ErrorCode
 module EC = EverParse3d.ErrorCode
 module C = EverParse3d.AppCtxt
+module AC = EverParse3d.Actions.Common
 module EH = EverParse3d.Actions.ErrorHandler.LowstarBuffer
 
 noextract
@@ -45,9 +46,9 @@ let validator
   (#nz: bool) (#wk: _) (#k: P.parser_kind nz wk) (#t: Type)
   (p: P.parser #nz #wk k t)
   (d: state_dict) (has_action consumes use_error_handler: bool)
-  : Type0
+  : Type u#4
   = (ctxt: C.app_ctxt) ->
-    (handler: (if use_error_handler then EH.error_handler else unit)) ->
+    (handler: (if use_error_handler then EH.error_handler else AC.no_error_handler_t)) ->
     (input: B.base_t) ->
     (length: U64.t) ->
     (start: U64.t) ->

@@ -40,7 +40,7 @@ val action
   (a: Type0)
   (use_error_handler: bool)
   (sp: S.action_spec extra_state a)
-: Type0
+: Type u#4
 
 (* A validating action: a boolean action whose failure makes validation fail
    (e.g. a probe), so that its final action state need not be specified on
@@ -52,7 +52,7 @@ val vaction
   (extra_state: state_dict)
   (use_error_handler: bool)
   (sp: S.vaction_spec extra_state)
-: Type0
+: Type u#4
 
 inline_for_extraction noextract
 val validate_with_action_read
@@ -67,7 +67,7 @@ val validate_with_action_read
      (has_action:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 
 inline_for_extraction noextract
 val validate_with_action_no_read
@@ -82,7 +82,7 @@ val validate_with_action_no_read
      (has_action:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 
 
 (* The `allow_reading` index of the Low* validators: `allow_reading = true`
@@ -102,7 +102,7 @@ let validate_with_action_t
      (allow_reading:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 = if allow_reading
   then validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s
   else validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s
@@ -141,9 +141,9 @@ val leaf_reader
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#nz:bool)
   (#k: parser_kind nz WeakKindStrongPrefix)
-  (#t: Type)
+  (#t: Type u#a)
   (p: parser k t)
-: Tot Type0
+: Tot (Type u#(max 4 a))
 
 inline_for_extraction noextract
 val validate_with_success_action
@@ -1174,7 +1174,7 @@ inline_for_extraction noextract
 let field_ptr_t
   (base_t len_t pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-: Type0
+: Type u#4
 = (slBase: base_t) ->
   (slLen: len_t) ->
   (slPos: pos_t) ->
@@ -1237,7 +1237,7 @@ inline_for_extraction noextract
 let field_ptr_after_t
   (base_t len_t pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-: Type0
+: Type u#4
 = (* Explicit, not a `solve_from_ctx` implicit: this arrow is *stored* (in the
      `option (field_ptr_after_t ...)` that each backend exports), so the tactic
      would have to run where the binders are not yet in scope. *)
@@ -1400,7 +1400,7 @@ let external_action_spec
   (state: vt -> slprop)
   (a: Type0)
   (spec: vt -> Tot (a & vt))
-: Type0
+: Type u#4
 = unit ->
   (#w: Ghost.erased vt) ->
   stt a
@@ -1415,7 +1415,7 @@ let field_ptr_after_setter_t
   (name: string)
   (state: vt -> slprop)
   (sp: PM.ptr -> vt -> Tot (unit & vt))
-: Type0
+: Type u#4
 = (* Explicit for the same reason as `field_ptr_after_t`: this arrow is stored,
      so `solve_from_ctx` cannot run with the binders in scope. *)
   (_extra: inst.extra_t) ->
