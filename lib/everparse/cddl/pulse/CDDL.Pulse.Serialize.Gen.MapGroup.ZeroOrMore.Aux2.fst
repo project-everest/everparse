@@ -41,11 +41,11 @@ fn impl_serialize_map_zero_or_more_iterator_gen
     (pa2: impl_serialize minl maxl sp2 r2)
     (#[@@@erasable]except: Ghost.erased map_constraint { Ghost.reveal inj \/ map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
-    (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec ikey) -> [@@@erasable] Ghost.erased (Iterator.type_spec ivalue) -> Type0))
-    (r: (spec1: Ghost.erased (Iterator.type_spec ikey)) -> (spec2: Ghost.erased (Iterator.type_spec ivalue)) -> rel (iterator spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2))))
-    (is_empty: cddl_map_iterator_is_empty_gen_t _ _ iterator r)
-    (next: cddl_map_iterator_next_gen_t _ _ iterator r)
-    (rel_len: rel_map_iterator_length _ _ iterator r)
+    (iterator: Type0)
+    (r: rel iterator (Map.t (dfst (Iterator.mk_spec r1)) (list (dfst (Iterator.mk_spec r2)))))
+    (is_empty: cddl_map_iterator_is_empty_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (next: cddl_map_iterator_next_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
+    (rel_len: rel_map_iterator_length (Iterator.mk_spec r1) (Iterator.mk_spec r2) iterator r)
 : impl_serialize_map_zero_or_more_iterator_gen_t p minl maxl #key #tkey sp1 #ikey r1 #value #tvalue #inj sp2 except #ivalue r2 iterator r
 =
     (c0: _)
@@ -57,9 +57,9 @@ fn impl_serialize_map_zero_or_more_iterator_gen
 {
   let mut pres = true;
   let mut pc = c0;
-  let em0 = is_empty _ _ c0;
+  let em0 = is_empty c0;
   let mut pem = em0;
-  Trade.refl (r _ _ c0 v0);
+  Trade.refl (r c0 v0);
   S.pts_to_len out;
   let gm = GR.alloc (Ghost.reveal l);
   with size0 . assert (pts_to out_size size0);
@@ -76,8 +76,8 @@ fn impl_serialize_map_zero_or_more_iterator_gen
   invariant exists* c v em res vout size count m min max .
     pts_to out vout **
     pts_to pc c **
-    r _ _ c v **
-    Trade.trade (r _ _ c v) (r _ _ c0 v0) **
+    r c v **
+    Trade.trade (r c v) (r c0 v0) **
     pts_to pem em **
     pts_to pres res **
     GR.pts_to gm m **
@@ -100,7 +100,7 @@ fn impl_serialize_map_zero_or_more_iterator_gen
   with m_final . assert (GR.pts_to gm m_final);
   with min_final . assert (GR.pts_to gmin min_final);
   with max_final . assert (GR.pts_to gmax max_final);
-  with c_final v_final . assert (r _ _ c_final v_final);
+  with c_final v_final . assert (r c_final v_final);
   Trade.elim _ _;
   GR.free gm;
   GR.free gmin;

@@ -60,7 +60,7 @@ let action
   (sp: S.action_spec extra_state a)
 =
   ctxt: app_ctxt ->
-  errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit) ->
+  errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t) ->
   slBase: base_t ->
   slLen: len_t ->
   slPos: pos_t ->
@@ -90,7 +90,7 @@ let vaction
   (sp: S.vaction_spec extra_state)
 =
   ctxt: app_ctxt ->
-  errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit) ->
+  errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t) ->
   slBase: base_t ->
   slLen: len_t ->
   slPos: pos_t ->
@@ -127,9 +127,9 @@ let validate_with_action_read
      (has_action:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 = (ctxt: app_ctxt) ->
-  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit)) ->
+  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t)) ->
   (slBase: base_t) ->
   (slLen: len_t) ->
   (slPos: pos_t) ->
@@ -168,9 +168,9 @@ let validate_with_action_no_read
      (has_action:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 = (ctxt: app_ctxt) ->
-  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit)) ->
+  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t)) ->
   (slBase: base_t) ->
   (slLen: len_t) ->
   (slPos: pos_t) ->
@@ -325,9 +325,9 @@ let leaf_reader
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#nz:bool)
   (#k: parser_kind nz WeakKindStrongPrefix)
-  (#t: Type)
+  (#t: Type u#a)
   (p: parser k t)
-: Tot Type0
+: Tot (Type u#(max 4 a))
 =
   (* The 3D field being read, only used to name C locals; see
      [EverParse3d.InputStream.Base.input_stream_inst]. *)
@@ -482,10 +482,10 @@ let validate_with_action_read_from
      (has_action:bool)
      (use_error_handler:bool)
      (s: S.vspec extra_state)
-: Type0
+: Type u#4
 = (p0: inst.position_t) ->
   (ctxt: app_ctxt) ->
-  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else unit)) ->
+  (errorHandlerFn : (if use_error_handler then error_handler #base_t #len_t #pos_t else no_error_handler_t)) ->
   (slBase: base_t) ->
   (slLen: len_t) ->
   (slPos: pos_t) ->

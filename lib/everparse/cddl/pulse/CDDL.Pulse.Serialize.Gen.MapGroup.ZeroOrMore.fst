@@ -36,10 +36,9 @@ let rel_map_slice_iterator
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn map_slice_iterator_is_empty
   (impl_elt1: Type0) (impl_elt2: Type0)
-: cddl_map_iterator_is_empty_gen_t _ _ (map_slice_iterator_t impl_elt1 impl_elt2) (rel_map_slice_iterator _ _)
-= (spec1: _)
-  (spec2: _)
-  (s: _)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+: cddl_map_iterator_is_empty_gen_t spec1 spec2 (map_slice_iterator_t impl_elt1 impl_elt2 spec1 spec2) (rel_map_slice_iterator impl_elt1 impl_elt2 spec1 spec2)
+= (s: _)
   (#l: _)
 {
   unfold (rel_map_slice_iterator impl_elt1 impl_elt2 spec1 spec2 s l);
@@ -58,10 +57,9 @@ fn map_slice_iterator_is_empty
 ghost
 fn map_slice_iterator_length
   (impl_elt1: Type0) (impl_elt2: Type0)
-: rel_map_iterator_length _ _ (map_slice_iterator_t impl_elt1 impl_elt2) (rel_map_slice_iterator _ _)
-= (#spec1: _)
-  (#spec2: _)
-  (i: _)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+: rel_map_iterator_length spec1 spec2 (map_slice_iterator_t impl_elt1 impl_elt2 spec1 spec2) (rel_map_slice_iterator impl_elt1 impl_elt2 spec1 spec2)
+= (i: _)
   (l: _)
 {
   unfold (rel_map_slice_iterator impl_elt1 impl_elt2 spec1 spec2 i l);
@@ -79,10 +77,9 @@ fn map_slice_iterator_length
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn map_slice_iterator_next
   (impl_elt1: Type0) (impl_elt2: Type0)
-: cddl_map_iterator_next_gen_t _ _ (map_slice_iterator_t impl_elt1 impl_elt2) (rel_map_slice_iterator _ _)
-= (spec1: _)
-  (spec2: _)
-  (pi: _)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+: cddl_map_iterator_next_gen_t spec1 spec2 (map_slice_iterator_t impl_elt1 impl_elt2 spec1 spec2) (rel_map_slice_iterator impl_elt1 impl_elt2 spec1 spec2)
+= (pi: _)
   (#gi: _)
   (#m: _)
 {
@@ -217,11 +214,11 @@ fn impl_serialize_map_zero_or_more_slice
     pa1
     pa2
     va_ex
-    (map_slice_iterator_t _ _)
-    (rel_map_slice_iterator _ _)
-    (map_slice_iterator_is_empty _ _)
-    (map_slice_iterator_next _ _)
-    (map_slice_iterator_length _ _)
+    (map_slice_iterator_t ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (rel_map_slice_iterator ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (map_slice_iterator_is_empty ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (map_slice_iterator_next ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (map_slice_iterator_length ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
     i
     out
     out_count
@@ -271,7 +268,12 @@ let impl_serialize_map_zero_or_more_iterator
     (pa2: impl_serialize minl maxl sp2 r2)
     (#except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
-: impl_serialize_map_group p minl maxl #(map_group_filtered_table key value except) #_ #_ #_ (mg_zero_or_more_match_item sp1 sp2 except) #_ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (iva1: impl_typ vmatch key)
+    (ipa1: impl_zero_copy_parse vmatch sp1.parser r1)
+    (iva2: impl_typ vmatch value)
+    (ipa2: impl_zero_copy_parse vmatch sp2.parser r2)
+    (iva_ex: impl_map_entry_cond vmatch2 except)
+: impl_serialize_map_group p minl maxl #(map_group_filtered_table key value except) #_ #_ #_ (mg_zero_or_more_match_item sp1 sp2 except) #_ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
 = impl_serialize_map_zero_or_more_iterator_gen
     parse
     mk_map_entry
@@ -280,11 +282,11 @@ let impl_serialize_map_zero_or_more_iterator
     pa1
     pa2
     va_ex
-    (map_iterator_t cbor_map_iterator_t _ _ vmatch vmatch2)
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match _ _)
-    (cddl_map_iterator_is_empty map_is_empty map_next map_entry_key map_entry_value _ _)
-    (cddl_map_iterator_next map_share map_gather map_next map_entry_key map_entry_value map_entry_share map_entry_gather _ _)
-    (rel_map_iterator_prop' cbor_map_iterator_match)
+    (map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
+    (cddl_map_iterator_is_empty map_is_empty map_next map_entry_key map_entry_value key_eq sp1 iva1 ipa1 sp2 iva2 ipa2 iva_ex)
+    (cddl_map_iterator_next map_share map_gather map_next map_entry_key map_entry_value map_entry_share map_entry_gather key_eq sp1 iva1 ipa1 sp2 iva2 ipa2 iva_ex)
+    (rel_map_iterator_prop' cbor_map_iterator_match (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
 
 (* Final composition: impl_serialize_map_zero_or_more *)
 
@@ -292,12 +294,12 @@ let impl_serialize_map_zero_or_more
   #pe #minl #maxl #p #ty #vmatch #cbor_map_iterator_t #cbor_map_iterator_match #ty2 #vmatch2
   map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather
   #ty' #ty2' #vmatch' #vmatch2'
-  parse mk_map_entry insert #key #tkey key_eq #sp1 #ikey #r1 pa1 #value #tvalue #inj #sp2 #ivalue #r2 pa2 #except va_ex
+  parse mk_map_entry insert #key #tkey key_eq #sp1 #ikey #r1 pa1 #value #tvalue #inj #sp2 #ivalue #r2 pa2 #except va_ex iva1 ipa1 iva2 ipa2 iva_ex
 = impl_serialize_map_group_either_left
     (impl_serialize_map_zero_or_more_slice
       parse mk_map_entry insert key_eq pa1 pa2 va_ex)
     (impl_serialize_map_zero_or_more_iterator
       map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather
-      parse mk_map_entry insert key_eq pa1 pa2 va_ex)
+      parse mk_map_entry insert key_eq pa1 pa2 va_ex iva1 ipa1 iva2 ipa2 iva_ex)
 
 

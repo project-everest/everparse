@@ -399,273 +399,101 @@ fn impl_zero_copy_array_group_zero_or_one
 
 module Iterator = CDDL.Pulse.Iterator.Base
 
+(* An array iterator only holds the underlying CBOR array iterator. The
+   element validator and parser are NOT stored in the iterator (to avoid
+   function pointers): instead, they are pinned by the ghost key in the
+   iterator relation, and they must be passed to `cddl_array_iterator_next`. *)
+
 noeq
 type array_iterator_t (#cbor_array_iterator_t: Type0) (impl_elt: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
   ([@@@erasable]spec: Ghost.erased (Iterator.type_spec impl_elt)) // hopefully there should be at most one spec per impl_elt, otherwise Karamel monomorphization will introduce conflicts. Anyway, src_elt MUST NOT be extracted (it contains list types, etc.)
 : Type0 = {
   cddl_array_iterator_contents: cbor_array_iterator_t;
   [@@@erasable]pm: perm;
-  [@@@erasable]ty: Ghost.erased (array_group None);
-  [@@@erasable]sz: Ghost.erased (dfst spec -> nat);
-  [@@@erasable]ser: Ghost.erased (dfst spec -> bool);
-  [@@@erasable]ps: Ghost.erased (array_group_parser_spec ty sz ser);
-  cddl_array_iterator_impl_validate: impl_array_group cbor_array_iterator_match ty;
-  cddl_array_iterator_impl_parse: impl_zero_copy_array_group cbor_array_iterator_match ps (dsnd spec);
 }
 
-inline_for_extraction
-let cddl_array_iterator_impl_validate
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#[@@@erasable]spec: Ghost.erased (Iterator.type_spec impl_elt))
-  (i: array_iterator_t impl_elt cbor_array_iterator_match spec)
-: Tot (impl_array_group cbor_array_iterator_match i.ty)
-= i.cddl_array_iterator_impl_validate
+noeq
+type array_iterator_key (src_elt: Type0) = {
+  ak_ty: array_group None;
+  ak_sz: src_elt -> nat;
+  ak_ser: src_elt -> bool;
+  ak_ps: array_group_parser_spec ak_ty ak_sz ak_ser;
+}
 
-inline_for_extraction
-let cddl_array_iterator_impl_parse
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#[@@@erasable]spec: Ghost.erased (Iterator.type_spec impl_elt))
-  (i: array_iterator_t impl_elt cbor_array_iterator_match spec)
-: Tot (impl_zero_copy_array_group cbor_array_iterator_match i.ps (dsnd spec))
-= i.cddl_array_iterator_impl_parse
+let mk_array_iterator_key
+  (#src_elt: Type0)
+  (ty: Ghost.erased (array_group None))
+  (sz: Ghost.erased (src_elt -> nat))
+  (ser: Ghost.erased (src_elt -> bool))
+  (ps: Ghost.erased (array_group_parser_spec ty sz ser))
+: Tot (Ghost.erased (array_iterator_key src_elt))
+= Ghost.hide {
+    ak_ty = Ghost.reveal ty;
+    ak_sz = Ghost.reveal sz;
+    ak_ser = Ghost.reveal ser;
+    ak_ps = Ghost.reveal ps;
+  }
 
 inline_for_extraction
 let mk_array_iterator
   (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#[@@@erasable]src_elt: Type0)
-  (#[@@@erasable]r: rel impl_elt src_elt)
+  (#[@@@erasable]spec: Ghost.erased (Iterator.type_spec impl_elt))
   (contents: cbor_array_iterator_t)
   ([@@@erasable]pm: perm)
-  (#[@@@erasable]ty: Ghost.erased (array_group None))
-  (#[@@@erasable]sz: Ghost.erased (src_elt -> nat))
-  (#[@@@erasable]ser: Ghost.erased (src_elt -> bool))
-  (#[@@@erasable]ps: Ghost.erased (array_group_parser_spec ty sz ser))
-  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
-  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
-: Tot (array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r))
+: Tot (array_iterator_t impl_elt cbor_array_iterator_match spec)
 = {
   cddl_array_iterator_contents = contents;
   pm = pm;
-  ty = ty;
-  sz = sz;
-  ser = ser;
-  ps = ps;
-  cddl_array_iterator_impl_validate = va;
-  cddl_array_iterator_impl_parse = pa;
 }
 
-let mk_array_iterator_eq
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#src_elt: Type0)
-  (#r: rel impl_elt src_elt)
-  (contents: cbor_array_iterator_t)
-  (pm: perm)
-  (#ty: Ghost.erased (array_group None))
-  (#sz: Ghost.erased (src_elt -> nat))
-  (#ser: Ghost.erased (src_elt -> bool))
-  (#ps: Ghost.erased (array_group_parser_spec ty sz ser))
-  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
-  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
-: Lemma
-  (ensures (let res = mk_array_iterator contents pm va pa in
-    res.cddl_array_iterator_contents == contents /\
-    res.pm == pm /\
-    res.ty == ty /\
-    res.sz == sz /\
-    res.ser == ser /\
-    array_group_parser_spec ty sz ser == array_group_parser_spec res.ty res.sz res.ser /\
-    res.ps == coerce_eq () ps /\
-    Ghost.reveal res.ps == coerce_eq () (Ghost.reveal ps)
-  ))
-  [SMTPat (mk_array_iterator contents pm va pa)]
-= assert_norm (
-    let res = mk_array_iterator contents pm va pa in array_group_parser_spec ty sz ser == array_group_parser_spec res.ty res.sz res.ser
-  );
-  assert_norm (let res = mk_array_iterator contents pm va pa in res.ps == coerce_eq () ps)
-
-let array_group_parser_spec_zero_or_more0_mk_array_iterator_eq'
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#src_elt: Type0)
-  (#r: rel impl_elt src_elt)
-  (contents: cbor_array_iterator_t)
-  (pm: perm)
-  (#ty: Ghost.erased (array_group None))
-  (#sz: Ghost.erased (src_elt -> nat))
-  (#ser: Ghost.erased (src_elt -> bool))
-  (#ps: Ghost.erased (array_group_parser_spec ty sz ser))
-  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
-  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
-  (sq: squash (
-    array_group_concat_unique_strong (Ghost.reveal ty) (Ghost.reveal ty)
-  ))
-: Tot (squash (
-    array_group_parser_spec_zero_or_more0 (Ghost.reveal (mk_array_iterator contents pm va pa).ps) () == array_group_parser_spec_zero_or_more0 (Ghost.reveal ps) ()
-  ))
-= _ by (FStar.Tactics.trefl ()) // FIXME: WHY WHY WHY tactics? assert_norm does not work
-
-let array_group_parser_spec_zero_or_more0_mk_array_iterator_eq
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#src_elt: Type0)
-  (#r: rel impl_elt src_elt)
-  (contents: cbor_array_iterator_t)
-  (pm: perm)
-  (#ty: Ghost.erased (array_group None))
-  (#sz: Ghost.erased (src_elt -> nat))
-  (#ser: Ghost.erased (src_elt -> bool))
-  (#ps: Ghost.erased (array_group_parser_spec ty sz ser))
-  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
-  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
-  (sq: squash (
-    array_group_concat_unique_strong (Ghost.reveal ty) (Ghost.reveal ty)
-  ))
-: Lemma
-  (let res = mk_array_iterator contents pm va pa in
-    array_group_parser_spec ty sz ser == array_group_parser_spec res.ty res.sz res.ser /\
-    array_group_parser_spec (array_group_zero_or_more ty) (ag_spec_zero_or_more_size sz) (ag_spec_zero_or_more_serializable ser) ==
-      array_group_parser_spec (array_group_zero_or_more res.ty) (ag_spec_zero_or_more_size res.sz) (ag_spec_zero_or_more_serializable res.ser) /\
-    array_group_parser_spec_zero_or_more0 (Ghost.reveal res.ps) () == coerce_eq () (array_group_parser_spec_zero_or_more0 (Ghost.reveal ps) ())
-  )
-= 
-  let _ : squash (
-    let res = mk_array_iterator contents pm va pa in
-    array_group_parser_spec (array_group_zero_or_more ty) (ag_spec_zero_or_more_size sz) (ag_spec_zero_or_more_serializable ser) ==
-      array_group_parser_spec (array_group_zero_or_more res.ty) (ag_spec_zero_or_more_size res.sz) (ag_spec_zero_or_more_serializable res.ser) 
-  ) = _ by (
-    FStar.Tactics.norm
-      [
-        delta_only [
-          (`%(Iterator.mk_spec));
-          (`%mk_array_iterator);
-          (`%dfst);
-          (`%Mkdtuple2?._1);
-          (`%Mkdtuple2?._2);
-          (`%Mkarray_iterator_t?.ty);
-          (`%Mkarray_iterator_t?.sz);
-          (`%Mkarray_iterator_t?.ser);
-        ];
-        zeta; iota; primops
-      ];
-    FStar.Tactics.trefl ())
-  in
-  array_group_parser_spec_zero_or_more0_mk_array_iterator_eq' contents pm va pa sq
-
-let array_group_parser_spec_zero_or_more0_mk_array_iterator_eq_f
-  (#cbor_array_iterator_t: Type0) (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#src_elt: Type0)
-  (#r: rel impl_elt src_elt)
-  (contents: cbor_array_iterator_t)
-  (pm: perm)
-  (#ty: Ghost.erased (array_group None))
-  (#sz: Ghost.erased (src_elt -> nat))
-  (#ser: Ghost.erased (src_elt -> bool))
-  (#ps: Ghost.erased (array_group_parser_spec ty sz ser))
-  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
-  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
-  (sq: squash (
-    array_group_concat_unique_strong (Ghost.reveal ty) (Ghost.reveal ty)
-  ))
-  (l: array_group_parser_spec_arg (array_group_zero_or_more ty))
-: Lemma
-  (let res = mk_array_iterator contents pm va pa in
-    array_group_parser_spec ty sz ser == array_group_parser_spec res.ty res.sz res.ser /\
-    array_group_parser_spec (array_group_zero_or_more ty) (ag_spec_zero_or_more_size sz) (ag_spec_zero_or_more_serializable ser) ==
-      array_group_parser_spec (array_group_zero_or_more res.ty) (ag_spec_zero_or_more_size res.sz) (ag_spec_zero_or_more_serializable res.ser) /\
-    (array_group_parser_spec_zero_or_more0 (Ghost.reveal res.ps) () l <: list src_elt) == (array_group_parser_spec_zero_or_more0 (Ghost.reveal ps) () l <: list src_elt)
-  )
-= array_group_parser_spec_zero_or_more0_mk_array_iterator_eq contents pm va pa sq
-
 let rel_array_iterator_cond
-  (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
+  (#impl_elt: Type0)
   (spec: Ghost.erased (Iterator.type_spec impl_elt))
-  (i: array_iterator_t impl_elt cbor_array_iterator_match spec)
+  (k: Ghost.erased (array_iterator_key (dfst spec)))
   (s: list (dfst spec))
   (l: list cbor)
 : Tot prop
 =
-      array_group_zero_or_more i.ty l == Some (l, []) /\
-      array_group_concat_unique_strong i.ty i.ty /\
-      array_group_parser_spec_zero_or_more0 i.ps () l == (s <: list (dfst spec))
-
-let rel_array_iterator_cond_intro
-  (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0)
-  (#src_elt: Type0)
-  (r: rel impl_elt src_elt)
-  (i: array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r))
-  (s: list src_elt)
-  (l: list cbor)
-: Lemma
-  (requires (
-      array_group_zero_or_more i.ty l == Some (l, []) /\
-      array_group_concat_unique_strong i.ty i.ty /\
-      array_group_parser_spec_zero_or_more0 i.ps () l == (s <: list src_elt)
-  ))
-  (ensures (rel_array_iterator_cond cbor_array_iterator_match (Iterator.mk_spec r) i s l))
-= assert_norm ((
-      array_group_zero_or_more i.ty l == Some (l, []) /\
-      array_group_concat_unique_strong i.ty i.ty /\
-      array_group_parser_spec_zero_or_more0 i.ps () l == (s <: list src_elt)
-  ) == rel_array_iterator_cond cbor_array_iterator_match (Iterator.mk_spec r) i s l
-  );
-  ()
+      array_group_zero_or_more k.ak_ty l == Some (l, []) /\
+      array_group_concat_unique_strong k.ak_ty k.ak_ty /\
+      array_group_parser_spec_zero_or_more0 k.ak_ps () l == (s <: list (dfst spec))
 
 let rel_array_iterator
   (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0) (spec: Ghost.erased (Iterator.type_spec impl_elt))
+  (k: Ghost.erased (array_iterator_key (dfst spec)))
 : rel (array_iterator_t impl_elt cbor_array_iterator_match spec) (list (dfst spec))
 = mk_rel (fun i s -> exists* (l: list cbor) . cbor_array_iterator_match i.pm i.cddl_array_iterator_contents l **
-    pure (rel_array_iterator_cond cbor_array_iterator_match spec i s l)
+    pure (rel_array_iterator_cond spec k s l)
   )
 
-inline_for_extraction
-let cddl_array_iterator_is_empty_t
-  (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (impl_elt: Type0) =
-  (spec: Ghost.erased (Iterator.type_spec impl_elt)) -> // taking `spec` as argument to the operator, rather than the type, guarantees that Karamel will produce it only (at most) once per `impl_elt` type.
-  (i: array_iterator_t impl_elt cbor_array_iterator_match spec) ->
-  (#l: Ghost.erased (list (dfst spec))) ->
-  stt bool
-    (rel_array_iterator cbor_array_iterator_match spec i l)
-    (fun res ->
-      rel_array_iterator cbor_array_iterator_match spec i l **
-      pure (res == Nil? l)
-    )
+(* A relation forgetting the key, for the AST semantics *)
+let rel_array_iterator_any
+  (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (#impl_elt: Type0) (spec: Ghost.erased (Iterator.type_spec impl_elt))
+: rel (array_iterator_t impl_elt cbor_array_iterator_match spec) (list (dfst spec))
+= mk_rel (fun i s -> exists* (k: Ghost.erased (array_iterator_key (dfst spec))) . rel_array_iterator cbor_array_iterator_match spec k i s)
 
 inline_for_extraction
 fn cddl_array_iterator_is_empty
   (#cbor_array_iterator_t: Type0)
-  (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)   (cbor_array_iterator_is_empty: array_iterator_is_empty_t cbor_array_iterator_match)
-(impl_elt: Type0)
-: cddl_array_iterator_is_empty_t #_ cbor_array_iterator_match impl_elt
-= (spec: _)
-  (i: _)
-  (#l: _)
+  (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
+  (cbor_array_iterator_is_empty: array_iterator_is_empty_t cbor_array_iterator_match)
+  (impl_elt: Type0)
+  ([@@@erasable]spec: Ghost.erased (Iterator.type_spec impl_elt)) // taking `spec` and `k` as arguments to the operator, rather than the type, guarantees that Karamel will produce it only (at most) once per `impl_elt` type.
+  ([@@@erasable]k: Ghost.erased (array_iterator_key (dfst spec)))
+  (i: array_iterator_t impl_elt cbor_array_iterator_match spec)
+  (#l: Ghost.erased (list (dfst spec)))
+requires
+    rel_array_iterator cbor_array_iterator_match spec k i l
+returns res: bool
+ensures
+      rel_array_iterator cbor_array_iterator_match spec k i l **
+      pure (res == Nil? l)
 {
-  unfold (rel_array_iterator cbor_array_iterator_match spec i l);
+  unfold (rel_array_iterator cbor_array_iterator_match spec k i l);
   let res = cbor_array_iterator_is_empty i.cddl_array_iterator_contents;
-  fold (rel_array_iterator cbor_array_iterator_match spec i l);
+  fold (rel_array_iterator cbor_array_iterator_match spec k i l);
   res
 }
-
-inline_for_extraction
-let cddl_array_iterator_next_t
-  (#cbor_array_iterator_t: Type0) (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop) (impl_elt: Type0) =
-  (spec: Ghost.erased (Iterator.type_spec impl_elt)) -> // taking `spec` as argument to the operator, rather than the type, guarantees that Karamel will produce it only (at most) once per `impl_elt` type.
-  (pi: ref (array_iterator_t impl_elt cbor_array_iterator_match spec)) ->
-  (#gi: Ghost.erased (array_iterator_t impl_elt cbor_array_iterator_match spec)) ->
-  (#l: Ghost.erased (list (dfst spec))) ->
-  stt impl_elt
-    (
-      pts_to pi gi **
-      rel_array_iterator cbor_array_iterator_match (spec) gi l **
-      pure (Cons? l)
-    )
-    (fun res -> exists* a (gi': array_iterator_t impl_elt cbor_array_iterator_match spec) q .
-      pts_to pi gi' **
-      dsnd spec res a **
-      rel_array_iterator cbor_array_iterator_match (spec) gi' q **
-      Trade.trade
-        (dsnd spec res a ** rel_array_iterator cbor_array_iterator_match (spec) gi' q)
-        (rel_array_iterator cbor_array_iterator_match (spec) gi l) **
-      pure (Ghost.reveal l == a :: q)
-    )
 
 // The definition of array_group_concat_unique_strong (in the context through
 // rel_array_iterator_cond) is not needed here, and its quantifiers make Z3 5.1.0
@@ -679,33 +507,52 @@ fn cddl_array_iterator_next
   (share: share_t cbor_array_iterator_match)
   (gather: gather_t cbor_array_iterator_match)
   (truncate: array_iterator_truncate_t cbor_array_iterator_match)
-  (impl_elt: Type0)
-: cddl_array_iterator_next_t #_ cbor_array_iterator_match impl_elt
-= (spec: _)
-  (pi: _)
-  (#gi: _)
-  (#l: _)
+  (#impl_elt: Type0)
+  (#[@@@erasable]src_elt: Type0)
+  (#[@@@erasable]r: rel impl_elt src_elt)
+  (#[@@@erasable]ty: Ghost.erased (array_group None))
+  (va: impl_array_group cbor_array_iterator_match (Ghost.reveal ty))
+  (#[@@@erasable]sz: Ghost.erased (src_elt -> nat))
+  (#[@@@erasable]ser: Ghost.erased (src_elt -> bool))
+  (#[@@@erasable]ps: Ghost.erased (array_group_parser_spec ty sz ser))
+  (pa: impl_zero_copy_array_group cbor_array_iterator_match ps r)
+  (pi: ref (array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r)))
+  (#gi: Ghost.erased (array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r)))
+  (#l: Ghost.erased (list src_elt))
+requires
+      pts_to pi gi **
+      rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) gi l **
+      pure (Cons? l)
+returns res: impl_elt
+ensures exists* a (gi': array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r)) q .
+      pts_to pi gi' **
+      r res a **
+      rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) gi' q **
+      Trade.trade
+        (r res a ** rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) gi' q)
+        (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) gi l) **
+      pure (Ghost.reveal l == a :: q)
 {
   let i = !pi;
-  unfold (rel_array_iterator cbor_array_iterator_match spec i l);
+  unfold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) i l);
   with pmi li . assert (cbor_array_iterator_match pmi i.cddl_array_iterator_contents li);
   intro
     (Trade.trade
       (cbor_array_iterator_match pmi i.cddl_array_iterator_contents li)
-      (rel_array_iterator cbor_array_iterator_match spec i l)
+      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) i l)
     )
     #emp
     fn _
   {
-    fold (rel_array_iterator cbor_array_iterator_match spec i l)
+    fold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) i l)
   };
-  array_group_concat_unique_weak_zero_or_more_right i.ty i.ty;
-  array_group_concat_unique_weak_elim1 i.ty (array_group_zero_or_more i.ty) li;
-  let li1 = Ghost.hide (fst (Some?.v (Ghost.reveal i.ty li)));
-  let li2 = Ghost.hide (snd (Some?.v (Ghost.reveal i.ty li)));
+  array_group_concat_unique_weak_zero_or_more_right ty ty;
+  array_group_concat_unique_weak_elim1 ty (array_group_zero_or_more ty) li;
+  let li1 = Ghost.hide (fst (Some?.v (Ghost.reveal ty li)));
+  let li2 = Ghost.hide (snd (Some?.v (Ghost.reveal ty li)));
   List.Tot.append_length li1 li2;
   CBOR.Spec.Util.list_splitAt_append_elim li1 li2;
-  assert (pure (Ghost.reveal i.ty li1 == Some (Ghost.reveal li1, [])));
+  assert (pure (Ghost.reveal ty li1 == Some (Ghost.reveal li1, [])));
   share i.cddl_array_iterator_contents;
   intro
     (Trade.trade
@@ -719,10 +566,10 @@ fn cddl_array_iterator_next
     rewrite (cbor_array_iterator_match (pmi /. 2.0R +. pmi /. 2.0R) i.cddl_array_iterator_contents li)
       as (cbor_array_iterator_match pmi i.cddl_array_iterator_contents li)
   };
-  Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match spec gi l);
+  Trade.trans _ _ (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) i l);
   let len0 = length i.cddl_array_iterator_contents;
   let mut pj = i.cddl_array_iterator_contents;
-  let _test : bool = cddl_array_iterator_impl_validate i pj;
+  let _test : bool = va pj;
   assert (pure (_test == true));
   Trade.trans_hyp_r _ _ _ _;
   with pmj gj lj . assert (pts_to pj gj ** cbor_array_iterator_match pmj gj lj);
@@ -733,23 +580,20 @@ fn cddl_array_iterator_next
     (cbor_array_iterator_match pmj ji lj);
   Trade.trans_hyp_r _ _ _ _;
   let len1 = length ji;
-  let j : array_iterator_t impl_elt cbor_array_iterator_match spec = { i with
-    cddl_array_iterator_contents = ji;
-    pm = pmj /. 2.0R;
-  };
+  let j : array_iterator_t impl_elt cbor_array_iterator_match (Iterator.mk_spec r) = mk_array_iterator ji (pmj /. 2.0R);
   share ji;
   rewrite (cbor_array_iterator_match (pmj /. 2.0R) ji lj)
     as (cbor_array_iterator_match j.pm j.cddl_array_iterator_contents lj);
-  fold (rel_array_iterator cbor_array_iterator_match spec j (List.Tot.tl l));
+  fold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) j (List.Tot.tl l));
   intro
     (Trade.trade
-      (rel_array_iterator cbor_array_iterator_match spec j (List.Tot.tl l))
+      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) j (List.Tot.tl l))
       (cbor_array_iterator_match pmj ji lj)
     )
     #(cbor_array_iterator_match (pmj /. 2.0R) ji lj)
     fn _
   {
-    unfold (rel_array_iterator cbor_array_iterator_match spec j (List.Tot.tl l));
+    unfold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r) (mk_array_iterator_key ty sz ser ps) j (List.Tot.tl l));
     with lj' . assert (cbor_array_iterator_match j.pm j.cddl_array_iterator_contents lj');
     rewrite (cbor_array_iterator_match j.pm j.cddl_array_iterator_contents lj')
       as (cbor_array_iterator_match (pmj /. 2.0R) ji lj');
@@ -764,9 +608,8 @@ fn cddl_array_iterator_next
   Trade.trans_hyp_l _ _ _ _;
   with p' li' . assert (cbor_array_iterator_match p' tri li');
   assert (pure (li' == li1));
-  assert (pure (impl_zero_copy_array_group_precond i.ty li1));
-//  let wq : impl_zero_copy_array_group cbor_array_iterator_match i.ps (dsnd spec) = i.cddl_array_iterator_impl_parse;
-  let res : impl_elt = cddl_array_iterator_impl_parse i tri #p' #li';
+  assert (pure (impl_zero_copy_array_group_precond ty li1));
+  let res : impl_elt = pa tri #p' #li';
   Trade.trans_hyp_l _ _ _ _;
   res;
 }
@@ -788,14 +631,12 @@ fn impl_zero_copy_array_group_zero_or_more'
     (#[@@@erasable]ps1: Ghost.erased (array_group_parser_spec t1 tgt_size1 tgt_serializable1))
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
-    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1)) // MUST be a function pointer
-    (pa1: impl_zero_copy_array_group cbor_array_iterator_match ps1 r1) // MUST be a function pointer
     ([@@@erasable]sq: squash (
       array_group_concat_unique_strong t1 t1
     ))
 : impl_zero_copy_array_group #cbor_array_iterator_t cbor_array_iterator_match #(array_group_zero_or_more (Ghost.reveal t1)) #(list tgt1) #(ag_spec_zero_or_more_size (Ghost.reveal tgt_size1)) #(ag_spec_zero_or_more_serializable (Ghost.reveal tgt_serializable1)) 
   (array_group_parser_spec_zero_or_more0 (Ghost.reveal ps1) ())
-  #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1))
+  #(array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1))
 =
   (c: _)
   (#p: _)
@@ -803,22 +644,21 @@ fn impl_zero_copy_array_group_zero_or_more'
 {
   share c;
   let res : array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1) =
-    mk_array_iterator c (p /. 2.0R) va1 pa1;
-  let v : (v: Ghost.erased (list tgt1) { Ghost.reveal v == (array_group_parser_spec_zero_or_more0 (Ghost.reveal res.ps) () l <: list tgt1) })  = Ghost.hide (array_group_parser_spec_zero_or_more0 (Ghost.reveal res.ps) () l <: list tgt1); // FIXME: WHY WHY WHY do I need this refinement annotation?
-  array_group_parser_spec_zero_or_more0_mk_array_iterator_eq_f c (p /. 2.0R) va1 pa1 () l;
+    mk_array_iterator c (p /. 2.0R);
+  let v : Ghost.erased (list tgt1) = Ghost.hide (array_group_parser_spec_zero_or_more0 (Ghost.reveal ps1) () l <: list tgt1);
   rewrite (cbor_array_iterator_match (p /. 2.0R) c l)
     as (cbor_array_iterator_match res.pm res.cddl_array_iterator_contents l);
-  rel_array_iterator_cond_intro cbor_array_iterator_match r1 res v l;
-  fold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) res (Ghost.reveal v));
+  assert (pure (rel_array_iterator_cond (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) v l));
+  fold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) res (Ghost.reveal v));
   intro
     (Trade.trade
-      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) res (Ghost.reveal v))
+      (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) res (Ghost.reveal v))
       (cbor_array_iterator_match p c l)
     )
     #(cbor_array_iterator_match (p /. 2.0R) c l)
     fn _
   {
-    unfold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) res (Ghost.reveal v));
+    unfold (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) res (Ghost.reveal v));
     with (l1: list cbor) . assert (cbor_array_iterator_match res.pm res.cddl_array_iterator_contents l1);
     rewrite (cbor_array_iterator_match res.pm res.cddl_array_iterator_contents l1)
       as (cbor_array_iterator_match (p /. 2.0R) c l1);
@@ -842,25 +682,25 @@ fn impl_zero_copy_array_group_zero_or_more
     (#[@@@erasable]ps1: Ghost.erased (array_group_parser_spec t1 tgt_size1 tgt_serializable1))
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
-    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1)) // MUST be a function pointer
-    (pa1: impl_zero_copy_array_group cbor_array_iterator_match ps1 r1) // MUST be a function pointer
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1)) // unused at runtime, only to infer the implicit arguments
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match ps1 r1) // unused at runtime, only to infer the implicit arguments
     ([@@@erasable]sq: squash (
       array_group_concat_unique_strong t1 t1
     ))
 : impl_zero_copy_array_group #cbor_array_iterator_t cbor_array_iterator_match #(array_group_zero_or_more (Ghost.reveal t1)) #(list tgt1) #(ag_spec_zero_or_more_size (Ghost.reveal tgt_size1)) #(ag_spec_zero_or_more_serializable (Ghost.reveal tgt_serializable1)) 
   (array_group_parser_spec_zero_or_more0 (Ghost.reveal ps1) ())
-  #(either (slice impl_tgt1) (array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1))) (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+  #(either (slice impl_tgt1) (array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1))) (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1)))
 =
   (c: _)
   (#p: _)
   (#l: _)
 {
-  let i = impl_zero_copy_array_group_zero_or_more' share gather va1 pa1 sq c;
-  with v . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) i v);
+  let i = impl_zero_copy_array_group_zero_or_more' share gather #t1 #tgt1 #tgt_size1 #tgt_serializable1 #ps1 #impl_tgt1 #r1 sq c;
+  with v . assert (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) i v);
   let res : either (slice impl_tgt1) (array_iterator_t impl_tgt1 cbor_array_iterator_match (Iterator.mk_spec r1)) = Inr i;
   Trade.rewrite_with_trade
-    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) i v)
-    (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)) res v);
+    (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1) i v)
+    (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1)) res v);
   Trade.trans _ _ (cbor_array_iterator_match p c l);
   res
 }
@@ -878,14 +718,14 @@ let impl_zero_copy_array_group_one_or_more
     (#[@@@erasable]ps1: Ghost.erased (array_group_parser_spec t1 tgt_size1 tgt_serializable1))
     (#impl_tgt1: Type0)
     (#[@@@erasable]r1: rel impl_tgt1 tgt1)
-    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1)) // MUST be a function pointer
-    (pa1: impl_zero_copy_array_group cbor_array_iterator_match ps1 r1) // MUST be a function pointer
+    (va1: impl_array_group cbor_array_iterator_match (Ghost.reveal t1)) // unused at runtime, only to infer the implicit arguments
+    (pa1: impl_zero_copy_array_group cbor_array_iterator_match ps1 r1) // unused at runtime, only to infer the implicit arguments
     ([@@@erasable]sq: squash (
       array_group_concat_unique_strong t1 t1 /\
       array_group_is_nonempty t1
     ))
 : impl_zero_copy_array_group cbor_array_iterator_match (array_group_parser_spec_one_or_more0 (Ghost.reveal ps1) ())
-  (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1)))
+  (rel_either_left (rel_slice_of_list r1 false) (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec r1) (mk_array_iterator_key t1 tgt_size1 tgt_serializable1 ps1)))
 = impl_zero_copy_array_group_ext
     (impl_zero_copy_array_group_zero_or_more share gather va1 pa1 ())
     _

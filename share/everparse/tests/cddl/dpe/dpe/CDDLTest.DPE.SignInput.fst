@@ -30,7 +30,6 @@ ensures
     (rel_signinputargs x w);
   destruct_rel_fun _ _ _ _ _;
   Trade.trade_compose _ _ (rel_signinputargs x w);
-  fold_last_relation (`%tstr_any) tstr_any;  
   let rest_5 = fst_pair _ _ _ _ _;
   let tbs = snd_pair _ _ _ _ _;
   with xx yy. assert (rel_bytes xx yy);

@@ -286,18 +286,19 @@ let dv_any_rel (k: asn1_terminal_k) (v: asn1_terminal_t k) (x: asn1_terminal_imp
 
 (* A materializer of a DEFAULT value *)
 inline_for_extraction
-let dmat (k: asn1_terminal_k) (v: asn1_terminal_t k) : Type0 =
+let dmat (k: asn1_terminal_k) (v: asn1_terminal_t k) : Type =
   unit -> stt (asn1_terminal_impl_t k) emp (fun x -> dv_any_rel k v x)
 
+(* Descriptors contain DEFAULT materializers, whose stt computations live in universe 4. *)
 noeq
-type adesc : (#s: Set.set asn1_id_t) -> asn1_k s -> Type0 -> Type u#1 =
+type adesc : (#s: Set.set asn1_id_t) -> asn1_k s -> Type0 -> Type u#4 =
 | D_ILC : id: asn1_id_t -> #k: asn1_content_k -> #t: Type0 -> cdesc k t -> adesc (ASN1_ILC id k) t
 | D_CHOICE : lc: list (asn1_id_t & asn1_content_k) -> pf: squash (List.Tot.noRepeats (List.Tot.map fst lc)) -> #t: Type0 -> lcdesc lc t -> adesc (ASN1_CHOICE_ILC lc pf) t
 | D_ANY : adesc ASN1_ANY_ILC (S.slice U8.t)
 | D_VIEW : #s: Set.set asn1_id_t -> #k: asn1_k s -> #t: Type0 -> adesc k t -> ty: Type0 -> view: (ty -> t) -> mk: (t -> ty) -> squash (view_law view mk) -> adesc k ty
 | D_KEEP : #s: Set.set asn1_id_t -> #k: asn1_k s -> #t: Type0 -> adesc k t -> squash (Conf.wf k) -> adesc k (kept t)
 
-and cdesc : asn1_content_k -> Type0 -> Type u#1 =
+and cdesc : asn1_content_k -> Type0 -> Type u#4 =
 | CD_TERMINAL : k: asn1_terminal_k -> cdesc (ASN1_TERMINAL k) (asn1_terminal_impl_t k)
 | CD_RESTRICTED : k: asn1_terminal_k -> r: asn1_restriction k -> cdesc (ASN1_RESTRICTED_TERMINAL k r) (asn1_terminal_impl_t k)
 | CD_SEQUENCE : gitems: asn1_gen_items_lk -> #t: Type0 -> idesc (dsnd gitems) t -> cdesc (ASN1_SEQUENCE gitems) t
@@ -320,7 +321,7 @@ and cdesc : asn1_content_k -> Type0 -> Type u#1 =
     cdesc (ASN1_ANY_DEFINED_BY ipd prefix kid key_k ls (Some fb) pf pf') t
 | CD_VIEW : #k: asn1_content_k -> #t: Type0 -> cdesc k t -> ty: Type0 -> view: (ty -> t) -> mk: (t -> ty) -> squash (view_law view mk) -> cdesc k ty
 
-and ddesc : (#s: Set.set asn1_id_t) -> (#d: asn1_decorator) -> asn1_decorated_k s d -> Type0 -> Type u#1 =
+and ddesc : (#s: Set.set asn1_id_t) -> (#d: asn1_decorator) -> asn1_decorated_k s d -> Type0 -> Type u#4 =
 | DD_PLAIN : #s: Set.set asn1_id_t -> #k: asn1_k s -> #t: Type0 -> adesc k t -> ddesc (ASN1_PLAIN_ILC k) t
 | DD_OPTION : #s: Set.set asn1_id_t -> #k: asn1_k s -> #t: Type0 -> adesc k t -> ddesc (ASN1_OPTION_ILC k) (option t)
 | DD_DEFAULT : id: asn1_id_t -> #k: asn1_terminal_k -> defv: asn1_key_lit k -> ddesc (ASN1_DEFAULT_TERMINAL id #k defv) (option (asn1_terminal_impl_t k))
@@ -332,7 +333,7 @@ and ddesc : (#s: Set.set asn1_id_t) -> (#d: asn1_decorator) -> asn1_decorated_k 
 | DD_DEFAULT_RESTRICTED_V : id: asn1_id_t -> #k: asn1_terminal_k -> r: asn1_restriction k -> defv: asn1_key_lit k { restriction_pred r (key_of_lit k defv) = true } -> mat: dmat k (key_of_lit k defv) -> ddesc (ASN1_DEFAULT_RESTRICTED_TERMINAL id #k r defv) (asn1_terminal_impl_t k)
 | DD_VIEW : #s: Set.set asn1_id_t -> #d: asn1_decorator -> #dk: asn1_decorated_k s d -> #t: Type0 -> ddesc dk t -> ty: Type0 -> view: (ty -> t) -> mk: (t -> ty) -> squash (view_law view mk) -> ddesc dk ty
 
-and idesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type u#1 =
+and idesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type u#4 =
 | ID_NIL : idesc ASN1_GEN_ITEMS_NIL unit
 | ID_SINGLE : #s: Set.set asn1_id_t -> #d: asn1_decorator -> #dk: asn1_decorated_k s d -> #t: Type0 -> ddesc dk t -> idesc (ASN1_GEN_ITEMS_CONS s d dk [] ASN1_GEN_ITEMS_NIL) t
 | ID_CONS : #s: Set.set asn1_id_t -> #d: asn1_decorator -> #dk: asn1_decorated_k s d -> #t1: Type0 -> ddesc dk t1 ->
@@ -341,7 +342,7 @@ and idesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type u#1 =
     idesc (ASN1_GEN_ITEMS_CONS s d dk ((s2, d2) :: ids2) (ASN1_GEN_ITEMS_CONS s2 d2 dk2 ids2 tl2)) (t1 & t2)
 
 (* The items of an ANY DEFINED BY prefix, followed by a suffix of type `sfx` *)
-and iadesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type0 -> Type u#1 =
+and iadesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type0 -> Type u#4 =
 | IA_NIL : #sfx: Type0 -> iadesc ASN1_GEN_ITEMS_NIL sfx sfx
 | IA_SINGLE : #s: Set.set asn1_id_t -> #d: asn1_decorator -> #dk: asn1_decorated_k s d -> #t: Type0 -> ddesc dk t -> #sfx: Type0 -> iadesc (ASN1_GEN_ITEMS_CONS s d dk [] ASN1_GEN_ITEMS_NIL) sfx (t & sfx)
 | IA_CONS : #s: Set.set asn1_id_t -> #d: asn1_decorator -> #dk: asn1_decorated_k s d -> #t1: Type0 -> ddesc dk t1 ->
@@ -350,7 +351,7 @@ and iadesc : (#ids: id_decs) -> asn1_gen_items_l ids -> Type0 -> Type0 -> Type u
     iadesc (ASN1_GEN_ITEMS_CONS s d dk ((s2, d2) :: ids2) (ASN1_GEN_ITEMS_CONS s2 d2 dk2 ids2 tl2)) sfx (t1 & t2)
 
 (* The supported keys of an ANY DEFINED BY, without fallback *)
-and sxdesc : (key_k: asn1_terminal_k) -> list (asn1_key_lit key_k & asn1_gen_items_lk) -> Type0 -> Type u#1 =
+and sxdesc : (key_k: asn1_terminal_k) -> list (asn1_key_lit key_k & asn1_gen_items_lk) -> Type0 -> Type u#4 =
 | SX_NIL : key_k: asn1_terminal_k -> sxdesc key_k [] unit
 | SX_SINGLE : key_k: asn1_terminal_k -> key: asn1_key_lit key_k -> it: asn1_gen_items_lk -> #t: Type0 -> idesc (dsnd it) t -> sxdesc key_k [(key, it)] t
 | SX_CONS : key_k: asn1_terminal_k -> key: asn1_key_lit key_k -> it: asn1_gen_items_lk -> #t1: Type0 -> idesc (dsnd it) t1 ->
@@ -358,14 +359,14 @@ and sxdesc : (key_k: asn1_terminal_k) -> list (asn1_key_lit key_k & asn1_gen_ite
     sxdesc key_k (hd2 :: tl2) t2 -> sxdesc key_k ((key, it) :: hd2 :: tl2) (either t1 t2)
 
 (* The supported keys of an ANY DEFINED BY, with a fallback of type `fbt` *)
-and fxdesc : (key_k: asn1_terminal_k) -> list (asn1_key_lit key_k & asn1_gen_items_lk) -> Type0 -> Type0 -> Type u#1 =
+and fxdesc : (key_k: asn1_terminal_k) -> list (asn1_key_lit key_k & asn1_gen_items_lk) -> Type0 -> Type0 -> Type u#4 =
 | FX_NIL : key_k: asn1_terminal_k -> #fbt: Type0 -> fxdesc key_k [] fbt fbt
 | FX_SINGLE : key_k: asn1_terminal_k -> key: asn1_key_lit key_k -> it: asn1_gen_items_lk -> #t: Type0 -> idesc (dsnd it) t -> #fbt: Type0 -> fxdesc key_k [(key, it)] fbt (either t fbt)
 | FX_CONS : key_k: asn1_terminal_k -> key: asn1_key_lit key_k -> it: asn1_gen_items_lk -> #t1: Type0 -> idesc (dsnd it) t1 ->
     #hd2: (asn1_key_lit key_k & asn1_gen_items_lk) -> #tl2: list (asn1_key_lit key_k & asn1_gen_items_lk) -> #fbt: Type0 -> #t2: Type0 ->
     fxdesc key_k (hd2 :: tl2) fbt t2 -> fxdesc key_k ((key, it) :: hd2 :: tl2) fbt (either t1 t2)
 
-and lcdesc : list (asn1_id_t & asn1_content_k) -> Type0 -> Type u#1 =
+and lcdesc : list (asn1_id_t & asn1_content_k) -> Type0 -> Type u#4 =
 | LC_NIL : lcdesc [] unit
 | LC_SINGLE : id: asn1_id_t -> #c: asn1_content_k -> #t: Type0 -> cdesc c t -> lcdesc [(id, c)] t
 | LC_CONS : id: asn1_id_t -> #c: asn1_content_k -> #t1: Type0 -> cdesc c t1 ->

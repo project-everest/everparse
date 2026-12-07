@@ -10,7 +10,7 @@ val validator
   (#nz: bool) (#wk: _) (#k: P.parser_kind nz wk) (#t: Type)
   (p: P.parser k t)
   (d: state_dict) (has_action consumes use_error_handler: bool)
-  : Type0
+  : Type u#4
 
 inline_for_extraction noextract
 val adapt_read

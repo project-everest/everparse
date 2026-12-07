@@ -110,7 +110,7 @@ let rec impl_type_sem
       sem_rel =
         rel_either_left
           (rel_slice_of_list it.sem_rel false)
-          (rel_array_iterator cbor_array_iterator_match (Iterator.mk_spec it.sem_rel))
+          (rel_array_iterator_any cbor_array_iterator_match (Iterator.mk_spec it.sem_rel))
           ;
     }
   | TTTable t1 t2 ->
@@ -124,7 +124,7 @@ let rec impl_type_sem
       sem_rel = 
         rel_either_left
           (rel_slice_of_table (target_type_eq s_env t1) it1.sem_rel it2.sem_rel)
-          (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match it1.sem_impl_type it2.sem_impl_type (Iterator.mk_spec it1.sem_rel) (Iterator.mk_spec it2.sem_rel))
+          (rel_map_iterator_any vmatch vmatch2 cbor_map_iterator_match it1.sem_impl_type it2.sem_impl_type (Iterator.mk_spec it1.sem_rel) (Iterator.mk_spec it2.sem_rel))
           ;
     }
 

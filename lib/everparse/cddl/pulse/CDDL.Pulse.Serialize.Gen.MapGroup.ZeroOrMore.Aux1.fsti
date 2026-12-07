@@ -302,10 +302,10 @@ let impl_serialize_map_zero_or_more_iterator_gen_t
     (sp2: Ghost.erased (spec value tvalue inj))
     (except: Ghost.erased map_constraint { Ghost.reveal inj \/ map_constraint_value_injective key sp2.parser except })
     (#ivalue: Type0) (r2: rel ivalue tvalue)
-    (iterator: (Ghost.erased (Iterator.type_spec ikey) -> Ghost.erased (Iterator.type_spec ivalue) -> Type0))
-    (r: (spec1: Ghost.erased (Iterator.type_spec ikey)) -> (spec2: Ghost.erased (Iterator.type_spec ivalue)) -> rel (iterator spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2))))
+    (iterator: Type0)
+    (r: rel iterator (Map.t (dfst (Iterator.mk_spec r1)) (list (dfst (Iterator.mk_spec r2)))))
 = impl_serialize_map_group p minl maxl #(map_group_filtered_table key value except) #_ #_ #_
-    (mg_zero_or_more_match_item sp1 sp2 except) #_ (r (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (mg_zero_or_more_match_item sp1 sp2 except) #_ r
 
 val map_of_list_maps_to_nonempty_snoc
   (#key #value: Type)
