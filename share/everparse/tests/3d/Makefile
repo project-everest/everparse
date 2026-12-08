@@ -60,12 +60,15 @@ modules_or_wrappers := $(positive_tests_nosuffix) $(addsuffix Wrapper,$(positive
 modules_static_assertions := $(addsuffix StaticAssertions.c, TestFieldPtr Align)
 modules_auto_static_assertions := $(addsuffix AutoStaticAssertions.c, $(filter-out $(exclude_modules),Align Specialize2 Specialize3 Specialize5 Specialize6 FineGrainedProbe FineGrainedProbeSpecialize))
 module_extern_apis := $(addsuffix _ExternalAPI.h, $(filter-out $(exclude_modules),Specialize2 Specialize3 Specialize5 Specialize6 FineGrainedProbe FineGrainedProbeSpecialize))
+# Modules with `output' types and :act entrypoints.
+module_output_types := $(addprefix Issue382_, ExternalAPI.h ExternalTypedefs.h ExternalTypes.h OutputTypes.c OutputTypesDefs.h)
 clean_out_files := \
 	$(addsuffix .c,$(modules_or_wrappers)) \
 	$(modules_static_assertions) \
 	$(modules_auto_static_assertions) \
 	$(addsuffix .h,$(modules_or_wrappers)) \
-	$(module_extern_apis)
+	$(module_extern_apis) \
+	$(module_output_types)
 
 # Two groups of comparable cost, mirroring corpus-test and subdirs-test in
 # share/everparse/tests/3d/lowstar, so that CI can run them as separate jobs

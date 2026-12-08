@@ -1,0 +1,586 @@
+// A performance regression test for EverParse issue #382: a protocol shaped
+// like the one reported there (a two-level class/code dispatch over 75
+// parameterized arms with refined fields, length-threading
+// [:byte-size-single-element-array] regions, and :act output entrypoints).
+// Custard's C extraction of it used to take 61 s (2.2x the krml extraction of
+// the same validators with F* 1), almost all of it in rule 4d's template scan
+// (custard.md, section 88.7); it now takes about 11 s.
+
+#define MAX_LEN 4096
+
+typedef struct _Small0 {
+  UINT16 kind { kind <= 10 };
+  UINT16 v { v >= kind };
+} Small0;
+
+typedef struct _Small1 {
+  UINT16 kind { kind <= 11 };
+  UINT16 v { v >= kind };
+  UINT32 extra { extra != 0 };
+} Small1;
+
+typedef struct _Small2 {
+  UINT16 kind { kind <= 12 };
+  UINT16 v { v >= kind };
+} Small2;
+
+typedef struct _Small3 {
+  UINT16 kind { kind <= 13 };
+  UINT16 v { v >= kind };
+  UINT32 extra { extra != 0 };
+} Small3;
+
+typedef struct _Blob(UINT32 len) {
+  UINT8 tag { tag <= 7 };
+  UINT8 data[:byte-size len];
+} Blob;
+
+typedef struct _Arm0(UINT32 len) {
+  UINT16 f0 { f0 != 87 };
+  UINT8 f1 { f1 <= 87 };
+  UINT32 f2 { f2 != 203 };
+  UINT32 f3 { f3 >= f2 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm0;
+
+typedef struct _Arm1(UINT32 len) {
+  UINT16 f0 { f0 <= 44954 };
+  UINT16 f1 { f1 >= f0 };
+  UINT32 f2 { f2 != 111 };
+  UINT16 f3 { f3 != 85 };
+  UINT8 f4 { f4 != 36 };
+  UINT8 f5 { f5 >= f4 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm1;
+
+typedef struct _Arm2(UINT32 len) {
+  UINT16 f0 { f0 != 71 };
+  UINT8 f1 { f1 >= 32 && f1 <= 164 };
+  UINT8 f2 { f2 >= 3 && f2 <= 93 };
+  UINT8 f3 { f3 != 1 };
+  UINT8 f4 { f4 >= f3 };
+  UINT8 f5 { f5 >= f4 };
+  UINT16 f6 { f6 <= 37371 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm2;
+
+typedef struct _Arm3(UINT32 len) {
+  UINT8 f0 { f0 != 28 };
+  UINT16 f1 { f1 != 78 };
+  UINT8 f2 { f2 >= 10 && f2 <= 122 };
+  UINT8 f3 { f3 >= f2 };
+  UINT16 f4 { f4 != 81 };
+  UINT16 f5 { f5 != 146 };
+} Arm3;
+
+typedef struct _Arm4(UINT32 len) {
+  UINT16 f0 { f0 >= 32 && f0 <= 134 };
+  UINT32 f1 { f1 != 109 };
+  UINT16 f2 { f2 <= 57247 };
+  UINT8 f3 { f3 <= 219 };
+  UINT8 f4 { f4 <= 153 };
+  UINT8 f5 { f5 != 151 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm4;
+
+typedef struct _Arm5(UINT32 len) {
+  UINT8 f0 { f0 <= 202 };
+  UINT32 f1 { f1 != 91 };
+  UINT32 f2 { f2 != 211 };
+  UINT8 f3 { f3 != 202 };
+  UINT32 f4 { f4 != 196 };
+  UINT16 f5 { f5 <= 15878 };
+  UINT8 f6 { f6 <= 91 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm5;
+
+typedef struct _Arm6(UINT32 len) {
+  UINT8 f0 { f0 != 153 };
+  UINT32 f1 { f1 <= 26699 };
+  UINT32 f2 { f2 >= f1 };
+  UINT16 f3 { f3 >= 7 && f3 <= 81 };
+  UINT16 f4 { f4 <= 1639 };
+  UINT8 f5 { f5 >= 29 && f5 <= 126 };
+  UINT32 f6 { f6 <= 36583 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm6;
+
+typedef struct _Arm7(UINT32 len) {
+  UINT16 f0 { f0 <= 22041 };
+  UINT32 f1 { f1 <= 3432 };
+  UINT16 f2 { f2 <= 37619 };
+  UINT16 f3 { f3 != 9 };
+  UINT32 f4 { f4 >= 21 && f4 <= 35 };
+} Arm7;
+
+typedef struct _Arm8(UINT32 len) {
+  UINT8 f0 { f0 != 138 };
+  UINT32 f1 { f1 != 125 };
+  UINT32 f2 { f2 >= f1 };
+  UINT16 f3 { f3 != 32 };
+  UINT16 f4 { f4 >= f3 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm8;
+
+typedef struct _Arm9(UINT32 len) {
+  UINT8 f0 { f0 >= 43 && f0 <= 99 };
+  UINT8 f1 { f1 != 62 };
+  UINT16 f2 { f2 >= 37 && f2 <= 53 };
+  UINT16 f3 { f3 >= f2 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm9;
+
+typedef struct _Arm10(UINT32 len) {
+  UINT32 f0 { f0 != 50 };
+  UINT8 f1 { f1 <= 144 };
+  UINT8 f2 { f2 >= f1 };
+  UINT16 f3 { f3 >= 16 && f3 <= 43 };
+  UINT32 f4 { f4 >= 32 && f4 <= 229 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm10;
+
+typedef struct _Arm11(UINT32 len) {
+  UINT16 f0 { f0 >= 42 && f0 <= 165 };
+  UINT8 f1 { f1 != 20 };
+  UINT16 f2 { f2 != 3 };
+  UINT16 f3 { f3 >= 25 && f3 <= 65 };
+} Arm11;
+
+typedef struct _Arm12(UINT32 len) {
+  UINT8 f0 { f0 <= 62 };
+  UINT32 f1 { f1 != 24 };
+  UINT8 f2 { f2 != 87 };
+  UINT16 f3 { f3 != 187 };
+  UINT16 f4 { f4 >= f3 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm12;
+
+typedef struct _Arm13(UINT32 len) {
+  UINT16 f0 { f0 != 17 };
+  UINT8 f1 { f1 != 1 };
+  UINT32 f2 { f2 <= 33107 };
+  UINT16 f3 { f3 >= 37 && f3 <= 216 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm13;
+
+typedef struct _Arm14(UINT32 len) {
+  UINT8 f0 { f0 != 202 };
+  UINT8 f1 { f1 >= 21 && f1 <= 92 };
+  UINT16 f2 { f2 >= 5 && f2 <= 166 };
+  UINT16 f3 { f3 <= 36489 };
+  UINT16 f4 { f4 <= 48450 };
+  UINT8 f5 { f5 >= 13 && f5 <= 135 };
+  UINT16 f6 { f6 <= 10030 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm14;
+
+typedef struct _Arm15(UINT32 len) {
+  UINT8 f0 { f0 <= 99 };
+  UINT8 f1 { f1 != 3 };
+  UINT16 f2 { f2 != 5 };
+  UINT32 f3 { f3 != 145 };
+  UINT16 f4 { f4 != 250 };
+} Arm15;
+
+typedef struct _Arm16(UINT32 len) {
+  UINT32 f0 { f0 != 122 };
+  UINT8 f1 { f1 != 41 };
+  UINT16 f2 { f2 != 211 };
+  UINT8 f3 { f3 <= 67 };
+  UINT16 f4 { f4 >= 30 && f4 <= 172 };
+  UINT32 f5 { f5 != 5 };
+  UINT16 f6 { f6 != 109 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm16;
+
+typedef struct _Arm17(UINT32 len) {
+  UINT8 f0 { f0 >= 1 && f0 <= 159 };
+  UINT8 f1 { f1 <= 178 };
+  UINT32 f2 { f2 != 65 };
+  UINT16 f3 { f3 <= 50334 };
+  UINT16 f4 { f4 >= 15 && f4 <= 179 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm17;
+
+typedef struct _Arm18(UINT32 len) {
+  UINT32 f0 { f0 >= 38 && f0 <= 198 };
+  UINT32 f1 { f1 <= 51948 };
+  UINT8 f2 { f2 <= 236 };
+  UINT16 f3 { f3 != 75 };
+  UINT16 f4 { f4 != 227 };
+  UINT16 f5 { f5 >= 28 && f5 <= 62 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm18;
+
+typedef struct _Arm19(UINT32 len) {
+  UINT8 f0 { f0 <= 189 };
+  UINT8 f1 { f1 >= 1 && f1 <= 96 };
+  UINT32 f2 { f2 >= 26 && f2 <= 199 };
+  UINT32 f3 { f3 >= f2 };
+  UINT8 f4 { f4 <= 87 };
+} Arm19;
+
+typedef struct _Arm20(UINT32 len) {
+  UINT8 f0 { f0 != 89 };
+  UINT32 f1 { f1 <= 19569 };
+  UINT16 f2 { f2 <= 14518 };
+  UINT8 f3 { f3 != 229 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm20;
+
+typedef struct _Arm21(UINT32 len) {
+  UINT32 f0 { f0 <= 30171 };
+  UINT16 f1 { f1 >= 35 && f1 <= 97 };
+  UINT16 f2 { f2 >= f1 };
+  UINT8 f3 { f3 != 221 };
+  UINT32 blen { blen >= 1 && blen <= len };
+  Blob(blen - 1) blob[:byte-size-single-element-array blen];
+} Arm21;
+
+typedef struct _Arm22(UINT32 len) {
+  UINT32 f0 { f0 <= 38390 };
+  UINT8 f1 { f1 >= 48 && f1 <= 236 };
+  UINT16 f2 { f2 >= 1 && f2 <= 151 };
+  UINT16 f3 { f3 <= 14301 };
+  UINT8 f4 { f4 != 133 };
+  UINT16 f5 { f5 >= 30 && f5 <= 218 };
+  UINT16 f6 { f6 >= 45 && f6 <= 144 };
+  UINT16 count { count <= 64 };
+  UINT32 vals[:byte-size count];
+} Arm22;
+
+typedef struct _Arm23(UINT32 len) {
+  UINT16 f0 { f0 != 115 };
+  UINT16 f1 { f1 >= f0 };
+  UINT16 f2 { f2 >= 19 && f2 <= 148 };
+  UINT8 f3 { f3 != 86 };
+  UINT8 f4 { f4 <= 12 };
+  UINT16 f5 { f5 != 126 };
+} Arm23;
+
+typedef struct _Arm24(UINT32 len) {
+  UINT8 f0 { f0 <= 51 };
+  UINT8 f1 { f1 <= 18 };
+  UINT8 f2 { f2 <= 92 };
+  UINT8 f3 { f3 >= f2 };
+  UINT32 f4 { f4 != 113 };
+  UINT16 f5 { f5 >= 21 && f5 <= 66 };
+  UINT32 f6 { f6 >= 27 && f6 <= 191 };
+  UINT16 nitems { nitems <= 256 };
+  Small0 items[:byte-size nitems];
+} Arm24;
+
+casetype _Class0Body(UINT16 code, UINT32 len) {
+  switch (code) {
+  case 256:
+    Arm0(len) a0[:byte-size-single-element-array len];
+  case 257:
+    Arm1(len) a1[:byte-size-single-element-array len];
+  case 258:
+    Arm2(len) a2[:byte-size-single-element-array len];
+  case 259:
+    Arm3(len) a3[:byte-size-single-element-array len];
+  case 260:
+    Arm4(len) a4[:byte-size-single-element-array len];
+  case 261:
+    Arm5(len) a5[:byte-size-single-element-array len];
+  case 262:
+    Arm6(len) a6[:byte-size-single-element-array len];
+  case 263:
+    Arm7(len) a7[:byte-size-single-element-array len];
+  case 264:
+    Arm8(len) a8[:byte-size-single-element-array len];
+  case 265:
+    Arm9(len) a9[:byte-size-single-element-array len];
+  case 266:
+    Arm10(len) a10[:byte-size-single-element-array len];
+  case 267:
+    Arm11(len) a11[:byte-size-single-element-array len];
+  case 268:
+    Arm12(len) a12[:byte-size-single-element-array len];
+  case 269:
+    Arm13(len) a13[:byte-size-single-element-array len];
+  case 270:
+    Arm14(len) a14[:byte-size-single-element-array len];
+  }
+} Class0Body;
+
+typedef struct _Class0(UINT32 len) {
+  UINT16 code { code >= 256 && code < 271 };
+  UINT16 flags { flags <= 0x7fff };
+  UINT32 blen { blen <= len };
+  Class0Body(code, blen) body[:byte-size-single-element-array blen];
+} Class0;
+
+casetype _Class1Body(UINT16 code, UINT32 len) {
+  switch (code) {
+  case 512:
+    Arm15(len) a0[:byte-size-single-element-array len];
+  case 513:
+    Arm16(len) a1[:byte-size-single-element-array len];
+  case 514:
+    Arm17(len) a2[:byte-size-single-element-array len];
+  case 515:
+    Arm18(len) a3[:byte-size-single-element-array len];
+  case 516:
+    Arm19(len) a4[:byte-size-single-element-array len];
+  case 517:
+    Arm20(len) a5[:byte-size-single-element-array len];
+  case 518:
+    Arm21(len) a6[:byte-size-single-element-array len];
+  case 519:
+    Arm22(len) a7[:byte-size-single-element-array len];
+  case 520:
+    Arm23(len) a8[:byte-size-single-element-array len];
+  case 521:
+    Arm24(len) a9[:byte-size-single-element-array len];
+  case 522:
+    Arm0(len) a10[:byte-size-single-element-array len];
+  case 523:
+    Arm1(len) a11[:byte-size-single-element-array len];
+  case 524:
+    Arm2(len) a12[:byte-size-single-element-array len];
+  case 525:
+    Arm3(len) a13[:byte-size-single-element-array len];
+  case 526:
+    Arm4(len) a14[:byte-size-single-element-array len];
+  }
+} Class1Body;
+
+typedef struct _Class1(UINT32 len) {
+  UINT16 code { code >= 512 && code < 527 };
+  UINT16 flags { flags <= 0x7fff };
+  UINT32 blen { blen <= len };
+  Class1Body(code, blen) body[:byte-size-single-element-array blen];
+} Class1;
+
+casetype _Class2Body(UINT16 code, UINT32 len) {
+  switch (code) {
+  case 768:
+    Arm5(len) a0[:byte-size-single-element-array len];
+  case 769:
+    Arm6(len) a1[:byte-size-single-element-array len];
+  case 770:
+    Arm7(len) a2[:byte-size-single-element-array len];
+  case 771:
+    Arm8(len) a3[:byte-size-single-element-array len];
+  case 772:
+    Arm9(len) a4[:byte-size-single-element-array len];
+  case 773:
+    Arm10(len) a5[:byte-size-single-element-array len];
+  case 774:
+    Arm11(len) a6[:byte-size-single-element-array len];
+  case 775:
+    Arm12(len) a7[:byte-size-single-element-array len];
+  case 776:
+    Arm13(len) a8[:byte-size-single-element-array len];
+  case 777:
+    Arm14(len) a9[:byte-size-single-element-array len];
+  case 778:
+    Arm15(len) a10[:byte-size-single-element-array len];
+  case 779:
+    Arm16(len) a11[:byte-size-single-element-array len];
+  case 780:
+    Arm17(len) a12[:byte-size-single-element-array len];
+  case 781:
+    Arm18(len) a13[:byte-size-single-element-array len];
+  case 782:
+    Arm19(len) a14[:byte-size-single-element-array len];
+  }
+} Class2Body;
+
+typedef struct _Class2(UINT32 len) {
+  UINT16 code { code >= 768 && code < 783 };
+  UINT16 flags { flags <= 0x7fff };
+  UINT32 blen { blen <= len };
+  Class2Body(code, blen) body[:byte-size-single-element-array blen];
+} Class2;
+
+casetype _Class3Body(UINT16 code, UINT32 len) {
+  switch (code) {
+  case 1024:
+    Arm20(len) a0[:byte-size-single-element-array len];
+  case 1025:
+    Arm21(len) a1[:byte-size-single-element-array len];
+  case 1026:
+    Arm22(len) a2[:byte-size-single-element-array len];
+  case 1027:
+    Arm23(len) a3[:byte-size-single-element-array len];
+  case 1028:
+    Arm24(len) a4[:byte-size-single-element-array len];
+  case 1029:
+    Arm0(len) a5[:byte-size-single-element-array len];
+  case 1030:
+    Arm1(len) a6[:byte-size-single-element-array len];
+  case 1031:
+    Arm2(len) a7[:byte-size-single-element-array len];
+  case 1032:
+    Arm3(len) a8[:byte-size-single-element-array len];
+  case 1033:
+    Arm4(len) a9[:byte-size-single-element-array len];
+  case 1034:
+    Arm5(len) a10[:byte-size-single-element-array len];
+  case 1035:
+    Arm6(len) a11[:byte-size-single-element-array len];
+  case 1036:
+    Arm7(len) a12[:byte-size-single-element-array len];
+  case 1037:
+    Arm8(len) a13[:byte-size-single-element-array len];
+  case 1038:
+    Arm9(len) a14[:byte-size-single-element-array len];
+  }
+} Class3Body;
+
+typedef struct _Class3(UINT32 len) {
+  UINT16 code { code >= 1024 && code < 1039 };
+  UINT16 flags { flags <= 0x7fff };
+  UINT32 blen { blen <= len };
+  Class3Body(code, blen) body[:byte-size-single-element-array blen];
+} Class3;
+
+casetype _Class4Body(UINT16 code, UINT32 len) {
+  switch (code) {
+  case 1280:
+    Arm10(len) a0[:byte-size-single-element-array len];
+  case 1281:
+    Arm11(len) a1[:byte-size-single-element-array len];
+  case 1282:
+    Arm12(len) a2[:byte-size-single-element-array len];
+  case 1283:
+    Arm13(len) a3[:byte-size-single-element-array len];
+  case 1284:
+    Arm14(len) a4[:byte-size-single-element-array len];
+  case 1285:
+    Arm15(len) a5[:byte-size-single-element-array len];
+  case 1286:
+    Arm16(len) a6[:byte-size-single-element-array len];
+  case 1287:
+    Arm17(len) a7[:byte-size-single-element-array len];
+  case 1288:
+    Arm18(len) a8[:byte-size-single-element-array len];
+  case 1289:
+    Arm19(len) a9[:byte-size-single-element-array len];
+  case 1290:
+    Arm20(len) a10[:byte-size-single-element-array len];
+  case 1291:
+    Arm21(len) a11[:byte-size-single-element-array len];
+  case 1292:
+    Arm22(len) a12[:byte-size-single-element-array len];
+  case 1293:
+    Arm23(len) a13[:byte-size-single-element-array len];
+  case 1294:
+    Arm24(len) a14[:byte-size-single-element-array len];
+  }
+} Class4Body;
+
+typedef struct _Class4(UINT32 len) {
+  UINT16 code { code >= 1280 && code < 1295 };
+  UINT16 flags { flags <= 0x7fff };
+  UINT32 blen { blen <= len };
+  Class4Body(code, blen) body[:byte-size-single-element-array blen];
+} Class4;
+
+casetype _MsgBody(UINT8 cls, UINT32 len) {
+  switch (cls) {
+  case 1:
+    Class0(len) c0[:byte-size-single-element-array len];
+  case 2:
+    Class1(len) c1[:byte-size-single-element-array len];
+  case 3:
+    Class2(len) c2[:byte-size-single-element-array len];
+  case 4:
+    Class3(len) c3[:byte-size-single-element-array len];
+  case 5:
+    Class4(len) c4[:byte-size-single-element-array len];
+  }
+} MsgBody;
+
+entrypoint
+typedef struct _Message {
+  UINT8 version { version == 1 };
+  UINT8 cls { cls >= 1 && cls <= 5 };
+  UINT16 reserved { reserved == 0 };
+  UINT32 len { len <= MAX_LEN };
+  MsgBody(cls, len) body[:byte-size-single-element-array len];
+} Message;
+
+entrypoint
+typedef struct _Batch {
+  UINT32 tot { tot <= 65536 };
+  Small0 header[:byte-size 16];
+  Message msgs[:byte-size tot];
+} Batch;
+
+output
+typedef struct _OUT0 {
+  UINT32 a;
+  UINT16 b;
+  UINT8 c;
+} OUT0;
+
+entrypoint
+typedef struct _Info0(mutable OUT0* out) {
+  UINT32 a { a <= 1000 };
+  UINT16 b { b >= 1 };
+  UINT8 c { c <= 3 }
+  {:act
+     out->a = a;
+     out->b = b;
+     out->c = c;
+  };
+} Info0;
+
+output
+typedef struct _OUT1 {
+  UINT32 a;
+  UINT16 b;
+  UINT8 c;
+} OUT1;
+
+entrypoint
+typedef struct _Info1(mutable OUT1* out) {
+  UINT32 a { a <= 2000 };
+  UINT16 b { b >= 1 };
+  UINT8 c { c <= 3 }
+  {:act
+     out->a = a;
+     out->b = b;
+     out->c = c;
+  };
+} Info1;
+
+output
+typedef struct _OUT2 {
+  UINT32 a;
+  UINT16 b;
+  UINT8 c;
+} OUT2;
+
+entrypoint
+typedef struct _Info2(mutable OUT2* out) {
+  UINT32 a { a <= 3000 };
+  UINT16 b { b >= 1 };
+  UINT8 c { c <= 3 }
+  {:act
+     out->a = a;
+     out->b = b;
+     out->c = c;
+  };
+} Info2;
+
