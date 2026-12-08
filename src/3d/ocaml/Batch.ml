@@ -165,6 +165,59 @@ let remove_intermediate_files
       Printf.sprintf "%s.cui" root_name;
     ]
 
+let read_whole_file name =
+  let channel = open_in_bin name in
+  let contents = really_input_string channel (in_channel_length channel) in
+  close_in channel;
+  contents
+
+let write_whole_file name contents =
+  let channel = open_out_bin name in
+  output_string channel contents;
+  close_out channel
+
+(* Custard prints each function prototype on one line, `extern ...;`. *)
+let is_extern_prototype line =
+  let n = String.length line in
+  n > 7 && String.sub line 0 7 = "extern " && line.[n - 1] = ';'
+
+let extern_prototypes file =
+  if file_exists file
+  then List.filter is_extern_prototype (String.split_on_char '\n' (read_whole_file file))
+  else []
+
+(* Custard declares every foreign function a unit calls in that unit's own
+   output, even when a header it includes already declares it. Remove the
+   prototypes that one of `headers` declares verbatim, and include the
+   headers that supplied some and are not yet included, after the line
+   `after` (or first if absent). *)
+let use_header_prototypes file after (headers: (string * string list) list) =
+  let lines = String.split_on_char '\n' (read_whole_file file) in
+  let supplier line =
+    if is_extern_prototype line
+    then List.find_opt (fun (_, protos) -> List.mem line protos) headers
+    else None
+  in
+  let used =
+    List.filter (fun (name, _) ->
+      List.exists (fun line ->
+        match supplier line with
+        | Some (n, _) -> n = name
+        | None -> false) lines) headers
+  in
+  let lines = List.filter (fun line -> supplier line = None) lines in
+  let includes =
+    List.filter (fun line -> not (List.mem line lines))
+      (List.map (fun (name, _) -> "#include \"" ^ name ^ "\"") used)
+  in
+  let lines =
+    match after with
+    | Some line when includes <> [] && List.mem line lines ->
+      List.concat_map (fun l -> if l = line then l :: includes else [l]) lines
+    | _ -> includes @ lines
+  in
+  write_whole_file file (String.concat "\n" lines)
+
 let produce_unit
       input_stream_binding
       add_include
@@ -178,22 +231,25 @@ let produce_unit
     exit 1
   end;
   let module_file suffix = filename_concat out_dir (modul ^ suffix) in
+  let c_name name = String.concat "_" (String.split_on_char '.' name) in
+  let has_external_api = file_exists (module_file ".ExternalAPI.fsti") in
+  let external_api_h name = c_name (name ^ ".ExternalAPI") ^ ".h" in
   let auxiliary_modules =
     List.filter_map
       (fun (suffix, extension) ->
         if file_exists (module_file (suffix ^ extension))
         then Some (modul ^ suffix)
         else None)
-      [".ExternalTypes", ".fsti"; ".ExternalAPI", ".fsti"; ".Types", ".fst"]
+      [".ExternalTypes", ".fsti"; ".Types", ".fst"]
   in
   let config_modules = match Options.config_module_name () with
     | None -> []
     | Some name -> [name]
   in
-  let roots =
-    List.concat_map (fun name -> ["--custard_entry_module"; name])
-      (modul :: auxiliary_modules @ config_modules)
+  let entries modules =
+    List.concat_map (fun name -> ["--custard_entry_module"; name]) modules
   in
+  let roots = entries (modul :: auxiliary_modules @ config_modules) in
   let units = runtime_cui ::
     List.map (fun (_, name) -> filename_concat out_dir (name ^ ".cui")) dep_files_and_modules
   in
@@ -202,26 +258,46 @@ let produce_unit
       prerr_endline ("Missing dependency unit " ^ file ^ "; extract dependencies first.");
       exit 1
     end) units;
-  let links = List.concat_map (fun file -> ["--custard_link"; file]) units in
+  let links files = List.concat_map (fun file -> ["--custard_link"; file]) files in
   (* Publish only complete units; a failed extraction must leave the previous
      outputs older than their prerequisites so that make retries it. *)
   let staging = filename_concat out_dir (".custard-" ^ modul) in
   if not (Sys.file_exists staging) then Unix.mkdir staging 0o700;
   let staged name = filename_concat staging name in
   let forwarding_headers =
-    List.filter_map (fun suffix ->
-      if file_exists (module_file (suffix ^ ".fsti"))
-      then Some (String.concat "_" (String.split_on_char '.' (modul ^ suffix)) ^ ".h")
-      else None) [".ExternalTypes"; ".ExternalAPI"]
+    if file_exists (module_file ".ExternalTypes.fsti")
+    then [c_name (modul ^ ".ExternalTypes") ^ ".h"]
+    else []
   in
-  let outputs = [modul ^ ".c"; modul ^ ".h"] @ forwarding_headers @ [modul ^ ".cui"] in
-  List.iter (fun name -> remove_if_exists (staged name)) outputs;
+  let external_api_headers =
+    if has_external_api then [external_api_h modul] else []
+  in
+  let outputs =
+    [modul ^ ".c"; modul ^ ".h"] @ forwarding_headers @ external_api_headers @ [modul ^ ".cui"]
+  in
+  let external_api_cui = c_name (modul ^ ".ExternalAPI") ^ ".cui" in
+  List.iter (fun name -> remove_if_exists (staged name)) (external_api_cui :: outputs);
   let fstar_exe = Options.get_fstar_exe () in
-  let args =
+  let common_args =
     ["--smt"; Z3Executable.resolve fstar_exe;
-     "--codegen"; "C"; "--custard_unit"; modul;
+     "--codegen"; "C";
      "--custard_monomorphize_types"; "true";
-     "--custard_no_banner"] @
+     "--custard_no_banner"]
+  in
+  (* The callbacks a module calls (probes, extern functions, output
+     setters and getters) get their own header, M_ExternalAPI.h, declaring
+     all of them, as with the Low* API. The main unit does not link it;
+     Custard would otherwise include it from M.h. *)
+  if has_external_api then
+    run_cmd fstar_exe
+      (common_args @
+       ["--custard_unit"; c_name (modul ^ ".ExternalAPI");
+        "--custard_static_header"] @
+       entries [modul ^ ".ExternalAPI"] @ links [runtime_cui] @
+       fstar_args ~output_dir:staging input_stream_binding out_dir @
+       [module_file ".ExternalAPI.fsti"; "-o"; staged (external_api_h modul)]);
+  let args =
+    common_args @ ["--custard_unit"; modul] @
     (* Custard refuses to jump to the exit label past an initialized
        declaration (C++ forbids it), so hoisting is required with goto. *)
     (if Options.get_hoist_locals () || Options.get_goto_for_early_return ()
@@ -232,7 +308,7 @@ let produce_unit
     (if Options.get_line_comments () then ["--custard_line_comments"] else []) @
     (if Options.get_goto_for_early_return ()
      then ["--custard_early_return"; "goto"] else []) @
-    roots @ links @
+    roots @ links units @
     fstar_args ~output_dir:staging input_stream_binding out_dir @
     [module_file ".fst"; "-o"; staged (modul ^ ".c")]
   in
@@ -246,18 +322,29 @@ let produce_unit
      | None -> []
      | Some (cfg, _) -> [include_file (Config.config_compile_time_flags cfg).include_file])
   in
-  let header = staged (modul ^ ".h") in
-  let original = open_in_bin header in
-  let contents = really_input_string original (in_channel_length original) in
-  close_in original;
-  let channel = open_out_bin header in
-  List.iter (output_string channel) includes;
-  output_string channel contents;
-  close_out channel;
+  let runtime_prototypes =
+    extern_prototypes (filename_concat (everparse_h_home input_stream_binding) "EverParse.h")
+  in
+  (* The runtime functions are declared by EverParse.h, which M.h includes. *)
+  use_header_prototypes (staged (modul ^ ".h")) (Some "#include \"EverParse.h\"")
+    ["EverParse.h", runtime_prototypes];
+  let api_headers =
+    (if has_external_api
+     then [external_api_h modul, extern_prototypes (staged (external_api_h modul))]
+     else []) @
+    List.map (fun (_, name) ->
+      external_api_h name, extern_prototypes (filename_concat out_dir (external_api_h name)))
+      dep_files_and_modules
+  in
+  use_header_prototypes (staged (modul ^ ".c")) (Some ("#include \"" ^ modul ^ ".h\""))
+    (api_headers @ ["EverParse.h", runtime_prototypes]);
   List.iter (fun name ->
-    let channel = open_out (staged name) in
-    output_string channel (include_file (modul ^ ".h"));
-    close_out channel) forwarding_headers;
+    let file = staged name in
+    write_whole_file file (String.concat "" includes ^ read_whole_file file))
+    ((modul ^ ".h") :: external_api_headers);
+  List.iter (fun name -> write_whole_file (staged name) (include_file (modul ^ ".h")))
+    forwarding_headers;
+  remove_if_exists (staged external_api_cui);
   List.iter (fun name -> rename (staged name) (filename_concat out_dir name)) outputs;
   Unix.rmdir staging
 
