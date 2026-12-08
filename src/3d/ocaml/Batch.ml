@@ -314,8 +314,9 @@ let produce_unit
   in
   run_cmd fstar_exe args;
   let include_file name = "#include \"" ^ name ^ "\"\n" in
+  let add_includes = List.map (fun inc -> "#include " ^ inc ^ "\n") add_include in
   let includes =
-    List.map (fun inc -> "#include " ^ inc ^ "\n") add_include @
+    add_includes @
     (let name = HashingOptions.input_stream_include input_stream_binding in
      if name = "" then [] else [include_file name]) @
     (match Deps.get_config () with
@@ -342,6 +343,10 @@ let produce_unit
     let file = staged name in
     write_whole_file file (String.concat "" includes ^ read_whole_file file))
     ((modul ^ ".h") :: external_api_headers);
+  (* As with KaRaMeL's -add-early-include M.c:..., --add_include also goes
+     at the top of the .c file, before M.h. *)
+  (let file = staged (modul ^ ".c") in
+   write_whole_file file (String.concat "" add_includes ^ read_whole_file file));
   List.iter (fun name -> write_whole_file (staged name) (include_file (modul ^ ".h")))
     forwarding_headers;
   remove_if_exists (staged external_api_cui);
