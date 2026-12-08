@@ -15,6 +15,15 @@ TOOL_EXE := $(EVERPARSE_HOME)/bin/everparse-asn1.exe
 TOOL = $(TOOL_EXE) $(if $(FSTAR_EXE),--fstar "$(FSTAR_EXE)") $(if $(Z3_EXE),--z3 "$(Z3_EXE)")
 OUT := _output
 
+# The C extraction of the larger schemas (X509Lite, Features) peaks at
+# 6-7 GB with the default OCaml GC settings, and these tests run in
+# parallel, which is beyond 16 GB, the memory of the 4-core CI runners
+# (Linux aarch64.) Make the GC of the F* processes spawned by the tool
+# more aggressive: this decreases their peak memory by about one third,
+# for 15% more time.
+OCAMLRUNPARAM ?= o=30
+export OCAMLRUNPARAM
+
 # C round trip on a generated API
 $(OUT)/small/Small.c: Small.asn $(TOOL_EXE)
 	$(TOOL) --odir $(OUT)/small --root Msg,Names,Wrapper $<
