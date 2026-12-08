@@ -10,9 +10,28 @@ defaults:
   run:
     shell: bash
 
+# The package is built for each Linux architecture on its own native
+# runner.
+#  - x86_64 builds on Ubuntu 22.04, so that the binaries also work on
+#    systems with an older glibc.
+#  - aarch64 builds on Ubuntu 24.04, because the only Z3 5.3.0 binaries
+#    for Linux aarch64 need glibc >= 2.38 anyway.
+# The x86_64 artifact keeps its historical name (`everparse`).
+
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    name: build (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            suffix: ''
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
     steps:
       - uses: actions/checkout@master
 
@@ -30,16 +49,27 @@ jobs:
           include-hidden-files: true
           path: |
             everparse
-          name: everparse
+          name: everparse${{ matrix.suffix }}
 
   test-standalone:
+    name: test-standalone (${{ matrix.arch }})
     needs: build
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            suffix: ''
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
     steps:
       - name: Download and extract artifact
         uses: actions/download-artifact@v4
         with:
-          name: everparse
+          name: everparse${{ matrix.suffix }}
           path: ${{ github.workspace }}/test
       - name: Restore permissions
         run: |
@@ -84,13 +114,22 @@ jobs:
   # The shared test suite, split into parts of comparable length, as in
   # package-macos.yml.
   test-share:
-    name: test-share (${{ matrix.part }})
+    name: test-share (${{ matrix.platform.arch }}, ${{ matrix.part }})
     needs: build
-    # The Z3 5.1.0 binary bundled in the package needs glibc >= 2.38.
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.platform.runner }}
     strategy:
       fail-fast: false
       matrix:
+        platform:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            suffix: ''
+          # The Z3 5.3.0 binary bundled in the aarch64 package needs
+          # glibc >= 2.38.
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
+        part: [3d-corpus, 3d-subdirs, other, asn1]
         include:
           - part: 3d-corpus
             args: -C 3d pulse-corpus-test
@@ -104,7 +143,7 @@ jobs:
       - name: Download and extract artifact
         uses: actions/download-artifact@v4
         with:
-          name: everparse
+          name: everparse${{ matrix.platform.suffix }}
           path: ${{ github.workspace }}/test
       - name: Restore permissions
         run: |
