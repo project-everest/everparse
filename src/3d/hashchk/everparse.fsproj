@@ -6,7 +6,6 @@
     <InvariantGlobalization>true</InvariantGlobalization>
     <WarnOn>3390;$(WarnOn)</WarnOn>
     <Name>everparse</Name>
-    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
   </PropertyGroup>

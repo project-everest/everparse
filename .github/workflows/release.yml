@@ -330,9 +330,26 @@ jobs:
         run: |
           gmake -j$(nproc) -k EVERPARSE_HOME="${{ github.workspace }}/test"
 
+  # The Linux package is built for each architecture on its own native
+  # runner. x86_64 builds on Ubuntu 22.04, so that the binaries also work
+  # on systems with an older glibc. aarch64 builds on Ubuntu 24.04,
+  # because the only Z3 5.3.0 binaries for Linux aarch64 need
+  # glibc >= 2.38 anyway. The x86_64 artifacts keep their historical names
+  # (no suffix.)
   build-linux:
-    runs-on: Ubuntu-22.04
+    name: build-linux (${{ matrix.arch }})
+    runs-on: ${{ matrix.runner }}
     needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            suffix: ''
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
     steps:
       - uses: actions/checkout@master
         if: ${{ !inputs.only_build_3d }}
@@ -371,17 +388,28 @@ jobs:
         with:
           path: |
             everparse_*.tar.gz
-          name: everparse-build-linux
+          name: everparse-build-linux${{ matrix.suffix }}
 
   test-linux:
+    name: test-linux (${{ matrix.arch }})
     needs: build-linux
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            suffix: ''
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
     steps:
       - name: Download artifact
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
         with:
-          name: everparse-build-linux
+          name: everparse-build-linux${{ matrix.suffix }}
           path: test0
       - name: Extract artifact
         if: ${{ !inputs.only_build_3d }}
@@ -433,7 +461,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           path: everparse/share/everparse/tests/3d/lowstar/Comments*
-          name: everparse-test-linux
+          name: everparse-test-linux${{ matrix.suffix }}
       # The --api pulse counterpart, kept in its own artifact: both files are
       # called Comments.3d, so putting them in one artifact would change the
       # archive root and break the existing interop steps.
@@ -442,18 +470,28 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           path: everparse/share/everparse/tests/3d/Comments*
-          name: everparse-test-pulse-linux
+          name: everparse-test-pulse-linux${{ matrix.suffix }}
 
   test-share-linux:
+    name: test-share-linux (${{ matrix.arch }})
     needs: build-linux
-    # The Z3 5.1.0 binary bundled in the package needs glibc >= 2.38.
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            suffix: ''
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
     steps:
       - name: Download artifact
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
         with:
-          name: everparse-build-linux
+          name: everparse-build-linux${{ matrix.suffix }}
           path: test0
       - name: Extract artifact
         if: ${{ !inputs.only_build_3d }}
@@ -650,6 +688,26 @@ jobs:
         if: ${{ !inputs.only_build_3d }}
         run: |
           cd ${{ github.workspace }}/linux-pulse/ && bash ${{ github.workspace }}/test/everparse.sh --api pulse --check_hashes inplace Comments.3d
+      - name: Download Linux aarch64 test
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-linux-aarch64
+          path: linux-aarch64
+      - name: Test EverParse (--api lowstar)
+        if: ${{ !inputs.only_build_3d }}
+        run: |
+          cd ${{ github.workspace }}/linux-aarch64/ && bash ${{ github.workspace }}/test/everparse.sh --api lowstar --check_hashes inplace Comments.3d
+      - name: Download Linux aarch64 test (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-pulse-linux-aarch64
+          path: linux-aarch64-pulse
+      - name: Test EverParse (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        run: |
+          cd ${{ github.workspace }}/linux-aarch64-pulse/ && bash ${{ github.workspace }}/test/everparse.sh --api pulse --check_hashes inplace Comments.3d
       - name: Download Windows test
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
@@ -672,14 +730,29 @@ jobs:
           cd ${{ github.workspace }}/windows-pulse/ && bash ${{ github.workspace }}/test/everparse.sh --api pulse --check_hashes inplace Comments.3d
 
   test-interop-linux:
-    needs: [build-linux, test-macos, test-windows]
-    runs-on: ubuntu-22.04
+    name: test-interop-linux (${{ matrix.arch }})
+    needs: [build-linux, test-linux, test-macos, test-windows]
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+            suffix: ''
+            other_arch: aarch64
+            other_suffix: '-aarch64'
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            suffix: '-aarch64'
+            other_arch: x86_64
+            other_suffix: ''
     steps:
       - name: Download artifact
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
         with:
-          name: everparse-build-linux
+          name: everparse-build-linux${{ matrix.suffix }}
           path: test0
       - name: Extract artifact
         if: ${{ !inputs.only_build_3d }}
@@ -688,6 +761,26 @@ jobs:
           tar xzf everparse_*.tar.gz
           popd
           mv test0/everparse test
+      - name: Download Linux ${{ matrix.other_arch }} test
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-linux${{ matrix.other_suffix }}
+          path: linux-other
+      - name: Test EverParse (--api lowstar)
+        if: ${{ !inputs.only_build_3d }}
+        run: |
+          cd ${{ github.workspace }}/linux-other/ && bash ${{ github.workspace }}/test/everparse.sh --api lowstar --check_hashes inplace Comments.3d
+      - name: Download Linux ${{ matrix.other_arch }} test (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-pulse-linux${{ matrix.other_suffix }}
+          path: linux-other-pulse
+      - name: Test EverParse (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        run: |
+          cd ${{ github.workspace }}/linux-other-pulse/ && bash ${{ github.workspace }}/test/everparse.sh --api pulse --check_hashes inplace Comments.3d
       - name: Download Macos test
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
@@ -767,6 +860,28 @@ jobs:
         shell: cmd
         run: |
           cd ${{ github.workspace }}\linux-pulse && ${{ github.workspace }}\test\everparse.cmd --api pulse --check_hashes inplace Comments.3d
+      - name: Download Linux aarch64 test
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-linux-aarch64
+          path: linux-aarch64
+      - name: Test EverParse (--api lowstar)
+        if: ${{ !inputs.only_build_3d }}
+        shell: cmd
+        run: |
+          cd ${{ github.workspace }}\linux-aarch64 && ${{ github.workspace }}\test\everparse.cmd --api lowstar --check_hashes inplace Comments.3d
+      - name: Download Linux aarch64 test (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        uses: actions/download-artifact@v4
+        with:
+          name: everparse-test-pulse-linux-aarch64
+          path: linux-aarch64-pulse
+      - name: Test EverParse (--api pulse)
+        if: ${{ !inputs.only_build_3d }}
+        shell: cmd
+        run: |
+          cd ${{ github.workspace }}\linux-aarch64-pulse && ${{ github.workspace }}\test\everparse.cmd --api pulse --check_hashes inplace Comments.3d
       - name: Download Macos test
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
@@ -790,9 +905,23 @@ jobs:
         run: |
           cd ${{ github.workspace }}\macos-pulse && ${{ github.workspace }}\test\everparse.cmd --api pulse --check_hashes inplace Comments.3d
 
+  # The Docker image is multi-arch (linux/amd64 and linux/arm64). Each
+  # architecture is built natively on its own runner (building EverParse
+  # under QEMU emulation would be far too slow), and pushed under a
+  # temporary per-architecture tag. Then, build-docker-manifest merges them
+  # into a multi-arch image under the temporary release tag.
   build-docker:
+    name: build-docker (${{ matrix.arch }})
     needs: prepare
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - name: Download hash
         if: ${{ !inputs.only_build_3d }}
@@ -834,24 +963,58 @@ jobs:
             CI_THREADS=${{ env.CI_THREADS }}
           context: everparse
           file: ${{ github.workspace }}/everparse/git.Dockerfile
+          platforms: linux/${{ matrix.arch }}
           pull: true
           push: true
           target: build
-          tags: ghcr.io/${{ github.repository }}:_dzomo_release_${{ github.run_id }}
+          tags: ghcr.io/${{ github.repository }}:_dzomo_release_${{ github.run_id }}-${{ matrix.arch }}
 
-  test-docker:
+  build-docker-manifest:
     needs: build-docker
     runs-on: ubuntu-latest
+    steps:
+      - name: Log in to the Container registry
+        if: ${{ !inputs.only_build_3d }}
+        uses: docker/login-action@master
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+
+      - uses: docker/setup-buildx-action@v3
+        if: ${{ !inputs.only_build_3d }}
+
+      - name: Create multi-arch image
+        if: ${{ !inputs.only_build_3d }}
+        run: |
+          image=ghcr.io/${{ github.repository }}:_dzomo_release_${{ github.run_id }}
+          docker buildx imagetools create -t "$image" "$image-amd64" "$image-arm64"
+          docker buildx imagetools inspect "$image"
+
+  test-docker:
+    name: test-docker (${{ matrix.arch }})
+    needs: build-docker-manifest
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-latest
+          - arch: arm64
+            runner: ubuntu-24.04-arm
     steps:
       - name: Download hash
         if: ${{ !inputs.only_build_3d }}
         uses: actions/download-artifact@v4
         with:
           name: hash
+      # Test the multi-arch image, to check that it resolves to the right
+      # architecture.
       - name: Test Docker image
         if: ${{ !inputs.only_build_3d }}
         run: |
-          docker run ghcr.io/${{ github.repository }}:_dzomo_release_${{ github.run_id }} '[[ "$(git rev-parse HEAD)" = '"$(cat hash.txt)"' ]] && make -j$(nproc) test'
+          docker run --platform linux/${{ matrix.arch }} ghcr.io/${{ github.repository }}:_dzomo_release_${{ github.run_id }} '[[ "$(uname -m)" = '"$(uname -m)"' ]] && [[ "$(git rev-parse HEAD)" = '"$(cat hash.txt)"' ]] && make -j$(nproc) test'
 
   ci-linux:
     needs: prepare
@@ -1038,6 +1201,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ github.token }}
 
+      # tag.Dockerfile only tags the git repository in the image, so
+      # emulating the non-native architecture with QEMU is cheap enough.
+      - uses: docker/setup-qemu-action@v3
+        if: ${{ !inputs.only_build_3d }}
+
+      - uses: docker/setup-buildx-action@v3
+        if: ${{ !inputs.only_build_3d }}
+
       - name: Build a Docker image
         if: ${{ !inputs.only_build_3d }}
         id: push
@@ -1050,6 +1221,7 @@ jobs:
             CI_TAG=${{ env.CI_TAG }}
           context: everparse
           file: ${{ github.workspace }}/everparse/src/package/tag.Dockerfile
+          platforms: linux/amd64,linux/arm64
           pull: true
           push: true
           tags: ghcr.io/${{ github.repository }}:${{ env.CI_TAG }}
@@ -1059,11 +1231,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
 
+      # Delete the temporary multi-arch image and its per-architecture
+      # images.
       - uses: castlabs/get-package-version-id-action@v2.0
         if: ${{ !inputs.only_build_3d }}
         id: version
         with:
-          version: _dzomo_release_${{ github.run_id }}
+          version: ^_dzomo_release_${{ github.run_id }}(-amd64|-arm64)?$
 
       - uses: actions/delete-package-versions@v2
         if: ${{ !inputs.only_build_3d && steps.version.outputs.ids != '' }}
