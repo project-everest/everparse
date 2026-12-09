@@ -25,6 +25,12 @@ let is_success (position_or_error: U64.t) : B.t =
 let is_range_okay (size offset access_size: U32.t) : B.t =
   P.is_range_okay size offset access_size
 
+(* What 3d's `is_range_okay` denotes under --api lowstar: a call to the
+   public EverParseIsRangeOkay. *)
+inline_for_extraction noextract
+let is_range_okay_bool (size offset access_size: U32.t) : bool =
+  B.to_bool (is_range_okay size offset access_size)
+
 [@@FStar.Attributes.rename_let "EverParseCheckConstraintOk"; FStar.Attributes.CInline]
 let check_constraint_ok (ok: B.t)
   (position: U64.t { U64.v position < pow2 60 }) : U64.t =

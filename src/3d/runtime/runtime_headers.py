@@ -242,6 +242,10 @@ def extract(args):
     # rather than duplicated in every validator.
     for name in INTERNAL_ENTRIES + (LOWSTAR_INTERNAL_ENTRIES if profile["api"] == "lowstar" else ()):
         extraction += ["--custard_entry", PREFIX + name]
+    # Make EverParse.cui own the C type of F* booleans, which generated
+    # validators use internally, so that two validator units linked together
+    # do not both export it.  No bool function needs to appear in EverParse.h.
+    extraction += ["--custard_entry", "Prims.bool"]
     for name, target in external_types.items():
         extraction += ["--custard_extern_type", PREFIX + name + "=" + target + "@" + include]
     header = build / "EverParse.h"

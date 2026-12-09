@@ -368,15 +368,18 @@ Options are treated from left to right:
   public helpers (``EverParseIsRangeOkay``, and with ``--api lowstar``
   ``EverParseIsError``, ``EverParseIsSuccess`` and
   ``EverParseCheckConstraintOk``) use ``BOOLEAN`` with this option and C
-  ``bool`` without it. With ``--api pulse``, this runtime lives in
+  ``bool`` without it. Generated validators call that same
+  ``EverParseIsRangeOkay`` for the 3d ``is_range_okay`` operator. With
+  ``--api pulse``, this runtime lives in
   ``lib/everparse/3d/runtime/windows_boolean/<backend>/`` rather than
   ``lib/everparse/3d/runtime/<backend>/``.
 
   The C files that 3d writes itself (``Module_OutputTypes.c`` and
-  ``Module_OutputTypesDefs.h``) then no longer include ``<stdbool.h>``.
-  However, the files that F\*'s Custard backend extracts (``Module.h``,
-  ``Module_ExternalAPI.h``, ``EverParse.h``, ...) always include
-  ``<stdbool.h>`` and use C ``bool`` internally, regardless of this option.
+  ``Module_OutputTypesDefs.h``) then no longer include ``<stdbool.h>``,
+  and ``EverParse.h`` no longer uses C ``bool``. However, the files that
+  F\*'s Custard backend extracts (``Module.h``, ``Module_ExternalAPI.h``,
+  ``EverParse.h``, ...) always include ``<stdbool.h>``, and validator code
+  uses C ``bool`` internally, regardless of this option.
   The ``--no_windows_boolean`` option resets it.
 
 * ``--complete_wrappers``

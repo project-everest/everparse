@@ -373,6 +373,15 @@ let contains_compile_time_flag (e:expr) : ML bool =
     | e::es -> if contains e then true else contains_list es in
   contains e
 
+(* 3d's `is_range_okay` calls the public EverParseIsRangeOkay of the runtime
+   EverParse.h matching the API and Boolean ABI. *)
+let print_is_range_okay () : ML string =
+  if Options.get_api () = HashingOptions.ApiLowstar
+  then "EverParse3d.CAbi.Public.is_range_okay_bool"
+  else if Options.get_windows_boolean ()
+  then "EverParse3d.CAbi.ErrorCodePulse.is_range_okay_bool"
+  else "EverParse3d.CAbi.ErrorCodePulseBool.error_code_is_range_okay"
+
 let rec print_expr (mname:string) (e:expr) : ML string =
   match fst e with
   | Constant c ->
@@ -404,6 +413,8 @@ let rec print_expr (mname:string) (e:expr) : ML string =
       (print_expr mname e1) (print_expr mname e2) (print_expr mname e3)
   | App op [] ->
     print_op op
+  | App (Ext "is_range_okay") es ->
+    Printf.sprintf "(%s %s)" (print_is_range_okay ()) (String.concat " " (print_exprs mname es))
   | App op es ->
     Printf.sprintf "(%s %s)" (print_op op) (String.concat " " (print_exprs mname es))
 

@@ -60,7 +60,9 @@ let error_reason_of_result (code:U8.t) : string =
 
 module U32 = FStar.UInt32
 
-[@@FStar.Attributes.rename_let "EverParse3dIsRangeOkay"]
+(* Inlined into the public EverParseIsRangeOkay wrappers, which generated
+   validators call instead. *)
+inline_for_extraction
 let is_range_okay (size offset access_size: U32.t)
   : bool
   = let open U32 in
