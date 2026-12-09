@@ -235,6 +235,13 @@ def extract(args):
     extraction = ["--codegen", "C", "--custard_unit", "EverParse",
                   "--custard_static_header", "--custard_no_banner",
                   "--custard_monomorphize_types", "true"]
+    # Under --windows_boolean (always the case for --api lowstar), F* booleans
+    # are spelled BOOLEAN/TRUE/FALSE (defined in EverParseEndianness.h), so
+    # that neither EverParse.h nor the validators include <stdbool.h>.
+    # Batch.ml passes the same options to validator extraction.
+    if profile["windows_boolean"]:
+        extraction += ["--custard_c_bool_type", "BOOLEAN",
+                       "--custard_c_true", "TRUE", "--custard_c_false", "FALSE"]
     for module, declarations in names.items():
         for name in declarations:
             extraction += ["--custard_entry", PREFIX + module + "." + name]

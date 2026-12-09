@@ -374,12 +374,17 @@ Options are treated from left to right:
   ``lib/everparse/3d/runtime/windows_boolean/<backend>/`` rather than
   ``lib/everparse/3d/runtime/<backend>/``.
 
-  The C files that 3d writes itself (``Module_OutputTypes.c`` and
-  ``Module_OutputTypesDefs.h``) then no longer include ``<stdbool.h>``,
-  and ``EverParse.h`` no longer uses C ``bool``. However, the files that
-  F\*'s Custard backend extracts (``Module.h``, ``Module_ExternalAPI.h``,
-  ``EverParse.h``, ...) always include ``<stdbool.h>``, and validator code
-  uses C ``bool`` internally, regardless of this option.
+  With this option, no generated C file includes ``<stdbool.h>`` or uses C
+  ``bool``. That holds for the files 3d writes itself
+  (``Module_OutputTypes.c`` and ``Module_OutputTypesDefs.h``) and for those
+  F\*'s Custard backend extracts (``Module.c``, ``Module.h``,
+  ``Module_ExternalAPI.h``, the runtime ``EverParse.h``, ...). The latter
+  are extracted with ``--custard_c_bool_type BOOLEAN --custard_c_true TRUE
+  --custard_c_false FALSE``, so validator code also uses ``BOOLEAN``,
+  ``TRUE`` and ``FALSE`` internally. ``EverParseEndianness.h`` defines them
+  by including ``<windows.h>`` with MSVC, and as ``uint8_t``, ``1`` and
+  ``0`` otherwise. ``EverParseEndianness_Windows_NT.h`` always includes
+  ``<windows.h>``.
   The ``--no_windows_boolean`` option resets it.
 
 * ``--complete_wrappers``

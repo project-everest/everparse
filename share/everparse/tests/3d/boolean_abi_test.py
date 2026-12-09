@@ -2,10 +2,11 @@
 
 The Windows `BOOLEAN` ABI is exercised both with `--api lowstar` (where it is
 implied) and with `--api pulse --windows_boolean`; the C `bool` ABI with plain
-`--api pulse`. Under the `BOOLEAN` ABI, the C files written by 3d itself must
-not include <stdbool.h> (Custard-generated files always do), and 3d must copy
-the runtime EverParse.h pregenerated for that Boolean ABI, which then does not
-use C bool either.
+`--api pulse`. Under the `BOOLEAN` ABI, no .c or .h file in the output
+directory may include <stdbool.h> or use C bool: neither those written by 3d
+itself, nor those Custard generates (extracted with --custard_c_bool_type
+BOOLEAN), nor the runtime EverParse.h pregenerated for that Boolean ABI, which
+3d must copy.
 
 Mutable checks noncanonical Low* bytes, scalar/external Bool, in-place reads,
 canonical writes after success/failure, and two parameters aliasing one cell.
@@ -22,6 +23,10 @@ import shlex
 import subprocess
 import sys
 import tempfile
+
+
+STDBOOL = re.compile(r"^\s*#\s*include\s*<stdbool\.h>", re.MULTILINE)
+COMMENT = re.compile(r"/\*.*?\*/|//[^\n]*", re.DOTALL)
 
 
 def main():
@@ -57,8 +62,13 @@ def main():
             signature = ("BOOLEAN" if windows_boolean else "bool") + " EverParseIsRangeOkay("
             if signature not in everparse_h:
                 raise AssertionError(f"{output}/EverParse.h lacks {signature}")
-            if windows_boolean and re.search(r"\bbool\b", everparse_h):
-                raise AssertionError(f"{output}/EverParse.h uses bool")
+            if windows_boolean:
+                for written in sorted(output.glob("*.[ch]")):
+                    text = written.read_text()
+                    if STDBOOL.search(text):
+                        raise AssertionError(f"{written} includes stdbool.h")
+                    if re.search(r"\b(bool|true|false)\b", COMMENT.sub("", text)):
+                        raise AssertionError(f"{written} uses bool, true or false")
             for module, client in (("Mutable", "mutable.c"), ("Probes", "probes.c"),
                                    ("Output", "output.c")):
                 binary = output / module
@@ -67,10 +77,6 @@ def main():
                 helpers = output / f"{module}_OutputTypes.c"
                 if helpers.is_file():
                     sources.append(str(helpers))
-                if windows_boolean:
-                    for written in (helpers, output / f"{module}_OutputTypesDefs.h"):
-                        if written.is_file() and "stdbool" in written.read_text():
-                            raise AssertionError(f"{written} includes stdbool.h")
                 run(compiler + ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                                 "-Wno-unused-parameter", "-Wno-ignored-qualifiers",
                                 "-D_DEFAULT_SOURCE", "-I", str(output),
