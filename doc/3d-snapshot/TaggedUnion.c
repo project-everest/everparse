@@ -8,7 +8,7 @@ static inline uint8_t TaggedUnionValidateIntPayloadCore(uint32_t size, EVERPARSE
     /* Validating field value8 */
     size_t fieldStartIntPayload = slPos[0];
     /* Checking that we have enough space for a UINT8, i.e., 1 byte */
-    bool hasBytesForValue8 = ((size_t)1 <= (slLen - fieldStartIntPayload));
+    BOOLEAN hasBytesForValue8 = ((size_t)1 <= (slLen - fieldStartIntPayload));
     uint8_t resultAfterIntPayload;
     if (hasBytesForValue8) {
       slPos[0] = (fieldStartIntPayload + (size_t)1);
@@ -27,7 +27,7 @@ static inline uint8_t TaggedUnionValidateIntPayloadCore(uint32_t size, EVERPARSE
       /* Validating field value16 */
       size_t fieldStartIntPayload_1 = slPos[0];
       /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
-      bool hasBytesForValue16 = ((size_t)2 <= (slLen - fieldStartIntPayload_1));
+      BOOLEAN hasBytesForValue16 = ((size_t)2 <= (slLen - fieldStartIntPayload_1));
       uint8_t resultAfterIntPayload_1;
       if (hasBytesForValue16) {
         slPos[0] = (fieldStartIntPayload_1 + (size_t)2);
@@ -46,7 +46,7 @@ static inline uint8_t TaggedUnionValidateIntPayloadCore(uint32_t size, EVERPARSE
         /* Validating field value32 */
         size_t fieldStartIntPayload_2 = slPos[0];
         /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-        bool hasBytesForValue32 = ((size_t)4 <= (slLen - fieldStartIntPayload_2));
+        BOOLEAN hasBytesForValue32 = ((size_t)4 <= (slLen - fieldStartIntPayload_2));
         uint8_t resultAfterIntPayload_2;
         if (hasBytesForValue32) {
           slPos[0] = (fieldStartIntPayload_2 + (size_t)4);
@@ -83,7 +83,7 @@ static inline uint8_t TaggedUnionValidateIntPayloadCore(uint32_t size, EVERPARSE
 static uint8_t TaggedUnionValidateIntegerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartInteger = slPos[0];
-  bool hasBytesForSize = ((size_t)4 <= (slLen - fieldStartInteger));
+  BOOLEAN hasBytesForSize = ((size_t)4 <= (slLen - fieldStartInteger));
   if (!(hasBytesForSize)) {
     (void)(errorHandlerFn("_integer", "size", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartInteger));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;

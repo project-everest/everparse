@@ -5,7 +5,7 @@ static uint8_t OrderedPairValidateOrderedPairCore(EVERPARSE_APP_CTXT ctxt, EVERP
 static uint8_t OrderedPairValidateOrderedPairCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartOrderedPair = slPos[0];
-  bool hasBytesForLesser = ((size_t)4 <= (slLen - fieldStartOrderedPair));
+  BOOLEAN hasBytesForLesser = ((size_t)4 <= (slLen - fieldStartOrderedPair));
   if (!(hasBytesForLesser)) {
     (void)(errorHandlerFn("_orderedPair", "lesser", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartOrderedPair));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -16,14 +16,14 @@ static uint8_t OrderedPairValidateOrderedPairCore(EVERPARSE_APP_CTXT ctxt, EVERP
     /* Validating field greater */
     size_t fieldStartOrderedPair1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForGreaterRefinement = ((size_t)4 <= (slLen - fieldStartOrderedPair1));
+    BOOLEAN hasBytesForGreaterRefinement = ((size_t)4 <= (slLen - fieldStartOrderedPair1));
     uint8_t resultAfterOrderedPair;
     if (hasBytesForGreaterRefinement) {
       /* reading field_value */
       slPos[0] = (fieldStartOrderedPair1 + (size_t)4);
       uint32_t greaterRefinement = EverParse3dReadUint32(slBase, fieldStartOrderedPair1);
       /* start: checking constraint */
-      bool greaterRefinementConstraintIsOk = (lesser <= greaterRefinement);
+      BOOLEAN greaterRefinementConstraintIsOk = (lesser <= greaterRefinement);
       /* end: checking constraint */
       if (greaterRefinementConstraintIsOk) {
         resultAfterOrderedPair = EVERPARSE_STATUS_SUCCESS;

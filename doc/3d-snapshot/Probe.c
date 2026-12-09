@@ -21,7 +21,7 @@ static uint8_t ProbeValidateNamedBothEpCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_E
 static inline uint8_t ProbeValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartT = slPos[0];
   /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
-  bool hasBytesForX = ((size_t)2 <= (slLen - fieldStartT));
+  BOOLEAN hasBytesForX = ((size_t)2 <= (slLen - fieldStartT));
   uint8_t resultAfterT;
   if (!(hasBytesForX)) {
     resultAfterT = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -29,7 +29,7 @@ static inline uint8_t ProbeValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt
   else {
     slPos[0] = (fieldStartT + (size_t)2);
     uint16_t x = EverParse3dReadUint16(slBase, fieldStartT);
-    bool xConstraintIsOk = ((uint32_t)x >= bound);
+    BOOLEAN xConstraintIsOk = ((uint32_t)x >= bound);
     if (!(xConstraintIsOk)) {
       resultAfterT = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
     }
@@ -37,14 +37,14 @@ static inline uint8_t ProbeValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt
       /* Validating field y */
       size_t fieldStartT1 = slPos[0];
       /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
-      bool hasBytesForYRefinement = ((size_t)2 <= (slLen - fieldStartT1));
+      BOOLEAN hasBytesForYRefinement = ((size_t)2 <= (slLen - fieldStartT1));
       uint8_t resultAfterT_1;
       if (hasBytesForYRefinement) {
         /* reading field_value */
         slPos[0] = (fieldStartT1 + (size_t)2);
         uint16_t yRefinement = EverParse3dReadUint16(slBase, fieldStartT1);
         /* start: checking constraint */
-        bool yRefinementConstraintIsOk = (yRefinement >= x);
+        BOOLEAN yRefinementConstraintIsOk = (yRefinement >= x);
         /* end: checking constraint */
         if (yRefinementConstraintIsOk) {
           resultAfterT_1 = EVERPARSE_STATUS_SUCCESS;
@@ -71,7 +71,7 @@ static inline uint8_t ProbeValidateTCore(uint32_t bound, EVERPARSE_APP_CTXT ctxt
 static uint8_t ProbeValidateSCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT8, i.e., 1 byte */
   size_t fieldStartS = slPos[0];
-  bool hasBytesForBound = ((size_t)1 <= (slLen - fieldStartS));
+  BOOLEAN hasBytesForBound = ((size_t)1 <= (slLen - fieldStartS));
   if (!(hasBytesForBound)) {
     (void)(errorHandlerFn("_S", "bound", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartS));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -81,7 +81,7 @@ static uint8_t ProbeValidateSCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CT
     uint8_t bound = EverParse3dReadUint8(slBase, fieldStartS);
     size_t fieldStartS1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForTpointer = ((size_t)8 <= (slLen - fieldStartS1));
+    BOOLEAN hasBytesForTpointer = ((size_t)8 <= (slLen - fieldStartS1));
     uint8_t resultAfterS;
     if (hasBytesForTpointer) {
       slPos[0] = (fieldStartS1 + (size_t)8);
@@ -113,7 +113,7 @@ static uint8_t ProbeValidateSCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CT
       else {
         b = writeOffset;
       }
-      bool actionSuccessTpointer;
+      BOOLEAN actionSuccessTpointer;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(dest));
         size_t len = (size_t)(EverParseStreamLen(dest));
@@ -123,7 +123,7 @@ static uint8_t ProbeValidateSCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CT
       }
       else {
         (void)(errorHandlerFn("_S", "tpointer", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartS1));
-        actionSuccessTpointer = false;
+        actionSuccessTpointer = FALSE;
       }
       if (actionSuccessTpointer) {
         resultAfterS = EVERPARSE_STATUS_SUCCESS;
@@ -155,7 +155,7 @@ static uint8_t ProbeValidateUCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
   /* Validating field tag */
   size_t fieldStartU = slPos[0];
   /* Checking that we have enough space for a UINT8, i.e., 1 byte */
-  bool hasBytesForTag = ((size_t)1 <= (slLen - fieldStartU));
+  BOOLEAN hasBytesForTag = ((size_t)1 <= (slLen - fieldStartU));
   uint8_t resultAfterU;
   if (hasBytesForTag) {
     slPos[0] = (fieldStartU + (size_t)1);
@@ -173,7 +173,7 @@ static uint8_t ProbeValidateUCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
   else {
     size_t fieldStartU1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForSpointer = ((size_t)8 <= (slLen - fieldStartU1));
+    BOOLEAN hasBytesForSpointer = ((size_t)8 <= (slLen - fieldStartU1));
     uint8_t resultAfterU1;
     if (hasBytesForSpointer) {
       slPos[0] = (fieldStartU1 + (size_t)8);
@@ -205,7 +205,7 @@ static uint8_t ProbeValidateUCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
       else {
         b = writeOffset;
       }
-      bool actionSuccessSpointer;
+      BOOLEAN actionSuccessSpointer;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(destS));
         size_t len = (size_t)(EverParseStreamLen(destS));
@@ -215,7 +215,7 @@ static uint8_t ProbeValidateUCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
       }
       else {
         (void)(errorHandlerFn("_U", "spointer", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartU1));
-        actionSuccessSpointer = false;
+        actionSuccessSpointer = FALSE;
       }
       if (actionSuccessSpointer) {
         resultAfterU1 = EVERPARSE_STATUS_SUCCESS;
@@ -246,7 +246,7 @@ uint64_t ProbeValidateU(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T d
 static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT8, i.e., 1 byte */
   size_t fieldStartV = slPos[0];
-  bool hasBytesForTag = ((size_t)1 <= (slLen - fieldStartV));
+  BOOLEAN hasBytesForTag = ((size_t)1 <= (slLen - fieldStartV));
   if (!(hasBytesForTag)) {
     (void)(errorHandlerFn("_V", "tag", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartV));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -256,7 +256,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
     uint8_t tag = EverParse3dReadUint8(slBase, fieldStartV);
     size_t fieldStartV1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForSptr = ((size_t)8 <= (slLen - fieldStartV1));
+    BOOLEAN hasBytesForSptr = ((size_t)8 <= (slLen - fieldStartV1));
     uint8_t resultAfterV;
     if (hasBytesForSptr) {
       slPos[0] = (fieldStartV1 + (size_t)8);
@@ -288,7 +288,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
       else {
         b = writeOffset;
       }
-      bool actionSuccessSptr;
+      BOOLEAN actionSuccessSptr;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(destS));
         size_t len = (size_t)(EverParseStreamLen(destS));
@@ -298,7 +298,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
       }
       else {
         (void)(errorHandlerFn("_V", "sptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartV1));
-        actionSuccessSptr = false;
+        actionSuccessSptr = FALSE;
       }
       if (actionSuccessSptr) {
         resultAfterV = EVERPARSE_STATUS_SUCCESS;
@@ -319,7 +319,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
     else {
       size_t fieldStartV2 = slPos[0];
       /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-      bool hasBytesForTptr = ((size_t)8 <= (slLen - fieldStartV2));
+      BOOLEAN hasBytesForTptr = ((size_t)8 <= (slLen - fieldStartV2));
       uint8_t resultAfterV1;
       if (hasBytesForTptr) {
         slPos[0] = (fieldStartV2 + (size_t)8);
@@ -351,7 +351,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
         else {
           b_1 = writeOffset_1;
         }
-        bool actionSuccessTptr;
+        BOOLEAN actionSuccessTptr;
         if (b_1 != 0) {
           uint8_t *base_1 = (uint8_t *)(EverParseStreamOf(destT));
           size_t len_1 = (size_t)(EverParseStreamLen(destT));
@@ -361,7 +361,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
         }
         else {
           (void)(errorHandlerFn("_V", "tptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartV2));
-          actionSuccessTptr = false;
+          actionSuccessTptr = FALSE;
         }
         if (actionSuccessTptr) {
           resultAfterV1 = EVERPARSE_STATUS_SUCCESS;
@@ -382,7 +382,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
       else {
         size_t fieldStartV3 = slPos[0];
         /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-        bool hasBytesForT2ptr = ((size_t)8 <= (slLen - fieldStartV3));
+        BOOLEAN hasBytesForT2ptr = ((size_t)8 <= (slLen - fieldStartV3));
         uint8_t resultAfterV2;
         if (hasBytesForT2ptr) {
           slPos[0] = (fieldStartV3 + (size_t)8);
@@ -414,7 +414,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
           else {
             b_2 = writeOffset_2;
           }
-          bool actionSuccessT2ptr;
+          BOOLEAN actionSuccessT2ptr;
           if (b_2 != 0) {
             uint8_t *base_2 = (uint8_t *)(EverParseStreamOf(destT));
             size_t len_2 = (size_t)(EverParseStreamLen(destT));
@@ -424,7 +424,7 @@ static uint8_t ProbeValidateVCore(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_
           }
           else {
             (void)(errorHandlerFn("_V", "t2ptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartV3));
-            actionSuccessT2ptr = false;
+            actionSuccessT2ptr = FALSE;
           }
           if (actionSuccessT2ptr) {
             resultAfterV2 = EVERPARSE_STATUS_SUCCESS;
@@ -456,7 +456,7 @@ uint64_t ProbeValidateV(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T d
 
 static uint8_t ProbeValidateIndirectCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartIndirect = slPos[0];
-  bool hasBytesForFst = ((size_t)9 <= (slLen - fieldStartIndirect));
+  BOOLEAN hasBytesForFst = ((size_t)9 <= (slLen - fieldStartIndirect));
   uint8_t resultAfterIndirect;
   if (hasBytesForFst) {
     slPos[0] = (fieldStartIndirect + (size_t)9);
@@ -482,7 +482,7 @@ uint64_t ProbeValidateIndirect(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, u
 
 static inline uint8_t ProbeValidateTtCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartTt = slPos[0];
-  bool hasBytesForFst = ((size_t)9 <= (slLen - fieldStartTt));
+  BOOLEAN hasBytesForFst = ((size_t)9 <= (slLen - fieldStartTt));
   uint8_t resultAfterTt;
   if (hasBytesForFst) {
     slPos[0] = (fieldStartTt + (size_t)9);
@@ -500,7 +500,7 @@ static inline uint8_t ProbeValidateTtCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERR
 static uint8_t ProbeValidateICore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartI = slPos[0];
   /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-  bool hasBytesForTtptr = ((size_t)8 <= (slLen - fieldStartI));
+  BOOLEAN hasBytesForTtptr = ((size_t)8 <= (slLen - fieldStartI));
   uint8_t resultAfterI;
   if (hasBytesForTtptr) {
     slPos[0] = (fieldStartI + (size_t)8);
@@ -532,7 +532,7 @@ static uint8_t ProbeValidateICore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CT
     else {
       b = writeOffset;
     }
-    bool actionSuccessTtptr;
+    BOOLEAN actionSuccessTtptr;
     if (b != 0) {
       uint8_t *base = (uint8_t *)(EverParseStreamOf(dest));
       size_t len = (size_t)(EverParseStreamLen(dest));
@@ -542,7 +542,7 @@ static uint8_t ProbeValidateICore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CT
     }
     else {
       (void)(errorHandlerFn("_I", "ttptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartI));
-      actionSuccessTtptr = false;
+      actionSuccessTtptr = FALSE;
     }
     if (actionSuccessTtptr) {
       resultAfterI = EVERPARSE_STATUS_SUCCESS;
@@ -573,7 +573,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
   /* Validating field fst */
   size_t fieldStartMultiProbe = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForFst = ((size_t)4 <= (slLen - fieldStartMultiProbe));
+  BOOLEAN hasBytesForFst = ((size_t)4 <= (slLen - fieldStartMultiProbe));
   uint8_t resultAfterMultiProbe;
   if (hasBytesForFst) {
     slPos[0] = (fieldStartMultiProbe + (size_t)4);
@@ -592,7 +592,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
     /* Validating field snd */
     size_t fieldStartMultiProbe1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForSnd = ((size_t)4 <= (slLen - fieldStartMultiProbe1));
+    BOOLEAN hasBytesForSnd = ((size_t)4 <= (slLen - fieldStartMultiProbe1));
     uint8_t resultAfterMultiProbe1;
     if (hasBytesForSnd) {
       slPos[0] = (fieldStartMultiProbe1 + (size_t)4);
@@ -611,7 +611,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
       /* Validating field tag */
       size_t fieldStartMultiProbe2 = slPos[0];
       /* Checking that we have enough space for a UINT8, i.e., 1 byte */
-      bool hasBytesForTag = ((size_t)1 <= (slLen - fieldStartMultiProbe2));
+      BOOLEAN hasBytesForTag = ((size_t)1 <= (slLen - fieldStartMultiProbe2));
       uint8_t resultAfterMultiProbe2;
       if (hasBytesForTag) {
         slPos[0] = (fieldStartMultiProbe2 + (size_t)1);
@@ -629,7 +629,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
       else {
         size_t fieldStartMultiProbe3 = slPos[0];
         /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-        bool hasBytesForTptr1 = ((size_t)8 <= (slLen - fieldStartMultiProbe3));
+        BOOLEAN hasBytesForTptr1 = ((size_t)8 <= (slLen - fieldStartMultiProbe3));
         uint8_t resultAfterMultiProbe3;
         if (hasBytesForTptr1) {
           slPos[0] = (fieldStartMultiProbe3 + (size_t)8);
@@ -661,7 +661,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
           else {
             b = writeOffset;
           }
-          bool actionSuccessTptr1;
+          BOOLEAN actionSuccessTptr1;
           if (b != 0) {
             uint8_t *base = (uint8_t *)(EverParseStreamOf(destT1));
             size_t len = (size_t)(EverParseStreamLen(destT1));
@@ -671,7 +671,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
           }
           else {
             (void)(errorHandlerFn("_MultiProbe", "tptr1", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartMultiProbe3));
-            actionSuccessTptr1 = false;
+            actionSuccessTptr1 = FALSE;
           }
           if (actionSuccessTptr1) {
             resultAfterMultiProbe3 = EVERPARSE_STATUS_SUCCESS;
@@ -692,7 +692,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
         else {
           size_t fieldStartMultiProbe4 = slPos[0];
           /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-          bool hasBytesForTptr2 = ((size_t)8 <= (slLen - fieldStartMultiProbe4));
+          BOOLEAN hasBytesForTptr2 = ((size_t)8 <= (slLen - fieldStartMultiProbe4));
           uint8_t resultAfterMultiProbe4;
           if (hasBytesForTptr2) {
             slPos[0] = (fieldStartMultiProbe4 + (size_t)8);
@@ -724,7 +724,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
             else {
               b_1 = writeOffset_1;
             }
-            bool actionSuccessTptr2;
+            BOOLEAN actionSuccessTptr2;
             if (b_1 != 0) {
               uint8_t *base_1 = (uint8_t *)(EverParseStreamOf(destT2));
               size_t len_1 = (size_t)(EverParseStreamLen(destT2));
@@ -734,7 +734,7 @@ static uint8_t ProbeValidateMultiProbeCore(EVERPARSE_COPY_BUFFER_T destT1, EVERP
             }
             else {
               (void)(errorHandlerFn("_MultiProbe", "tptr2", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartMultiProbe4));
-              actionSuccessTptr2 = false;
+              actionSuccessTptr2 = FALSE;
             }
             if (actionSuccessTptr2) {
               resultAfterMultiProbe4 = EVERPARSE_STATUS_SUCCESS;
@@ -768,7 +768,7 @@ uint64_t ProbeValidateMultiProbe(EVERPARSE_COPY_BUFFER_T destT1, EVERPARSE_COPY_
 static uint8_t ProbeValidateMaybeTCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartMaybeT = slPos[0];
-  bool hasBytesForBound = ((size_t)4 <= (slLen - fieldStartMaybeT));
+  BOOLEAN hasBytesForBound = ((size_t)4 <= (slLen - fieldStartMaybeT));
   if (!(hasBytesForBound)) {
     (void)(errorHandlerFn("_MaybeT", "Bound", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartMaybeT));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -778,14 +778,14 @@ static uint8_t ProbeValidateMaybeTCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_A
     uint32_t bound = EverParse3dReadUint32(slBase, fieldStartMaybeT);
     size_t fieldStartMaybeT1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForPtr = ((size_t)8 <= (slLen - fieldStartMaybeT1));
+    BOOLEAN hasBytesForPtr = ((size_t)8 <= (slLen - fieldStartMaybeT1));
     uint8_t resultAfterMaybeT;
     if (hasBytesForPtr) {
       slPos[0] = (fieldStartMaybeT1 + (size_t)8);
       uint64_t ptr = EverParse3dReadUint64(slBase, fieldStartMaybeT1);
-      bool actionSuccessPtr;
+      BOOLEAN actionSuccessPtr;
       if (ptr == 0) {
-        actionSuccessPtr = true;
+        actionSuccessPtr = TRUE;
       }
       else {
         uint64_t readOffset = 0;
@@ -824,7 +824,7 @@ static uint8_t ProbeValidateMaybeTCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_A
         }
         else {
           (void)(errorHandlerFn("_MaybeT", "ptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartMaybeT1));
-          actionSuccessPtr = false;
+          actionSuccessPtr = FALSE;
         }
       }
       if (actionSuccessPtr) {
@@ -856,7 +856,7 @@ uint64_t ProbeValidateMaybeT(EVERPARSE_COPY_BUFFER_T dest, uint8_t *ctxt, EVERPA
 static uint8_t ProbeValidateCoercePtrCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartCoercePtr = slPos[0];
-  bool hasBytesForBound = ((size_t)4 <= (slLen - fieldStartCoercePtr));
+  BOOLEAN hasBytesForBound = ((size_t)4 <= (slLen - fieldStartCoercePtr));
   if (!(hasBytesForBound)) {
     (void)(errorHandlerFn("_CoercePtr", "Bound", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartCoercePtr));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -866,7 +866,7 @@ static uint8_t ProbeValidateCoercePtrCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARS
     uint32_t bound = EverParse3dReadUint32(slBase, fieldStartCoercePtr);
     size_t fieldStartCoercePtr1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForPtr = ((size_t)4 <= (slLen - fieldStartCoercePtr1));
+    BOOLEAN hasBytesForPtr = ((size_t)4 <= (slLen - fieldStartCoercePtr1));
     uint8_t resultAfterCoercePtr;
     if (hasBytesForPtr) {
       slPos[0] = (fieldStartCoercePtr1 + (size_t)4);
@@ -899,7 +899,7 @@ static uint8_t ProbeValidateCoercePtrCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARS
       else {
         b = writeOffset;
       }
-      bool actionSuccessPtr;
+      BOOLEAN actionSuccessPtr;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(dest));
         size_t len = (size_t)(EverParseStreamLen(dest));
@@ -909,7 +909,7 @@ static uint8_t ProbeValidateCoercePtrCore(EVERPARSE_COPY_BUFFER_T dest, EVERPARS
       }
       else {
         (void)(errorHandlerFn("_CoercePtr", "ptr", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartCoercePtr1));
-        actionSuccessPtr = false;
+        actionSuccessPtr = FALSE;
       }
       if (actionSuccessPtr) {
         resultAfterCoercePtr = EVERPARSE_STATUS_SUCCESS;
@@ -939,7 +939,7 @@ uint64_t ProbeValidateCoercePtr(EVERPARSE_COPY_BUFFER_T dest, uint8_t *ctxt, EVE
 
 static uint8_t ProbeValidateProbeOnlyCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartProbeOnly = slPos[0];
-  bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartProbeOnly));
+  BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartProbeOnly));
   uint8_t resultAfterProbeOnly;
   if (hasBytesForX) {
     slPos[0] = (fieldStartProbeOnly + (size_t)8);
@@ -965,7 +965,7 @@ uint64_t ProbeValidateProbeOnly(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, 
 
 static uint8_t ProbeValidateBothEntrypointsCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartBothEntrypoints = slPos[0];
-  bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartBothEntrypoints));
+  BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartBothEntrypoints));
   uint8_t resultAfterBothEntrypoints;
   if (hasBytesForX) {
     slPos[0] = (fieldStartBothEntrypoints + (size_t)8);
@@ -991,7 +991,7 @@ uint64_t ProbeValidateBothEntrypoints(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER han
 
 static uint8_t ProbeValidateNamedPlainEpCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartNamedPlainEp = slPos[0];
-  bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedPlainEp));
+  BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedPlainEp));
   uint8_t resultAfterNamedPlainEp;
   if (hasBytesForX) {
     slPos[0] = (fieldStartNamedPlainEp + (size_t)8);
@@ -1017,7 +1017,7 @@ uint64_t ProbeValidateNamedPlainEp(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handle
 
 static uint8_t ProbeValidateNamedProbeEpCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartNamedProbeEp = slPos[0];
-  bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedProbeEp));
+  BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedProbeEp));
   uint8_t resultAfterNamedProbeEp;
   if (hasBytesForX) {
     slPos[0] = (fieldStartNamedProbeEp + (size_t)8);
@@ -1043,7 +1043,7 @@ uint64_t ProbeValidateNamedProbeEp(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handle
 
 static uint8_t ProbeValidateNamedBothEpCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartNamedBothEp = slPos[0];
-  bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedBothEp));
+  BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartNamedBothEp));
   uint8_t resultAfterNamedBothEp;
   if (hasBytesForX) {
     slPos[0] = (fieldStartNamedBothEp + (size_t)8);

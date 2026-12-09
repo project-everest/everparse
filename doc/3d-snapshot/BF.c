@@ -7,7 +7,7 @@ static uint8_t BfValidateDummyCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HAND
 static inline uint8_t BfValidateBf2bisCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
   size_t fieldStartBf2bis = slPos[0];
-  bool hasBytesForBitfield0 = ((size_t)2 <= (slLen - fieldStartBf2bis));
+  BOOLEAN hasBytesForBitfield0 = ((size_t)2 <= (slLen - fieldStartBf2bis));
   if (!(hasBytesForBitfield0)) {
     (void)(errorHandlerFn("_BF2bis", "__bitfield_0", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartBf2bis));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -17,7 +17,7 @@ static inline uint8_t BfValidateBf2bisCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ER
     uint16_t bitfield0 = EverParse3dReadUint16(slBase, fieldStartBf2bis);
     size_t fieldStartBf2bis1 = slPos[0];
     /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
-    bool hasBytesForBitfield1 = ((size_t)2 <= (slLen - fieldStartBf2bis1));
+    BOOLEAN hasBytesForBitfield1 = ((size_t)2 <= (slLen - fieldStartBf2bis1));
     uint8_t resultAfterBf2bis;
     if (!(hasBytesForBitfield1)) {
       resultAfterBf2bis = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -25,7 +25,7 @@ static inline uint8_t BfValidateBf2bisCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ER
     else {
       slPos[0] = (fieldStartBf2bis1 + (size_t)2);
       uint16_t bitfield1 = EverParse3dReadUint16(slBase, fieldStartBf2bis1);
-      bool bitfield1ConstraintIsOk = (EverParseGetBitfield16(bitfield1, 0, 12) < EverParseGetBitfield16(bitfield0, 0, 6));
+      BOOLEAN bitfield1ConstraintIsOk = (EverParseGetBitfield16(bitfield1, 0, 12) < EverParseGetBitfield16(bitfield0, 0, 6));
       if (!(bitfield1ConstraintIsOk)) {
         resultAfterBf2bis = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
       }
@@ -33,7 +33,7 @@ static inline uint8_t BfValidateBf2bisCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ER
         /* Validating field z */
         size_t fieldStartBf2bis2 = slPos[0];
         /* Checking that we have enough space for a UINT8, i.e., 1 byte */
-        bool hasBytesForZ = ((size_t)1 <= (slLen - fieldStartBf2bis2));
+        BOOLEAN hasBytesForZ = ((size_t)1 <= (slLen - fieldStartBf2bis2));
         uint8_t resultAfterBf2bis_1;
         if (hasBytesForZ) {
           slPos[0] = (fieldStartBf2bis2 + (size_t)1);
@@ -58,7 +58,7 @@ static inline uint8_t BfValidateBf2bisCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ER
 static inline uint8_t BfValidateBf3Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT16BE, i.e., 2 bytes */
   size_t fieldStartBf3 = slPos[0];
-  bool hasBytesForBitfield0 = ((size_t)2 <= (slLen - fieldStartBf3));
+  BOOLEAN hasBytesForBitfield0 = ((size_t)2 <= (slLen - fieldStartBf3));
   if (!(hasBytesForBitfield0)) {
     (void)(errorHandlerFn("_BF3", "__bitfield_0", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartBf3));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -68,7 +68,7 @@ static inline uint8_t BfValidateBf3Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
     uint16_t bitfield0 = EverParse3dReadUint16Be(slBase, fieldStartBf3);
     size_t fieldStartBf31 = slPos[0];
     /* Checking that we have enough space for a UINT16BE, i.e., 2 bytes */
-    bool hasBytesForBitfield1 = ((size_t)2 <= (slLen - fieldStartBf31));
+    BOOLEAN hasBytesForBitfield1 = ((size_t)2 <= (slLen - fieldStartBf31));
     uint8_t resultAfterBf3;
     if (!(hasBytesForBitfield1)) {
       resultAfterBf3 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -76,7 +76,7 @@ static inline uint8_t BfValidateBf3Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
     else {
       slPos[0] = (fieldStartBf31 + (size_t)2);
       uint16_t bitfield1 = EverParse3dReadUint16Be(slBase, fieldStartBf31);
-      bool bitfield1ConstraintIsOk = (EverParseGetBitfield16MsbFirst(bitfield1, 0, 12) < EverParseGetBitfield16MsbFirst(bitfield0, 0, 6));
+      BOOLEAN bitfield1ConstraintIsOk = (EverParseGetBitfield16MsbFirst(bitfield1, 0, 12) < EverParseGetBitfield16MsbFirst(bitfield0, 0, 6));
       if (!(bitfield1ConstraintIsOk)) {
         resultAfterBf3 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
       }
@@ -84,7 +84,7 @@ static inline uint8_t BfValidateBf3Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
         /* Validating field z */
         size_t fieldStartBf32 = slPos[0];
         /* Checking that we have enough space for a UINT8BE, i.e., 1 byte */
-        bool hasBytesForZ = ((size_t)1 <= (slLen - fieldStartBf32));
+        BOOLEAN hasBytesForZ = ((size_t)1 <= (slLen - fieldStartBf32));
         uint8_t resultAfterBf3_1;
         if (hasBytesForZ) {
           slPos[0] = (fieldStartBf32 + (size_t)1);

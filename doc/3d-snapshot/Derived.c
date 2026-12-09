@@ -5,7 +5,7 @@ static uint8_t DerivedValidateQuadCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_
 
 static uint8_t DerivedValidateTripleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartTriple = slPos[0];
-  bool hasBytesForPair = ((size_t)12 <= (slLen - fieldStartTriple));
+  BOOLEAN hasBytesForPair = ((size_t)12 <= (slLen - fieldStartTriple));
   uint8_t resultAfterTriple;
   if (hasBytesForPair) {
     slPos[0] = (fieldStartTriple + (size_t)12);
@@ -31,7 +31,7 @@ uint64_t DerivedValidateTriple(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, u
 
 static uint8_t DerivedValidateQuadCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartQuad = slPos[0];
-  bool hasBytesFor12 = ((size_t)16 <= (slLen - fieldStartQuad));
+  BOOLEAN hasBytesFor12 = ((size_t)16 <= (slLen - fieldStartQuad));
   uint8_t resultAfterQuad;
   if (hasBytesFor12) {
     slPos[0] = (fieldStartQuad + (size_t)16);

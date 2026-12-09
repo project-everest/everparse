@@ -4,7 +4,7 @@ static uint8_t AlignValidateColoredPoint1Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE
 
 static uint8_t AlignValidateColoredPoint1Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartColoredPoint1 = slPos[0];
-  bool hasBytesForColor = ((size_t)6 <= (slLen - fieldStartColoredPoint1));
+  BOOLEAN hasBytesForColor = ((size_t)6 <= (slLen - fieldStartColoredPoint1));
   uint8_t resultAfterColoredPoint1;
   if (hasBytesForColor) {
     slPos[0] = (fieldStartColoredPoint1 + (size_t)6);

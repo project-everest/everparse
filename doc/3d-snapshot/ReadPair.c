@@ -6,13 +6,13 @@ static uint8_t ReadPairValidatePairCore(uint32_t *x, uint32_t *y, EVERPARSE_APP_
   /* Validating field first */
   size_t fieldStartPair = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForFirst = ((size_t)4 <= (slLen - fieldStartPair));
+  BOOLEAN hasBytesForFirst = ((size_t)4 <= (slLen - fieldStartPair));
   uint8_t resultAfterPair;
   if (hasBytesForFirst) {
     slPos[0] = (fieldStartPair + (size_t)4);
     uint32_t first = EverParse3dReadUint32(slBase, fieldStartPair);
     x[0] = first;
-    if (true) {
+    if (TRUE) {
       resultAfterPair = EVERPARSE_STATUS_SUCCESS;
     }
     else {
@@ -32,13 +32,13 @@ static uint8_t ReadPairValidatePairCore(uint32_t *x, uint32_t *y, EVERPARSE_APP_
     /* Validating field second */
     size_t fieldStartPair1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForSecond = ((size_t)4 <= (slLen - fieldStartPair1));
+    BOOLEAN hasBytesForSecond = ((size_t)4 <= (slLen - fieldStartPair1));
     uint8_t resultAfterPair1;
     if (hasBytesForSecond) {
       slPos[0] = (fieldStartPair1 + (size_t)4);
       uint32_t second = EverParse3dReadUint32(slBase, fieldStartPair1);
       y[0] = second;
-      if (true) {
+      if (TRUE) {
         resultAfterPair1 = EVERPARSE_STATUS_SUCCESS;
       }
       else {

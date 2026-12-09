@@ -10,7 +10,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
 static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uint16_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 static void SpecializeDep1EntryProbeWrapper0Tlv(uint16_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest);
-static uint8_t SpecializeDep1ValidateEntryCore(bool ___Requestor32, uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
+static uint8_t SpecializeDep1ValidateEntryCore(BOOLEAN ___Requestor32, uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static void SpecializeDep1CopyBytes(uint64_t numbytes, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)tn;
@@ -99,16 +99,16 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
       }
       else {
         uint64_t ctr = (uint64_t)(uint32_t)___Len;
-        bool stop = false;
+        BOOLEAN stop = FALSE;
         while (!(stop)) {
           uint64_t c0 = ctr;
           BOOLEAN hf0 = failed[0];
           if (hf0 != 0) {
-            stop = true;
+            stop = TRUE;
           }
           else {
             if (c0 == 0) {
-              stop = true;
+              stop = TRUE;
             }
             else {
               uint64_t r0 = readOffset[0];
@@ -121,20 +121,20 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
               uint64_t r1 = readOffset[0];
               if (hf1 != 0) {
                 (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
-                stop = true;
+                stop = TRUE;
               }
               else {
                 if (r1 == r0) {
                   (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
                   failed[0] = 1;
-                  stop = true;
+                  stop = TRUE;
                 }
                 else {
                   uint64_t bytesRead = (r1 - r0);
                   if (c0 < bytesRead) {
                     (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
                     failed[0] = 1;
-                    stop = true;
+                    stop = TRUE;
                   }
                   else {
                     ctr = (c0 - bytesRead);
@@ -154,7 +154,7 @@ static inline uint8_t SpecializeDep1ValidateUnionCore(uint8_t tag, EVERPARSE_APP
     /* Validating field case0 */
     size_t fieldStartUnion = slPos[0];
     /* Checking that we have enough space for a UINT8, i.e., 1 byte */
-    bool hasBytesForCase0 = ((size_t)1 <= (slLen - fieldStartUnion));
+    BOOLEAN hasBytesForCase0 = ((size_t)1 <= (slLen - fieldStartUnion));
     uint8_t resultAfterUnion;
     if (hasBytesForCase0) {
       slPos[0] = (fieldStartUnion + (size_t)1);
@@ -173,7 +173,7 @@ static inline uint8_t SpecializeDep1ValidateUnionCore(uint8_t tag, EVERPARSE_APP
       /* Validating field case1 */
       size_t fieldStartUnion_1 = slPos[0];
       /* Checking that we have enough space for a UINT16, i.e., 2 bytes */
-      bool hasBytesForCase1 = ((size_t)2 <= (slLen - fieldStartUnion_1));
+      BOOLEAN hasBytesForCase1 = ((size_t)2 <= (slLen - fieldStartUnion_1));
       uint8_t resultAfterUnion_1;
       if (hasBytesForCase1) {
         slPos[0] = (fieldStartUnion_1 + (size_t)2);
@@ -191,7 +191,7 @@ static inline uint8_t SpecializeDep1ValidateUnionCore(uint8_t tag, EVERPARSE_APP
       /* Validating field other */
       size_t fieldStartUnion_2 = slPos[0];
       /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-      bool hasBytesForOther = ((size_t)4 <= (slLen - fieldStartUnion_2));
+      BOOLEAN hasBytesForOther = ((size_t)4 <= (slLen - fieldStartUnion_2));
       uint8_t resultAfterUnion_2;
       if (hasBytesForOther) {
         slPos[0] = (fieldStartUnion_2 + (size_t)4);
@@ -211,7 +211,7 @@ static inline uint8_t SpecializeDep1ValidateUnionCore(uint8_t tag, EVERPARSE_APP
 static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT8, i.e., 1 byte */
   size_t fieldStartTlv = slPos[0];
-  bool hasBytesForTag = ((size_t)1 <= (slLen - fieldStartTlv));
+  BOOLEAN hasBytesForTag = ((size_t)1 <= (slLen - fieldStartTlv));
   if (!(hasBytesForTag)) {
     (void)(errorHandlerFn("_TLV", "tag", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartTlv));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -221,7 +221,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
     uint8_t tag = EverParse3dReadUint8(slBase, fieldStartTlv);
     size_t fieldStartTlv1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForLength = ((size_t)4 <= (slLen - fieldStartTlv1));
+    BOOLEAN hasBytesForLength = ((size_t)4 <= (slLen - fieldStartTlv1));
     uint8_t resultAfterTlv;
     if (!(hasBytesForLength)) {
       resultAfterTlv = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -229,7 +229,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
     else {
       slPos[0] = (fieldStartTlv1 + (size_t)4);
       uint32_t length = EverParse3dReadUint32(slBase, fieldStartTlv1);
-      bool lengthConstraintIsOk = (length == (uint32_t)___Len);
+      BOOLEAN lengthConstraintIsOk = (length == (uint32_t)___Len);
       if (!(lengthConstraintIsOk)) {
         resultAfterTlv = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
       }
@@ -238,7 +238,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
         size_t fieldStartTlv2 = slPos[0];
         size_t nSz = (size_t)(uint32_t)___Len;
         size_t positionBefore = slPos[0];
-        bool hasBytes = (nSz <= (slLen - positionBefore));
+        BOOLEAN hasBytes = (nSz <= (slLen - positionBefore));
         uint8_t resultAfterTlv_1;
         if (!(hasBytes)) {
           resultAfterTlv_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -247,12 +247,12 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
           size_t currentPosition = slPos[0];
           size_t tr = (currentPosition + nSz);
           uint8_t res = EVERPARSE_STATUS_SUCCESS;
-          bool stop = false;
+          BOOLEAN stop = FALSE;
           while (!(stop)) {
             size_t positionBeforeListElement = slPos[0];
-            bool hasMore = (1 <= (tr - positionBeforeListElement));
+            BOOLEAN hasMore = (1 <= (tr - positionBeforeListElement));
             if (!(hasMore)) {
-              stop = true;
+              stop = TRUE;
             }
             else {
               size_t fieldStartTlv3 = slPos[0];
@@ -262,7 +262,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
               }
               if (!(resultAfterTlv_2 == EVERPARSE_STATUS_SUCCESS)) {
                 res = resultAfterTlv_2;
-                stop = true;
+                stop = TRUE;
               }
             }
           }
@@ -289,7 +289,7 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
 static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartSpecializedWrapper32 = slPos[0];
   /* Validating field __precondition */
-  bool preconditionConstraintIsOk = (___Len > (uint16_t)5);
+  BOOLEAN preconditionConstraintIsOk = (___Len > (uint16_t)5);
   uint8_t resultAfterSpecializedWrapper32;
   if (!(preconditionConstraintIsOk)) {
     resultAfterSpecializedWrapper32 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
@@ -297,7 +297,7 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
   else {
     size_t fieldStartSpecializedWrapper321 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForTlv = ((size_t)4 <= (slLen - fieldStartSpecializedWrapper321));
+    BOOLEAN hasBytesForTlv = ((size_t)4 <= (slLen - fieldStartSpecializedWrapper321));
     uint8_t resultAfterSpecializedWrapper32_1;
     if (hasBytesForTlv) {
       slPos[0] = (fieldStartSpecializedWrapper321 + (size_t)4);
@@ -322,7 +322,7 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
       else {
         b = writeOffset;
       }
-      bool actionSuccessTlv;
+      BOOLEAN actionSuccessTlv;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(___Output));
         size_t len = (size_t)(EverParseStreamLen(___Output));
@@ -332,7 +332,7 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
       }
       else {
         (void)(errorHandlerFn("___specialized_WRAPPER_32", "tlv", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartSpecializedWrapper321));
-        actionSuccessTlv = false;
+        actionSuccessTlv = FALSE;
       }
       if (actionSuccessTlv) {
         resultAfterSpecializedWrapper32_1 = EVERPARSE_STATUS_SUCCESS;
@@ -358,7 +358,7 @@ static inline uint8_t SpecializeDep1ValidateSpecializedWrapper32Core(uint16_t __
 static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uint16_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartWrapper = slPos[0];
   /* Validating field __precondition */
-  bool preconditionConstraintIsOk = (___Len > (uint16_t)5);
+  BOOLEAN preconditionConstraintIsOk = (___Len > (uint16_t)5);
   uint8_t resultAfterWrapper;
   if (!(preconditionConstraintIsOk)) {
     resultAfterWrapper = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
@@ -366,7 +366,7 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
   else {
     size_t fieldStartWrapper1 = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForTlv = ((size_t)8 <= (slLen - fieldStartWrapper1));
+    BOOLEAN hasBytesForTlv = ((size_t)8 <= (slLen - fieldStartWrapper1));
     uint8_t resultAfterWrapper_1;
     if (hasBytesForTlv) {
       slPos[0] = (fieldStartWrapper1 + (size_t)8);
@@ -390,7 +390,7 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
       else {
         b = writeOffset;
       }
-      bool actionSuccessTlv;
+      BOOLEAN actionSuccessTlv;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(___Output));
         size_t len = (size_t)(EverParseStreamLen(___Output));
@@ -400,7 +400,7 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
       }
       else {
         (void)(errorHandlerFn("_WRAPPER", "tlv", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartWrapper1));
-        actionSuccessTlv = false;
+        actionSuccessTlv = FALSE;
       }
       if (actionSuccessTlv) {
         resultAfterWrapper_1 = EVERPARSE_STATUS_SUCCESS;
@@ -444,7 +444,7 @@ static void SpecializeDep1EntryProbeWrapper0Tlv(uint16_t ____arg0, const char * 
   }
 }
 
-static uint8_t SpecializeDep1ValidateEntryCore(bool ___Requestor32, uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
+static uint8_t SpecializeDep1ValidateEntryCore(BOOLEAN ___Requestor32, uint16_t ___Len, EVERPARSE_COPY_BUFFER_T ___Output, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   if (___Requestor32) {
     /* Validating field w32 */
     size_t fieldStartEntry = slPos[0];
@@ -455,7 +455,7 @@ static uint8_t SpecializeDep1ValidateEntryCore(bool ___Requestor32, uint16_t ___
     return resultAfterEntry;
   }
   else {
-    if (___Requestor32 == false) {
+    if (___Requestor32 == FALSE) {
       /* Validating field w64 */
       size_t fieldStartEntry_1 = slPos[0];
       uint8_t resultAfterEntry_1 = SpecializeDep1ValidateWrapperCore(SpecializeDep1EntryProbeWrapper0Tlv, ___Len, ___Output, ctxt, errorHandlerFn, slBase, slLen, slPos);

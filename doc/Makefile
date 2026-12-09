@@ -13,7 +13,10 @@ include $(EVERPARSE_HOME)/lib/everparse/fstar.Makefile
 3D_FILES=$(filter-out $(3D_EXCLUDE) $(3D_FILES_WITH_CONFIG),$(wildcard *.3d))
 3D_MODULES=$(basename $(3D_FILES) $(3D_FILES_WITH_CONFIG))
 3D_MODULES_AND_WRAPPERS=$(3D_MODULES) $(addsuffix Wrapper,$(3D_MODULES))
-3D_STATIC_ASSERTIONS=$(addsuffix StaticAssertions.c,AlignAuto Align Specialize1StandaloneAuto)
+# The modules for which 3d emits M_StaticAssertions.c. Only the first three
+# are excluded from compilation (see 3D_NOT_COMPILED below).
+3D_STATIC_ASSERTIONS_NOT_COMPILED=$(addsuffix StaticAssertions.c,AlignAuto Align Specialize1StandaloneAuto)
+3D_STATIC_ASSERTIONS=$(3D_STATIC_ASSERTIONS_NOT_COMPILED) $(addsuffix StaticAssertions.c,GetFieldPtr Specialize1Auto)
 # The modules declaring probes or extern functions also get M_ExternalAPI.h.
 3D_EXTERNAL_API=$(addsuffix _ExternalAPI.h,Probe Specialize1 Specialize1Standalone SpecializeDep1)
 3D_C_AND_H_FILES=$(filter-out BaseWrapper.c BaseWrapper.h,$(addsuffix .c,$(3D_MODULES_AND_WRAPPERS)) $(addsuffix .h,$(3D_MODULES_AND_WRAPPERS))) $(3D_STATIC_ASSERTIONS) $(3D_EXTERNAL_API)
@@ -26,11 +29,15 @@ include $(EVERPARSE_HOME)/lib/everparse/fstar.Makefile
 # set the same. This is not incidental for the static assertions: AlignBase.h
 # and Align.3d deliberately disagree, and 3d-lang.rst documents
 # `sizeof(TLV) == 10` as an assertion the reader is *expected* to see fail.
-3D_NOT_COMPILED=$(3D_STATIC_ASSERTIONS) $(addsuffix Wrapper.c,$(3D_MODULES))
+3D_NOT_COMPILED=$(3D_STATIC_ASSERTIONS_NOT_COMPILED) $(addsuffix Wrapper.c,$(3D_MODULES))
 3D_DIFF=$(addsuffix .diff,$(3D_C_AND_H_FILES))
 3D_OUT=$(addprefix out/,$(3D_C_AND_H_FILES))
 3D_SNAPSHOT=$(addprefix 3d-snapshot/,$(3D_C_AND_H_FILES))
 AUX_HEADERS=GetFieldPtrBase.h arch_flags.h
+# The .c/.h files in out/ that are not 3d output for the examples, and so not
+# part of the snapshot: the hand-written headers above, and the runtime
+# headers 3d copies.
+3D_NOT_SNAPSHOT=$(AUX_HEADERS) EverParse.h EverParseEndianness.h
 
 # You can set these variables from the command line.
 SPHINXOPTS    = -W
@@ -80,6 +87,16 @@ endif
 	$(3D) --odir out --batch $(3D_FILES_WITH_CONFIG) --config $(3D_CONFIG)
 	cp $(AUX_HEADERS) out
 	+$(MAKE) -C out -f $(EVERPARSE_HOME)/lib/everparse/3d/Makefile.basic BLACKLIST='$(3D_NOT_COMPILED)' USER_TARGET=test USER_CFLAGS='-Wno-ignored-qualifiers' test
+	@# Every generated .c/.h file must be in the snapshot. (Listed by the
+	@# shell: make expands the whole recipe before out/ is populated.)
+	@missing= ; for f in $$(cd out && ls *.c *.h) ; do \
+	  case " $(3D_C_AND_H_FILES) $(3D_NOT_SNAPSHOT) " in \
+	    *" $$f "*) ;; \
+	    *) missing="$$missing $$f" ;; \
+	  esac ; done ; \
+	if [ -n "$$missing" ] ; then \
+	  echo "doc/Makefile: generated files missing from 3D_C_AND_H_FILES:$$missing" ; exit 1 ; \
+	fi
 
 # The empty recipe is required: without one, make does not re-stat these files
 # after 3d-do-tests regenerates them, so the snapshot rule below compares the

@@ -6,14 +6,14 @@ static uint8_t ColorValidateColoredPointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_
   /* Validating field col */
   size_t fieldStartColoredPoint = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForColRefinement = ((size_t)4 <= (slLen - fieldStartColoredPoint));
+  BOOLEAN hasBytesForColRefinement = ((size_t)4 <= (slLen - fieldStartColoredPoint));
   uint8_t resultAfterColoredPoint;
   if (hasBytesForColRefinement) {
     /* reading field_value */
     slPos[0] = (fieldStartColoredPoint + (size_t)4);
     uint32_t colRefinement = EverParse3dReadUint32(slBase, fieldStartColoredPoint);
     /* start: checking constraint */
-    bool colRefinementConstraintIsOk = ((COLOR_RED == colRefinement) || ((COLOR_GREEN == colRefinement) || (COLOR_BLUE == colRefinement)));
+    BOOLEAN colRefinementConstraintIsOk = ((COLOR_RED == colRefinement) || ((COLOR_GREEN == colRefinement) || (COLOR_BLUE == colRefinement)));
     /* end: checking constraint */
     if (colRefinementConstraintIsOk) {
       resultAfterColoredPoint = EVERPARSE_STATUS_SUCCESS;
@@ -33,7 +33,7 @@ static uint8_t ColorValidateColoredPointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_
   }
   else {
     size_t fieldStartColoredPoint1 = slPos[0];
-    bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartColoredPoint1));
+    BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartColoredPoint1));
     uint8_t resultAfterColoredPoint1;
     if (hasBytesForX) {
       slPos[0] = (fieldStartColoredPoint1 + (size_t)8);
