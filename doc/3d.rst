@@ -353,6 +353,24 @@ Options are treated from left to right:
   outparameters, copy buffers, and callback diagnostics. It is also part of
   ``make 3d-test`` on Pulse-enabled Linux builds.
 
+* ``--windows_boolean``
+
+  Use ``BOOLEAN`` (``uint8_t``, from ``EverParseEndianness.h``) instead of C
+  ``bool`` for every 3d ``Bool`` value in the generated public C API:
+  validator and wrapper parameters (scalars and pointers), ``extern``
+  function and probe callback signatures, and output-type fields and setters.
+  Any nonzero ``BOOLEAN`` is read as true; written values are ``0`` or
+  ``1``. Off by default; always on with ``--api lowstar``. Under ``--api
+  pulse``, a validator with a scalar ``Bool`` parameter then gets a public
+  adapter converting it before calling a static worker.
+
+  The C files that 3d writes itself (``Module_OutputTypes.c`` and
+  ``Module_OutputTypesDefs.h``) then no longer include ``<stdbool.h>``.
+  However, the files that F\*'s Custard backend extracts (``Module.h``,
+  ``Module_ExternalAPI.h``, ``EverParse.h``, ...) always include
+  ``<stdbool.h>`` and use C ``bool`` internally, regardless of this option.
+  The ``--no_windows_boolean`` option resets it.
+
 * ``--complete_wrappers``
 
   .. _complete_wrappers_option:

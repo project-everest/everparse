@@ -1,5 +1,10 @@
 """Execute both public Boolean ABIs, not just their generated spelling.
 
+The Windows `BOOLEAN` ABI is exercised both with `--api lowstar` (where it is
+implied) and with `--api pulse --windows_boolean`; the C `bool` ABI with plain
+`--api pulse`. Under the `BOOLEAN` ABI, the C files written by 3d itself must
+not include <stdbool.h> (Custard-generated files always do).
+
 Mutable checks noncanonical Low* bytes, scalar/external Bool, in-place reads,
 canonical writes after success/failure, and two parameters aliasing one cell.
 Output checks record field reads and generated setters through ordinary actions.
@@ -33,10 +38,13 @@ def main():
     # Keep intermediate artifacts under the test tree, never in system scratch.
     with tempfile.TemporaryDirectory(prefix="out.boolean-", dir=here) as directory:
         environment["TMPDIR"] = directory
-        for api in ("lowstar", "pulse"):
-            output = Path(directory) / api
+        for name, api, options, windows_boolean in (
+                ("lowstar", "lowstar", [], True),
+                ("pulse", "pulse", [], False),
+                ("pulse-windows-boolean", "pulse", ["--windows_boolean"], True)):
+            output = Path(directory) / name
             output.mkdir()
-            command = [executable, "--api", api, "--odir", str(output),
+            command = [executable, "--api", api, *options, "--odir", str(output),
                        "--batch", "--skip_c_makefiles"]
             if fstar:
                 command += ["--fstar", fstar]
@@ -50,10 +58,15 @@ def main():
                 helpers = output / f"{module}_OutputTypes.c"
                 if helpers.is_file():
                     sources.append(str(helpers))
+                if windows_boolean:
+                    for written in (helpers, output / f"{module}_OutputTypesDefs.h"):
+                        if written.is_file() and "stdbool" in written.read_text():
+                            raise AssertionError(f"{written} includes stdbool.h")
                 run(compiler + ["-std=c11", "-O2", "-Wall", "-Wextra", "-Werror",
                                 "-Wno-unused-parameter", "-Wno-ignored-qualifiers",
                                 "-D_DEFAULT_SOURCE", "-I", str(output),
                                 *(["-DTEST_LOWSTAR"] if api == "lowstar" else []),
+                                *(["-DTEST_WINDOWS_BOOLEAN"] if windows_boolean else []),
                                 *sources, "-o", str(binary)])
                 run([str(binary)])
     print("Boolean scalar/ref/output fields, aliasing, canonical writes and probe ABI: PASS")

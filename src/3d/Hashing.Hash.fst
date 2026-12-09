@@ -16,7 +16,10 @@ let hash f opt_c =
   hash_string h Version.fstar_commit;
   // Hashes are specific to the selected API.
   begin match Options.Base.get_api () with
-  | ApiPulse -> hash_string h "--api pulse"
+  | ApiPulse ->
+    hash_string h (if Options.Base.get_windows_boolean ()
+                   then "--api pulse --windows_boolean"
+                   else "--api pulse")
   | ApiLowstar -> hash_string h "--api lowstar"
   end;
   hash_file h f;

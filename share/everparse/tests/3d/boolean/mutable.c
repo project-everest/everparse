@@ -3,14 +3,14 @@
 #include <assert.h>
 #include <stdbool.h>
 
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
 typedef BOOLEAN API_BOOL;
 #else
 typedef bool API_BOOL;
 #endif
 
 API_BOOL IsSet(uint8_t value) {
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
   return value ? 0xff : 0;
 #else
   return value != 0;

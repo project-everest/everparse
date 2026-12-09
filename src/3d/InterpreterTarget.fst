@@ -35,8 +35,12 @@ let pulse () : ML bool = true
 
 let lowstar_api () : ML bool = Options.get_api () = HashingOptions.ApiLowstar
 
-let pulse_worker_name root_name : ML string =
-  if lowstar_api () then A.reserved_prefix ^ "core_" ^ root_name else root_name
+(* A validator gets a separate public adapter, and its worker a distinct name,
+   with --api lowstar (whose C ABI the adapter implements), and with
+   --windows_boolean when it takes a scalar Boolean parameter (which the
+   adapter takes as BOOLEAN instead.) *)
+let pulse_worker_name (has_adapter: bool) root_name : ML string =
+  if has_adapter then A.reserved_prefix ^ "core_" ^ root_name else root_name
 
 let pulse_adapter_module () : ML string =
   if HashingOptions.InputStreamBuffer? (Options.get_input_stream_binding ())
@@ -837,7 +841,7 @@ let is_boolean_param (t:T.typ) : bool =
   | _ -> false
 
 let is_boolean_pointer (i:A.ident) : ML bool =
-  lowstar_api () && List.existsb (A.eq_idents i) !boolean_pointer_params
+  Options.get_windows_boolean () && List.existsb (A.eq_idents i) !boolean_pointer_params
 
 let set_pulse_kenv (l:list string) : ML unit =
   pulse_kenv := l
@@ -1458,7 +1462,8 @@ let print_disj mname (i:index disj) =
   | None -> "Trivial"
   | Some i -> print_disj' mname i
 
-let print_td_iface_pulse is_entrypoint mname root_name binders args public_binders public_args
+let print_td_iface_pulse is_entrypoint mname root_name binders args
+                         (compatible boolean_adapter: bool) public_binders public_args
                          sd ha ar pk_wk pk_nz =
   let ar = if is_entrypoint then false else ar in
   (* NOTE: the kind itself is *not* declared here; `print_binding` emits its
@@ -1479,8 +1484,8 @@ let print_td_iface_pulse is_entrypoint mname root_name binders args public_binde
   in
   let validator_t =
     Printf.sprintf "%sval validate_%s %s : validator_of %s %b \"%s\" (def'_%s %s)"
-      (if lowstar_api () then "[@@ \"KrmlPrivate\"]\n" else "")
-      (pulse_worker_name root_name)
+      (if compatible || boolean_adapter then "[@@ \"KrmlPrivate\"]\n" else "")
+      (pulse_worker_name (compatible || boolean_adapter) root_name)
       binders
       sd
       (use_error_handler ())
@@ -1488,9 +1493,12 @@ let print_td_iface_pulse is_entrypoint mname root_name binders args public_binde
       root_name args
   in
   let public_t =
-    if lowstar_api ()
+    if compatible
     then Printf.sprintf "val validate_%s %s : %s.validator_of %s %b (def'_%s %s)"
       root_name public_binders (pulse_adapter_module ()) sd (use_error_handler ()) root_name public_args
+    else if boolean_adapter
+    then Printf.sprintf "val validate_%s %s : validator_of %s %b \"%s\" (def'_%s %s)"
+      root_name public_binders sd (use_error_handler ()) root_name root_name public_args
     else ""
   in
   let dtyp_t =
@@ -1580,11 +1588,19 @@ let module_cnames : ref (list string) = alloc []
 let cname_is_unique (name: string) : ML bool =
   List.length (List.filter (fun n -> n = name) !module_cnames) <= 1
 
-let print_public_adapter_binding compatible cname root_name binders allow_reading worker_name args : ML string =
+let print_public_adapter_binding compatible boolean_adapter cname root_name binders allow_reading worker_name args : ML string =
   if compatible
   then Printf.sprintf "[@@FStar.Attributes.rename_let \"%s\"; normalize_for_extraction specialization_steps]\n\
     let validate_%s %s = %s.adapt %b (validate_%s %s)\n"
     cname root_name binders (pulse_adapter_module ()) allow_reading worker_name args
+  else if boolean_adapter
+  (* `A.validate_eta_gen` gives the adapter a Pulse `fn` body, from whose
+     binders Custard takes the C parameter types (keeping e.g.
+     EVERPARSE_ERROR_HANDLER); a bare partial application would instead be
+     typed by its unfolded `validator_of` type. *)
+  then Printf.sprintf "[@@FStar.Attributes.rename_let \"%s\"; normalize_for_extraction specialization_steps]\n\
+    let validate_%s %s = A.validate_eta_gen _ (validate_%s %s)\n"
+    cname root_name binders worker_name args
   else ""
 
 // This large ML pretty-printer builds its result through ~20 chained
@@ -1602,10 +1618,15 @@ let print_binding mname (td:type_decl)
   let typ = td.typ in
   let root_name = print_ident mname tdn.td_name in
   let compatible = lowstar_api () in
-  let worker_name = pulse_worker_name root_name in
+  let boolean_adapter =
+    not compatible && Options.get_windows_boolean () &&
+    List.existsb (fun (_, t) -> is_boolean_param t) tdn.td_params
+  in
+  let has_adapter = compatible || boolean_adapter in
+  let worker_name = pulse_worker_name has_adapter root_name in
   let cname = T.validator_name mname tdn.td_name.A.v.A.name in
-  (* With --api lowstar, the Pulse worker is a static function next to the
-     public adapter `cname`; name it in the same PascalCase style rather than
+  (* With a public adapter (see `pulse_worker_name`), the Pulse worker is a
+     static function next to the public adapter `cname`; name it in the same PascalCase style rather than
      after its F* name `validate____core_X`. *)
   let worker_cname = T.validator_name mname (tdn.td_name.A.v.A.name ^ "_core") in
   let print_binders = print_binders mname in
@@ -1635,7 +1656,7 @@ let print_binding mname (td:type_decl)
     else print_binders tdn.td_params, print_args tdn.td_params
   in
   let public_binders, public_args =
-    if compatible
+    if has_adapter
     then
       let params = List.map (fun (i, t) ->
         Printf.sprintf "(%s:%s)" (print_ident mname i)
@@ -1766,8 +1787,8 @@ let print_binding mname (td:type_decl)
     let worker_cname =
       if List.mem worker_cname !module_cnames then None else Some worker_cname
     in
-    let attribs = pulse_validator_attributes (if compatible then worker_cname else Some cname)
-      td.name.td_entrypoint td.attrs.is_exported compatible in
+    let attribs = pulse_validator_attributes (if has_adapter then worker_cname else Some cname)
+      td.name.td_entrypoint td.attrs.is_exported has_adapter in
     if pulse ()
     then
       Printf.sprintf "%s\n\
@@ -1790,7 +1811,7 @@ let print_binding mname (td:type_decl)
                     args
   in
   let public_binding =
-    print_public_adapter_binding compatible cname root_name public_binders td.allow_reading worker_name public_args
+    print_public_adapter_binding compatible boolean_adapter cname root_name public_binders td.allow_reading worker_name public_args
   in
   let dtyp : string =
     let reader =
@@ -1919,7 +1940,7 @@ let print_binding mname (td:type_decl)
       if td.name.td_entrypoint || td.attrs.is_exported
       then
         print_td_iface_pulse td.name.td_entrypoint
-                    mname root_name binders args public_binders public_args
+                    mname root_name binders args compatible boolean_adapter public_binders public_args
                     sd td.has_action td.allow_reading
                     weak_kind k.pk_nz
       else ""
