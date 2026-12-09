@@ -13,8 +13,8 @@
     "truth": "nonzero"
   },
   "validator_boolean": {
-    "pulse": "bool",
-    "lowstar": "BOOLEAN"
+    "no_windows_boolean": "bool",
+    "windows_boolean": "BOOLEAN"
   },
   "preserve": [
     "public identifiers",
@@ -28,6 +28,7 @@
   "profiles": [
     {
       "api": "pulse",
+      "windows_boolean": false,
       "stream": "buffer",
       "directory": "buffer",
       "static_hooks": [],
@@ -35,6 +36,7 @@
     },
     {
       "api": "pulse",
+      "windows_boolean": false,
       "stream": "extern",
       "directory": "extern",
       "static_hooks": [],
@@ -42,6 +44,7 @@
     },
     {
       "api": "pulse",
+      "windows_boolean": false,
       "stream": "static",
       "directory": "static",
       "static_hooks": [
@@ -56,7 +59,40 @@
       "extern_values": ["EverParseNullPtr"]
     },
     {
+      "api": "pulse",
+      "windows_boolean": true,
+      "stream": "buffer",
+      "directory": "windows_boolean/buffer",
+      "static_hooks": [],
+      "extern_values": []
+    },
+    {
+      "api": "pulse",
+      "windows_boolean": true,
+      "stream": "extern",
+      "directory": "windows_boolean/extern",
+      "static_hooks": [],
+      "extern_values": ["EverParseNullPtr"]
+    },
+    {
+      "api": "pulse",
+      "windows_boolean": true,
+      "stream": "static",
+      "directory": "windows_boolean/static",
+      "static_hooks": [
+        "EverParseStreamGetPosition",
+        "EverParseStreamHas",
+        "EverParseStreamHasAt",
+        "EverParseStreamReadBytes",
+        "EverParseStreamSkip",
+        "EverParseStreamEmpty",
+        "EverParseFieldPtrAfterImpl"
+      ],
+      "extern_values": ["EverParseNullPtr"]
+    },
+    {
       "api": "lowstar",
+      "windows_boolean": true,
       "stream": "buffer",
       "directory": "lowstar/buffer",
       "static_hooks": [],
@@ -64,6 +100,7 @@
     },
     {
       "api": "lowstar",
+      "windows_boolean": true,
       "stream": "extern",
       "directory": "lowstar/extern",
       "static_hooks": [],
@@ -71,6 +108,7 @@
     },
     {
       "api": "lowstar",
+      "windows_boolean": true,
       "stream": "static",
       "directory": "lowstar/static",
       "static_hooks": [

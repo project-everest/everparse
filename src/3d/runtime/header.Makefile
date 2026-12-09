@@ -8,10 +8,11 @@ RUNTIME_DIR := $(LIB_3D_HOME)/runtime
 PYTHON ?= python3
 CUSTARD_HEADER_BUILD ?= $(RUNTIME_DIR)/.custard
 CUSTARD_HEADER_JOBS ?= 4
-PROFILES := buffer extern static lowstar/buffer lowstar/extern lowstar/static
+# Pulse with C bool, pulse with --windows_boolean, lowstar (always BOOLEAN).
+PROFILES := buffer extern static windows_boolean/buffer windows_boolean/extern windows_boolean/static lowstar/buffer lowstar/extern lowstar/static
 HEADER_FILES := $(addsuffix /EverParse.h,$(addprefix $(RUNTIME_DIR)/,$(PROFILES)))
 CUI_FILES := $(HEADER_FILES:.h=.cui)
-COMPANION_FILES := $(addsuffix /EverParseStreamPrimitives.h,$(addprefix $(RUNTIME_DIR)/,extern static lowstar/extern lowstar/static))
+COMPANION_FILES := $(addsuffix /EverParseStreamPrimitives.h,$(addprefix $(RUNTIME_DIR)/,extern static windows_boolean/extern windows_boolean/static lowstar/extern lowstar/static))
 RUNTIME_HEADER_SETTINGS := $(RUNTIME_DIR)/.runtime-header-settings
 
 $(RUNTIME_HEADER_SETTINGS): FORCE
@@ -36,6 +37,7 @@ endef
 $(foreach profile,$(PROFILES),$(eval $(call profile_rule,$(profile))))
 
 $(RUNTIME_DIR)/static/EverParse.h: $(RUNTIME_DIR)/static/EverParseStreamPrimitives.h
+$(RUNTIME_DIR)/windows_boolean/static/EverParse.h: $(RUNTIME_DIR)/windows_boolean/static/EverParseStreamPrimitives.h
 $(RUNTIME_DIR)/lowstar/static/EverParse.h: $(RUNTIME_DIR)/lowstar/static/EverParseStreamPrimitives.h
 
 shared-runtime:

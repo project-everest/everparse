@@ -24,7 +24,11 @@ void MutableEverParseError(const char *type, const char *field, const char *reas
 static BOOLEAN (*check)(API_BOOL, API_BOOL *, API_BOOL *, uint8_t *, uint32_t) =
     MutableCheckMutable;
 
+/* The copied runtime EverParse.h must match the selected Boolean ABI. */
+static API_BOOL (*range_okay)(uint32_t, uint32_t, uint32_t) = EverParseIsRangeOkay;
+
 int main(void) {
+  assert(range_okay(16, 8, 8) && !range_okay(16, 9, 8));
   static const unsigned seeds[] = {0, 1, 2, 255};
   for (unsigned i = 0; i < sizeof seeds / sizeof seeds[0]; ++i) {
     for (unsigned command = 0; command < 2; ++command) {

@@ -364,6 +364,14 @@ Options are treated from left to right:
   pulse``, a validator with a scalar ``Bool`` parameter then gets a public
   adapter converting it before calling a static worker.
 
+  The option also selects the pregenerated runtime ``EverParse.h``: its
+  public helpers (``EverParseIsRangeOkay``, and with ``--api lowstar``
+  ``EverParseIsError``, ``EverParseIsSuccess`` and
+  ``EverParseCheckConstraintOk``) use ``BOOLEAN`` with this option and C
+  ``bool`` without it. With ``--api pulse``, this runtime lives in
+  ``lib/everparse/3d/runtime/windows_boolean/<backend>/`` rather than
+  ``lib/everparse/3d/runtime/<backend>/``.
+
   The C files that 3d writes itself (``Module_OutputTypes.c`` and
   ``Module_OutputTypesDefs.h``) then no longer include ``<stdbool.h>``.
   However, the files that F\*'s Custard backend extracts (``Module.h``,
@@ -697,10 +705,12 @@ Options are treated from left to right:
   By default, 3d copies the matching ``EverParse.h`` and supporting headers
   into the output directory for both APIs. Add that directory to the
   C include path. With ``--no_copy_everparse_h``, instead use the runtime
-  directory matching both ``--api`` and ``--input_stream``:
+  directory matching ``--api``, ``--windows_boolean`` and ``--input_stream``:
 
   * ``lowstar``: ``lib/everparse/3d/runtime/lowstar/<input_stream_format>``
   * ``pulse``: ``lib/everparse/3d/runtime/<input_stream_format>``
+  * ``pulse`` with ``--windows_boolean``:
+    ``lib/everparse/3d/runtime/windows_boolean/<input_stream_format>``
 
   These paths are relative to the EverParse package or repository. Also
   include ``lib/everparse/3d`` for ``EverParseEndianness.h``.

@@ -20,14 +20,18 @@ class RuntimeContractTests(unittest.TestCase):
     def test_profiles(self):
         profiles = self.contract["profiles"]
         self.assertEqual(
-            {(p["api"], p["stream"]) for p in profiles},
-            {(api, stream) for api in ("pulse", "lowstar")
+            {(p["api"], p["windows_boolean"], p["stream"]) for p in profiles},
+            {(api, windows_boolean, stream)
+             for api, windows_boolean in (("pulse", False), ("pulse", True),
+                                          ("lowstar", True))
              for stream in ("buffer", "extern", "static")},
         )
-        self.assertEqual(len(profiles), 6)
-        self.assertEqual(len({p["directory"] for p in profiles}), 6)
+        self.assertEqual(len(profiles), 9)
+        self.assertEqual(len({p["directory"] for p in profiles}), 9)
         for p in profiles:
-            expected = ("" if p["api"] == "pulse" else "lowstar/") + p["stream"]
+            expected = ("lowstar/" if p["api"] == "lowstar"
+                        else "windows_boolean/" if p["windows_boolean"]
+                        else "") + p["stream"]
             self.assertEqual(p["directory"], expected)
             self.assertTrue(
                 all(name.startswith("EverParse") for name in p["static_hooks"])
@@ -35,7 +39,8 @@ class RuntimeContractTests(unittest.TestCase):
             self.assertFalse(set(p["static_hooks"]) & set(p["extern_values"]))
 
     def test_static_exceptions(self):
-        profiles = {(p["api"], p["stream"]): p for p in self.contract["profiles"]}
+        profiles = {(p["api"], p["stream"]): p for p in self.contract["profiles"]
+                    if p["windows_boolean"] == (p["api"] == "lowstar")}
         self.assertEqual(len(profiles["pulse", "static"]["static_hooks"]), 7)
         self.assertEqual(len(profiles["lowstar", "static"]["static_hooks"]), 5)
         self.assertEqual(
@@ -147,9 +152,16 @@ class InventoryTests(unittest.TestCase):
             for name in p["extern_values"]:
                 self.assertIn(name, abi["values"])
             self.assertIn("BOOLEAN filled", abi["types"]["EVERPARSE_ERROR_FRAME"]["fields"])
+            validator_boolean = contract["validator_boolean"][
+                ("" if p["windows_boolean"] else "no_") + "windows_boolean"]
+            self.assertEqual(abi["functions"]["EverParseIsRangeOkay"]["return"],
+                             validator_boolean)
             if p["api"] == "lowstar":
-                self.assertEqual(abi["functions"]["EverParseIsError"]["return"],
-                                 "BOOLEAN")
+                for name in ("EverParseIsError", "EverParseIsSuccess"):
+                    self.assertEqual(abi["functions"][name]["return"], "BOOLEAN")
+                self.assertEqual(
+                    abi["functions"]["EverParseCheckConstraintOk"]["parameters"][0],
+                    "BOOLEAN")
             if p["api"] == "lowstar" and p["stream"] != "buffer":
                 self.assertIn("BOOLEAN has_length",
                               abi["types"]["EVERPARSE_INPUT_BUFFER"]["fields"])
@@ -162,7 +174,10 @@ class ExtractionProfileTests(unittest.TestCase):
     def test_validator_booleans_are_independent_of_stream_booleans(self):
         contract = json.loads((HERE / "runtime-contract.json").read_text())
         self.assertEqual(contract["validator_boolean"],
-                         {"pulse": "bool", "lowstar": "BOOLEAN"})
+                         {"no_windows_boolean": "bool", "windows_boolean": "BOOLEAN"})
+        for p in contract["profiles"]:
+            if p["api"] == "lowstar":
+                self.assertTrue(p["windows_boolean"])
         self.assertEqual(contract["boolean"]["representation"], "uint8_t")
 
     def test_all_profiles_match_the_reference_names(self):
@@ -190,12 +205,12 @@ class ExtractionProfileTests(unittest.TestCase):
                 self.assertIn('custard_extern "' + target + '"', source)
 
     def test_static_and_extern_share_verified_modules(self):
-        for prefix in ("", "lowstar/"):
+        for prefix in ("", "windows_boolean/", "lowstar/"):
             self.assertEqual(profile_config(prefix + "static"),
                              profile_config(prefix + "extern"))
 
     def test_companions_only_declare_selected_functions(self):
-        for profile in ("static", "lowstar/static"):
+        for profile in ("static", "windows_boolean/static", "lowstar/static"):
             declarations = inventory(companion(profile))
             self.assertEqual(set(declarations["functions"]),
                              set(PROFILES[profile]["static_hooks"]))
@@ -204,7 +219,7 @@ class ExtractionProfileTests(unittest.TestCase):
             self.assertNotIn("EverParseStreamOf", declarations["functions"])
             for signature in declarations["functions"].values():
                 self.assertEqual(signature["linkage"], "static inline")
-        for profile in ("extern", "lowstar/extern"):
+        for profile in ("extern", "windows_boolean/extern", "lowstar/extern"):
             declarations = inventory(companion(profile))
             self.assertTrue(declarations["functions"])
             self.assertTrue(all(s["linkage"] == "extern"

@@ -27,10 +27,19 @@ let mk_rule_operand (mtype: HashingOptions.makefile_type) (op: string) : Tot str
   | HashingOptions.MakefileGMake -> OS.replace_backslashes op // GNU Make uses `/` even on Windows
   | _ -> op
 
-let native_runtime_unit api input_stream_binding : Tot string =
+(* runtime/<backend> for --api pulse, runtime/windows_boolean/<backend> for
+   --api pulse --windows_boolean, runtime/lowstar/<backend> for --api lowstar *)
+let runtime_home (runtime: string) api (windows_boolean: bool) input_stream_binding : Tot string =
+  let runtime =
+    if api <> HashingOptions.ApiPulse then runtime `OS.concat` "lowstar"
+    else if windows_boolean then runtime `OS.concat` "windows_boolean"
+    else runtime
+  in
+  runtime `OS.concat` (HashingOptions.string_of_input_stream_binding input_stream_binding)
+
+let native_runtime_unit api windows_boolean input_stream_binding : Tot string =
   let home = "$(EVERPARSE_HOME)" `OS.concat` "lib" `OS.concat` "everparse" `OS.concat` "3d" `OS.concat` "runtime" in
-  let home = if api = HashingOptions.ApiPulse then home else home `OS.concat` "lowstar" in
-  home `OS.concat` (HashingOptions.string_of_input_stream_binding input_stream_binding) `OS.concat` "EverParse.cui"
+  runtime_home home api windows_boolean input_stream_binding `OS.concat` "EverParse.cui"
 
 let print_make_rule
   mtype
@@ -50,7 +59,7 @@ let print_make_rule
     | EverParse | EverParseVerify | EverParseGroup _ ->
       r.from @ [makefile; "$(EVERPARSE_HOME)/bin/everparse-3d.exe"]
       @ (match r.ty with
-         | EverParseVerify -> [native_runtime_unit api input_stream_binding]
+         | EverParseVerify -> [native_runtime_unit api windows_boolean input_stream_binding]
          | _ -> [])
     | _ -> r.from
   in
@@ -103,13 +112,10 @@ let print_make_rule
             (* With --no_copy_everparse_h the client compiles against a prebuilt
                EverParse.h rather than a copy in the output directory, so the
                include path has to name the runtime matching the API and
-               backend: runtime/<backend> for --api pulse, runtime/lowstar/<backend>
-               for --api lowstar. lib_3d_home still supplies
-               EverParseEndianness.h. *)
+               Boolean flavor and backend (see runtime_home). lib_3d_home
+               still supplies EverParseEndianness.h. *)
             let ddd_actions_home =
-              let runtime_home = lib_3d_home `OS.concat` "runtime" in
-              let runtime = if pulse then runtime_home else runtime_home `OS.concat` "lowstar" in
-              runtime `OS.concat` (HashingOptions.string_of_input_stream_binding input_stream_binding)
+              runtime_home (lib_3d_home `OS.concat` "runtime") api windows_boolean input_stream_binding
             in
             Printf.sprintf "%s %s %s %s" iopt lib_3d_home iopt ddd_actions_home
         in
@@ -375,7 +381,7 @@ let produce_h_rules
   let all_files = Deps.collect_and_sort_dependencies_from_graph g [file] in
   let modul = Options.module_name file in
   let to = mk_filename modul "c" in
-  let runtime = native_runtime_unit (Options.get_api ()) (Options.get_input_stream_binding ()) in
+  let runtime = native_runtime_unit (Options.get_api ()) (Options.get_windows_boolean ()) (Options.get_input_stream_binding ()) in
   let copyright = mk_input_filename (Printf.sprintf "%s.3d.copyright.txt" (Options.module_name file)) in
   {
     ty = EverParseGroup

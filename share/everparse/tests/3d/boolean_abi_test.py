@@ -3,7 +3,8 @@
 The Windows `BOOLEAN` ABI is exercised both with `--api lowstar` (where it is
 implied) and with `--api pulse --windows_boolean`; the C `bool` ABI with plain
 `--api pulse`. Under the `BOOLEAN` ABI, the C files written by 3d itself must
-not include <stdbool.h> (Custard-generated files always do).
+not include <stdbool.h> (Custard-generated files always do), and 3d must copy
+the runtime EverParse.h pregenerated for that Boolean ABI.
 
 Mutable checks noncanonical Low* bytes, scalar/external Bool, in-place reads,
 canonical writes after success/failure, and two parameters aliasing one cell.
@@ -50,6 +51,9 @@ def main():
                 command += ["--fstar", fstar]
             run(command + [str(fixture / f"{module}.3d")
                            for module in ("Mutable", "Probes", "Output")])
+            signature = ("BOOLEAN" if windows_boolean else "bool") + " EverParseIsRangeOkay("
+            if signature not in (output / "EverParse.h").read_text():
+                raise AssertionError(f"{output}/EverParse.h lacks {signature}")
             for module, client in (("Mutable", "mutable.c"), ("Probes", "probes.c"),
                                    ("Output", "output.c")):
                 binary = output / module

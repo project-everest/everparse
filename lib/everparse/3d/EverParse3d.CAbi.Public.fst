@@ -15,17 +15,17 @@ let error_code_is_range_okay (size offset access_size: U32.t) : B.t =
 
 [@@FStar.Attributes.rename_let "EverParseIsError"; FStar.Attributes.CInline]
 let is_error (position_or_error: U64.t) : B.t =
-  B.of_bool (P.is_error position_or_error)
+  P.is_error position_or_error
 
 [@@FStar.Attributes.rename_let "EverParseIsSuccess"; FStar.Attributes.CInline]
 let is_success (position_or_error: U64.t) : B.t =
-  B.of_bool (P.is_success position_or_error)
+  P.is_success position_or_error
 
 [@@FStar.Attributes.rename_let "EverParseIsRangeOkay"; FStar.Attributes.CInline]
 let is_range_okay (size offset access_size: U32.t) : B.t =
-  B.of_bool (P.is_range_okay size offset access_size)
+  P.is_range_okay size offset access_size
 
 [@@FStar.Attributes.rename_let "EverParseCheckConstraintOk"; FStar.Attributes.CInline]
 let check_constraint_ok (ok: B.t)
   (position: U64.t { U64.v position < pow2 60 }) : U64.t =
-  P.check_constraint_ok (B.to_bool ok) position
+  P.check_constraint_ok ok position
