@@ -27,9 +27,12 @@ For more information, you can read:
 
 # Binary packages
 
-Ready-to-use standalone native binary packages for Linux, Windows and
-MacOS are available as [GitHub
+Ready-to-use standalone native binary packages for Linux (x86_64 and
+aarch64), Windows and MacOS are available as [GitHub
 releases](https://github.com/project-everest/everparse/releases)
+
+NOTE: The Linux aarch64 package needs glibc 2.38 or later (e.g. Ubuntu
+24.04 or later), because of the Z3 binary it bundles.
 
 The contents of the EverParse binary package depends on the
 platform.
@@ -54,13 +57,16 @@ Packages](https://github.com/project-everest/everparse/pkgs/container/everparse)
 can run an interactive shell container based on those images using
 `docker run -i -t`
 
-Those images are Linux/amd64 only, so on MacOS, you need to install
-Rosetta and use `docker run --platform=linux/amd64`
+Those images are available for both linux/amd64 and linux/arm64, so
+they run natively on x86_64 and aarch64 hosts, including Apple Silicon
+Macs. (Images of earlier versions are linux/amd64 only, so on Apple
+Silicon Macs, you need to install Rosetta and use
+`docker run --platform=linux/amd64`)
 
 A `Dockerfile` is available for you to build all of EverParse in a
 Docker image with `docker build -t everparse .` and use them in a
-Docker container with `docker run -i -t everparse` . On MacOS, you may
-need to install Rosetta and use `docker build --platform=linux/amd64`
+Docker container with `docker run -i -t everparse` . It builds natively
+on both x86_64 and aarch64 hosts.
 
 NOTE: Docker images and `Dockerfile` are not available for versions
 2025.06.05 and earlier.

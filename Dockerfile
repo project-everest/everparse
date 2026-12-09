@@ -88,7 +88,7 @@ RUN OTHERFLAGS='--admit_smt_queries true' make -j"$(if test -z "$CI_THREADS" ; t
 # Set up code-server. This lives in the last stage on purpose: it is only for
 # interactive use of the developer image, and CI (which builds `--target deps`)
 # would otherwise pay for it in every cached image.
-RUN curl -L --output code-server.deb https://github.com/coder/code-server/releases/download/v4.103.2/code-server_4.103.2_amd64.deb \
+RUN curl -L --output code-server.deb https://github.com/coder/code-server/releases/download/v4.103.2/code-server_4.103.2_"$(dpkg --print-architecture)".deb \
  && sudo dpkg -i code-server.deb \
  && rm code-server.deb
 RUN curl -L --output fstar-vscode-assistant.vsix https://github.com/FStarLang/fstar-vscode-assistant/releases/download/v0.19.2/fstar-vscode-assistant-0.19.2.vsix \
