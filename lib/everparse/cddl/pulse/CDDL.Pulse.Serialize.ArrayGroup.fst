@@ -193,8 +193,8 @@ let impl_serialize_array_group_choice' i1 i2 sq =
 let impl_serialize_array_group_zero_or_one i1 sq =
   impl_serialize_array_group_intro (Gen.impl_serialize_array_group_zero_or_one (impl_serialize_array_group_elim i1) sq)
 
-let impl_serialize_array_group_zero_or_more is_empty length share gather truncate i1 sq =
-  impl_serialize_array_group_intro (Gen.impl_serialize_array_group_zero_or_more is_empty length share gather truncate (impl_serialize_array_group_elim i1) sq)
+let impl_serialize_array_group_zero_or_more is_empty length share gather truncate i1 va1 pa1 sq =
+  impl_serialize_array_group_intro (Gen.impl_serialize_array_group_zero_or_more is_empty length share gather truncate (impl_serialize_array_group_elim i1) va1 pa1 sq)
 
-let impl_serialize_array_group_one_or_more is_empty length share gather truncate i1 sq =
-  impl_serialize_array_group_intro (Gen.impl_serialize_array_group_one_or_more is_empty length share gather truncate (impl_serialize_array_group_elim i1) sq)
+let impl_serialize_array_group_one_or_more is_empty length share gather truncate i1 va1 pa1 sq =
+  impl_serialize_array_group_intro (Gen.impl_serialize_array_group_one_or_more is_empty length share gather truncate (impl_serialize_array_group_elim i1) va1 pa1 sq)

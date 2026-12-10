@@ -81,6 +81,8 @@ def check(args):
         consumers(profile, reference[directory], output)
         flags = ["-D_DEFAULT_SOURCE", "-Wall", "-Wextra", "-Werror", "-O1",
                  "-I" + str(output), "-I" + str(HERE / "tests")]
+        if profile["windows_boolean"]:
+            flags += ["-DWINDOWS_BOOLEAN"]
         if profile["api"] == "lowstar":
             flags += ["-DLOWSTAR"]
             if profile["stream"] != "buffer":

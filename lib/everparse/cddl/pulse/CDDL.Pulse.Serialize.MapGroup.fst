@@ -276,5 +276,5 @@ let impl_serialize_map_group_concat i1 i2 sq =
 let impl_serialize_match_item_for insert ik cut ivalue =
   impl_serialize_map_group_intro (Gen.impl_serialize_match_item_for (cbor_det_serialize_map_insert_elim insert) (impl_serialize_elim ik) cut (impl_serialize_elim ivalue))
 
-let impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather parse mk_map_entry insert key_eq pa1 pa2 va_ex =
-  impl_serialize_map_group_intro (Gen.impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather (cbor_det_parse_elim parse) mk_map_entry (cbor_det_serialize_map_insert_elim insert) key_eq (impl_serialize_elim pa1) (impl_serialize_elim pa2) va_ex)
+let impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather parse mk_map_entry insert key_eq pa1 pa2 va_ex iva1 ipa1 iva2 ipa2 iva_ex =
+  impl_serialize_map_group_intro (Gen.impl_serialize_map_zero_or_more map_share map_gather map_is_empty map_next map_entry_key map_entry_value map_entry_share map_entry_gather (cbor_det_parse_elim parse) mk_map_entry (cbor_det_serialize_map_insert_elim insert) key_eq (impl_serialize_elim pa1) (impl_serialize_elim pa2) va_ex iva1 ipa1 iva2 ipa2 iva_ex)

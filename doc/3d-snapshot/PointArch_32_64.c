@@ -6,125 +6,63 @@ static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
 static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   #if defined(ARCH64)
   {
-    size_t scanOffset = 0;
     /* Validating field x */
-    size_t currentPosition = slPos[0];
-    uint64_t streamPositionAtX = (uint64_t)currentPosition;
-    size_t offsetOfX = scanOffset;
-    uint64_t startPositionOfX = (streamPositionAtX + (uint64_t)offsetOfX);
+    size_t fieldStartInt = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    size_t offsetBeforeX = scanOffset;
-    size_t positionBeforeX = slPos[0];
-    size_t bytesRemainingBeforeX = (slLen - positionBeforeX);
-    bool hasBytesForX;
-    if (offsetBeforeX <= bytesRemainingBeforeX) {
-      hasBytesForX = (8 <= (bytesRemainingBeforeX - offsetBeforeX));
-    }
-    else {
-      hasBytesForX = false;
-    }
-    uint8_t resultOfX;
+    BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartInt));
+    uint8_t resultAfterInt;
     if (hasBytesForX) {
-      scanOffset = (offsetBeforeX + 8);
-      resultOfX = EVERPARSE_STATUS_SUCCESS;
+      slPos[0] = (fieldStartInt + (size_t)8);
+      resultAfterInt = EVERPARSE_STATUS_SUCCESS;
     }
     else {
-      resultOfX = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+      resultAfterInt = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
-    uint8_t res;
-    if (resultOfX == EVERPARSE_STATUS_SUCCESS) {
-      res = resultOfX;
+    if (resultAfterInt != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("_INT", "x", EverParse3dErrorReasonOfResult(resultAfterInt), EverParse3dLegacyKind(resultAfterInt), ctxt, slBase, (uint64_t)fieldStartInt));
     }
-    else {
-      (void)(errorHandlerFn("_INT", "x", EverParse3dErrorReasonOfResult(resultOfX), EverParse3dLegacyKind(resultOfX), ctxt, slBase, startPositionOfX));
-      res = resultOfX;
-    }
-    if (res == EVERPARSE_STATUS_SUCCESS) {
-      size_t currentPosition1 = slPos[0];
-      size_t newPosition = (currentPosition1 + scanOffset);
-      slPos[0] = newPosition;
-      return EVERPARSE_STATUS_SUCCESS;
-    }
-    else {
-      return res;
-    }
+    return resultAfterInt;
   }
   #else
   {
-    size_t scanOffset_1 = 0;
     /* Validating field x */
-    size_t currentPosition_1 = slPos[0];
-    uint64_t streamPositionAtX_1 = (uint64_t)currentPosition_1;
-    size_t offsetOfX_1 = scanOffset_1;
-    uint64_t startPositionOfX_1 = (streamPositionAtX_1 + (uint64_t)offsetOfX_1);
+    size_t fieldStartInt_1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    size_t offsetBeforeX_1 = scanOffset_1;
-    size_t positionBeforeX_1 = slPos[0];
-    size_t bytesRemainingBeforeX_1 = (slLen - positionBeforeX_1);
-    bool hasBytesForX_1;
-    if (offsetBeforeX_1 <= bytesRemainingBeforeX_1) {
-      hasBytesForX_1 = (4 <= (bytesRemainingBeforeX_1 - offsetBeforeX_1));
-    }
-    else {
-      hasBytesForX_1 = false;
-    }
-    uint8_t resultOfX_1;
+    BOOLEAN hasBytesForX_1 = ((size_t)4 <= (slLen - fieldStartInt_1));
+    uint8_t resultAfterInt_1;
     if (hasBytesForX_1) {
-      scanOffset_1 = (offsetBeforeX_1 + 4);
-      resultOfX_1 = EVERPARSE_STATUS_SUCCESS;
+      slPos[0] = (fieldStartInt_1 + (size_t)4);
+      resultAfterInt_1 = EVERPARSE_STATUS_SUCCESS;
     }
     else {
-      resultOfX_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
+      resultAfterInt_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
     }
-    uint8_t res_1;
-    if (resultOfX_1 == EVERPARSE_STATUS_SUCCESS) {
-      res_1 = resultOfX_1;
+    if (resultAfterInt_1 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("_INT", "x", EverParse3dErrorReasonOfResult(resultAfterInt_1), EverParse3dLegacyKind(resultAfterInt_1), ctxt, slBase, (uint64_t)fieldStartInt_1));
     }
-    else {
-      (void)(errorHandlerFn("_INT", "x", EverParse3dErrorReasonOfResult(resultOfX_1), EverParse3dLegacyKind(resultOfX_1), ctxt, slBase, startPositionOfX_1));
-      res_1 = resultOfX_1;
-    }
-    if (res_1 == EVERPARSE_STATUS_SUCCESS) {
-      size_t currentPosition1_1 = slPos[0];
-      size_t newPosition_1 = (currentPosition1_1 + scanOffset_1);
-      slPos[0] = newPosition_1;
-      return EVERPARSE_STATUS_SUCCESS;
-    }
-    else {
-      return res_1;
-    }
+    return resultAfterInt_1;
   }
   #endif
 }
 
 static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Validating field x */
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartPoint = (uint64_t)currentPosition;
+  size_t fieldStartPoint = slPos[0];
   uint8_t resultAfterPoint = PointArch3264ValidateIntCore(ctxt, errorHandlerFn, slBase, slLen, slPos);
-  uint8_t resultAfterX;
-  if (resultAfterPoint == EVERPARSE_STATUS_SUCCESS) {
-    resultAfterX = resultAfterPoint;
+  if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_POINT", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, (uint64_t)fieldStartPoint));
+  }
+  if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
+    return resultAfterPoint;
   }
   else {
-    (void)(errorHandlerFn("_POINT", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, fieldStartPoint));
-    resultAfterX = resultAfterPoint;
-  }
-  if (resultAfterX == EVERPARSE_STATUS_SUCCESS) {
     /* Validating field y */
-    size_t currentPosition1 = slPos[0];
-    uint64_t fieldStartPoint1 = (uint64_t)currentPosition1;
+    size_t fieldStartPoint1 = slPos[0];
     uint8_t resultAfterPoint1 = PointArch3264ValidateIntCore(ctxt, errorHandlerFn, slBase, slLen, slPos);
-    if (resultAfterPoint1 == EVERPARSE_STATUS_SUCCESS) {
-      return resultAfterPoint1;
+    if (resultAfterPoint1 != EVERPARSE_STATUS_SUCCESS) {
+      (void)(errorHandlerFn("_POINT", "y", EverParse3dErrorReasonOfResult(resultAfterPoint1), EverParse3dLegacyKind(resultAfterPoint1), ctxt, slBase, (uint64_t)fieldStartPoint1));
     }
-    else {
-      (void)(errorHandlerFn("_POINT", "y", EverParse3dErrorReasonOfResult(resultAfterPoint1), EverParse3dLegacyKind(resultAfterPoint1), ctxt, slBase, fieldStartPoint1));
-      return resultAfterPoint1;
-    }
-  }
-  else {
-    return resultAfterX;
+    return resultAfterPoint1;
   }
 }
 

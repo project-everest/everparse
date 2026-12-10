@@ -12,7 +12,7 @@ FSTAR_EXE ?= fstar.exe
 EVERPARSE_API ?= pulse
 EVERPARSE_CMD=$(EVERPARSE_HOME)/bin/everparse-3d.exe --api $(EVERPARSE_API) --fstar $(FSTAR_EXE)
 
-HASHCHK ?= dotnet $(EVERPARSE_HOME)/src/3d/hashchk/bin/Debug/net10.0/win-x64/everparse-hashchk.dll
+HASHCHK ?= dotnet $(EVERPARSE_HOME)/src/3d/hashchk/bin/Debug/net10.0/everparse-hashchk.dll
 
 EVERPARSE_OUTPUT_DIR=obj.$(EVERPARSE_API)
 EVERPARSE_INPUT_DIR=src

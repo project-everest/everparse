@@ -506,74 +506,45 @@ type map_iterator_t
 : Type0 = {
   cddl_map_iterator_contents: cbor_map_iterator_t;
   [@@@erasable]pm: perm;
-  [@@@erasable]t1: Ghost.erased typ;
-  [@@@erasable]sp1: Ghost.erased (spec t1 (dfst spec1) true); // I need to know that the parser is injective, to maintain the invariant on maps in rel_map_iterator
-  [@@@erasable]eq1: Ghost.erased (EqTest.eq_test (dfst spec1));
-  cddl_map_iterator_impl_validate1: impl_typ vmatch t1;
-  cddl_map_iterator_impl_parse1: impl_zero_copy_parse vmatch sp1.parser (dsnd spec1);
-  [@@@erasable]tex: Ghost.erased map_constraint;
-  cddl_map_iterator_impl_validate_ex: impl_map_entry_cond vmatch2 tex;
-  [@@@erasable]t2: Ghost.erased typ;
-  [@@@erasable]ser2: Ghost.erased (dfst spec2 -> bool);
-  [@@@erasable]ps2: Ghost.erased (parser_spec t2 (dfst spec2) ser2);
-  cddl_map_iterator_impl_validate2: impl_typ vmatch t2;
-  cddl_map_iterator_impl_parse2: impl_zero_copy_parse vmatch ps2 (dsnd spec2);
 }
 
-inline_for_extraction
-let cddl_map_iterator_impl_validate1
-  (#ty: Type0) (#ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-: Tot (impl_typ vmatch i.t1)
-= i.cddl_map_iterator_impl_validate1
+(* A map iterator only holds the underlying CBOR map iterator. The key and
+   value validators and parsers, and the `except` checker, are NOT stored in
+   the iterator (to avoid function pointers): instead, they are pinned by the
+   ghost key in the iterator relation, and they must be passed to
+   `cddl_map_iterator_is_empty` and `cddl_map_iterator_next`. *)
 
-inline_for_extraction
-let cddl_map_iterator_impl_parse1
-  (#ty: Type0) (#ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-: Tot (impl_zero_copy_parse vmatch i.sp1.parser (dsnd spec1))
-= i.cddl_map_iterator_impl_parse1
+noeq
+type map_iterator_key (src_elt1: Type0) (src_elt2: Type0) = {
+  mk_eq1: EqTest.eq_test src_elt1;
+  mk_t1: typ;
+  mk_sp1: spec mk_t1 src_elt1 true; // I need to know that the parser is injective, to maintain the invariant on maps in rel_map_iterator
+  mk_tex: map_constraint;
+  mk_t2: typ;
+  mk_ser2: src_elt2 -> bool;
+  mk_ps2: parser_spec mk_t2 src_elt2 mk_ser2;
+}
 
-inline_for_extraction
-let cddl_map_iterator_impl_validate_ex
-  (#ty: Type0) (#ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-: Tot (impl_map_entry_cond vmatch2 i.tex)
-= i.cddl_map_iterator_impl_validate_ex
-
-inline_for_extraction
-let cddl_map_iterator_impl_validate2
-  (#ty: Type0) (#ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-: Tot (impl_typ vmatch i.t2)
-= i.cddl_map_iterator_impl_validate2
-
-inline_for_extraction
-let cddl_map_iterator_impl_parse2
-  (#ty: Type0) (#ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-: Tot (impl_zero_copy_parse vmatch i.ps2 (dsnd spec2))
-= i.cddl_map_iterator_impl_parse2
+let mk_map_iterator_key
+  (#tkey: Type0)
+  (key_eq: Ghost.erased (EqTest.eq_test tkey))
+  (#key: Ghost.erased typ)
+  (sp1: Ghost.erased (spec key tkey true))
+  (except: Ghost.erased map_constraint)
+  (#value: Ghost.erased typ)
+  (#tvalue: Type0)
+  (#inj: Ghost.erased bool)
+  (sp2: Ghost.erased (spec value tvalue inj))
+: Tot (Ghost.erased (map_iterator_key tkey tvalue))
+= Ghost.hide {
+    mk_eq1 = Ghost.reveal key_eq;
+    mk_t1 = Ghost.reveal key;
+    mk_sp1 = Ghost.reveal sp1;
+    mk_tex = Ghost.reveal except;
+    mk_t2 = Ghost.reveal value;
+    mk_ser2 = (Ghost.reveal sp2).serializable;
+    mk_ps2 = (Ghost.reveal sp2).parser;
+  }
 
 inline_for_extraction
 let mk_map_iterator
@@ -581,133 +552,15 @@ let mk_map_iterator
   (#vmatch: perm -> ty -> cbor -> slprop)
   (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
   (#cbor_map_iterator_t: Type0)
+  (#impl_elt1: Type0) (#impl_elt2: Type0)
+  (#[@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#[@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
   (cddl_map_iterator_contents: cbor_map_iterator_t)
   ([@@@erasable]pm: perm)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#[@@@erasable]src_elt1: Type0)
-  (#[@@@erasable]r1: rel impl_elt1 src_elt1)
-  (#[@@@erasable]t1: Ghost.erased typ)
-  ([@@@erasable]sp1: Ghost.erased (spec t1 src_elt1 true))
-  ([@@@erasable]eq1: Ghost.erased (EqTest.eq_test src_elt1))
-  (cddl_map_iterator_impl_validate1: impl_typ vmatch t1)
-  (cddl_map_iterator_impl_parse1: impl_zero_copy_parse vmatch sp1.parser r1)
-  (#[@@@erasable]tex: Ghost.erased map_constraint)
-  (cddl_map_iterator_impl_validate_ex: impl_map_entry_cond vmatch2 tex)
-  (#[@@@erasable]src_elt2: Type0)
-  (#[@@@erasable]r2: rel impl_elt2 src_elt2)
-  (#[@@@erasable]t2: Ghost.erased typ)
-  (#[@@@erasable]ser2: Ghost.erased (src_elt2 -> bool))
-  (#[@@@erasable]ps2: Ghost.erased (parser_spec t2 src_elt2 ser2))
-  (cddl_map_iterator_impl_validate2: impl_typ vmatch t2)
-  (cddl_map_iterator_impl_parse2: impl_zero_copy_parse vmatch ps2 r2)
-: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2)
+: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2
 = {
   cddl_map_iterator_contents = cddl_map_iterator_contents;
   pm = pm;
-  t1 = t1;
-  sp1 = sp1;
-  eq1 = eq1;
-  cddl_map_iterator_impl_validate1 = cddl_map_iterator_impl_validate1;
-  cddl_map_iterator_impl_parse1 = cddl_map_iterator_impl_parse1;
-  tex = tex;
-  cddl_map_iterator_impl_validate_ex = cddl_map_iterator_impl_validate_ex;
-  t2 = t2;
-  ser2 = ser2;
-  ps2 = ps2;
-  cddl_map_iterator_impl_validate2 = cddl_map_iterator_impl_validate2;
-  cddl_map_iterator_impl_parse2 = cddl_map_iterator_impl_parse2;
 }
-
-let mk_map_iterator_eq_postcond
-  (#ty #ty2: Type0)
-  (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (cddl_map_iterator_contents: cbor_map_iterator_t)
-  (pm: perm)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#src_elt1: Type0)
-  (#r1: rel impl_elt1 src_elt1)
-  (#t1: Ghost.erased typ)
-  (sp1: Ghost.erased (spec t1 src_elt1 true))
-  (eq1: Ghost.erased (EqTest.eq_test src_elt1))
-  (tex: Ghost.erased map_constraint)
-  (#src_elt2: Type0)
-  (#r2: rel impl_elt2 src_elt2)
-  (#t2: Ghost.erased typ)
-  (#ser2: Ghost.erased (src_elt2 -> bool))
-  (ps2: Ghost.erased (parser_spec t2 src_elt2 ser2))
-  (res: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2))
-: Tot prop
-=   res.cddl_map_iterator_contents == cddl_map_iterator_contents /\
-    res.pm == pm /\
-    res.t1 == t1 /\
-    res.sp1 == sp1 /\
-    res.tex == tex /\
-    res.t2 == t2 /\
-    res.ser2 == ser2 /\
-    res.ps2 === ps2 /\
-    True
-
-let mk_map_iterator_eq_postcond_ser2
-  (#ty #ty2: Type0)
-  (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (cddl_map_iterator_contents: cbor_map_iterator_t)
-  (pm: perm)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#src_elt1: Type0)
-  (#r1: rel impl_elt1 src_elt1)
-  (#t1: Ghost.erased typ)
-  (sp1: Ghost.erased (spec t1 src_elt1 true))
-  (eq1: Ghost.erased (EqTest.eq_test src_elt1))
-  (tex: Ghost.erased map_constraint)
-  (#src_elt2: Type0)
-  (#r2: rel impl_elt2 src_elt2)
-  (#t2: Ghost.erased typ)
-  (#ser2: Ghost.erased (src_elt2 -> bool))
-  (ps2: Ghost.erased (parser_spec t2 src_elt2 ser2))
-  (res: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2))
-: Lemma
-  (requires (mk_map_iterator_eq_postcond cddl_map_iterator_contents pm sp1 eq1 tex ps2 res))
-  (ensures (res.ser2 == ser2))
-= ()
-
-let mk_map_iterator_eq
-  (#ty #ty2: Type0)
-  (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (cddl_map_iterator_contents: cbor_map_iterator_t)
-  (pm: perm)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#src_elt1: Type0)
-  (#r1: rel impl_elt1 src_elt1)
-  (#t1: Ghost.erased typ)
-  (sp1: Ghost.erased (spec t1 src_elt1 true))
-  (eq1: Ghost.erased (EqTest.eq_test src_elt1))
-  (cddl_map_iterator_impl_validate1: impl_typ vmatch t1)
-  (cddl_map_iterator_impl_parse1: impl_zero_copy_parse vmatch sp1.parser r1)
-  (#tex: Ghost.erased map_constraint)
-  (cddl_map_iterator_impl_validate_ex: impl_map_entry_cond vmatch2 tex)
-  (#src_elt2: Type0)
-  (#r2: rel impl_elt2 src_elt2)
-  (#t2: Ghost.erased typ)
-  (#ser2: Ghost.erased (src_elt2 -> bool))
-  (#ps2: Ghost.erased (parser_spec t2 src_elt2 ser2))
-  (cddl_map_iterator_impl_validate2: impl_typ vmatch t2)
-  (cddl_map_iterator_impl_parse2: impl_zero_copy_parse vmatch ps2 r2)
-: Lemma
-  (ensures (
-    let res = mk_map_iterator cddl_map_iterator_contents pm sp1 eq1 cddl_map_iterator_impl_validate1 cddl_map_iterator_impl_parse1 cddl_map_iterator_impl_validate_ex cddl_map_iterator_impl_validate2 cddl_map_iterator_impl_parse2 in
-    mk_map_iterator_eq_postcond cddl_map_iterator_contents pm sp1 eq1 tex ps2 res
-  ))
-  [SMTPat (mk_map_iterator cddl_map_iterator_contents pm sp1 eq1 cddl_map_iterator_impl_validate1 cddl_map_iterator_impl_parse1 cddl_map_iterator_impl_validate_ex cddl_map_iterator_impl_validate2 cddl_map_iterator_impl_parse2)]
-= assert_norm (
-    let res = mk_map_iterator cddl_map_iterator_contents pm sp1 eq1 cddl_map_iterator_impl_validate1 cddl_map_iterator_impl_parse1 cddl_map_iterator_impl_validate_ex cddl_map_iterator_impl_validate2 cddl_map_iterator_impl_parse2 in
-    mk_map_iterator_eq_postcond cddl_map_iterator_contents pm sp1 eq1 tex ps2 res
-  )
 
 module Map = CDDL.Spec.Map
 
@@ -783,34 +636,14 @@ let rec parse_table_entries_no_repeats
     else ()
 
 let rel_map_iterator_cond
-  (#ty #ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-  (s: Map.t (dfst spec1) (list (dfst spec2)))
+  (#src_elt1 #src_elt2: Type0)
+  (k: Ghost.erased (map_iterator_key src_elt1 src_elt2))
+  (s: Map.t src_elt1 (list src_elt2))
   (l: list (cbor & cbor))
 : Tot prop
-= let l' = parse_table_entries i.sp1.parser i.tex i.ps2 l in
-  s == map_of_list_pair i.eq1 l'
+= let l' = parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 l in
+  s == map_of_list_pair k.mk_eq1 l'
   /\ List.Tot.no_repeats_p (List.Tot.map fst l)
-
-let rel_map_iterator_cond_post
-  (#ty #ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-  (s: Map.t (dfst spec1) (list (dfst spec2)))
-  (l: list (cbor & cbor))
-: Lemma
-  (requires (rel_map_iterator_cond i s l))
-  (ensures (
-    s == map_of_list_pair i.eq1 (parse_table_entries i.sp1.parser i.tex i.ps2 l)
-  ))
-= ()
 
 let rel_map_iterator
   (#ty #ty2: Type0) (vmatch: perm -> ty -> cbor -> slprop)
@@ -818,24 +651,34 @@ let rel_map_iterator
   (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
   (impl_elt1: Type0) (impl_elt2: Type0)
   (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (k: Ghost.erased (map_iterator_key (dfst spec1) (dfst spec2)))
 : rel (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2)))
 = mk_rel (fun i s -> exists* (l: list (cbor & cbor)) . cbor_map_iterator_match i.pm i.cddl_map_iterator_contents l **
-    pure (rel_map_iterator_cond i s l)
+    pure (rel_map_iterator_cond k s l)
   )
+
+(* A relation forgetting the key, for the AST semantics *)
+let rel_map_iterator_any
+  (#ty #ty2: Type0) (vmatch: perm -> ty -> cbor -> slprop)
+  (vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
+  (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
+  (impl_elt1: Type0) (impl_elt2: Type0)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+: rel (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2) (Map.t (dfst spec1) (list (dfst spec2)))
+= mk_rel (fun i s -> exists* (k: Ghost.erased (map_iterator_key (dfst spec1) (dfst spec2))) . rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i s)
 
 inline_for_extraction
 let rel_map_iterator_singletons
-  (impl_elt1: Type0) (impl_elt2: Type0)
-  (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec impl_elt1) -> [@@@erasable] Ghost.erased (Iterator.type_spec impl_elt2) -> Type0))
-  (r: (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) -> (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> iterator spec1 spec2 -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
+  (#impl_elt1: Type0) (#impl_elt2: Type0)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (iterator: Type0)
+  (r: iterator -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
 =
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) ->
-  (#spec2: Ghost.erased (Iterator.type_spec impl_elt2)) ->
-  (i: iterator spec1 spec2) ->
+  (i: iterator) ->
   (s: Map.t (dfst spec1) (list (dfst spec2))) ->
   stt_ghost unit emp_inames
-    (r spec1 spec2 i s)
-    (fun _ -> r spec1 spec2 i s **
+    (r i s)
+    (fun _ -> r i s **
       pure (
         map_of_list_singletons s
       )
@@ -843,17 +686,16 @@ let rel_map_iterator_singletons
 
 inline_for_extraction
 let rel_map_iterator_length
-  (impl_elt1: Type0) (impl_elt2: Type0)
-  (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec impl_elt1) -> [@@@erasable] Ghost.erased (Iterator.type_spec impl_elt2) -> Type0))
-  (r: (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) -> (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> iterator spec1 spec2 -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
+  (#impl_elt1: Type0) (#impl_elt2: Type0)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (iterator: Type0)
+  (r: iterator -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
 =
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) ->
-  (#spec2: Ghost.erased (Iterator.type_spec impl_elt2)) ->
-  (i: iterator spec1 spec2) ->
+  (i: iterator) ->
   (s: Map.t (dfst spec1) (list (dfst spec2))) ->
   stt_ghost unit emp_inames
-    (r spec1 spec2 i s)
-    (fun _ -> r spec1 spec2 i s **
+    (r i s)
+    (fun _ -> r i s **
       pure (
         map_of_list_maps_to_nonempty s
       )
@@ -865,18 +707,18 @@ fn rel_map_iterator_prop
   (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
   (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
   (#impl_elt1: Type0) (#impl_elt2: Type0)
-: rel_map_iterator_singletons impl_elt1 impl_elt2 (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (k: Ghost.erased (map_iterator_key (dfst spec1) (dfst spec2)))
+: rel_map_iterator_singletons spec1 spec2 (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k)
 =
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1))
-  (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t vmatch cbor_map_iterator_t impl_elt1 impl_elt2 spec1 spec2)
+  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
   (s: Map.t (dfst spec1) (list (dfst spec2)))
 {
-  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i s);
+  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i s);
   with l . assert (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents l);
-  parse_table_entries_no_repeats i.sp1 i.tex i.ps2 l;
-  map_of_list_pair_no_repeats_key i.eq1 (parse_table_entries i.sp1.parser i.tex i.ps2 l);  
-  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i s)
+  parse_table_entries_no_repeats k.mk_sp1 k.mk_tex k.mk_ps2 l;
+  map_of_list_pair_no_repeats_key k.mk_eq1 (parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 l);
+  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i s)
 }
 
 ghost
@@ -885,43 +727,31 @@ fn rel_map_iterator_prop'
   (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
   (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
   (#impl_elt1: Type0) (#impl_elt2: Type0)
-: rel_map_iterator_length impl_elt1 impl_elt2 (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (k: Ghost.erased (map_iterator_key (dfst spec1) (dfst spec2)))
+: rel_map_iterator_length spec1 spec2 (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k)
 =
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1))
-  (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t vmatch cbor_map_iterator_t impl_elt1 impl_elt2 spec1 spec2)
+  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
   (s: Map.t (dfst spec1) (list (dfst spec2)))
 {
-  rel_map_iterator_prop cbor_map_iterator_match i s
+  rel_map_iterator_prop cbor_map_iterator_match spec1 spec2 k i s
 }
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 let cddl_map_iterator_is_empty_gen_t
-  (impl_elt1: Type0) (impl_elt2: Type0)
-  (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec impl_elt1) -> [@@@erasable] Ghost.erased (Iterator.type_spec impl_elt2) -> Type0))
-  (r: (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) -> (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> iterator spec1 spec2 -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
+  (#impl_elt1: Type0) (#impl_elt2: Type0)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (iterator: Type0)
+  (r: iterator -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
 =
-  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) ->
-  (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> // taking `spec` as argument to the operator, rather than the type, guarantees that Karamel will produce it only (at most) once per `impl_elt` type.
-  (i: iterator spec1 spec2) ->
+  (i: iterator) ->
   (#l: Ghost.erased (Map.t (dfst spec1) (list (dfst spec2)))) ->
   stt bool
-    (r spec1 spec2 i l)
+    (r i l)
     (fun res ->
-      r spec1 spec2 i l **
+      r i l **
       pure (res == true <==> Ghost.reveal l == Map.empty (dfst spec1) (list (dfst spec2)))
     )
-
-inline_for_extraction
-let cddl_map_iterator_is_empty_t
-  (#ty #ty2: Type0) (vmatch: perm -> ty -> cbor -> slprop)
-  (vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
-  (impl_elt1: Type0) (impl_elt2: Type0)
-=
-  cddl_map_iterator_is_empty_gen_t impl_elt1 impl_elt2
-    (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2)
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2)
 
 let map_of_list_cons_not_equal_empty
   (#key #value: Type0)
@@ -955,31 +785,27 @@ let rec map_of_list_pair_cons_not_empty
   map_of_list_cons_not_equal_empty key_eq k v (map_of_list_pair key_eq q)
 
 let rel_map_iterator_cond_is_empty
-  (#ty #ty2: Type0) (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)
-  (#cbor_map_iterator_t: Type0)
-  (#impl_elt1: Type0) (#impl_elt2: Type0)
-  (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
-  (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
-  (s: Map.t (dfst spec1) (list (dfst spec2)))
+  (#src_elt1 #src_elt2: Type0)
+  (k: Ghost.erased (map_iterator_key src_elt1 src_elt2))
+  (s: Map.t src_elt1 (list src_elt2))
   (l: list (cbor & cbor))
 : Lemma
   (requires (
-    let l' = parse_table_entries i.sp1.parser i.tex i.ps2 l in
-    s == map_of_list_pair i.eq1 l'
+    let l' = parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 l in
+    s == map_of_list_pair k.mk_eq1 l'
   ))
   (ensures (
-    s `Map.equal` Map.empty (dfst spec1) (list (dfst spec2)) <==> Nil? (parse_table_entries i.sp1.parser i.tex i.ps2 l)
+    s `Map.equal` Map.empty src_elt1 (list src_elt2) <==> Nil? (parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 l)
   ))
-= let l' = parse_table_entries i.sp1.parser i.tex i.ps2 l in
+= let l' = parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 l in
   if Nil? l'
   then begin
-    map_of_list_pair_nil_is_empty i.eq1 l';
-    Map.ext s (Map.empty (dfst spec1) (list (dfst spec2)))
+    map_of_list_pair_nil_is_empty k.mk_eq1 l';
+    Map.ext s (Map.empty src_elt1 (list src_elt2))
   end
   else begin
-    map_of_list_pair_cons_not_empty i.eq1 l';
-    Map.ext s (Map.empty (dfst spec1) (list (dfst spec2)))
+    map_of_list_pair_cons_not_empty k.mk_eq1 l';
+    Map.ext s (Map.empty src_elt1 (list src_elt2))
   end
 
 inline_for_extraction
@@ -990,15 +816,30 @@ fn cddl_map_iterator_is_empty
   (map_next: map_iterator_next_t vmatch2 cbor_map_iterator_match)
   (map_entry_key: map_entry_key_t vmatch2 vmatch)
   (map_entry_value: map_entry_value_t vmatch2 vmatch)
-  (impl_elt1: Type0) (impl_elt2: Type0)
-: cddl_map_iterator_is_empty_t #ty #ty2 vmatch vmatch2 #cbor_map_iterator_t cbor_map_iterator_match impl_elt1 impl_elt2
+    (#[@@@erasable]key: Ghost.erased typ)
+    (#[@@@erasable]tkey: Type0)
+    ([@@@erasable]key_eq: Ghost.erased (EqTest.eq_test tkey))
+    ([@@@erasable]sp1: Ghost.erased (spec key tkey true))
+    (va1: impl_typ vmatch key)
+    (#ikey: Type0)
+    (#[@@@erasable]r1: rel ikey tkey)
+    (pa1: impl_zero_copy_parse vmatch sp1.parser r1)
+    (#[@@@erasable]value: Ghost.erased typ)
+    (#[@@@erasable]tvalue: Type0)
+    (#[@@@erasable]inj: Ghost.erased bool)
+    ([@@@erasable]sp2: Ghost.erased (spec value tvalue inj))
+    (va2: impl_typ vmatch value)
+    (#ivalue: Type0)
+    (#[@@@erasable]r2: rel ivalue tvalue)
+    (pa2: impl_zero_copy_parse vmatch sp2.parser r2)
+    (#[@@@erasable]except: Ghost.erased map_constraint)
+    (va_ex: impl_map_entry_cond vmatch2 except)
+: cddl_map_iterator_is_empty_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) (map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2)) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
 =
-  (spec1: _)
-  (spec2: _)
-  (i: map_iterator_t vmatch cbor_map_iterator_t impl_elt1 impl_elt2 spec1 spec2)
-  (#l: Ghost.erased (Map.t (dfst spec1) (list (dfst spec2))))
+  (i: _)
+  (#l: _)
 {
-  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l);
+  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) i l);
   with li . assert (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li);
   Trade.refl (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li);
   let mut pj = i.cddl_map_iterator_contents;
@@ -1022,7 +863,7 @@ fn cddl_map_iterator_is_empty
       (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li) **
     pts_to pres res **
     pure (
-      Nil? (parse_table_entries i.sp1.parser i.tex i.ps2 li) == (res && Nil? (parse_table_entries i.sp1.parser i.tex i.ps2 lj)) /\
+      Nil? (parse_table_entries sp1.parser except sp2.parser li) == (res && Nil? (parse_table_entries sp1.parser except sp2.parser lj)) /\
       Ghost.reveal m == List.Tot.length lj // fstar2 only
     )
   )
@@ -1033,17 +874,17 @@ fn cddl_map_iterator_is_empty
     with mm . assert (pts_to pmeasure mm); // fstar2 only
     pmeasure := Ghost.hide (Ghost.reveal mm - 1); // fstar2 only
     let elt_key = map_entry_key elt;
-    let test_key = cddl_map_iterator_impl_validate1 i elt_key;
+    let test_key = va1 elt_key;
     Trade.elim _ (vmatch2 _ elt _);
     if not test_key {
       Trade.elim_hyp_l _ _ _;
     } else {
-      let test_ex = cddl_map_iterator_impl_validate_ex i elt;
+      let test_ex = va_ex elt;
       if test_ex {
         Trade.elim_hyp_l _ _ _;
       } else {
         let elt_value = map_entry_value elt;
-        let test_value = cddl_map_iterator_impl_validate2 i elt_value;
+        let test_value = va2 elt_value;
         Trade.elim _ (vmatch2 _ elt _);
         Trade.elim_hyp_l _ _ _;
         pres := not test_value;
@@ -1051,50 +892,38 @@ fn cddl_map_iterator_is_empty
     }
   };
   Trade.elim _ _;
-  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l);
-  rel_map_iterator_cond_is_empty i l li;
+  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) i l);
+  rel_map_iterator_cond_is_empty (mk_map_iterator_key key_eq sp1 except sp2) l li;
   !pres
 }
 
 inline_for_extraction
 let cddl_map_iterator_next_gen_t
-  (impl_elt1: Type0) (impl_elt2: Type0)
-  (iterator: ([@@@erasable] Ghost.erased (Iterator.type_spec impl_elt1) -> [@@@erasable] Ghost.erased (Iterator.type_spec impl_elt2) -> Type0))
-  (r: (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) -> (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> iterator spec1 spec2 -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
+  (#impl_elt1: Type0) (#impl_elt2: Type0)
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (iterator: Type0)
+  (r: iterator -> Map.t (dfst spec1) (list (dfst spec2)) -> slprop)
 =
-  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) ->
-  (spec2: Ghost.erased (Iterator.type_spec impl_elt2)) -> // taking `spec` as argument to the operator, rather than the type, guarantees that Karamel will produce it only (at most) once per `impl_elt` type.
-  (pi: R.ref (iterator spec1 spec2)) ->
-  (#i: Ghost.erased (iterator spec1 spec2)) ->
+  (pi: R.ref iterator) ->
+  (#i: Ghost.erased iterator) ->
   (#l: Ghost.erased (Map.t (dfst spec1) (list (dfst spec2)))) ->
   stt (impl_elt1 & impl_elt2)
     (pts_to pi i **
-      r spec1 spec2 i l **
+      r i l **
       pure (~ (Ghost.reveal l == Map.empty (dfst spec1) (list (dfst spec2))))
     )
     (fun res -> exists* i' k v l' .
       pts_to pi i' **
-      r spec1 spec2 i' l' **
+      r i' l' **
       dsnd spec1 (fst res) k **
       dsnd spec2 (snd res) v **
       Trade.trade
-        ((dsnd spec1 (fst res) k ** dsnd spec2 (snd res) v) ** r spec1 spec2 i' l')
-        (r spec1 spec2 i l) **
+        ((dsnd spec1 (fst res) k ** dsnd spec2 (snd res) v) ** r i' l')
+        (r i l) **
       pure (exists eqtest .
         Ghost.reveal l == map_of_list_cons eqtest k v l'
       )
     )
-
-inline_for_extraction
-let cddl_map_iterator_next_t
-  (#ty #ty2: Type0) (vmatch: perm -> ty -> cbor -> slprop)
-  (vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)  
-  (#cbor_map_iterator_t: Type0) (cbor_map_iterator_match: perm -> cbor_map_iterator_t -> list (cbor & cbor) -> slprop)
-  (impl_elt1: Type0) (impl_elt2: Type0)
-=
-  cddl_map_iterator_next_gen_t impl_elt1 impl_elt2
-    (map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2)
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2)
 
 ghost
 fn rel_map_iterator_fold
@@ -1106,6 +935,7 @@ fn rel_map_iterator_fold
   (map_gather: gather_t cbor_map_iterator_match)
   (#impl_elt1: Type0) (#impl_elt2: Type0)
   (#spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (#spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (k: Ghost.erased (map_iterator_key (dfst spec1) (dfst spec2)))
   (i: map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2)
   (pm: perm)
   (contents: cbor_map_iterator_t)
@@ -1117,29 +947,29 @@ requires
     /\ List.Tot.no_repeats_p (List.Tot.map fst li)
   )
 ensures exists* l .
-  rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l **
+  rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i l **
   Trade.trade
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l)
+    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i l)
     (cbor_map_iterator_match pm contents li) **
   pure (
-    rel_map_iterator_cond i l li
+    rel_map_iterator_cond k l li
   )
 {
-  let l' = parse_table_entries i.sp1.parser i.tex i.ps2 li;
-  let l = map_of_list_pair i.eq1 l';
+  let l' = parse_table_entries k.mk_sp1.parser k.mk_tex k.mk_ps2 li;
+  let l = map_of_list_pair k.mk_eq1 l';
   map_share contents;
   rewrite (cbor_map_iterator_match (pm /. 2.0R) contents li)
     as (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li);
-  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l);
+  fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i l);
   intro
     (Trade.trade
-      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l)
+      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i l)
       (cbor_map_iterator_match pm contents li)
     )
     #(cbor_map_iterator_match (pm /. 2.0R) contents li)
     fn _
   {
-    unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 i l);
+    unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 k i l);
     with li' . assert (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li');
     rewrite (cbor_map_iterator_match i.pm i.cddl_map_iterator_contents li')
       as (cbor_map_iterator_match (pm /. 2.0R) contents li');
@@ -1148,7 +978,7 @@ ensures exists* l .
       as (cbor_map_iterator_match pm contents li)
   };
 }
-#pop-options
+
 #show-options
 #push-options "--z3rlimit_factor 4 --fuel 2 --ifuel 2 --query_stats"
 inline_for_extraction
@@ -1162,16 +992,31 @@ fn cddl_map_iterator_next
   (map_entry_value: map_entry_value_t vmatch2 vmatch)
   (map_entry_share: share_t vmatch2)
   (map_entry_gather: gather_t vmatch2)
-  (impl_elt1: Type0) (impl_elt2: Type0)
-: cddl_map_iterator_next_t #ty #ty2 vmatch vmatch2 #cbor_map_iterator_t cbor_map_iterator_match impl_elt1 impl_elt2
+    (#[@@@erasable]key: Ghost.erased typ)
+    (#[@@@erasable]tkey: Type0)
+    ([@@@erasable]key_eq: Ghost.erased (EqTest.eq_test tkey))
+    ([@@@erasable]sp1: Ghost.erased (spec key tkey true))
+    (va1: impl_typ vmatch key)
+    (#ikey: Type0)
+    (#[@@@erasable]r1: rel ikey tkey)
+    (pa1: impl_zero_copy_parse vmatch sp1.parser r1)
+    (#[@@@erasable]value: Ghost.erased typ)
+    (#[@@@erasable]tvalue: Type0)
+    (#[@@@erasable]inj: Ghost.erased bool)
+    ([@@@erasable]sp2: Ghost.erased (spec value tvalue inj))
+    (va2: impl_typ vmatch value)
+    (#ivalue: Type0)
+    (#[@@@erasable]r2: rel ivalue tvalue)
+    (pa2: impl_zero_copy_parse vmatch sp2.parser r2)
+    (#[@@@erasable]except: Ghost.erased map_constraint)
+    (va_ex: impl_map_entry_cond vmatch2 except)
+: cddl_map_iterator_next_gen_t (Iterator.mk_spec r1) (Iterator.mk_spec r2) (map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2)) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
 =
-  (spec1: _)
-  (spec2: _)
   (pi: _)
   (#gi: _)
   (#l: _)
 {
-  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l);
+  unfold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l);
   with li . assert (cbor_map_iterator_match gi.pm gi.cddl_map_iterator_contents li);
   let i = !pi;
   rewrite (cbor_map_iterator_match gi.pm gi.cddl_map_iterator_contents li)
@@ -1179,26 +1024,26 @@ fn cddl_map_iterator_next
   intro
     (Trade.trade
       (cbor_map_iterator_match gi.pm i.cddl_map_iterator_contents li)
-      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l)
+      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l)
     )
     #emp
     fn _
   {
     rewrite (cbor_map_iterator_match gi.pm i.cddl_map_iterator_contents li)
       as (cbor_map_iterator_match gi.pm gi.cddl_map_iterator_contents li);
-    fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l)
+    fold (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l)
   };
   let mut pj = i.cddl_map_iterator_contents;
   let hd0 = map_next pj;
-  Trade.trans _ _ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l);
+  Trade.trans _ _ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l);
   let mut phd = hd0;
   let hk0 = map_entry_key hd0;
-  let tk0 = cddl_map_iterator_impl_validate1 i hk0;
+  let tk0 = va1 hk0;
   Trade.elim (vmatch _ hk0 _) (vmatch2 _ hd0 _);
   let hv0 = map_entry_value hd0;
-  let tv0 = cddl_map_iterator_impl_validate2 i hv0;
+  let tv0 = va2 hv0;
   Trade.elim (vmatch _ hv0 _) (vmatch2 _ hd0 _);
-  let te0 = cddl_map_iterator_impl_validate_ex i hd0;
+  let te0 = va_ex hd0;
   let mut pcont = (not tk0 || not tv0 || te0);
   with p0 j0 lj0 . assert (cbor_map_iterator_match p0 j0 lj0); // fstar2 only
   let mut pmeasure = Ghost.hide (List.Tot.length lj0); // fstar2 only
@@ -1212,29 +1057,29 @@ fn cddl_map_iterator_next
     cbor_map_iterator_match p' j lj **
     Trade.trade
       (vmatch2 pmhd hd vhd ** cbor_map_iterator_match p' j lj)
-      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l) **
+      (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l) **
     pts_to pcont cond **
     pure (
-      cond == not (Ghost.reveal gi.t1 (fst vhd) && not (Ghost.reveal gi.tex vhd) && Ghost.reveal gi.t2 (snd vhd)) /\
+      cond == not (Ghost.reveal key (fst vhd) && not (Ghost.reveal except vhd) && Ghost.reveal value (snd vhd)) /\
       List.Tot.no_repeats_p (List.Tot.map fst (vhd :: lj)) /\
-      parse_table_entries i.sp1.parser i.tex i.ps2 li == parse_table_entries i.sp1.parser i.tex i.ps2 (vhd :: lj) /\
+      parse_table_entries sp1.parser except sp2.parser li == parse_table_entries sp1.parser except sp2.parser (vhd :: lj) /\
       Ghost.reveal m == List.Tot.length lj // fstar2 only
     )
     decreases (Ghost.reveal (!pmeasure)) // fstar2 only
   {
     Trade.elim_hyp_l _ _ _;
     let hd = map_next pj;
-    Trade.trans _ _ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match impl_elt1 impl_elt2 spec1 spec2 gi l);
+    Trade.trans _ _ (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) gi l);
     with mm . assert (pts_to pmeasure mm); // fstar2 only
     pmeasure := Ghost.hide (Ghost.reveal mm - 1); // fstar2 only
     phd := hd;
     let hk = map_entry_key hd;
-    let tk = cddl_map_iterator_impl_validate1 i hk;
+    let tk = va1 hk;
     Trade.elim (vmatch _ hk _) (vmatch2 _ hd _);
     let hv = map_entry_value hd;
-    let tv = cddl_map_iterator_impl_validate2 i hv;
+    let tv = va2 hv;
     Trade.elim (vmatch _ hv _) (vmatch2 _ hd _);
-    let te = cddl_map_iterator_impl_validate_ex i hd;
+    let te = va_ex hd;
     pcont := (not tk || not tv || te)
   };
   with pmhd ghd vhd . assert (pts_to phd ghd ** vmatch2 pmhd ghd vhd);
@@ -1258,24 +1103,23 @@ fn cddl_map_iterator_next
   };
   let hd_key = map_entry_key hd;
   Trade.trans_hyp_l _ _ _ (vmatch2 pmhd hd vhd);
-  let hd_key_res = cddl_map_iterator_impl_parse1 i hd_key;
+  let hd_key_res = pa1 hd_key;
   Trade.trans_hyp_l _ _ _ (vmatch2 pmhd hd vhd);
-  with vhd_key_res . assert (dsnd spec1 hd_key_res vhd_key_res);
+  with vhd_key_res . assert (r1 hd_key_res vhd_key_res);
   let hd_value = map_entry_value hd;
   Trade.trans_hyp_r _ _ _ (vmatch2 pmhd hd vhd);
-  let hd_value_res = cddl_map_iterator_impl_parse2 i hd_value;
+  let hd_value_res = pa2 hd_value;
   Trade.trans_hyp_r _ _ _ (vmatch2 pmhd hd vhd);
-  with vhd_value_res . assert (dsnd spec2 hd_value_res vhd_value_res);
+  with vhd_value_res . assert (r2 hd_value_res vhd_value_res);
   Trade.trans_hyp_l _ (vmatch2 _ _ _) _ _;
   with p' gj lj . assert (cbor_map_iterator_match p' gj lj);
   let j = !pj;
-  let i' : map_iterator_t cbor_map_iterator_t impl_elt1 impl_elt2 vmatch vmatch2 spec1 spec2 = { i with
-    cddl_map_iterator_contents = j;
-    pm = p' /. 2.0R;
-  };
-  rel_map_iterator_fold map_share map_gather i' p' _ _;
+  let i' : map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2) = mk_map_iterator j (p' /. 2.0R);
+  rel_map_iterator_fold map_share map_gather (mk_map_iterator_key key_eq sp1 except sp2) i' p' _ _;
   Trade.trans_hyp_r _ _ _ _;
   pi := i';
+  rewrite each (r1 hd_key_res vhd_key_res) as (dsnd (Iterator.mk_spec r1) hd_key_res vhd_key_res);
+  rewrite each (r2 hd_value_res vhd_value_res) as (dsnd (Iterator.mk_spec r2) hd_value_res vhd_value_res);
   (hd_key_res, hd_value_res)
 }
 
@@ -1355,30 +1199,19 @@ let map_of_list_pair_parse_table_entries_correct
 // FIXME: WHY WHY WHY is it SO tedious to prove this:
 #push-options "--z3rlimit 64"
 let impl_zero_copy_map_zero_or_more_aux
-  (#ty #ty2: Type0)
-  (#vmatch: perm -> ty -> cbor -> slprop)
-  (#vmatch2: perm -> ty2 -> (cbor & cbor) -> slprop)  
-  (#cbor_map_iterator_t: Type0)
     (#key: Ghost.erased typ)
     (#tkey: Type0)
     (key_eq: Ghost.erased (EqTest.eq_test tkey))
     (sp1: Ghost.erased (spec key tkey true))
-    (#ikey: Type0)
-    (r1: rel ikey tkey)
     (#value: Ghost.erased typ)
     (#tvalue: Type0)
     (#inj: Ghost.erased bool)
     (sp2: Ghost.erased (spec value tvalue inj))
     (except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
-    (#ivalue: Type0)
-    (r2: rel ivalue tvalue)
     (v: cbor)
     (m1 m2: cbor_map)
-    (pm: perm)
-    (i: map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2))
-    (contents: cbor_map_iterator_t)
     (li: list (cbor & cbor))
-    (s: Map.t (dfst (Iterator.mk_spec r1)) (list (dfst (Iterator.mk_spec r2))))
+    (s: Map.t tkey (list tvalue))
 : Lemma
   (requires (
     impl_zero_copy_map_group_pre
@@ -1386,8 +1219,7 @@ let impl_zero_copy_map_zero_or_more_aux
       (Util.andp (matches_map_group_entry key value) (Util.notp except))
       v m1 m2 /\
     (forall k . cbor_map_get (cbor_map_union m1 m2) k == List.Tot.assoc k li) /\
-    rel_map_iterator_cond i s li /\
-    mk_map_iterator_eq_postcond contents pm sp1 key_eq except sp2.parser i
+    rel_map_iterator_cond (mk_map_iterator_key key_eq sp1 except sp2) s li
   ))
   (ensures (
     impl_zero_copy_map_group_post
@@ -1395,24 +1227,6 @@ let impl_zero_copy_map_zero_or_more_aux
       v m1 m2 s
   ))
 = map_of_list_pair_parse_table_entries_correct key_eq sp1 sp2 except m1 m2 li;
-  assert (rel_map_iterator_cond i s li);
-  EqTest.eq_test_unique i.eq1 key_eq;
-  rel_map_iterator_cond_post i s li;
-  assert (s == map_of_list_pair i.eq1 (parse_table_entries i.sp1.parser i.tex i.ps2 li));
-  assert (i.eq1 == key_eq);
-  assert (sp1 == i.sp1);
-  assert (except == i.tex);
-  assert (i.t2 == value);
-  mk_map_iterator_eq_postcond_ser2 contents pm sp1 key_eq except sp2.parser i;
-  assert_norm (
-    (coerce_eq (_ by (FStar.Tactics.norm [delta_only [`%dfst; `%Mkdtuple2?._1; `%Iterator.mk_spec;]; iota; primops]; FStar.Tactics.trefl ())) sp2.serializable
-      <: (dfst (Iterator.mk_spec r2) -> bool))
-    === (sp2.serializable <: (tvalue -> bool))
-  );
-  assert (Ghost.reveal i.ser2 == coerce_eq (_ by (FStar.Tactics.norm [delta_only [`%dfst; `%Mkdtuple2?._1; `%Iterator.mk_spec;]; iota; primops]; FStar.Tactics.trefl ())) sp2.serializable);
-  assert (i.ps2 === Ghost.hide sp2.parser);
-  assert (sp2.parser == coerce_eq () (Ghost.reveal i.ps2));
-  assert (parse_table_entries sp1.parser except sp2.parser li == parse_table_entries i.sp1.parser i.tex i.ps2 li);
   assert (s == map_of_list_pair key_eq (parse_table_entries sp1.parser except sp2.parser li));
   ()
 #pop-options
@@ -1431,20 +1245,15 @@ fn impl_zero_copy_map_zero_or_more'
     (#[@@@erasable]tkey: Type0)
     ([@@@erasable]key_eq: Ghost.erased (EqTest.eq_test tkey))
     ([@@@erasable]sp1: Ghost.erased (spec key tkey true))
-    (va1: impl_typ vmatch key) // MUST be a function pointer
     (#ikey: Type0)
-    (#[@@@erasable]r1: rel ikey tkey)
-    (pa1: impl_zero_copy_parse vmatch sp1.parser r1) // MUST be a function pointer
+    ([@@@erasable]r1: rel ikey tkey)
     (#[@@@erasable]value: Ghost.erased typ)
     (#[@@@erasable]tvalue: Type0)
     (#[@@@erasable]inj: Ghost.erased bool)
     ([@@@erasable]sp2: Ghost.erased (spec value tvalue inj))
-    (va2: impl_typ vmatch value) // MUST be a function pointer
     (#ivalue: Type0)
-    (#[@@@erasable]r2: rel ivalue tvalue)
-    (pa2: impl_zero_copy_parse vmatch sp2.parser r2) // MUST be a function pointer
-    (#[@@@erasable]except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
-    (va_ex: impl_map_entry_cond vmatch2 except) // MUST be a function pointer
+    ([@@@erasable]r2: rel ivalue tvalue)
+    ([@@@erasable]except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
 : impl_zero_copy_map_group
     #ty
     vmatch
@@ -1455,7 +1264,7 @@ fn impl_zero_copy_map_zero_or_more'
     #(map_group_zero_or_more_match_item_serializable (Ghost.reveal sp1) (Ghost.reveal sp2) (Ghost.reveal except))
     (map_group_zero_or_more_match_item_parser (Ghost.reveal sp1) (Ghost.reveal sp2) (Ghost.reveal except))
     #(map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2))
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2))
+    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2))
 =
   (c: _)
   (#p: _)
@@ -1465,12 +1274,11 @@ fn impl_zero_copy_map_zero_or_more'
 {
   let i = map_iterator_start c;
   with pl l . assert (cbor_map_iterator_match pl i l);
-  let res : map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2) = mk_map_iterator i (pl /. 2.0R) sp1 key_eq va1 pa1 va_ex va2 pa2;
-  mk_map_iterator_eq i (pl /. 2.0R) sp1 key_eq va1 pa1 va_ex va2 pa2;
-  rel_map_iterator_fold map_share map_gather res pl i l;
+  let res : map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2) = mk_map_iterator i (pl /. 2.0R);
+  rel_map_iterator_fold map_share map_gather (mk_map_iterator_key key_eq sp1 except sp2) res pl i l;
   Trade.trans _ (cbor_map_iterator_match pl i l) _;
-  with s . assert (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) res s);
-  impl_zero_copy_map_zero_or_more_aux key_eq sp1 r1 sp2 except r2 v v1 v2 (pl /. 2.0R) res i l s;
+  with s . assert (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) res s);
+  impl_zero_copy_map_zero_or_more_aux key_eq sp1 sp2 except v v1 v2 l s;
   res
 }
 
@@ -1512,7 +1320,7 @@ fn impl_zero_copy_map_zero_or_more
     #(map_group_zero_or_more_match_item_serializable (Ghost.reveal sp1) (Ghost.reveal sp2) (Ghost.reveal except) )
     (map_group_zero_or_more_match_item_parser (Ghost.reveal sp1) (Ghost.reveal sp2) (Ghost.reveal except))
     #(either (slice (ikey & ivalue)) (map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
-    (rel_either_left (rel_slice_of_table key_eq r1 r2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2)))
+    (rel_either_left (rel_slice_of_table key_eq r1 r2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2)))
 =
   (c: _)
   (#p: _)
@@ -1520,12 +1328,12 @@ fn impl_zero_copy_map_zero_or_more
   (v1: _)
   (v2: _)
 {
-  let rres = impl_zero_copy_map_zero_or_more' map_iterator_start map_share map_gather key_eq sp1 va1 pa1 sp2 va2 pa2 va_ex c v1 v2;
-  with vres . assert (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) rres vres);
+  let rres = impl_zero_copy_map_zero_or_more' #ty #ty2 #vmatch #vmatch2 map_iterator_start map_share map_gather key_eq sp1 r1 sp2 r2 except c v1 v2;
+  with vres . assert (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) rres vres);
   let res : either (slice (ikey & ivalue)) (map_iterator_t cbor_map_iterator_t ikey ivalue vmatch vmatch2 (Iterator.mk_spec r1) (Iterator.mk_spec r2)) = Inr rres;
   Trade.rewrite_with_trade
-    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) rres vres)
-    (rel_either_left (rel_slice_of_table key_eq r1 r2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2)) res vres);
+    (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2) rres vres)
+    (rel_either_left (rel_slice_of_table key_eq r1 r2) (rel_map_iterator vmatch vmatch2 cbor_map_iterator_match ikey ivalue (Iterator.mk_spec r1) (Iterator.mk_spec r2) (mk_map_iterator_key key_eq sp1 except sp2)) res vres);
   Trade.trans _ _ (vmatch p c v);
   res
 }

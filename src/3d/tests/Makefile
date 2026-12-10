@@ -13,7 +13,7 @@ export EVERPARSE_HOME
 FSTAR_EXE ?= fstar.exe
 export FSTAR_EXE
 
-HASHCHK ?= dotnet $(EVERPARSE_HOME)/src/3d/hashchk/bin/Debug/net10.0/win-x64/everparse-hashchk.dll
+HASHCHK ?= dotnet $(EVERPARSE_HOME)/src/3d/hashchk/bin/Debug/net10.0/everparse-hashchk.dll
 export HASHCHK
 
 3D_LOWSTAR=$(EVERPARSE_HOME)/bin/everparse-3d.exe --api lowstar --fstar $(FSTAR_EXE)

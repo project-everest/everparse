@@ -4,44 +4,20 @@ static uint8_t DerivedValidateTripleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERRO
 static uint8_t DerivedValidateQuadCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t DerivedValidateTripleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartTriple = (uint64_t)currentPosition;
-  size_t scanOffset = 0;
-  size_t offsetBeforePair = scanOffset;
-  size_t positionBeforePair = slPos[0];
-  size_t bytesRemainingBeforePair = (slLen - positionBeforePair);
-  bool hasBytesForPair;
-  if (offsetBeforePair <= bytesRemainingBeforePair) {
-    hasBytesForPair = ((size_t)12 <= (bytesRemainingBeforePair - offsetBeforePair));
-  }
-  else {
-    hasBytesForPair = false;
-  }
-  uint8_t res;
-  if (hasBytesForPair) {
-    scanOffset = (offsetBeforePair + (size_t)12);
-    res = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
+  size_t fieldStartTriple = slPos[0];
+  BOOLEAN hasBytesForPair = ((size_t)12 <= (slLen - fieldStartTriple));
   uint8_t resultAfterTriple;
-  if (res == EVERPARSE_STATUS_SUCCESS) {
-    size_t currentPosition1 = slPos[0];
-    size_t newPosition = (currentPosition1 + scanOffset);
-    slPos[0] = newPosition;
+  if (hasBytesForPair) {
+    slPos[0] = (fieldStartTriple + (size_t)12);
     resultAfterTriple = EVERPARSE_STATUS_SUCCESS;
   }
   else {
-    resultAfterTriple = res;
+    resultAfterTriple = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
-  if (resultAfterTriple == EVERPARSE_STATUS_SUCCESS) {
-    return resultAfterTriple;
+  if (resultAfterTriple != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_Triple", "pair", EverParse3dErrorReasonOfResult(resultAfterTriple), EverParse3dLegacyKind(resultAfterTriple), ctxt, slBase, (uint64_t)fieldStartTriple));
   }
-  else {
-    (void)(errorHandlerFn("_Triple", "pair", EverParse3dErrorReasonOfResult(resultAfterTriple), EverParse3dLegacyKind(resultAfterTriple), ctxt, slBase, fieldStartTriple));
-    return resultAfterTriple;
-  }
+  return resultAfterTriple;
 }
 
 uint64_t DerivedValidateTriple(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8_t *input, uint64_t length, uint64_t start) {
@@ -54,44 +30,20 @@ uint64_t DerivedValidateTriple(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, u
 }
 
 static uint8_t DerivedValidateQuadCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartQuad = (uint64_t)currentPosition;
-  size_t scanOffset = 0;
-  size_t offsetBefore12 = scanOffset;
-  size_t positionBefore12 = slPos[0];
-  size_t bytesRemainingBefore12 = (slLen - positionBefore12);
-  bool hasBytesFor12;
-  if (offsetBefore12 <= bytesRemainingBefore12) {
-    hasBytesFor12 = ((size_t)16 <= (bytesRemainingBefore12 - offsetBefore12));
-  }
-  else {
-    hasBytesFor12 = false;
-  }
-  uint8_t res;
-  if (hasBytesFor12) {
-    scanOffset = (offsetBefore12 + (size_t)16);
-    res = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
+  size_t fieldStartQuad = slPos[0];
+  BOOLEAN hasBytesFor12 = ((size_t)16 <= (slLen - fieldStartQuad));
   uint8_t resultAfterQuad;
-  if (res == EVERPARSE_STATUS_SUCCESS) {
-    size_t currentPosition1 = slPos[0];
-    size_t newPosition = (currentPosition1 + scanOffset);
-    slPos[0] = newPosition;
+  if (hasBytesFor12) {
+    slPos[0] = (fieldStartQuad + (size_t)16);
     resultAfterQuad = EVERPARSE_STATUS_SUCCESS;
   }
   else {
-    resultAfterQuad = res;
+    resultAfterQuad = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
-  if (resultAfterQuad == EVERPARSE_STATUS_SUCCESS) {
-    return resultAfterQuad;
+  if (resultAfterQuad != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_Quad", "_12", EverParse3dErrorReasonOfResult(resultAfterQuad), EverParse3dLegacyKind(resultAfterQuad), ctxt, slBase, (uint64_t)fieldStartQuad));
   }
-  else {
-    (void)(errorHandlerFn("_Quad", "_12", EverParse3dErrorReasonOfResult(resultAfterQuad), EverParse3dLegacyKind(resultAfterQuad), ctxt, slBase, fieldStartQuad));
-    return resultAfterQuad;
-  }
+  return resultAfterQuad;
 }
 
 uint64_t DerivedValidateQuad(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8_t *input, uint64_t length, uint64_t start) {

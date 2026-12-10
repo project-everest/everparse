@@ -3,44 +3,20 @@
 static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t currentPosition = slPos[0];
-  uint64_t fieldStartPoint = (uint64_t)currentPosition;
-  size_t scanOffset = 0;
-  size_t offsetBeforeX = scanOffset;
-  size_t positionBeforeX = slPos[0];
-  size_t bytesRemainingBeforeX = (slLen - positionBeforeX);
-  bool hasBytesForX;
-  if (offsetBeforeX <= bytesRemainingBeforeX) {
-    hasBytesForX = ((size_t)4 <= (bytesRemainingBeforeX - offsetBeforeX));
-  }
-  else {
-    hasBytesForX = false;
-  }
-  uint8_t res;
-  if (hasBytesForX) {
-    scanOffset = (offsetBeforeX + (size_t)4);
-    res = EVERPARSE_STATUS_SUCCESS;
-  }
-  else {
-    res = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
-  }
+  size_t fieldStartPoint = slPos[0];
+  BOOLEAN hasBytesForX = ((size_t)4 <= (slLen - fieldStartPoint));
   uint8_t resultAfterPoint;
-  if (res == EVERPARSE_STATUS_SUCCESS) {
-    size_t currentPosition1 = slPos[0];
-    size_t newPosition = (currentPosition1 + scanOffset);
-    slPos[0] = newPosition;
+  if (hasBytesForX) {
+    slPos[0] = (fieldStartPoint + (size_t)4);
     resultAfterPoint = EVERPARSE_STATUS_SUCCESS;
   }
   else {
-    resultAfterPoint = res;
+    resultAfterPoint = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
-  if (resultAfterPoint == EVERPARSE_STATUS_SUCCESS) {
-    return resultAfterPoint;
+  if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
+    (void)(errorHandlerFn("_point", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, (uint64_t)fieldStartPoint));
   }
-  else {
-    (void)(errorHandlerFn("_point", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, fieldStartPoint));
-    return resultAfterPoint;
-  }
+  return resultAfterPoint;
 }
 
 uint64_t HelloWorldValidatePoint(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8_t *input, uint64_t length, uint64_t start) {

@@ -49,17 +49,20 @@ install-3d: install-3d-pulse
 endif
 
 # The Pulse 3d combinator library: sources and .checked files for the F*
-# --include path and the pre-generated per-backend runtime headers and units.
+# --include path and the pre-generated per-backend runtime headers and units,
+# for each runtime flavor: runtime/ (--api pulse), runtime/windows_boolean/
+# (--api pulse --windows_boolean) and runtime/lowstar/ (--api lowstar); see
+# PROFILES in src/3d/runtime/header.Makefile.
 install-3d-pulse:
 	install -d $(PREFIX)/lib/everparse/3d
 	install -m 644 $(wildcard $(addprefix lib/everparse/3d/*.,fst fsti checked)) $(PREFIX)/lib/everparse/3d
-	for parent in "" lowstar/ ; do for backend in buffer extern static ; do \
+	for parent in "" windows_boolean/ lowstar/ ; do for backend in buffer extern static ; do \
 	  source=lib/everparse/3d/runtime/$$parent$$backend ; \
 	  destination=$(PREFIX)/$$source ; \
 	  install -d $$destination && \
 	  install -m 644 $$source/EverParse.h $$source/EverParse.cui $$destination || exit 1 ; \
 	done ; done
-	for parent in "" lowstar/ ; do for backend in extern static ; do install -m 644 lib/everparse/3d/runtime/$$parent$$backend/EverParseStreamPrimitives.h $(PREFIX)/lib/everparse/3d/runtime/$$parent$$backend ; done ; done
+	for parent in "" windows_boolean/ lowstar/ ; do for backend in extern static ; do install -m 644 lib/everparse/3d/runtime/$$parent$$backend/EverParseStreamPrimitives.h $(PREFIX)/lib/everparse/3d/runtime/$$parent$$backend ; done ; done
 
 .PHONY: install-3d install-3d-pulse
 

@@ -101,7 +101,7 @@
             "uint32_t",
             "uint32_t"
           ],
-          "return": "BOOLEAN"
+          "return": "bool"
         },
         "EverParseStreamLen": {
           "linkage": "extern",
@@ -273,7 +273,7 @@
             "uint32_t",
             "uint32_t"
           ],
-          "return": "BOOLEAN"
+          "return": "bool"
         },
         "EverParseStreamEmpty": {
           "linkage": "extern",
@@ -1189,6 +1189,588 @@
       "values": {}
     },
     "static": {
+      "functions": {
+        "EverParseDefaultErrorHandler": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint64_t",
+            "EVERPARSE_ERROR_FRAME *",
+            "uint8_t *",
+            "uint64_t"
+          ],
+          "return": "void"
+        },
+        "EverParseErrorReasonOfResult": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t"
+          ],
+          "return": "EVERPARSE_STRING"
+        },
+        "EverParseFieldPtrAfterImpl": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "uint64_t",
+            "uint8_t * *",
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseGetBitfield16": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield16MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield32": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield32MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield64": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield64MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield8": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseGetBitfield8MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseIsRangeOkay": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "bool"
+        },
+        "EverParseStreamEmpty": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "size_t"
+        },
+        "EverParseStreamGetPosition": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseStreamHas": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamHasAt": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t",
+            "size_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamReadBytes": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t",
+            "uint8_t *"
+          ],
+          "return": "void"
+        },
+        "EverParseStreamSkip": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t"
+          ],
+          "return": "void"
+        }
+      },
+      "macros": {
+        "EVERPARSE_STATUS_ERROR_ACTION_FAILED": "( 5U )",
+        "EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED": "( 6U )",
+        "EVERPARSE_STATUS_ERROR_IMPOSSIBLE": "( 3U )",
+        "EVERPARSE_STATUS_ERROR_LIST_SIZE_NOT_MULTIPLE": "( 4U )",
+        "EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA": "( 2U )",
+        "EVERPARSE_STATUS_ERROR_PROBE_FAILED": "( 8U )",
+        "EVERPARSE_STATUS_ERROR_UNEXPECTED_PADDING": "( 7U )",
+        "EVERPARSE_STATUS_SUCCESS": "( 0U )"
+      },
+      "types": {
+        "EVERPARSE_APP_CTXT": {
+          "kind": "alias",
+          "type": "uint8_t *"
+        },
+        "EVERPARSE_ERROR_FRAME": {
+          "fields": "BOOLEAN filled ; uint64_t start_pos ; EVERPARSE_STRING typename_s ; EVERPARSE_STRING fieldname ; EVERPARSE_STRING reason ; uint64_t error_code ;",
+          "kind": "record"
+        },
+        "EVERPARSE_ERROR_HANDLER": {
+          "kind": "callback",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint8_t",
+            "uint8_t *",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "uint64_t",
+            "uint64_t",
+            "uint64_t"
+          ],
+          "return": "void"
+        },
+        "EVERPARSE____PUINT8": {
+          "kind": "alias",
+          "type": "uint8_t *"
+        }
+      },
+      "values": {
+        "EverParseNullPtr": "uint8_t *"
+      }
+    },
+    "windows_boolean/buffer": {
+      "functions": {
+        "EverParseDefaultErrorHandler": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint64_t",
+            "EVERPARSE_ERROR_FRAME *",
+            "uint8_t *",
+            "uint64_t"
+          ],
+          "return": "void"
+        },
+        "EverParseErrorReasonOfResult": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t"
+          ],
+          "return": "EVERPARSE_STRING"
+        },
+        "EverParseGetBitfield16": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield16MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield32": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield32MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield64": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield64MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield8": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseGetBitfield8MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseIsRangeOkay": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamLen": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_COPY_BUFFER_T"
+          ],
+          "return": "size_t"
+        },
+        "EverParseStreamOf": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_COPY_BUFFER_T"
+          ],
+          "return": "uint8_t *"
+        },
+        "EverParseStreamPos": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_COPY_BUFFER_T"
+          ],
+          "return": "size_t *"
+        }
+      },
+      "macros": {
+        "EVERPARSE_STATUS_ERROR_ACTION_FAILED": "( 5U )",
+        "EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED": "( 6U )",
+        "EVERPARSE_STATUS_ERROR_IMPOSSIBLE": "( 3U )",
+        "EVERPARSE_STATUS_ERROR_LIST_SIZE_NOT_MULTIPLE": "( 4U )",
+        "EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA": "( 2U )",
+        "EVERPARSE_STATUS_ERROR_PROBE_FAILED": "( 8U )",
+        "EVERPARSE_STATUS_ERROR_UNEXPECTED_PADDING": "( 7U )",
+        "EVERPARSE_STATUS_SUCCESS": "( 0U )"
+      },
+      "types": {
+        "EVERPARSE_APP_CTXT": {
+          "kind": "alias",
+          "type": "uint8_t *"
+        },
+        "EVERPARSE_ERROR_FRAME": {
+          "fields": "BOOLEAN filled ; uint64_t start_pos ; EVERPARSE_STRING typename_s ; EVERPARSE_STRING fieldname ; EVERPARSE_STRING reason ; uint64_t error_code ;",
+          "kind": "record"
+        },
+        "EVERPARSE_ERROR_HANDLER": {
+          "kind": "callback",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint8_t",
+            "uint8_t *",
+            "uint8_t *",
+            "size_t",
+            "size_t *",
+            "uint64_t"
+          ],
+          "return": "void"
+        }
+      },
+      "values": {}
+    },
+    "windows_boolean/extern": {
+      "functions": {
+        "EverParseDefaultErrorHandler": {
+          "linkage": "static inline",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint64_t",
+            "EVERPARSE_ERROR_FRAME *",
+            "uint8_t *",
+            "uint64_t"
+          ],
+          "return": "void"
+        },
+        "EverParseErrorReasonOfResult": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t"
+          ],
+          "return": "EVERPARSE_STRING"
+        },
+        "EverParseFieldPtrAfterImpl": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "uint64_t",
+            "uint8_t * *",
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseGetBitfield16": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield16MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint16_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint16_t"
+        },
+        "EverParseGetBitfield32": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield32MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint32_t"
+        },
+        "EverParseGetBitfield64": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield64MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint64_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseGetBitfield8": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseGetBitfield8MsbFirst": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint8_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "uint8_t"
+        },
+        "EverParseIsRangeOkay": {
+          "linkage": "static inline",
+          "parameters": [
+            "uint32_t",
+            "uint32_t",
+            "uint32_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamEmpty": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "size_t"
+        },
+        "EverParseStreamGetPosition": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_INPUT_STREAM_BASE"
+          ],
+          "return": "uint64_t"
+        },
+        "EverParseStreamHas": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamHasAt": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t",
+            "size_t"
+          ],
+          "return": "BOOLEAN"
+        },
+        "EverParseStreamReadBytes": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t",
+            "uint8_t *"
+          ],
+          "return": "void"
+        },
+        "EverParseStreamSkip": {
+          "linkage": "extern",
+          "parameters": [
+            "EVERPARSE_EXTRA_T",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "size_t"
+          ],
+          "return": "void"
+        }
+      },
+      "macros": {
+        "EVERPARSE_STATUS_ERROR_ACTION_FAILED": "( 5U )",
+        "EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED": "( 6U )",
+        "EVERPARSE_STATUS_ERROR_IMPOSSIBLE": "( 3U )",
+        "EVERPARSE_STATUS_ERROR_LIST_SIZE_NOT_MULTIPLE": "( 4U )",
+        "EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA": "( 2U )",
+        "EVERPARSE_STATUS_ERROR_PROBE_FAILED": "( 8U )",
+        "EVERPARSE_STATUS_ERROR_UNEXPECTED_PADDING": "( 7U )",
+        "EVERPARSE_STATUS_SUCCESS": "( 0U )"
+      },
+      "types": {
+        "EVERPARSE_APP_CTXT": {
+          "kind": "alias",
+          "type": "uint8_t *"
+        },
+        "EVERPARSE_ERROR_FRAME": {
+          "fields": "BOOLEAN filled ; uint64_t start_pos ; EVERPARSE_STRING typename_s ; EVERPARSE_STRING fieldname ; EVERPARSE_STRING reason ; uint64_t error_code ;",
+          "kind": "record"
+        },
+        "EVERPARSE_ERROR_HANDLER": {
+          "kind": "callback",
+          "parameters": [
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "EVERPARSE_STRING",
+            "uint8_t",
+            "uint8_t *",
+            "EVERPARSE_INPUT_STREAM_BASE",
+            "uint64_t",
+            "uint64_t",
+            "uint64_t"
+          ],
+          "return": "void"
+        },
+        "EVERPARSE____PUINT8": {
+          "kind": "alias",
+          "type": "uint8_t *"
+        }
+      },
+      "values": {
+        "EverParseNullPtr": "uint8_t *"
+      }
+    },
+    "windows_boolean/static": {
       "functions": {
         "EverParseDefaultErrorHandler": {
           "linkage": "static inline",

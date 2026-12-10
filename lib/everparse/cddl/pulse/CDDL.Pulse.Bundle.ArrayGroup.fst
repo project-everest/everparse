@@ -326,7 +326,7 @@ let bundle_array_group_zero_or_more
   ab_impl_type = _;
   ab_rel = _;
   ab_parser = impl_zero_copy_array_group_zero_or_more share gather #_ #_ #_ #_ #ab_spec.ag_parser v1 ab_parser ();
-  ab_serializer = impl_serialize_array_group_zero_or_more is_empty length share gather truncate ab_serializer ();
+  ab_serializer = impl_serialize_array_group_zero_or_more is_empty length share gather truncate ab_serializer v1 ab_parser ();
 }
 
 inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
@@ -355,5 +355,30 @@ let bundle_array_group_one_or_more
   ab_impl_type = _;
   ab_rel = _;
   ab_parser = impl_zero_copy_array_group_one_or_more share gather #_ #_ #_ #_ #ab_spec.ag_parser v1 ab_parser ();
-  ab_serializer = impl_serialize_array_group_one_or_more is_empty length share gather truncate ab_serializer ();
+  ab_serializer = impl_serialize_array_group_one_or_more is_empty length share gather truncate ab_serializer v1 ab_parser ();
 }
+
+(* First-order array iterator operations, specialized to an array group
+   bundle and its validator. The EverCDDL frontend generates one top-level
+   instance of each for every iterated array group. *)
+
+inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
+let bundle_array_iterator_is_empty
+  (#cbor_array_iterator_t: Type)
+  (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
+  (is_empty: array_iterator_is_empty_t cbor_array_iterator_match)
+  (b1: array_bundle cbor_array_iterator_match)
+= cddl_array_iterator_is_empty is_empty b1.ab_impl_type (CDDL.Pulse.Iterator.Base.mk_spec b1.ab_rel) (mk_array_iterator_key b1.ab_typ (Ghost.hide (Ghost.reveal b1.ab_spec).ag_size) (Ghost.hide (Ghost.reveal b1.ab_spec).ag_serializable) (Ghost.hide (Ghost.reveal b1.ab_spec).ag_parser))
+
+inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
+let bundle_array_iterator_next
+  (#cbor_array_iterator_t: Type)
+  (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
+  (length: array_iterator_length_t cbor_array_iterator_match)
+  (share: share_t cbor_array_iterator_match)
+  (gather: gather_t cbor_array_iterator_match)
+  (truncate: array_iterator_truncate_t cbor_array_iterator_match)
+  (#t: Ghost.erased (array_group None))
+  (v1: impl_array_group cbor_array_iterator_match t)
+  (b1: array_bundle cbor_array_iterator_match { Ghost.reveal b1.ab_typ == Ghost.reveal t })
+= cddl_array_iterator_next length share gather truncate #_ #_ #_ #b1.ab_typ v1 b1.ab_parser

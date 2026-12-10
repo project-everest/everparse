@@ -104,7 +104,8 @@ ensures
       pure (b <> 0uL ==> contents_dest' == v_dest')
     )
 {
-  P.run_probe_m B.error_handler_macro m "smoke" "smoke" "smoke" ctxt () src sz dest
+  P.run_probe_m B.error_handler_macro m "smoke" "smoke" "smoke" ctxt
+    EverParse3d.Actions.Common.No_error_handler src sz dest
 }
 
 (* Generic external actions, field_ptr_after with a setter, and

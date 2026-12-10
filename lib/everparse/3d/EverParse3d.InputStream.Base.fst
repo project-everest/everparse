@@ -122,7 +122,7 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
      for the few places that call a handler.
      See EverParse3d.Actions.ErrorHandler.Buffer. *)
   [@@@FStar.Tactics.Typeclasses.no_method]
-  error_handler_t: Type0;
+  error_handler_t: Type u#4;
 
   (* The way back to the arrow type, for the few places that actually call a
      handler. This is the identity, but it must be a member rather than a
@@ -164,6 +164,13 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
     (requires scan_fits (scan_v x + SZ.v n))
     (ensures fun y -> scan_v y == scan_v x + SZ.v n);
 
+  (* A constant byte count, e.g. the size of a fixed-size field, as a
+     scan offset (for [skip].) *)
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  scan_of_sizet: n:SZ.t -> Pure scan_t
+    (requires True)
+    (ensures fun y -> scan_v y == SZ.v n);
+
   [@@@FStar.Tactics.Typeclasses.no_method]
   scan_to_u64: x:scan_t -> Pure U64.t
     (requires True)
@@ -179,20 +186,36 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
       (pts_to base len pos contents v)
       (fun _ -> pts_to base len pos contents v ** pure (v `seq_is_suffix_of` contents));
 
+  (* The type of the positions returned by [get_position], in the
+     backend's native representation, and their pure conversion to the
+     [U64.t] that the error handlers and actions take. Keeping the conversion
+     pure, rather than doing it in [get_position], lets the extracted C apply
+     it where the position is used instead of storing it in one more local. *)
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_t: Type0;
+
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_v: position_t -> GTot nat;
+
+  [@@@FStar.Tactics.Typeclasses.no_method]
+  position_to_u64: x:position_t -> Pure U64.t
+    (requires True)
+    (ensures fun y -> U64.v y == position_v x);
+
   get_position:
     (base: base_t) ->
     (len: len_t) ->
     (pos: pos_t) ->
     (contents: Ghost.erased (Seq.seq U8.t)) ->
     (v: Ghost.erased (Seq.seq U8.t)) ->
-    stt U64.t
+    stt position_t
     (requires (
       pts_to base len pos contents v
     ))
     (ensures fun res ->
       pts_to base len pos contents v **
       pure (
-        U64.v res + Seq.length v == Seq.length contents
+        position_v res + Seq.length v == Seq.length contents
       )
     );
 
@@ -280,7 +303,7 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
     (t': Type0) ->
     (k: LP.parser_kind) ->
     (p: LP.parser k t') ->
-    (r: API.leaf_reader p) ->
+    (r: API.leaf_reader_at p) ->
     (base: base_t) ->
     (len: len_t) ->
     (pos: pos_t) ->
@@ -301,6 +324,83 @@ class input_stream_inst (base_t: Type0) (len_t: Type0) (pos_t: Type0) : Type = {
       LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (dst', SZ.v n) /\
       LP.parse p v == Some (dst', SZ.v n) /\
       Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
+    )));
+
+  (* [has_from], [read_from] and [skip_from] are [has], [read] and [skip],
+     also given the current position [p0], as returned by [get_position]. The
+     buffer backend uses [p0] rather than loading its position again, which
+     saves a C local where the caller needs [p0] anyway, e.g. for the error
+     handler; the other backends ignore it. *)
+  has_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (name: string) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt bool
+    (requires (
+      pts_to base len pos contents v **
+      pure (position_v p0 + Seq.length v == Seq.length contents)
+    ))
+    (ensures (fun res ->
+      pts_to base len pos contents v **
+      pure (res == true <==> SZ.v n <= Seq.length v)
+    ));
+
+  read_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (name: string) ->
+    (t': Type0) ->
+    (k: LP.parser_kind) ->
+    (p: LP.parser k t') ->
+    (r: API.leaf_reader_at p) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt t'
+    (requires (
+      pts_to base len pos contents v ** pure (
+      position_v p0 + Seq.length v == Seq.length contents /\
+      k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+      k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+      k.LP.parser_kind_low == SZ.v n /\
+      Some? (LP.parse p v)
+    )))
+    (ensures (fun dst' -> exists* v' .
+      pts_to base len pos contents v' ** pure (
+      Seq.length v >= SZ.v n /\
+      LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (dst', SZ.v n) /\
+      LP.parse p v == Some (dst', SZ.v n) /\
+      Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
+    )));
+
+  skip_from:
+    (#[Util.solve_from_ctx ()] _extra: extra_t) ->
+    (base: base_t) ->
+    (len: len_t) ->
+    (pos: pos_t) ->
+    (p0: position_t) ->
+    (n: SZ.t) ->
+    (contents: Ghost.erased (Seq.seq U8.t)) ->
+    (v: Ghost.erased (Seq.seq U8.t)) ->
+    stt unit
+    (requires (
+      pts_to base len pos contents v ** pure (
+      position_v p0 + Seq.length v == Seq.length contents /\
+      Seq.length v >= SZ.v n
+    )))
+    (ensures (fun _ -> exists* v' .
+      pts_to base len pos contents v' ** pure (
+      Seq.length v >= SZ.v n /\
+      v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v)
     )));
 
   skip:

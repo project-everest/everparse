@@ -112,7 +112,7 @@ int main()
 
     BenchArray_arr m =  m_opt.v._1;
     assert (m.tag == BenchArray_Mkarr1);
-    CDDL_Pulse_Parse_ArrayGroup_array_iterator_t__CBOR_Pulse_API_Det_Type_cbor_det_array_iterator_t_BenchArray_subarr
+    cbor_det_array_iterator_t
       it = m.case_Mkarr1;
 
     printf(" >>> EVERCDDL VALIDATION BANDWIDTH: %f MB/s\n", Encoded.len / f / 1e6);

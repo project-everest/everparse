@@ -4,11 +4,15 @@
 #include <stdbool.h>
 #include <string.h>
 
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
 typedef BOOLEAN API_BOOL;
-typedef uint64_t API_LEN;
 #else
 typedef bool API_BOOL;
+#endif
+
+#ifdef TEST_LOWSTAR
+typedef uint64_t API_LEN;
+#else
 typedef size_t API_LEN;
 #endif
 

@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <stdbool.h>
 
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
 typedef BOOLEAN API_BOOL;
 #else
 typedef bool API_BOOL;

@@ -19,7 +19,14 @@ typedef uintptr_t EVERPARSE_EXTRA_T;
 
 int check_types(void);
 
-static BOOLEAN (*const range_okay)(uint32_t, uint32_t, uint32_t) =
+#ifdef WINDOWS_BOOLEAN
+typedef BOOLEAN VALIDATOR_BOOLEAN;
+#else
+#include <stdbool.h>
+typedef bool VALIDATOR_BOOLEAN;
+#endif
+
+static VALIDATOR_BOOLEAN (*const range_okay)(uint32_t, uint32_t, uint32_t) =
   EverParseIsRangeOkay;
 
 #ifdef LOWSTAR

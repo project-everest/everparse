@@ -1,4 +1,4 @@
-"""Extract the six runtime headers with Custard's direct C backend."""
+"""Extract the runtime headers (one per contract profile) with Custard's direct C backend."""
 
 import argparse
 import json
@@ -32,7 +32,9 @@ def companion(profile):
     selected = PROFILES[profile]
     if selected["stream"] == "buffer":
         raise ValueError("This profile has no static client hooks: " + profile)
-    hooks = PROFILES[("lowstar/" if selected["api"] == "lowstar" else "") + "static"]["static_hooks"]
+    hooks = next(p for p in PROFILES.values()
+                 if p["api"] == selected["api"] and p["stream"] == "static"
+                 and p["windows_boolean"] == selected["windows_boolean"])["static_hooks"]
     linkage = "static inline" if selected["stream"] == "static" else "extern"
     abi = json.loads((HERE / "runtime-abi.json").read_text())["profiles"][profile]
     lines = [
@@ -112,7 +114,11 @@ def profile_config(profile):
                      "error_constraint_failed", "error_unexpected_padding",
                      "error_probe_failed")
     }
-    names["CAbi.ErrorCode" + ("Lowstar" if lowstar else "Pulse")] = {
+    # The public helpers return BOOLEAN under --windows_boolean (always the
+    # case for --api lowstar), and C bool otherwise.
+    error_code_module = ("Lowstar" if lowstar
+                         else "Pulse" if p["windows_boolean"] else "PulseBool")
+    names["CAbi.ErrorCode" + error_code_module] = {
         "error_reason_of_result": error_prefix + "ErrorReasonOfResult",
         "error_code_is_range_okay": error_prefix + "IsRangeOkay",
     }
@@ -229,6 +235,13 @@ def extract(args):
     extraction = ["--codegen", "C", "--custard_unit", "EverParse",
                   "--custard_static_header", "--custard_no_banner",
                   "--custard_monomorphize_types", "true"]
+    # Under --windows_boolean (always the case for --api lowstar), F* booleans
+    # are spelled BOOLEAN/TRUE/FALSE (defined in EverParseEndianness.h), so
+    # that neither EverParse.h nor the validators include <stdbool.h>.
+    # Batch.ml passes the same options to validator extraction.
+    if profile["windows_boolean"]:
+        extraction += ["--custard_c_bool_type", "BOOLEAN",
+                       "--custard_c_true", "TRUE", "--custard_c_false", "FALSE"]
     for module, declarations in names.items():
         for name in declarations:
             extraction += ["--custard_entry", PREFIX + module + "." + name]
@@ -236,6 +249,10 @@ def extract(args):
     # rather than duplicated in every validator.
     for name in INTERNAL_ENTRIES + (LOWSTAR_INTERNAL_ENTRIES if profile["api"] == "lowstar" else ()):
         extraction += ["--custard_entry", PREFIX + name]
+    # Make EverParse.cui own the C type of F* booleans, which generated
+    # validators use internally, so that two validator units linked together
+    # do not both export it.  No bool function needs to appear in EverParse.h.
+    extraction += ["--custard_entry", "Prims.bool"]
     for name, target in external_types.items():
         extraction += ["--custard_extern_type", PREFIX + name + "=" + target + "@" + include]
     header = build / "EverParse.h"

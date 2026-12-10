@@ -43,15 +43,14 @@ fn stream_get_position
   (b: base_t) (len: len_t) (pos: pos_t)
   (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
 requires stream_pts_to b len pos contents v
-returns res: U64.t
+returns res: SZ.t
 ensures stream_pts_to b len pos contents v **
-  pure (U64.v res + Seq.length v == Seq.length contents)
+  pure (SZ.v res + Seq.length v == Seq.length contents)
 {
   unfold (stream_pts_to b len pos contents v);
   let currentPosition = !pos;
-  I.sizet_to_uint64_exact currentPosition;
   fold (stream_pts_to b len pos contents v);
-  SZ.sizet_to_uint64 currentPosition
+  currentPosition
 }
 
 inline_for_extraction
@@ -67,9 +66,9 @@ ensures stream_pts_to b len pos contents v **
 {
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionBefore" ^ Common.pascal_case name)] p = !pos;
-  let [@@@rename_let ("bytesRemainingBefore" ^ Common.pascal_case name)] avail = SZ.sub len p;
   fold (stream_pts_to b len pos contents v);
-  SZ.lte n avail
+  (* Not binding the number of remaining bytes saves a C local. *)
+  SZ.lte n (SZ.sub len p)
 }
 
 (* [off] is relative to the current position, and has no precondition; see the
@@ -93,10 +92,10 @@ ensures stream_pts_to b len pos contents v ** pure (
 {
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionBefore" ^ Common.pascal_case name)] p = !pos;
-  let [@@@rename_let ("bytesRemainingBefore" ^ Common.pascal_case name)] rem = SZ.sub len p;
   fold (stream_pts_to b len pos contents v);
-  if (SZ.lte off rem) {
-    SZ.lte n (SZ.sub rem off)
+  (* Not binding the number of remaining bytes saves a C local. *)
+  if (SZ.lte off (SZ.sub len p)) {
+    SZ.lte n (SZ.sub (SZ.sub len p) off)
   } else {
     false
   }
@@ -114,12 +113,12 @@ ensures exists* v' .
 {
   unfold (stream_pts_to b len pos contents v);
   let currentPosition = !pos;
-  let newPosition = SZ.add currentPosition n;
-  pos := newPosition;
+  (* Storing the sum directly, rather than binding it first, saves a C local. *)
+  pos := SZ.add currentPosition n;
   Seq.lemma_eq_elim
-    (Seq.slice contents (SZ.v newPosition) (SZ.v len))
+    (Seq.slice contents (SZ.v currentPosition + SZ.v n) (SZ.v len))
     (Seq.slice v (SZ.v n) (Seq.length v));
-  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v newPosition) (SZ.v len)));
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v currentPosition + SZ.v n) (SZ.v len)));
 }
 
 inline_for_extraction
@@ -238,7 +237,7 @@ inline_for_extraction
 fn stream_read
     (#[Util.solve_from_ctx ()] _extra: unit)
   (name: string)
-  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader p)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader_at p)
   (b: base_t) (len: len_t) (pos: pos_t) (n: SZ.t)
   (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
 requires stream_pts_to b len pos contents v ** pure (
@@ -259,12 +258,9 @@ ensures exists* v' .
   LP.parser_kind_prop_equiv k p;
   unfold (stream_pts_to b len pos contents v);
   let [@@@rename_let ("positionOf" ^ Common.pascal_case name)] p0 = !pos;
-  let [@@@rename_let ("positionAfter" ^ Common.pascal_case name)] m = SZ.add p0 n;
-  (* [AP.split] is pure pointer arithmetic: it extracts to [b + p0] and gives
-     [sub] the ownership of the bytes from the current position onwards, which
-     is exactly the remaining input [v]. The reader looks at the first [n] of
-     them; the strong-prefix property makes the rest irrelevant. *)
-  let [@@@rename_let ("bytesOf" ^ Common.pascal_case name)] sub = AP.split b p0;
+  (* The reader reads at offset [p0] of [b], i.e. from the remaining input [v]
+     onwards. It looks at the first [n] bytes; the strong-prefix property
+     makes the rest irrelevant. *)
   Seq.lemma_eq_elim (Seq.slice contents (SZ.v p0) (Seq.length contents)) v;
   (* The position is advanced *before* the value is read, although the read
      does not depend on it, so that this function's last statement is the read
@@ -272,21 +268,90 @@ ensures exists* v' .
      the 3D field it belongs to; if anything ran after the read, the result
      would be bound here first and the caller's binding would be a copy of
      that one, which copy propagation resolves in favour of this name rather
-     than the caller's. *)
-  pos := m;
+     than the caller's. The new position is stored directly rather than
+     bound first, which would cost a C local. *)
+  pos := SZ.add p0 n;
   LP.parse_strong_prefix p v (Seq.slice v 0 (SZ.v n));
-  (* [AP.join] is ghost, so restoring the whole buffer costs nothing at run
-     time. *)
   Seq.lemma_eq_elim
-    (Seq.append (Seq.slice contents 0 (SZ.v p0)) (Seq.slice contents (SZ.v p0) (Seq.length contents)))
-    contents;
-  Seq.lemma_eq_elim
-    (Seq.slice contents (SZ.v m) (SZ.v len))
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
     (Seq.slice v (SZ.v n) (Seq.length v));
-  let res = r sub;
-  AP.join b sub;
-  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v m) (SZ.v len)));
+  let res = r b p0;
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
   res
+}
+
+(* [stream_has] and [stream_read], given the current position [p0]. *)
+inline_for_extraction
+fn stream_has_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (name: string)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v **
+  pure (SZ.v p0 + Seq.length v == Seq.length contents)
+returns res: bool
+ensures stream_pts_to b len pos contents v **
+  pure (res == true <==> SZ.v n <= Seq.length v)
+{
+  unfold (stream_pts_to b len pos contents v);
+  fold (stream_pts_to b len pos contents v);
+  SZ.lte n (SZ.sub len p0)
+}
+
+inline_for_extraction
+fn stream_read_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (name: string)
+  (t': Type0) (k: LP.parser_kind) (p: LP.parser k t') (r: API.leaf_reader_at p)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v ** pure (
+  SZ.v p0 + Seq.length v == Seq.length contents /\
+  k.LP.parser_kind_subkind == Some LP.ParserStrong /\
+  k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
+  k.LP.parser_kind_low == SZ.v n /\
+  Some? (LP.parse p v)
+)
+returns dst': t'
+ensures exists* v' .
+  stream_pts_to b len pos contents v' ** pure (
+  Seq.length v >= SZ.v n /\
+  LP.parse p (Seq.slice v 0 (SZ.v n)) == Some (dst', SZ.v n) /\
+  LP.parse p v == Some (dst', SZ.v n) /\
+  Seq.equal v' (Seq.slice v (SZ.v n) (Seq.length v))
+)
+{
+  LP.parser_kind_prop_equiv k p;
+  unfold (stream_pts_to b len pos contents v);
+  Seq.lemma_eq_elim (Seq.slice contents (SZ.v p0) (Seq.length contents)) v;
+  (* As in [stream_read], the read is the last statement. *)
+  pos := SZ.add p0 n;
+  LP.parse_strong_prefix p v (Seq.slice v 0 (SZ.v n));
+  Seq.lemma_eq_elim
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
+    (Seq.slice v (SZ.v n) (Seq.length v));
+  let res = r b p0;
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
+  res
+}
+
+inline_for_extraction
+fn stream_skip_from
+    (#[Util.solve_from_ctx ()] _extra: unit)
+  (b: base_t) (len: len_t) (pos: pos_t) (p0: SZ.t) (n: SZ.t)
+  (contents: Ghost.erased (Seq.seq U8.t)) (v: Ghost.erased (Seq.seq U8.t))
+requires stream_pts_to b len pos contents v **
+  pure (SZ.v p0 + Seq.length v == Seq.length contents /\ Seq.length v >= SZ.v n)
+ensures exists* v' .
+  stream_pts_to b len pos contents v' **
+  pure (Seq.length v >= SZ.v n /\ v' `Seq.equal` Seq.slice v (SZ.v n) (Seq.length v))
+{
+  unfold (stream_pts_to b len pos contents v);
+  pos := SZ.add p0 n;
+  Seq.lemma_eq_elim
+    (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len))
+    (Seq.slice v (SZ.v n) (Seq.length v));
+  fold (stream_pts_to b len pos contents (Seq.slice contents (SZ.v p0 + SZ.v n) (SZ.v len)));
 }
 
 noextract
@@ -302,12 +367,19 @@ instance input_stream_buffer : I.input_stream_inst base_t len_t pos_t = {
   scan_fits = SZ.fits;
   scan_zero = 0sz;
   scan_add = SZ.add;
+  scan_of_sizet = (fun x -> x);
   scan_to_u64 = I.native_scan_to_u64;
   pts_to_is_suffix_of = stream_pts_to_is_suffix_of;
+  position_t = SZ.t;
+  position_v = SZ.v;
+  position_to_u64 = I.native_scan_to_u64;
   get_position = stream_get_position;
   has = stream_has;
   has_at = stream_has_at;
   read = stream_read;
+  has_from = stream_has_from;
+  read_from = stream_read_from;
+  skip_from = stream_skip_from;
   skip = stream_skip;
   empty = stream_empty_unit;
   trunc_t = len_t;
@@ -414,7 +486,7 @@ fn copy_buffer_report_error (handler: EH.error_handler) : copy_buffer_report_err
   unfold (copy_buffer_storage c contents v);
   let position = I.get_position (stream_of c) (stream_len c) (stream_pos c) contents v;
   handler typename fieldname reason 0uy ctxt
-    (stream_of c) (stream_len c) (stream_pos c) position;
+    (stream_of c) (stream_len c) (stream_pos c) (I.native_scan_to_u64 position);
   fold (copy_buffer_storage c contents v);
 }
 
