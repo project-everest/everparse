@@ -45,7 +45,17 @@ negative_tests := $(wildcard FAIL*.3d)
 # stages. (Currently empty: all tests extract.)
 no_extract_tests :=
 
-batch_tests := $(filter-out $(no_extract_tests),$(positive_tests))
+# Tests that exist only in this --api pulse corpus, not in share/everparse/tests/3d/lowstar.
+# They are built by their own --batch run (pulse-only-test), not with
+# $(batch_tests): 3d numbers anonymous fields with a counter shared by the whole
+# batch, so adding a module to the batch renames fields (and thus the field
+# names reported to error handlers) in the modules processed after it, and
+# $(OUT_DIR) must stay comparable with lowstar/out.batch (see pulse-lowstar-diff).
+# Issue382 is a Custard C extraction-time test (issue #382).
+pulse_only_tests := Issue382.3d
+PULSE_ONLY_DIR=out.pulse.only
+
+batch_tests := $(filter-out $(no_extract_tests) $(pulse_only_tests),$(positive_tests))
 verify_only_tests := $(filter $(no_extract_tests),$(positive_tests))
 
 VERIFY_DIR=out.pulse.verify
@@ -60,19 +70,22 @@ modules_or_wrappers := $(positive_tests_nosuffix) $(addsuffix Wrapper,$(positive
 modules_static_assertions := $(addsuffix StaticAssertions.c, TestFieldPtr Align)
 modules_auto_static_assertions := $(addsuffix AutoStaticAssertions.c, $(filter-out $(exclude_modules),Align Specialize2 Specialize3 Specialize5 Specialize6 FineGrainedProbe FineGrainedProbeSpecialize))
 module_extern_apis := $(addsuffix _ExternalAPI.h, $(filter-out $(exclude_modules),Specialize2 Specialize3 Specialize5 Specialize6 FineGrainedProbe FineGrainedProbeSpecialize))
+# Modules with `output' types and :act entrypoints.
+module_output_types := $(addprefix Issue382_, ExternalAPI.h ExternalTypedefs.h ExternalTypes.h OutputTypes.c OutputTypesDefs.h)
 clean_out_files := \
 	$(addsuffix .c,$(modules_or_wrappers)) \
 	$(modules_static_assertions) \
 	$(modules_auto_static_assertions) \
 	$(addsuffix .h,$(modules_or_wrappers)) \
-	$(module_extern_apis)
+	$(module_extern_apis) \
+	$(module_output_types)
 
 # Two groups of comparable cost, mirroring corpus-test and subdirs-test in
 # share/everparse/tests/3d/lowstar, so that CI can run them as separate jobs
 # (the root 3d-pulse-corpus-test and 3d-pulse-subdirs-test).
 all: pulse-corpus-test pulse-subdirs-test
 
-pulse-corpus-test: pulse-test pulse-test-negative pulse-cleanup-test pulse-inplace-hash-test \
+pulse-corpus-test: pulse-test pulse-only-test pulse-test-negative pulse-cleanup-test pulse-inplace-hash-test \
 	pulse-comments-test pulse-renamelet-test \
 	elf-test \
 	pulse-module-name-c-test \
@@ -201,6 +214,14 @@ pulse-verify:
 
 pulse-test: pulse-cc pulse-verify
 
+# See pulse_only_tests above. Same stages as pulse-batch and pulse-cc.
+pulse-only-test:
+	mkdir -p $(PULSE_ONLY_DIR)
+	$(3D) --odir $(PULSE_ONLY_DIR) --batch $(pulse_only_tests)
+	+$(MAKE) -C $(PULSE_ONLY_DIR) -f $(EVERPARSE_HOME)/lib/everparse/3d/Makefile.basic USER_TARGET=test USER_CFLAGS='-Wno-ignored-qualifiers -I $(CURDIR)'
+
+.PHONY: pulse-only-test
+
 # Build and link the C++ ELF test driver against the --api pulse-generated ELF
 # parser. As in share/everparse/tests/3d/lowstar, it is not run: it needs an ELF file to read.
 elf-test: ELF.3d
@@ -315,7 +336,7 @@ pulse-module-name-c-test:
 	test -f out.modname.pulse/C.c
 
 clean-files:
-	rm -rf $(OUT_DIR) $(VERIFY_DIR) $(ELF_DIR) $(CLEANUP_DIR) $(INPLACE_DIR) \
+	rm -rf $(OUT_DIR) $(PULSE_ONLY_DIR) $(VERIFY_DIR) $(ELF_DIR) $(CLEANUP_DIR) $(INPLACE_DIR) \
 	  $(Z3TESTGEN_DIR) out.fail.pulse out.modname.pulse \
 	  test-cpp.pulse.exe *.out *.err
 	set -e ; for d in $(pulse_subdirs) ; do $(MAKE) -C $$d clean ; done

@@ -10,6 +10,7 @@ test-cpp.exe
 out.pulse
 out.fail.pulse
 out.modname.pulse
+out.pulse.only
 out.pulse.verify
 out.elf.pulse
 out.cleanup.pulse
