@@ -13,20 +13,18 @@ let pulse_makefile_basic =
 
 let cl_wrapper () = filename_concat lib_3d_home "cl-wrapper.cmd"
 
-(* The directory holding the pre-generated EverParse.h for this backend.
-   See src/3d/runtime/header.Makefile. *)
-let pulse_actions_c_home input_stream_binding =
-  filename_concat
-    (filename_concat lib_3d_home "runtime")
-    (string_of_input_stream_binding input_stream_binding)
-
 let lowstar_api () = Options_Base.get_api () = HashingOptions.ApiLowstar
 
+(* The directory holding the pre-generated EverParse.h for this API, Boolean
+   flavor and backend. See src/3d/runtime/header.Makefile. *)
 let everparse_h_home input_stream_binding =
-  if lowstar_api () then
-    filename_concat (filename_concat lib_3d_home "runtime/lowstar")
-      (string_of_input_stream_binding input_stream_binding)
-  else pulse_actions_c_home input_stream_binding
+  let runtime = filename_concat lib_3d_home "runtime" in
+  let runtime =
+    if lowstar_api () then filename_concat runtime "lowstar"
+    else if Options_Base.get_windows_boolean () then filename_concat runtime "windows_boolean"
+    else runtime
+  in
+  filename_concat runtime (string_of_input_stream_binding input_stream_binding)
 
 let everparse_static_headers input_stream_binding out_dir =
   match input_stream_binding with
@@ -282,7 +280,15 @@ let produce_unit
     ["--smt"; Z3Executable.resolve fstar_exe;
      "--codegen"; "C";
      "--custard_monomorphize_types"; "true";
-     "--custard_no_banner"]
+     "--custard_no_banner"] @
+    (* Spell F* booleans BOOLEAN/TRUE/FALSE (from EverParseEndianness.h) so
+       that no generated file includes <stdbool.h>. The runtime EverParse.h
+       of this flavor is extracted with the same options (runtime_headers.py),
+       and Custard refuses to link units whose spellings differ. *)
+    (if Options_Base.get_windows_boolean ()
+     then ["--custard_c_bool_type"; "BOOLEAN";
+           "--custard_c_true"; "TRUE"; "--custard_c_false"; "FALSE"]
+     else [])
   in
   (* The callbacks a module calls (probes, extern functions, output
      setters and getters) get their own header, M_ExternalAPI.h, declaring
@@ -601,7 +607,9 @@ let copy_everparse_h_raw
       let wanted name = only = [] || List.mem name only in
       let dest_everparse_h = filename_concat out_dir "EverParse.h" in
       (* Each API ships a pre-generated, backend-specific EverParse.h: pulse
-         from lib/everparse/3d/runtime/<backend>, lowstar from
+         from lib/everparse/3d/runtime/<backend> (or
+         lib/everparse/3d/runtime/windows_boolean/<backend> with
+         --windows_boolean), lowstar from
          lib/everparse/3d/runtime/lowstar/<backend>. Validator extraction imports
          its CUI and does not write this shared header. *)
       let everparse_h_source = filename_concat (everparse_h_home input_stream_binding) "EverParse.h" in

@@ -3,14 +3,14 @@
 #include <assert.h>
 #include <stdbool.h>
 
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
 typedef BOOLEAN API_BOOL;
 #else
 typedef bool API_BOOL;
 #endif
 
 API_BOOL IsSet(uint8_t value) {
-#ifdef TEST_LOWSTAR
+#ifdef TEST_WINDOWS_BOOLEAN
   return value ? 0xff : 0;
 #else
   return value != 0;
@@ -24,7 +24,11 @@ void MutableEverParseError(const char *type, const char *field, const char *reas
 static BOOLEAN (*check)(API_BOOL, API_BOOL *, API_BOOL *, uint8_t *, uint32_t) =
     MutableCheckMutable;
 
+/* The copied runtime EverParse.h must match the selected Boolean ABI. */
+static API_BOOL (*range_okay)(uint32_t, uint32_t, uint32_t) = EverParseIsRangeOkay;
+
 int main(void) {
+  assert(range_okay(16, 8, 8) && !range_okay(16, 9, 8));
   static const unsigned seeds[] = {0, 1, 2, 255};
   for (unsigned i = 0; i < sizeof seeds / sizeof seeds[0]; ++i) {
     for (unsigned command = 0; command < 2; ++command) {

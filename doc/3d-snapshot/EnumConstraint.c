@@ -5,7 +5,7 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
 static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartEnumConstraint = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForCol = ((size_t)4 <= (slLen - fieldStartEnumConstraint));
+  BOOLEAN hasBytesForCol = ((size_t)4 <= (slLen - fieldStartEnumConstraint));
   uint8_t resultAfterEnumConstraint;
   if (!(hasBytesForCol)) {
     resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -13,7 +13,7 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
   else {
     slPos[0] = (fieldStartEnumConstraint + (size_t)4);
     uint32_t col = EverParse3dReadUint32(slBase, fieldStartEnumConstraint);
-    bool colConstraintIsOk = (((col == ENUMCONSTRAINT_RED) || (col == ENUMCONSTRAINT_GREEN)) || (col == ENUMCONSTRAINT_BLUE));
+    BOOLEAN colConstraintIsOk = (((col == ENUMCONSTRAINT_RED) || (col == ENUMCONSTRAINT_GREEN)) || (col == ENUMCONSTRAINT_BLUE));
     if (!(colConstraintIsOk)) {
       resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
     }
@@ -21,14 +21,14 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
       /* Validating field x */
       size_t fieldStartEnumConstraint1 = slPos[0];
       /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-      bool hasBytesForXRefinement = ((size_t)4 <= (slLen - fieldStartEnumConstraint1));
+      BOOLEAN hasBytesForXRefinement = ((size_t)4 <= (slLen - fieldStartEnumConstraint1));
       uint8_t resultAfterEnumConstraint_1;
       if (hasBytesForXRefinement) {
         /* reading field_value */
         slPos[0] = (fieldStartEnumConstraint1 + (size_t)4);
         uint32_t xRefinement = EverParse3dReadUint32(slBase, fieldStartEnumConstraint1);
         /* start: checking constraint */
-        bool xRefinementConstraintIsOk = ((xRefinement == (uint32_t)0) || (col == ENUMCONSTRAINT_GREEN));
+        BOOLEAN xRefinementConstraintIsOk = ((xRefinement == (uint32_t)0) || (col == ENUMCONSTRAINT_GREEN));
         /* end: checking constraint */
         if (xRefinementConstraintIsOk) {
           resultAfterEnumConstraint_1 = EVERPARSE_STATUS_SUCCESS;

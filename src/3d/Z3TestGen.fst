@@ -2339,7 +2339,7 @@ BOOLEAN "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE
 "
 
 let generate_probe_init_function (name: string) : ML string = "
-"^(if Options.uses_pulse_api () then "bool" else "BOOLEAN")^" "^name^"(const char *src, uint64_t len, EVERPARSE_COPY_BUFFER_T dst) {
+"^(if Options.get_windows_boolean () then "BOOLEAN" else "bool")^" "^name^"(const char *src, uint64_t len, EVERPARSE_COPY_BUFFER_T dst) {
   (void)(src);
   (void)(len);
   (void)(dst);
@@ -2352,8 +2352,8 @@ let generate_probe_init_function (name: string) : ML string = "
    the position belongs to the stream, so a copy buffer reused across probe
    sites has to be rewound.  (The interpreter calls `reset` too; doing it here
    as well is harmless and keeps the harness self-contained.) *)
-let generate_default_probe_function_pulse (name: string) : Tot string = "
-bool "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_COPY_BUFFER_T dst) {
+let generate_default_probe_function_pulse (bool_t: string) (name: string) : Tot string = "
+"^bool_t^" "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_COPY_BUFFER_T dst) {
   if (ro != 0 || wo != 0) {
     printf(\"ProbeAndCopy: ro and wo must be 0\\n\");
     exit(4);
@@ -2376,8 +2376,8 @@ bool "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_CO
 }
 "
 
-let generate_ptr_probe_function_pulse (name: string) : Tot string = "
-bool "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_COPY_BUFFER_T dst) {
+let generate_ptr_probe_function_pulse (bool_t: string) (name: string) : Tot string = "
+"^bool_t^" "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_COPY_BUFFER_T dst) {
   if (ro != 0 || wo != 0) {
     printf(\"ProbeAndCopy: ro and wo must be 0\\n\");
     exit(4);
@@ -2392,7 +2392,9 @@ bool "^name^"(uint64_t len, uint64_t ro, uint64_t wo, uint64_t src, EVERPARSE_CO
 
 let generate_probe_function (use_ptr: bool) (name: string) : ML string =
   if Options.uses_pulse_api ()
-  then (if use_ptr then generate_ptr_probe_function_pulse name else generate_default_probe_function_pulse name)
+  then
+    let bool_t = if Options.get_windows_boolean () then "BOOLEAN" else "bool" in
+    (if use_ptr then generate_ptr_probe_function_pulse bool_t name else generate_default_probe_function_pulse bool_t name)
   else (if use_ptr then generate_ptr_probe_function name else generate_default_probe_function name)
 
 let cout_test_probe_functions

@@ -6,7 +6,7 @@ static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctx
 static uint8_t GetFieldPtrValidateTCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Validating field f1 */
   size_t fieldStartT = slPos[0];
-  bool hasBytesFor = ((size_t)10 <= (slLen - fieldStartT));
+  BOOLEAN hasBytesFor = ((size_t)10 <= (slLen - fieldStartT));
   uint8_t resultAfterT;
   if (hasBytesFor) {
     slPos[0] = (fieldStartT + (size_t)10);
@@ -26,7 +26,7 @@ static uint8_t GetFieldPtrValidateTCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, 
     size_t fieldStartT1 = slPos[0];
     size_t fieldStartF2 = slPos[0];
     size_t fieldStartT2 = slPos[0];
-    bool hasBytesFor1 = ((size_t)20 <= (slLen - fieldStartT2));
+    BOOLEAN hasBytesFor1 = ((size_t)20 <= (slLen - fieldStartT2));
     uint8_t resultAfterT1;
     if (hasBytesFor1) {
       slPos[0] = (fieldStartT2 + (size_t)20);
@@ -43,7 +43,7 @@ static uint8_t GetFieldPtrValidateTCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, 
       size_t startPosSz = (size_t)(uint64_t)fieldStartF2;
       uint8_t *hd = (slBase + startPosSz);
       out[0] = hd;
-      if (true) {
+      if (TRUE) {
         resultAfterT2 = EVERPARSE_STATUS_SUCCESS;
       }
       else {
@@ -72,7 +72,7 @@ uint64_t GetFieldPtrValidateT(uint8_t **out, uint8_t *ctxt, EVERPARSE_ERROR_HAND
 static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Validating field f1 */
   size_t fieldStartTact = slPos[0];
-  bool hasBytesFor = ((size_t)10 <= (slLen - fieldStartTact));
+  BOOLEAN hasBytesFor = ((size_t)10 <= (slLen - fieldStartTact));
   uint8_t resultAfterTact;
   if (hasBytesFor) {
     slPos[0] = (fieldStartTact + (size_t)10);
@@ -92,7 +92,7 @@ static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctx
     size_t fieldStartTact1 = slPos[0];
     size_t fieldStartF2 = slPos[0];
     size_t fieldStartTact2 = slPos[0];
-    bool hasBytesFor1 = ((size_t)20 <= (slLen - fieldStartTact2));
+    BOOLEAN hasBytesFor1 = ((size_t)20 <= (slLen - fieldStartTact2));
     uint8_t resultAfterTact1;
     if (hasBytesFor1) {
       slPos[0] = (fieldStartTact2 + (size_t)20);
@@ -109,7 +109,7 @@ static uint8_t GetFieldPtrValidateTactCore(uint8_t **out, EVERPARSE_APP_CTXT ctx
       size_t startPosSz = (size_t)(uint64_t)fieldStartF2;
       uint8_t *hd = (slBase + startPosSz);
       out[0] = hd;
-      if (true) {
+      if (TRUE) {
         resultAfterTact2 = EVERPARSE_STATUS_SUCCESS;
       }
       else {

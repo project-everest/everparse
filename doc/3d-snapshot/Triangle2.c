@@ -5,7 +5,7 @@ static uint8_t Triangle2ValidateTriangleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_
 static uint8_t Triangle2ValidateTriangleCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Validating field corners */
   size_t fieldStartTriangle = slPos[0];
-  bool hasBytesFor = ((size_t)12 <= (slLen - fieldStartTriangle));
+  BOOLEAN hasBytesFor = ((size_t)12 <= (slLen - fieldStartTriangle));
   uint8_t resultAfterTriangle;
   if (hasBytesFor) {
     slPos[0] = (fieldStartTriangle + (size_t)12);

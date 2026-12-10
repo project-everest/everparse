@@ -4,7 +4,7 @@ static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ER
 
 static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartPoint = slPos[0];
-  bool hasBytesForX = ((size_t)4 <= (slLen - fieldStartPoint));
+  BOOLEAN hasBytesForX = ((size_t)4 <= (slLen - fieldStartPoint));
   uint8_t resultAfterPoint;
   if (hasBytesForX) {
     slPos[0] = (fieldStartPoint + (size_t)4);

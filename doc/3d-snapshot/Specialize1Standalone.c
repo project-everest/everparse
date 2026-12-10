@@ -13,7 +13,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
 static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_0)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), void (*___probe_ptrS)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 static void Specialize1standaloneRProbeFieldR640T(uint32_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest);
 static void Specialize1standaloneRProbeFieldR641S64(uint32_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest);
-static uint8_t Specialize1standaloneValidateRCore(bool requestor32, EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
+static uint8_t Specialize1standaloneValidateRCore(BOOLEAN requestor32, EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static void Specialize1standaloneCopyBytes(uint64_t numbytes, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)tn;
@@ -131,7 +131,7 @@ static inline uint8_t Specialize1standaloneValidateTCore(uint32_t bound, EVERPAR
   /* Validating field t1 */
   size_t fieldStartT = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForT1 = ((size_t)4 <= (slLen - fieldStartT));
+  BOOLEAN hasBytesForT1 = ((size_t)4 <= (slLen - fieldStartT));
   uint8_t resultAfterT;
   if (hasBytesForT1) {
     slPos[0] = (fieldStartT + (size_t)4);
@@ -150,14 +150,14 @@ static inline uint8_t Specialize1standaloneValidateTCore(uint32_t bound, EVERPAR
     /* Validating field t2 */
     size_t fieldStartT1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForT2Refinement = ((size_t)4 <= (slLen - fieldStartT1));
+    BOOLEAN hasBytesForT2Refinement = ((size_t)4 <= (slLen - fieldStartT1));
     uint8_t resultAfterT1;
     if (hasBytesForT2Refinement) {
       /* reading field_value */
       slPos[0] = (fieldStartT1 + (size_t)4);
       uint32_t t2Refinement = EverParse3dReadUint32(slBase, fieldStartT1);
       /* start: checking constraint */
-      bool t2RefinementConstraintIsOk = (t2Refinement <= bound);
+      BOOLEAN t2RefinementConstraintIsOk = (t2Refinement <= bound);
       /* end: checking constraint */
       if (t2RefinementConstraintIsOk) {
         resultAfterT1 = EVERPARSE_STATUS_SUCCESS;
@@ -179,7 +179,7 @@ static inline uint8_t Specialize1standaloneValidateTCore(uint32_t bound, EVERPAR
 static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), uint32_t bound, EVERPARSE_COPY_BUFFER_T dest, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartS64 = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  bool hasBytesForS1 = ((size_t)4 <= (slLen - fieldStartS64));
+  BOOLEAN hasBytesForS1 = ((size_t)4 <= (slLen - fieldStartS64));
   uint8_t resultAfterS64;
   if (!(hasBytesForS1)) {
     resultAfterS64 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -187,14 +187,14 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
   else {
     slPos[0] = (fieldStartS64 + (size_t)4);
     uint32_t s1 = EverParse3dReadUint32(slBase, fieldStartS64);
-    bool s1ConstraintIsOk = (s1 <= bound);
+    BOOLEAN s1ConstraintIsOk = (s1 <= bound);
     if (!(s1ConstraintIsOk)) {
       resultAfterS64 = EVERPARSE_STATUS_ERROR_CONSTRAINT_FAILED;
     }
     else {
       /* Validating field ___alignment_padding_7 */
       size_t fieldStartS641 = slPos[0];
-      bool hasBytesFor = ((size_t)4 <= (slLen - fieldStartS641));
+      BOOLEAN hasBytesFor = ((size_t)4 <= (slLen - fieldStartS641));
       uint8_t resultAfterS64_1;
       if (hasBytesFor) {
         slPos[0] = (fieldStartS641 + (size_t)4);
@@ -212,7 +212,7 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
       else {
         size_t fieldStartS642 = slPos[0];
         /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-        bool hasBytesForPtrT = ((size_t)8 <= (slLen - fieldStartS642));
+        BOOLEAN hasBytesForPtrT = ((size_t)8 <= (slLen - fieldStartS642));
         uint8_t resultAfterS641;
         if (hasBytesForPtrT) {
           slPos[0] = (fieldStartS642 + (size_t)8);
@@ -236,7 +236,7 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
           else {
             b = writeOffset;
           }
-          bool actionSuccessPtrT;
+          BOOLEAN actionSuccessPtrT;
           if (b != 0) {
             uint8_t *base = (uint8_t *)(EverParseStreamOf(dest));
             size_t len = (size_t)(EverParseStreamLen(dest));
@@ -246,7 +246,7 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
           }
           else {
             (void)(errorHandlerFn("_S64", "ptrT", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartS642));
-            actionSuccessPtrT = false;
+            actionSuccessPtrT = FALSE;
           }
           if (actionSuccessPtrT) {
             resultAfterS641 = EVERPARSE_STATUS_SUCCESS;
@@ -266,7 +266,7 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
         }
         else {
           size_t fieldStartS643 = slPos[0];
-          bool hasBytesForS2 = ((size_t)8 <= (slLen - fieldStartS643));
+          BOOLEAN hasBytesForS2 = ((size_t)8 <= (slLen - fieldStartS643));
           uint8_t resultAfterS642;
           if (hasBytesForS2) {
             slPos[0] = (fieldStartS643 + (size_t)8);
@@ -301,7 +301,7 @@ static void Specialize1standaloneSpecialized32ProbeT(uint32_t bound, const char 
 static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartSpecializedR32 = slPos[0];
-  bool hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartSpecializedR32));
+  BOOLEAN hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartSpecializedR32));
   if (!(hasBytesForR1)) {
     (void)(errorHandlerFn("___specialized_R32", "r1", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartSpecializedR32));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -311,7 +311,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
     uint32_t r1 = EverParse3dReadUint32(slBase, fieldStartSpecializedR32);
     size_t fieldStartSpecializedR321 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForPtrS = ((size_t)4 <= (slLen - fieldStartSpecializedR321));
+    BOOLEAN hasBytesForPtrS = ((size_t)4 <= (slLen - fieldStartSpecializedR321));
     uint8_t resultAfterSpecializedR32;
     if (hasBytesForPtrS) {
       slPos[0] = (fieldStartSpecializedR321 + (size_t)4);
@@ -336,7 +336,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
       else {
         b = writeOffset;
       }
-      bool actionSuccessPtrS;
+      BOOLEAN actionSuccessPtrS;
       if (b != 0) {
         uint8_t *base = (uint8_t *)(EverParseStreamOf(destS));
         size_t len = (size_t)(EverParseStreamLen(destS));
@@ -346,7 +346,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
       }
       else {
         (void)(errorHandlerFn("___specialized_R32", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartSpecializedR321));
-        actionSuccessPtrS = false;
+        actionSuccessPtrS = FALSE;
       }
       if (actionSuccessPtrS) {
         resultAfterSpecializedR32 = EVERPARSE_STATUS_SUCCESS;
@@ -368,7 +368,7 @@ static inline uint8_t Specialize1standaloneValidateSpecializedR32Core(EVERPARSE_
 static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_0)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), void (*___probe_ptrS)(uint32_t, const char *, const char *, const char *, EVERPARSE_APP_CTXT, void (*)(const char *, const char *, const char *, uint64_t, uint8_t *, uint8_t *, uint64_t), uint64_t *, uint64_t *, BOOLEAN *, uint64_t, uint64_t, EVERPARSE_COPY_BUFFER_T), EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   size_t fieldStartR64 = slPos[0];
-  bool hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartR64));
+  BOOLEAN hasBytesForR1 = ((size_t)4 <= (slLen - fieldStartR64));
   if (!(hasBytesForR1)) {
     (void)(errorHandlerFn("_R64", "r1", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartR64));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
@@ -378,7 +378,7 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
     uint32_t r1 = EverParse3dReadUint32(slBase, fieldStartR64);
     /* Validating field ___alignment_padding_9 */
     size_t fieldStartR641 = slPos[0];
-    bool hasBytesFor = ((size_t)4 <= (slLen - fieldStartR641));
+    BOOLEAN hasBytesFor = ((size_t)4 <= (slLen - fieldStartR641));
     uint8_t resultAfterR64;
     if (hasBytesFor) {
       slPos[0] = (fieldStartR641 + (size_t)4);
@@ -396,7 +396,7 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
     else {
       size_t fieldStartR642 = slPos[0];
       /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-      bool hasBytesForPtrS = ((size_t)8 <= (slLen - fieldStartR642));
+      BOOLEAN hasBytesForPtrS = ((size_t)8 <= (slLen - fieldStartR642));
       uint8_t resultAfterR641;
       if (hasBytesForPtrS) {
         slPos[0] = (fieldStartR642 + (size_t)8);
@@ -420,7 +420,7 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
         else {
           b = writeOffset;
         }
-        bool actionSuccessPtrS;
+        BOOLEAN actionSuccessPtrS;
         if (b != 0) {
           uint8_t *base = (uint8_t *)(EverParseStreamOf(destS));
           size_t len = (size_t)(EverParseStreamLen(destS));
@@ -430,7 +430,7 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
         }
         else {
           (void)(errorHandlerFn("_R64", "ptrS", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_PROBE_FAILED), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_PROBE_FAILED), ctxt, slBase, (uint64_t)fieldStartR642));
-          actionSuccessPtrS = false;
+          actionSuccessPtrS = FALSE;
         }
         if (actionSuccessPtrS) {
           resultAfterR641 = EVERPARSE_STATUS_SUCCESS;
@@ -492,7 +492,7 @@ static void Specialize1standaloneRProbeFieldR641S64(uint32_t ____arg0, const cha
   }
 }
 
-static uint8_t Specialize1standaloneValidateRCore(bool requestor32, EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
+static uint8_t Specialize1standaloneValidateRCore(BOOLEAN requestor32, EVERPARSE_COPY_BUFFER_T destS, EVERPARSE_COPY_BUFFER_T destT, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   if (requestor32) {
     /* Validating field r32 */
     size_t fieldStartR = slPos[0];

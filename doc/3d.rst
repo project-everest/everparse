@@ -353,6 +353,40 @@ Options are treated from left to right:
   outparameters, copy buffers, and callback diagnostics. It is also part of
   ``make 3d-test`` on Pulse-enabled Linux builds.
 
+* ``--windows_boolean``
+
+  Use ``BOOLEAN`` (``uint8_t``, from ``EverParseEndianness.h``) instead of C
+  ``bool`` for every 3d ``Bool`` value in the generated public C API:
+  validator and wrapper parameters (scalars and pointers), ``extern``
+  function and probe callback signatures, and output-type fields and setters.
+  Any nonzero ``BOOLEAN`` is read as true; written values are ``0`` or
+  ``1``. Off by default; always on with ``--api lowstar``. Under ``--api
+  pulse``, a validator with a scalar ``Bool`` parameter then gets a public
+  adapter converting it before calling a static worker.
+
+  The option also selects the pregenerated runtime ``EverParse.h``: its
+  public helpers (``EverParseIsRangeOkay``, and with ``--api lowstar``
+  ``EverParseIsError``, ``EverParseIsSuccess`` and
+  ``EverParseCheckConstraintOk``) use ``BOOLEAN`` with this option and C
+  ``bool`` without it. Generated validators call that same
+  ``EverParseIsRangeOkay`` for the 3d ``is_range_okay`` operator. With
+  ``--api pulse``, this runtime lives in
+  ``lib/everparse/3d/runtime/windows_boolean/<backend>/`` rather than
+  ``lib/everparse/3d/runtime/<backend>/``.
+
+  With this option, no generated C file includes ``<stdbool.h>`` or uses C
+  ``bool``. That holds for the files 3d writes itself
+  (``Module_OutputTypes.c`` and ``Module_OutputTypesDefs.h``) and for those
+  F\*'s Custard backend extracts (``Module.c``, ``Module.h``,
+  ``Module_ExternalAPI.h``, the runtime ``EverParse.h``, ...). The latter
+  are extracted with ``--custard_c_bool_type BOOLEAN --custard_c_true TRUE
+  --custard_c_false FALSE``, so validator code also uses ``BOOLEAN``,
+  ``TRUE`` and ``FALSE`` internally. ``EverParseEndianness.h`` defines them
+  by including ``<windows.h>`` with MSVC, and as ``uint8_t``, ``1`` and
+  ``0`` otherwise. ``EverParseEndianness_Windows_NT.h`` always includes
+  ``<windows.h>``.
+  The ``--no_windows_boolean`` option resets it.
+
 * ``--complete_wrappers``
 
   .. _complete_wrappers_option:
@@ -679,10 +713,12 @@ Options are treated from left to right:
   By default, 3d copies the matching ``EverParse.h`` and supporting headers
   into the output directory for both APIs. Add that directory to the
   C include path. With ``--no_copy_everparse_h``, instead use the runtime
-  directory matching both ``--api`` and ``--input_stream``:
+  directory matching ``--api``, ``--windows_boolean`` and ``--input_stream``:
 
   * ``lowstar``: ``lib/everparse/3d/runtime/lowstar/<input_stream_format>``
   * ``pulse``: ``lib/everparse/3d/runtime/<input_stream_format>``
+  * ``pulse`` with ``--windows_boolean``:
+    ``lib/everparse/3d/runtime/windows_boolean/<input_stream_format>``
 
   These paths are relative to the EverParse package or repository. Also
   include ``lib/everparse/3d`` for ``EverParseEndianness.h``.

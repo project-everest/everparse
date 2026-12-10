@@ -119,6 +119,9 @@ def large(bits32=False):
                            "--custard_unit", "LargeExtern",
                            "--custard_link", profile / "EverParse.cui",
                            "--custard_monomorphize_types", "true",
+                           # As for the Low* runtime it links (runtime_headers.py).
+                           "--custard_c_bool_type", "BOOLEAN",
+                           "--custard_c_true", "TRUE", "--custard_c_false", "FALSE",
                            "--custard_entry_module", "LargeExtern",
                            "--odir", out, HERE / "LargeExtern.fst",
                            "-o", out / "LargeExtern.c"], out)

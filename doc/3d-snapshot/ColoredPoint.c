@@ -5,7 +5,7 @@ static uint8_t ColoredPointValidateColoredPoint2Core(EVERPARSE_APP_CTXT ctxt, EV
 
 static uint8_t ColoredPointValidateColoredPoint1Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartColoredPoint1 = slPos[0];
-  bool hasBytesForColor = ((size_t)5 <= (slLen - fieldStartColoredPoint1));
+  BOOLEAN hasBytesForColor = ((size_t)5 <= (slLen - fieldStartColoredPoint1));
   uint8_t resultAfterColoredPoint1;
   if (hasBytesForColor) {
     slPos[0] = (fieldStartColoredPoint1 + (size_t)5);
@@ -31,7 +31,7 @@ uint64_t ColoredPointValidateColoredPoint1(uint8_t *ctxt, EVERPARSE_ERROR_HANDLE
 
 static uint8_t ColoredPointValidateColoredPoint2Core(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   size_t fieldStartColoredPoint2 = slPos[0];
-  bool hasBytesForPt = ((size_t)5 <= (slLen - fieldStartColoredPoint2));
+  BOOLEAN hasBytesForPt = ((size_t)5 <= (slLen - fieldStartColoredPoint2));
   uint8_t resultAfterColoredPoint2;
   if (hasBytesForPt) {
     slPos[0] = (fieldStartColoredPoint2 + (size_t)5);

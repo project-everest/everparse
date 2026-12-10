@@ -9,7 +9,7 @@ static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVER
     /* Validating field x */
     size_t fieldStartInt = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
-    bool hasBytesForX = ((size_t)8 <= (slLen - fieldStartInt));
+    BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartInt));
     uint8_t resultAfterInt;
     if (hasBytesForX) {
       slPos[0] = (fieldStartInt + (size_t)8);
@@ -28,7 +28,7 @@ static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVER
     /* Validating field x */
     size_t fieldStartInt_1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-    bool hasBytesForX_1 = ((size_t)4 <= (slLen - fieldStartInt_1));
+    BOOLEAN hasBytesForX_1 = ((size_t)4 <= (slLen - fieldStartInt_1));
     uint8_t resultAfterInt_1;
     if (hasBytesForX_1) {
       slPos[0] = (fieldStartInt_1 + (size_t)4);

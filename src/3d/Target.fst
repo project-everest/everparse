@@ -356,9 +356,9 @@ let is_boolean_type (t:typ) : bool =
   | _ -> false
 
 let print_boolean_inst_args () : ML string =
-  if Options.uses_pulse_api ()
-  then " #bool #EverParse3d.Boolean.boolean_bool"
-  else " #EverParse3d.CAbi.Boolean.t #EverParse3d.Boolean.boolean_byte"
+  if Options.get_windows_boolean ()
+  then " #EverParse3d.CAbi.Boolean.t #EverParse3d.Boolean.boolean_byte"
+  else " #bool #EverParse3d.Boolean.boolean_bool"
 
 let contains_compile_time_flag (e:expr) : ML bool =
   let cfg = Options.config_module_name () in
@@ -372,6 +372,15 @@ let contains_compile_time_flag (e:expr) : ML bool =
     | [] -> false
     | e::es -> if contains e then true else contains_list es in
   contains e
+
+(* 3d's `is_range_okay` calls the public EverParseIsRangeOkay of the runtime
+   EverParse.h matching the API and Boolean ABI. *)
+let print_is_range_okay () : ML string =
+  if Options.get_api () = HashingOptions.ApiLowstar
+  then "EverParse3d.CAbi.Public.is_range_okay_bool"
+  else if Options.get_windows_boolean ()
+  then "EverParse3d.CAbi.ErrorCodePulse.is_range_okay_bool"
+  else "EverParse3d.CAbi.ErrorCodePulseBool.error_code_is_range_okay"
 
 let rec print_expr (mname:string) (e:expr) : ML string =
   match fst e with
@@ -404,6 +413,8 @@ let rec print_expr (mname:string) (e:expr) : ML string =
       (print_expr mname e1) (print_expr mname e2) (print_expr mname e3)
   | App op [] ->
     print_op op
+  | App (Ext "is_range_okay") es ->
+    Printf.sprintf "(%s %s)" (print_is_range_okay ()) (String.concat " " (print_exprs mname es))
   | App op es ->
     Printf.sprintf "(%s %s)" (print_op op) (String.concat " " (print_exprs mname es))
 
@@ -550,7 +561,7 @@ let rec print_typ (mname:string) (t:typ) : ML string = //(decreases t) =
     let storage =
       match t with
       | T_app {v={name="Bool"}} _ [] ->
-        if Options.get_api () = HashingOptions.ApiLowstar
+        if Options.get_windows_boolean ()
         then "EverParse3d.CAbi.Boolean.t"
         else print_typ mname t
       | _ -> print_typ mname t
@@ -926,7 +937,7 @@ let rec print_as_c_type (t:typ) : ML string =
     | T_pointer t A.UInt64 ->
           Printf.sprintf "%s*" (print_as_c_type t)
     | T_app {v={name="Bool"}} _ [] ->
-          if Options.uses_pulse_api () then "bool" else "BOOLEAN"
+          if Options.get_windows_boolean () then "BOOLEAN" else "bool"
     | T_app {v={name="UINT8"}} _ [] ->
           "uint8_t"
     | T_app {v={name="UINT16"}} _ [] ->
@@ -2145,7 +2156,7 @@ let print_out_expr_set_fstar (tbl:set) (mname:string) (oe:output_expr) : ML stri
         spec_name fn_arg1_t arg2_t
         (print_c_function_attr fn_name) c_name x fn_arg1_t v arg2_t spec_name x v
     in
-    if not (Options.uses_pulse_api ()) && is_boolean_type oe.oe_t
+    if Options.get_windows_boolean () && is_boolean_type oe.oe_t
     then
       let raw_name = Ast.reserved_prefix ^ "raw_" ^ fn_name in
       Printf.sprintf
@@ -2203,7 +2214,7 @@ let print_out_expr_get_fstar (tbl:set) (mname:string) (oe:output_expr) : ML stri
     H.insert tbl fn_name ();
     let fn_arg1_t = print_typ mname oe.oe_bt in
     let fn_res = print_typ mname oe.oe_t in  //No bitfields, we could enforce?
-    if not (Options.uses_pulse_api ()) && is_boolean_type oe.oe_t
+    if Options.get_windows_boolean () && is_boolean_type oe.oe_t
     then
       let raw_name = Ast.reserved_prefix ^ "raw_" ^ fn_name in
       Printf.sprintf
@@ -2278,14 +2289,14 @@ let print_external_api_fstar_interpreter (modul:string) (ds:decls) : ML string =
   let external_function f ret params pure =
     let logical_type t = print_typ modul t in
     let physical_type t =
-      if is_boolean_type t && not (Options.uses_pulse_api ())
+      if is_boolean_type t && Options.get_windows_boolean ()
       then "EverParse3d.CAbi.Boolean.t"
       else logical_type t
     in
     let binders (ty:typ -> ML string) : ML string = params |> List.map (fun (i, t) ->
       Printf.sprintf "(%s:%s)" (print_ident i) (ty t)) |> String.concat " "
     in
-    let adapt = not (Options.uses_pulse_api ()) &&
+    let adapt = Options.get_windows_boolean () &&
       (is_boolean_type ret || List.existsb (fun (_, t) -> is_boolean_type t) params) in
     let name = print_ident f in
     let raw_name = if adapt then Ast.reserved_prefix ^ "raw_" ^ name else name in
@@ -2399,6 +2410,11 @@ let get_out_exprs_deps (modul:string) (ds:decls) : ML (list string) =
                     (get_output_typ_dep modul oe.oe_t)
     | _ -> deps) [] ds
 
+(* With --windows_boolean, Booleans are BOOLEAN, which EverParseEndianness.h
+   defines, so the files that 3D itself writes do not need <stdbool.h>. *)
+let stdbool_include () : ML string =
+  if Options.get_windows_boolean () then "" else "#include <stdbool.h>\n"
+
 let print_out_exprs_c modul (ds:decls) : ML string =
   let tbl = H.create 10 in
   let deps = get_out_exprs_deps modul ds in
@@ -2418,7 +2434,7 @@ let print_out_exprs_c modul (ds:decls) : ML string =
 
   (Printf.sprintf
      "%s#include <stdint.h>\n\
-      #include <stdbool.h>\n\
+      %s\
       #include \"EverParseEndianness.h\"\n\n\
       %s\
       %s\
@@ -2426,6 +2442,7 @@ let print_out_exprs_c modul (ds:decls) : ML string =
       extern \"C\" {\n\
       #endif\n\n"
      (Options.make_includes ())
+     (stdbool_include ())
      dep_includes
      self_external_typedef_include)
   ^
@@ -2491,7 +2508,7 @@ let print_output_types_defs (modul:string) (ds:decls) : ML string =
     "#ifndef __%s_OutputTypesDefs_H\n\
      #define __%s_OutputTypesDefs_H\n\n\
      #include <stdint.h>\n\
-     #include <stdbool.h>\n\
+     %s\
      #include \"EverParseEndianness.h\"\n\n\
      #if defined(__cplusplus)\n\
      extern \"C\" {\n\
@@ -2505,6 +2522,7 @@ let print_output_types_defs (modul:string) (ds:decls) : ML string =
 
     modul
     modul
+    (stdbool_include ())
     (Options.make_includes ())
     defs
     modul

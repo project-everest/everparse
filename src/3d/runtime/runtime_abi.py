@@ -285,7 +285,7 @@ def main():
     contract = json.loads((HERE / "runtime-contract.json").read_text())
     expected = {p["directory"] for p in contract["profiles"]}
     if profiles.keys() != expected:
-        parser.error("Expected exactly the six contract profiles")
+        parser.error("Expected exactly the contract profiles")
     args.output.write_text(json.dumps(
         {"schema": 1, "profiles": profiles}, indent=2, sort_keys=True
     ) + "\n")
