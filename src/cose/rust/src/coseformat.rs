@@ -6970,7 +6970,7 @@ parse_cose_key_okp
               },
             _ => panic!("Incomplete pattern matching")
         };
-    let w11: ((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t) = ((),w2);
+    let w1: ((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t) = ((),w2);
     let dummy: [u64; 1] = [0u64; 1usize];
     crate::lowstar::ignore::ignore::<&[u64]>(&dummy);
     let mty2: crate::cbordetver::cbor_det_int_kind =
@@ -7028,23 +7028,23 @@ parse_cose_key_okp
                       crate::cbordetver::cbor_det_map_get(m, c4),
                     _ => panic!("Incomplete pattern matching")
                 };
-            let w12: &[u8] =
+            let w11: &[u8] =
                 match ow2
                 {
                     crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: w } =>
                       parse_bstr(w),
                     _ => panic!("Incomplete pattern matching")
                 };
-            option__Pulse_Lib_Slice_slice·uint8_t::Some { v: w12 }
+            option__Pulse_Lib_Slice_slice·uint8_t::Some { v: w11 }
         }
         else
         { option__Pulse_Lib_Slice_slice·uint8_t::None };
     let
-    w12:
+    w11:
     (((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
-        (w11,w21);
+        (w1,w21);
     let dummy1: [u64; 1] = [0u64; 1usize];
     crate::lowstar::ignore::ignore::<&[u64]>(&dummy1);
     let mty3: crate::cbordetver::cbor_det_int_kind =
@@ -7102,24 +7102,24 @@ parse_cose_key_okp
                       crate::cbordetver::cbor_det_map_get(m, c5),
                     _ => panic!("Incomplete pattern matching")
                 };
-            let w13: &[u8] =
+            let w12: &[u8] =
                 match ow2
                 {
                     crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: w } =>
                       parse_bstr(w),
                     _ => panic!("Incomplete pattern matching")
                 };
-            option__Pulse_Lib_Slice_slice·uint8_t::Some { v: w13 }
+            option__Pulse_Lib_Slice_slice·uint8_t::Some { v: w12 }
         }
         else
         { option__Pulse_Lib_Slice_slice·uint8_t::None };
     let
-    w13:
+    w12:
     ((((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
-        (w12,w22);
+        (w11,w22);
     let v: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
     let rres: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
         match v
@@ -7141,7 +7141,7 @@ parse_cose_key_okp
     option__Pulse_Lib_Slice_slice·uint8_t),
     either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry)
     =
-        (w13,w23);
+        (w12,w23);
     cose_key_okp_right(res1)
 }
 

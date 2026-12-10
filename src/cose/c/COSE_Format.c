@@ -7153,12 +7153,12 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
       );
   else
     scrut0 = ((option__CBOR_Pulse_API_Det_Type_cbor_det_t){ .tag = FStar_Pervasives_Native_None });
-  FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t w11;
+  FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t w1;
   if (scrut0.tag == FStar_Pervasives_Native_Some)
   {
     cbor_det_t w = scrut0.v;
     if (COSE_Format_validate_int(w))
-      w11 =
+      w1 =
         (
           (FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t){
             .tag = FStar_Pervasives_Inl,
@@ -7166,7 +7166,7 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
           }
         );
     else
-      w11 =
+      w1 =
         (
           (FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t){
             .tag = FStar_Pervasives_Inr,
@@ -7175,7 +7175,7 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
         );
   }
   else
-    w11 =
+    w1 =
       KRML_EABORT(FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t,
         "unreachable (pattern matches are exhaustive in F*)");
   uint64_t buf1 = 0ULL;
@@ -7257,7 +7257,7 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
         }
       );
   tuple2__FStar_Pervasives_Native_tuple2_____FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t
-  w12 = { ._1 = w11, ._2 = ite1 };
+  w11 = { ._1 = w1, ._2 = ite1 };
   uint64_t buf = 0ULL;
   KRML_HOST_IGNORE(&buf);
   cbor_det_t c4 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_NEG_INT64, 3ULL);
@@ -7337,11 +7337,11 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
         }
       );
   tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_tuple2_____FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t
-  w13 = { ._1 = w12, ._2 = ite3 };
+  w12 = { ._1 = w11, ._2 = ite3 };
   return
     cose_key_okp_right((
         (tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_tuple2_____FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_either__Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t_CBOR_Pulse_API_Det_Type_cbor_det_map_iterator_t){
-          ._1 = w13,
+          ._1 = w12,
           ._2 = { .tag = FStar_Pervasives_Inr, { .case_Inr = cbor_det_map_iterator_start(c) } }
         }
       ));
