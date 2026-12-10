@@ -255,8 +255,7 @@ fn create_sig privkey phdr aad payload (sigbuf: AP.ptr UInt8.t)
   elim_trade _ _;
   if (written = 0sz) {
     abort ();
-    with vsigbuf. rewrite AP.pts_to sigbuf vsigbuf as AP.pts_to sigbuf (spec_ed25519_sign vprivkey vsigbuf);
-    with voutbuf. rewrite S.pts_to outbuf voutbuf ** S.is_from_array (V.vec_to_array arr) outbuf as emp;
+    unreachable ()
   } else {
     sizet_gt0 written;
     with vout. assert S.pts_to outbuf vout;
@@ -686,7 +685,7 @@ fn verify_sig pubkey phdr aad payload (sigbuf: AP.ptr UInt8.t)
   elim_trade _ _;
   if (written = 0sz) {
     abort ();
-    with w. rewrite S.pts_to outbuf w ** S.is_from_array (V.vec_to_array arr) outbuf as emp;
+    unreachable ();
     false
   } else {
     let tbs = Pulse.Lib.Slice.Util.subslice_trade outbuf 0sz written;
