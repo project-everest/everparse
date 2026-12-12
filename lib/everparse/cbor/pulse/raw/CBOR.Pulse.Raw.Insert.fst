@@ -234,7 +234,7 @@ ensures exists* v .
   while (
     let res = !pres;
     let off = !poff;
-    (CInProgress? res && SZ.lt off off2)
+    (res = CInProgress && SZ.lt off off2)
   ) invariant exists* v l1 l2 off res . (
     pts_to out v **
     GR.pts_to pl1 l1 **

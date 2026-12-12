@@ -57,9 +57,8 @@ static void Specialize1standaloneReadAndCoercePointer(const char * fieldname, co
   (void)sz;
   uint64_t rd = readOffset[0];
   uint32_t v = (ProbeAndReadU32(failed, rd, src, dest));
-  BOOLEAN hasFailed = failed[0];
   uint32_t res1;
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     res1 = v;
   }
@@ -67,14 +66,12 @@ static void Specialize1standaloneReadAndCoercePointer(const char * fieldname, co
     readOffset[0] = (rd + 4);
     res1 = v;
   }
-  BOOLEAN hasFailed1 = failed[0];
-  if (hasFailed1 != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, fieldname, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {
     uint64_t res11 = (UlongToPtr(res1));
-    BOOLEAN hasFailed2 = failed[0];
-    if (hasFailed2 != 0) {
+    if (failed[0] != 0) {
       (void)(err(tn, fieldName, fieldname, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     }
     else {
@@ -93,32 +90,27 @@ static void Specialize1standaloneReadAndCoercePointer(const char * fieldname, co
 static void Specialize1standaloneSpecialized32ProbeS64(uint32_t bound, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)bound;
   Specialize1standaloneCopyBytes(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-  BOOLEAN hasFailed = failed[0];
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "s1", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {
     Specialize1standaloneSkipBytesWrite(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-    BOOLEAN hasFailed1 = failed[0];
-    if (hasFailed1 != 0) {
+    if (failed[0] != 0) {
       (void)(err(tn, fieldName, "alignment", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     }
     else {
       Specialize1standaloneReadAndCoercePointer("ptrT", tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-      BOOLEAN hasFailed2 = failed[0];
-      if (hasFailed2 != 0) {
+      if (failed[0] != 0) {
         (void)(err(tn, fieldName, "ptrT", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
       }
       else {
         Specialize1standaloneCopyBytes(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-        BOOLEAN hasFailed3 = failed[0];
-        if (hasFailed3 != 0) {
+        if (failed[0] != 0) {
           (void)(err(tn, fieldName, "s2", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
         }
         else {
           Specialize1standaloneSkipBytesWrite(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-          BOOLEAN hasFailed4 = failed[0];
-          if (hasFailed4 != 0) {
+          if (failed[0] != 0) {
             (void)(err(tn, fieldName, "alignment", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
           }
         }
@@ -292,8 +284,7 @@ static inline uint8_t Specialize1standaloneValidateS64Core(void (*___probe_ptrT)
 static void Specialize1standaloneSpecialized32ProbeT(uint32_t bound, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)bound;
   Specialize1standaloneCopyBytes(8, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-  BOOLEAN hasFailed = failed[0];
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "t1", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
 }
@@ -453,8 +444,7 @@ static inline uint8_t Specialize1standaloneValidateR64Core(void (*___probe__S64_
 static void Specialize1standaloneRProbeFieldR640T(uint32_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)____arg0;
   (void)fd;
-  BOOLEAN hasFailed = failed[0];
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "probe_and_copy_init_sz", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {
@@ -474,8 +464,7 @@ static void Specialize1standaloneRProbeFieldR640T(uint32_t ____arg0, const char 
 static void Specialize1standaloneRProbeFieldR641S64(uint32_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)____arg0;
   (void)fd;
-  BOOLEAN hasFailed = failed[0];
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "probe_and_copy_init_sz", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {

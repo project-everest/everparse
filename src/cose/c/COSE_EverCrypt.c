@@ -348,11 +348,10 @@ COSE_EverCrypt_verify1(
     if
     (Pulse_Lib_Slice_len__uint8_t(res1._2) == (size_t)0U && x.payload.tag == FStar_Pervasives_Inl)
     {
-      Pulse_Lib_Slice_slice__uint8_t sig = x.signature;
       bool ite0;
-      if (Pulse_Lib_Slice_len__uint8_t(sig) == (size_t)64U)
+      if (Pulse_Lib_Slice_len__uint8_t(x.signature) == (size_t)64U)
       {
-        uint8_t *sig_ = Pulse_Lib_Slice_slice_to_arrayptr_intro__uint8_t(sig);
+        uint8_t *sig_ = Pulse_Lib_Slice_slice_to_arrayptr_intro__uint8_t(x.signature);
         Pulse_Lib_Slice_slice__uint8_t ite;
         if (x.payload.tag == FStar_Pervasives_Inl)
           ite = x.payload.v;
