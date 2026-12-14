@@ -2724,8 +2724,7 @@ pub fn aux_env29_validate_1(
 ) ->
     bool
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(pi[0usize]);
     if is_done
     { false }
     else
@@ -2994,9 +2993,8 @@ pub fn aux_env29_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                     [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                     =
                         [i; 1usize];
-                    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+                    let is_done: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     let test11: bool =
                         if is_done
                         { false }
@@ -3015,17 +3013,14 @@ pub fn aux_env29_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                             (&pcont)[0usize]
                             {
                                 let
-                                i11:
-                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                =
-                                    (&pi)[0usize];
-                                let
-                                i2:
+                                i1:
                                 crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                 =
                                     (&pi)[0usize];
                                 let is_done1: bool =
-                                    crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                                    crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                        (&pi)[0usize]
+                                    );
                                 let cont: bool =
                                     if is_done1
                                     { false }
@@ -3038,7 +3033,7 @@ pub fn aux_env29_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                                     };
                                 if ! cont
                                 {
-                                    (&mut pi)[0usize] = i11;
+                                    (&mut pi)[0usize] = i1;
                                     (&mut pcont)[0usize] = false
                                 }
                             };
@@ -3047,13 +3042,7 @@ pub fn aux_env29_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                         else
                         { false };
                     if b_success
-                    {
-                        let
-                        i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                        =
-                            (&pi)[0usize];
-                        crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-                    }
+                    { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
                     else
                     { false }
                 }
@@ -3130,8 +3119,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                       let check_value: bool = if test { true } else { validate_int(cv) };
                       if check_value
                       {
-                          let i1: u64 = (&remaining)[0usize];
-                          let i2: u64 = i1.wrapping_sub(1u64);
+                          let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                           (&mut remaining)[0usize] = i2;
                           crate::cbordetveraux::impl_map_group_result::MGOK
                       }
@@ -3171,8 +3159,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -3234,8 +3221,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                         if test { true } else { validate_int(cv) };
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -3319,14 +3305,9 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                             1]
                                             =
                                                 [i; 1usize];
-                                            let
-                                            i1:
-                                            crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                            =
-                                                (&pi)[0usize];
                                             let is_done: bool =
                                                 crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                    i1
+                                                    (&pi)[0usize]
                                                 );
                                             let test1: bool =
                                                 if is_done
@@ -3348,18 +3329,13 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                     (&pcont)[0usize]
                                                     {
                                                         let
-                                                        i11:
-                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                        =
-                                                            (&pi)[0usize];
-                                                        let
-                                                        i2:
+                                                        i1:
                                                         crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                         =
                                                             (&pi)[0usize];
                                                         let is_done1: bool =
                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                i2
+                                                                (&pi)[0usize]
                                                             );
                                                         let cont: bool =
                                                             if is_done1
@@ -3380,7 +3356,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                             };
                                                         if ! cont
                                                         {
-                                                            (&mut pi)[0usize] = i11;
+                                                            (&mut pi)[0usize] = i1;
                                                             (&mut pcont)[0usize] = false
                                                         }
                                                     };
@@ -3390,13 +3366,8 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                 { false };
                                             if b_success
                                             {
-                                                let
-                                                i·:
-                                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                =
-                                                    (&pi)[0usize];
                                                 crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                    i·
+                                                    (&pi)[0usize]
                                                 )
                                             }
                                             else
@@ -3406,8 +3377,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                         { false };
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -3467,8 +3437,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -3524,12 +3493,8 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                       while
                       true
                       {
-                          let
-                          j:
-                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                          =
-                              (&pj)[0usize];
-                          let is_empty: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
+                          let is_empty: bool =
+                              crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
                           if is_empty { break };
                           let chd: crate::cbordetveraux::cbor_map_entry =
                               crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
@@ -3713,14 +3678,9 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                   1]
                                                   =
                                                       [i; 1usize];
-                                                  let
-                                                  i1:
-                                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                  =
-                                                      (&pi)[0usize];
                                                   let is_done: bool =
                                                       crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                          i1
+                                                          (&pi)[0usize]
                                                       );
                                                   let test11: bool =
                                                       if is_done
@@ -3745,18 +3705,13 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                           (&pcont)[0usize]
                                                           {
                                                               let
-                                                              i11:
-                                                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                              =
-                                                                  (&pi)[0usize];
-                                                              let
-                                                              i2:
+                                                              i1:
                                                               crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                               =
                                                                   (&pi)[0usize];
                                                               let is_done1: bool =
                                                                   crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                      i2
+                                                                      (&pi)[0usize]
                                                                   );
                                                               let cont: bool =
                                                                   if is_done1
@@ -3779,7 +3734,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                                   };
                                                               if ! cont
                                                               {
-                                                                  (&mut pi)[0usize] = i11;
+                                                                  (&mut pi)[0usize] = i1;
                                                                   (&mut pcont)[0usize] = false
                                                               }
                                                           };
@@ -3789,13 +3744,8 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                                                       { false };
                                                   if b_success
                                                   {
-                                                      let
-                                                      i·:
-                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                      =
-                                                          (&pi)[0usize];
                                                       crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                          i·
+                                                          (&pi)[0usize]
                                                       )
                                                   }
                                                   else
@@ -3850,8 +3800,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
                           let test2: bool = ! test1;
                           if ! test2
                           {
-                              let i: u64 = (&remaining)[0usize];
-                              let i·: u64 = i.wrapping_sub(1u64);
+                              let i·: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                               (&mut remaining)[0usize] = i·
                           }
                       };
@@ -3865,11 +3814,7 @@ pub fn validate_cose_key_generic(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         match res
         {
-            crate::cbordetveraux::impl_map_group_result::MGOK =>
-              {
-                  let rem: u64 = (&remaining)[0usize];
-                  rem == 0u64
-              },
+            crate::cbordetveraux::impl_map_group_result::MGOK => (&remaining)[0usize] == 0u64,
             crate::cbordetveraux::impl_map_group_result::MGFail => false,
             crate::cbordetveraux::impl_map_group_result::MGCutFail => false,
             _ => panic!("Precondition of the function most likely violated")
@@ -4024,8 +3969,6 @@ parse_cose_key_generic
               },
             _ => panic!("Incomplete pattern matching")
         };
-    let dummy: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy);
     let mty1: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c2: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty1, 2u64);
     let x·1: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -4085,8 +4028,6 @@ parse_cose_key_generic
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
         (w1,w2);
-    let dummy1: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy1);
     let mty2: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c3: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty2, 3u64);
     let x·2: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -4167,8 +4108,6 @@ parse_cose_key_generic
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int)
     =
         (w11,w21);
-    let dummy2: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy2);
     let mty3: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c4: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty3, 4u64);
     let x·3: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -4207,12 +4146,8 @@ parse_cose_key_generic
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                           =
                               [i; 1usize];
-                          let
-                          i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                          =
-                              (&pi)[0usize];
                           let is_done: bool =
-                              crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+                              crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                           let test12: bool =
                               if is_done
                               { false }
@@ -4231,17 +4166,14 @@ parse_cose_key_generic
                                   (&pcont)[0usize]
                                   {
                                       let
-                                      i11:
-                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                      =
-                                          (&pi)[0usize];
-                                      let
-                                      i2:
+                                      i1:
                                       crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                       =
                                           (&pi)[0usize];
                                       let is_done1: bool =
-                                          crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                                          crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                              (&pi)[0usize]
+                                          );
                                       let cont: bool =
                                           if is_done1
                                           { false }
@@ -4256,7 +4188,7 @@ parse_cose_key_generic
                                           };
                                       if ! cont
                                       {
-                                          (&mut pi)[0usize] = i11;
+                                          (&mut pi)[0usize] = i1;
                                           (&mut pcont)[0usize] = false
                                       }
                                   };
@@ -4265,14 +4197,7 @@ parse_cose_key_generic
                               else
                               { false };
                           if b_success
-                          {
-                              let
-                              i·:
-                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                              =
-                                  (&pi)[0usize];
-                              crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-                          }
+                          { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
                           else
                           { false }
                       }
@@ -4344,8 +4269,6 @@ parse_cose_key_generic
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
     =
         (w12,w22);
-    let dummy3: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy3);
     let mty4: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c5: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty4, 5u64);
     let x·4: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -4883,27 +4806,24 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                     [0usize; 1usize];
                                                                 let slen: usize = c14.len();
                                                                 while
-                                                                true
+                                                                (&pres)[0usize]
+                                                                &&
+                                                                (&pi)[0usize] < slen
                                                                 {
-                                                                    let res2: bool =
-                                                                        (&pres)[0usize];
                                                                     let i: usize = (&pi)[0usize];
-                                                                    if ! (res2 && i < slen)
-                                                                    { break };
-                                                                    let i0: usize = (&pi)[0usize];
                                                                     let x: aux_env29_type_1 =
-                                                                        c14[i0];
-                                                                    let res20: bool =
+                                                                        c14[i];
+                                                                    let res2: bool =
                                                                         aux_env29_serialize_1(
                                                                             x,
                                                                             out2,
                                                                             &mut pcount1,
                                                                             &mut psize1
                                                                         );
-                                                                    if res20
+                                                                    if res2
                                                                     {
                                                                         let i·: usize =
-                                                                            i0.wrapping_add(1usize);
+                                                                            i.wrapping_add(1usize);
                                                                         (&mut pi)[0usize] = i·
                                                                     }
                                                                     else
@@ -4935,18 +4855,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                     while
                                                                     true
                                                                     {
-                                                                        let
-                                                                        c4:
-                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                                        =
-                                                                            (&pc)[0usize];
                                                                         let em1: bool =
                                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                                c4
+                                                                                (&pc)[0usize]
                                                                             );
-                                                                        let res2: bool =
-                                                                            (&pres)[0usize];
-                                                                        if ! (res2 && ! em1)
+                                                                        if
+                                                                        ! ((&pres)[0usize] && ! em1)
                                                                         { break };
                                                                         let
                                                                         i:
@@ -4993,14 +4907,14 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                             );
                                                                         let x: aux_env29_type_1 =
                                                                             aux_env29_parse_1(tri);
-                                                                        let res20: bool =
+                                                                        let res2: bool =
                                                                             aux_env29_serialize_1(
                                                                                 x,
                                                                                 out2,
                                                                                 &mut pcount1,
                                                                                 &mut psize1
                                                                             );
-                                                                        if ! res20
+                                                                        if ! res2
                                                                         {
                                                                             (&mut pres)[0usize] =
                                                                                 false
@@ -5015,12 +4929,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                   let res21: usize =
                                                       if res2
                                                       {
-                                                          let size: usize = (&psize1)[0usize];
-                                                          let count1: u64 = (&pcount1)[0usize];
                                                           crate::cbordetver::cbor_det_serialize_array(
-                                                              count1,
+                                                              (&pcount1)[0usize],
                                                               out2,
-                                                              size
+                                                              (&psize1)[0usize]
                                                           )
                                                       }
                                                       else
@@ -5146,21 +5058,14 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                     { v: c11 }
                     =>
                       {
-                          let pi: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
-                              [c11; 1usize];
-                          crate::lowstar::ignore::ignore::<&[&[(evercddl_label,
-                          crate::cbordetveraux::cbor_raw)]]>(&pi);
                           let mut pres: [bool; 1] = [true; 1usize];
                           let mut pc: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
                               [c11; 1usize];
                           let em0: bool = c11.len() == 0usize;
                           let mut pem: [bool; 1] = [em0; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -5323,15 +5228,11 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let
-                                                                      __anf00:
-                                                                      &[(evercddl_label,
-                                                                      crate::cbordetveraux::cbor_raw)]
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let __anf10: bool =
-                                                                          __anf00.len() == 0usize;
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      let __anf1: bool =
+                                                                          ((&pc)[0usize]).len()
+                                                                          ==
+                                                                          0usize;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -5374,14 +5275,9 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                           while
                           true
                           {
-                              let
-                              j:
-                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                              =
-                                  (&pj)[0usize];
-                              let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-                              let res: bool = (&pres1)[0usize];
-                              if ! (res && ! test) { break };
+                              let test: bool =
+                                  crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+                              if ! ((&pres1)[0usize] && ! test) { break };
                               let elt: crate::cbordetveraux::cbor_map_entry =
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
@@ -5399,14 +5295,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   }
                               }
                           };
-                          let em0: bool = (&pres1)[0usize];
-                          let mut pem: [bool; 1] = [em0; 1usize];
+                          let mut pem: [bool; 1] = [(&pres1)[0usize]; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -5414,17 +5306,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                               {
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
-                                  i:
-                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                  =
-                                      (&pc)[0usize];
-                                  let
                                   mut
                                   pj1:
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i; 1usize];
+                                      [(&pc)[0usize]; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
@@ -5602,34 +5489,26 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                   if no_dup
                                                                   {
                                                                       let
-                                                                      __anf00:
-                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let
                                                                       mut
                                                                       pj2:
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00; 1usize];
+                                                                          [(&pc)[0usize]; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
                                                                       true
                                                                       {
-                                                                          let
-                                                                          j1:
-                                                                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                          =
-                                                                              (&pj2)[0usize];
                                                                           let test: bool =
                                                                               crate::cbordetver::cbor_det_map_iterator_is_empty(
-                                                                                  j1
+                                                                                  (&pj2)[0usize]
                                                                               );
-                                                                          let res3: bool =
-                                                                              (&pres2)[0usize];
-                                                                          if ! (res3 && ! test)
+                                                                          if
+                                                                          !
+                                                                          ((&pres2)[0usize]
+                                                                          &&
+                                                                          ! test)
                                                                           { break };
                                                                           let
                                                                           elt:
@@ -5675,9 +5554,9 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf10: bool =
+                                                                      let __anf1: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -5704,11 +5583,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_map(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_map((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -5790,11 +5665,8 @@ pub fn is_empty_iterate_map_evercddl_label_and_values(
     while
     true
     {
-        let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-            (&pj)[0usize];
-        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-        let res: bool = (&pres)[0usize];
-        if ! (res && ! test) { break };
+        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+        if ! ((&pres)[0usize] && ! test) { break };
         let elt: crate::cbordetveraux::cbor_map_entry =
             crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
         let elt_key: crate::cbordetveraux::cbor_raw =
@@ -5820,10 +5692,8 @@ pub fn next_iterate_map_evercddl_label_and_values <'b, 'a>(
 ) ->
     (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-        pi[0usize];
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
-        [i; 1usize];
+        [pi[0usize]; 1usize];
     let hd0: crate::cbordetveraux::cbor_map_entry =
         crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
     let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
@@ -5862,8 +5732,7 @@ pub fn aux_env30_validate_1(
 ) ->
     bool
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(pi[0usize]);
     if is_done
     { false }
     else
@@ -5939,9 +5808,7 @@ pub fn validate_cose_keyset(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         let mut pi: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
             [i; 1usize];
-        let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-            (&pi)[0usize];
-        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
         let test1: bool =
             if is_done
             { false }
@@ -5958,11 +5825,10 @@ pub fn validate_cose_keyset(c: crate::cbordetveraux::cbor_raw) -> bool
                 while
                 (&pcont)[0usize]
                 {
-                    let i11: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
+                    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
                         (&pi)[0usize];
-                    let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                    let is_done1: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     let cont: bool =
                         if is_done1
                         { false }
@@ -5974,7 +5840,7 @@ pub fn validate_cose_keyset(c: crate::cbordetveraux::cbor_raw) -> bool
                         };
                     if ! cont
                     {
-                        (&mut pi)[0usize] = i11;
+                        (&mut pi)[0usize] = i1;
                         (&mut pcont)[0usize] = false
                     }
                 };
@@ -5983,11 +5849,7 @@ pub fn validate_cose_keyset(c: crate::cbordetveraux::cbor_raw) -> bool
             else
             { false };
         if b_success
-        {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pi)[0usize];
-            crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-        }
+        { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
         else
         { false }
     }
@@ -6104,17 +5966,14 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                   let mut pi: [usize; 1] = [0usize; 1usize];
                   let slen: usize = c1.len();
                   while
-                  true
+                  (&pres)[0usize] && (&pi)[0usize] < slen
                   {
-                      let res: bool = (&pres)[0usize];
                       let i: usize = (&pi)[0usize];
-                      if ! (res && i < slen) { break };
-                      let i0: usize = (&pi)[0usize];
-                      let x: cose_key_generic = c1[i0];
-                      let res0: bool = aux_env30_serialize_1(x, out, &mut pcount, &mut psize);
-                      if res0
+                      let x: cose_key_generic = c1[i];
+                      let res: bool = aux_env30_serialize_1(x, out, &mut pcount, &mut psize);
+                      if res
                       {
-                          let i·: usize = i0.wrapping_add(1usize);
+                          let i·: usize = i.wrapping_add(1usize);
                           (&mut pi)[0usize] = i·
                       }
                       else
@@ -6141,13 +6000,9 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                       while
                       true
                       {
-                          let
-                          c1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                          =
-                              (&pc)[0usize];
-                          let em1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(c1);
-                          let res: bool = (&pres)[0usize];
-                          if ! (res && ! em1) { break };
+                          let em1: bool =
+                              crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
+                          if ! ((&pres)[0usize] && ! em1) { break };
                           let
                           i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                           =
@@ -6175,8 +6030,8 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
                                   len0.wrapping_sub(len1)
                               );
                           let x: cose_key_generic = aux_env30_parse_1(tri);
-                          let res0: bool = aux_env30_serialize_1(x, out, &mut pcount, &mut psize);
-                          if ! res0 { (&mut pres)[0usize] = false }
+                          let res: bool = aux_env30_serialize_1(x, out, &mut pcount, &mut psize);
+                          if ! res { (&mut pres)[0usize] = false }
                       };
                       let ret: bool = (&pres)[0usize];
                       if ret { ret } else { ret }
@@ -6185,11 +6040,7 @@ serialize_cose_keyset(c: cose_keyset, out: &mut [u8]) ->
             _ => panic!("Incomplete pattern matching")
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_array(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_array((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -6438,8 +6289,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                           { false };
                       if check_value
                       {
-                          let i1: u64 = (&remaining)[0usize];
-                          let i2: u64 = i1.wrapping_sub(1u64);
+                          let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                           (&mut remaining)[0usize] = i2;
                           crate::cbordetveraux::impl_map_group_result::MGOK
                       }
@@ -6482,8 +6332,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                                 let check_value: bool = if test { true } else { validate_tstr(cv) };
                                 if check_value
                                 {
-                                    let i1: u64 = (&remaining)[0usize];
-                                    let i2: u64 = i1.wrapping_sub(1u64);
+                                    let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                     (&mut remaining)[0usize] = i2;
                                     crate::cbordetveraux::impl_map_group_result::MGOK
                                 }
@@ -6536,8 +6385,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -6603,8 +6451,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -6660,12 +6507,8 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                       while
                       true
                       {
-                          let
-                          j:
-                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                          =
-                              (&pj)[0usize];
-                          let is_empty: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
+                          let is_empty: bool =
+                              crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
                           if is_empty { break };
                           let chd: crate::cbordetveraux::cbor_map_entry =
                               crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
@@ -6842,8 +6685,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
                           let test2: bool = ! test1;
                           if ! test2
                           {
-                              let i: u64 = (&remaining)[0usize];
-                              let i·: u64 = i.wrapping_sub(1u64);
+                              let i·: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                               (&mut remaining)[0usize] = i·
                           }
                       };
@@ -6857,11 +6699,7 @@ pub fn validate_cose_key_okp(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         match res
         {
-            crate::cbordetveraux::impl_map_group_result::MGOK =>
-              {
-                  let rem: u64 = (&remaining)[0usize];
-                  rem == 0u64
-              },
+            crate::cbordetveraux::impl_map_group_result::MGOK => (&remaining)[0usize] == 0u64,
             crate::cbordetveraux::impl_map_group_result::MGFail => false,
             crate::cbordetveraux::impl_map_group_result::MGCutFail => false,
             _ => panic!("Precondition of the function most likely violated")
@@ -6971,8 +6809,6 @@ parse_cose_key_okp
             _ => panic!("Incomplete pattern matching")
         };
     let w1: ((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t) = ((),w2);
-    let dummy: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy);
     let mty2: crate::cbordetver::cbor_det_int_kind =
         if
         crate::cbordetveraux::cbor_major_type_neg_int64
@@ -7045,8 +6881,6 @@ parse_cose_key_okp
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
         (w1,w21);
-    let dummy1: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy1);
     let mty3: crate::cbordetver::cbor_det_int_kind =
         if
         crate::cbordetveraux::cbor_major_type_neg_int64
@@ -7535,21 +7369,14 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                     { v: c11 }
                     =>
                       {
-                          let pi: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
-                              [c11; 1usize];
-                          crate::lowstar::ignore::ignore::<&[&[(evercddl_label,
-                          crate::cbordetveraux::cbor_raw)]]>(&pi);
                           let mut pres: [bool; 1] = [true; 1usize];
                           let mut pc: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
                               [c11; 1usize];
                           let em0: bool = c11.len() == 0usize;
                           let mut pem: [bool; 1] = [em0; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -7712,15 +7539,11 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let
-                                                                      __anf00:
-                                                                      &[(evercddl_label,
-                                                                      crate::cbordetveraux::cbor_raw)]
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let __anf10: bool =
-                                                                          __anf00.len() == 0usize;
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      let __anf1: bool =
+                                                                          ((&pc)[0usize]).len()
+                                                                          ==
+                                                                          0usize;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -7763,14 +7586,9 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                           while
                           true
                           {
-                              let
-                              j:
-                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                              =
-                                  (&pj)[0usize];
-                              let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-                              let res: bool = (&pres1)[0usize];
-                              if ! (res && ! test) { break };
+                              let test: bool =
+                                  crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+                              if ! ((&pres1)[0usize] && ! test) { break };
                               let elt: crate::cbordetveraux::cbor_map_entry =
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
@@ -7788,14 +7606,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   }
                               }
                           };
-                          let em0: bool = (&pres1)[0usize];
-                          let mut pem: [bool; 1] = [em0; 1usize];
+                          let mut pem: [bool; 1] = [(&pres1)[0usize]; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -7803,17 +7617,12 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                               {
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
-                                  i:
-                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                  =
-                                      (&pc)[0usize];
-                                  let
                                   mut
                                   pj1:
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i; 1usize];
+                                      [(&pc)[0usize]; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
@@ -7991,34 +7800,26 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                   if no_dup
                                                                   {
                                                                       let
-                                                                      __anf00:
-                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let
                                                                       mut
                                                                       pj2:
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00; 1usize];
+                                                                          [(&pc)[0usize]; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
                                                                       true
                                                                       {
-                                                                          let
-                                                                          j1:
-                                                                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                          =
-                                                                              (&pj2)[0usize];
                                                                           let test: bool =
                                                                               crate::cbordetver::cbor_det_map_iterator_is_empty(
-                                                                                  j1
+                                                                                  (&pj2)[0usize]
                                                                               );
-                                                                          let res3: bool =
-                                                                              (&pres2)[0usize];
-                                                                          if ! (res3 && ! test)
+                                                                          if
+                                                                          !
+                                                                          ((&pres2)[0usize]
+                                                                          &&
+                                                                          ! test)
                                                                           { break };
                                                                           let
                                                                           elt:
@@ -8064,9 +7865,9 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf10: bool =
+                                                                      let __anf1: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -8093,11 +7894,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_map(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_map((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -8153,11 +7950,8 @@ pub fn is_empty_iterate_map_evercddl_label_and_values_except_aux_env31_map_const
     while
     true
     {
-        let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-            (&pj)[0usize];
-        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-        let res: bool = (&pres)[0usize];
-        if ! (res && ! test) { break };
+        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+        if ! ((&pres)[0usize] && ! test) { break };
         let elt: crate::cbordetveraux::cbor_map_entry =
             crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
         let elt_key: crate::cbordetveraux::cbor_raw =
@@ -8183,10 +7977,8 @@ pub fn next_iterate_map_evercddl_label_and_values_except_aux_env31_map_constrain
 ) ->
     (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-        pi[0usize];
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
-        [i; 1usize];
+        [pi[0usize]; 1usize];
     let hd0: crate::cbordetveraux::cbor_map_entry =
         crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
     let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
@@ -8281,8 +8073,7 @@ pub fn aux_env34_validate_1(
 ) ->
     bool
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(pi[0usize]);
     if is_done
     { false }
     else
@@ -8416,9 +8207,8 @@ pub fn aux_env34_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                     [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                     =
                         [i; 1usize];
-                    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+                    let is_done: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     let test1: bool =
                         if is_done
                         { false }
@@ -8436,17 +8226,14 @@ pub fn aux_env34_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                             (&pcont)[0usize]
                             {
                                 let
-                                i11:
-                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                =
-                                    (&pi)[0usize];
-                                let
-                                i2:
+                                i1:
                                 crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                 =
                                     (&pi)[0usize];
                                 let is_done1: bool =
-                                    crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                                    crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                        (&pi)[0usize]
+                                    );
                                 let cont: bool =
                                     if is_done1
                                     { false }
@@ -8458,7 +8245,7 @@ pub fn aux_env34_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                                     };
                                 if ! cont
                                 {
-                                    (&mut pi)[0usize] = i11;
+                                    (&mut pi)[0usize] = i1;
                                     (&mut pcont)[0usize] = false
                                 }
                             };
@@ -8467,13 +8254,7 @@ pub fn aux_env34_map_constraint_2(x: crate::cbordetveraux::cbor_map_entry) -> bo
                         else
                         { false };
                     if b_success
-                    {
-                        let
-                        i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                        =
-                            (&pi)[0usize];
-                        crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-                    }
+                    { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
                     else
                     { false }
                 }
@@ -8650,8 +8431,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                       let check_value: bool = if test { true } else { validate_tstr(cv) };
                       if check_value
                       {
-                          let i1: u64 = (&remaining)[0usize];
-                          let i2: u64 = i1.wrapping_sub(1u64);
+                          let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                           (&mut remaining)[0usize] = i2;
                           crate::cbordetveraux::impl_map_group_result::MGOK
                       }
@@ -8729,14 +8509,9 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                             1]
                                             =
                                                 [i; 1usize];
-                                            let
-                                            i1:
-                                            crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                            =
-                                                (&pi)[0usize];
                                             let is_done: bool =
                                                 crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                    i1
+                                                    (&pi)[0usize]
                                                 );
                                             let test1: bool =
                                                 if is_done
@@ -8757,18 +8532,13 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                     (&pcont)[0usize]
                                                     {
                                                         let
-                                                        i11:
-                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                        =
-                                                            (&pi)[0usize];
-                                                        let
-                                                        i2:
+                                                        i1:
                                                         crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                         =
                                                             (&pi)[0usize];
                                                         let is_done1: bool =
                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                i2
+                                                                (&pi)[0usize]
                                                             );
                                                         let cont: bool =
                                                             if is_done1
@@ -8785,7 +8555,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                             };
                                                         if ! cont
                                                         {
-                                                            (&mut pi)[0usize] = i11;
+                                                            (&mut pi)[0usize] = i1;
                                                             (&mut pcont)[0usize] = false
                                                         }
                                                     };
@@ -8795,13 +8565,8 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                 { false };
                                             if b_success
                                             {
-                                                let
-                                                i·:
-                                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                =
-                                                    (&pi)[0usize];
                                                 crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                    i·
+                                                    (&pi)[0usize]
                                                 )
                                             }
                                             else
@@ -8811,8 +8576,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                         { false };
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -8874,8 +8638,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                         if test { true } else { validate_int(cv) };
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -8935,8 +8698,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -8996,8 +8758,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                     let check_value: bool = validate_bstr(cv);
                                     if check_value
                                     {
-                                        let i1: u64 = (&remaining)[0usize];
-                                        let i2: u64 = i1.wrapping_sub(1u64);
+                                        let i2: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                                         (&mut remaining)[0usize] = i2;
                                         crate::cbordetveraux::impl_map_group_result::MGOK
                                     }
@@ -9040,8 +8801,8 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                       validate_everparsenomatch(cv);
                                                   if check_value
                                                   {
-                                                      let i1: u64 = (&remaining)[0usize];
-                                                      let i2: u64 = i1.wrapping_sub(1u64);
+                                                      let i2: u64 =
+                                                          ((&remaining)[0usize]).wrapping_sub(1u64);
                                                       (&mut remaining)[0usize] = i2;
                                                       crate::cbordetveraux::impl_map_group_result::MGOK
                                                   }
@@ -9108,8 +8869,8 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                               let check_value: bool = validate_bstr(cv);
                                               if check_value
                                               {
-                                                  let i1: u64 = (&remaining)[0usize];
-                                                  let i2: u64 = i1.wrapping_sub(1u64);
+                                                  let i2: u64 =
+                                                      ((&remaining)[0usize]).wrapping_sub(1u64);
                                                   (&mut remaining)[0usize] = i2;
                                                   crate::cbordetveraux::impl_map_group_result::MGOK
                                               }
@@ -9159,8 +8920,10 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                                 validate_everparsenomatch(cv);
                                                             if check_value
                                                             {
-                                                                let i1: u64 = (&remaining)[0usize];
-                                                                let i2: u64 = i1.wrapping_sub(1u64);
+                                                                let i2: u64 =
+                                                                    ((&remaining)[0usize]).wrapping_sub(
+                                                                        1u64
+                                                                    );
                                                                 (&mut remaining)[0usize] = i2;
                                                                 crate::cbordetveraux::impl_map_group_result::MGOK
                                                             }
@@ -9238,8 +9001,10 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                             validate_everparsenomatch(cv);
                                                         if check_value
                                                         {
-                                                            let i1: u64 = (&remaining)[0usize];
-                                                            let i2: u64 = i1.wrapping_sub(1u64);
+                                                            let i2: u64 =
+                                                                ((&remaining)[0usize]).wrapping_sub(
+                                                                    1u64
+                                                                );
                                                             (&mut remaining)[0usize] = i2;
                                                             crate::cbordetveraux::impl_map_group_result::MGOK
                                                         }
@@ -9317,10 +9082,10 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                                       validate_everparsenomatch(cv);
                                                                   if check_value
                                                                   {
-                                                                      let i1: u64 =
-                                                                          (&remaining)[0usize];
                                                                       let i2: u64 =
-                                                                          i1.wrapping_sub(1u64);
+                                                                          ((&remaining)[0usize]).wrapping_sub(
+                                                                              1u64
+                                                                          );
                                                                       (&mut remaining)[0usize] = i2;
                                                                       crate::cbordetveraux::impl_map_group_result::MGOK
                                                                   }
@@ -9406,12 +9171,8 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                       while
                       true
                       {
-                          let
-                          j:
-                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                          =
-                              (&pj)[0usize];
-                          let is_empty: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
+                          let is_empty: bool =
+                              crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
                           if is_empty { break };
                           let chd: crate::cbordetveraux::cbor_map_entry =
                               crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
@@ -9520,14 +9281,9 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                   1]
                                                   =
                                                       [i; 1usize];
-                                                  let
-                                                  i1:
-                                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                  =
-                                                      (&pi)[0usize];
                                                   let is_done: bool =
                                                       crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                          i1
+                                                          (&pi)[0usize]
                                                       );
                                                   let test11: bool =
                                                       if is_done
@@ -9548,18 +9304,13 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                           (&pcont)[0usize]
                                                           {
                                                               let
-                                                              i11:
-                                                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                              =
-                                                                  (&pi)[0usize];
-                                                              let
-                                                              i2:
+                                                              i1:
                                                               crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                                               =
                                                                   (&pi)[0usize];
                                                               let is_done1: bool =
                                                                   crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                      i2
+                                                                      (&pi)[0usize]
                                                                   );
                                                               let cont: bool =
                                                                   if is_done1
@@ -9577,7 +9328,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                                   };
                                                               if ! cont
                                                               {
-                                                                  (&mut pi)[0usize] = i11;
+                                                                  (&mut pi)[0usize] = i1;
                                                                   (&mut pcont)[0usize] = false
                                                               }
                                                           };
@@ -9587,13 +9338,8 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                                                       { false };
                                                   if b_success
                                                   {
-                                                      let
-                                                      i·:
-                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                      =
-                                                          (&pi)[0usize];
                                                       crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                          i·
+                                                          (&pi)[0usize]
                                                       )
                                                   }
                                                   else
@@ -9763,8 +9509,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
                           let test2: bool = ! test1;
                           if ! test2
                           {
-                              let i: u64 = (&remaining)[0usize];
-                              let i·: u64 = i.wrapping_sub(1u64);
+                              let i·: u64 = ((&remaining)[0usize]).wrapping_sub(1u64);
                               (&mut remaining)[0usize] = i·
                           }
                       };
@@ -9778,11 +9523,7 @@ pub fn validate_header_map(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         match res
         {
-            crate::cbordetveraux::impl_map_group_result::MGOK =>
-              {
-                  let rem: u64 = (&remaining)[0usize];
-                  rem == 0u64
-              },
+            crate::cbordetveraux::impl_map_group_result::MGOK => (&remaining)[0usize] == 0u64,
             crate::cbordetveraux::impl_map_group_result::MGFail => false,
             crate::cbordetveraux::impl_map_group_result::MGCutFail => false,
             _ => panic!("Precondition of the function most likely violated")
@@ -9930,8 +9671,6 @@ parse_header_map
     header_map
     <'a>
 {
-    let dummy: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy);
     let mty: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c1: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty, 1u64);
     let x·: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -10005,8 +9744,6 @@ parse_header_map
         {
             option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t::None
         };
-    let dummy1: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy1);
     let mty1: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c2: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty1, 2u64);
     let x·1: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -10045,12 +9782,8 @@ parse_header_map
                           [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
                           =
                               [i; 1usize];
-                          let
-                          i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                          =
-                              (&pi)[0usize];
                           let is_done: bool =
-                              crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+                              crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                           let test11: bool =
                               if is_done
                               { false }
@@ -10068,17 +9801,14 @@ parse_header_map
                                   (&pcont)[0usize]
                                   {
                                       let
-                                      i11:
-                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                      =
-                                          (&pi)[0usize];
-                                      let
-                                      i2:
+                                      i1:
                                       crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                       =
                                           (&pi)[0usize];
                                       let is_done1: bool =
-                                          crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                                          crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                              (&pi)[0usize]
+                                          );
                                       let cont: bool =
                                           if is_done1
                                           { false }
@@ -10092,7 +9822,7 @@ parse_header_map
                                           };
                                       if ! cont
                                       {
-                                          (&mut pi)[0usize] = i11;
+                                          (&mut pi)[0usize] = i1;
                                           (&mut pcont)[0usize] = false
                                       }
                                   };
@@ -10101,14 +9831,7 @@ parse_header_map
                               else
                               { false };
                           if b_success
-                          {
-                              let
-                              i·:
-                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                              =
-                                  (&pi)[0usize];
-                              crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-                          }
+                          { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
                           else
                           { false }
                       }
@@ -10178,8 +9901,6 @@ parse_header_map
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
     =
         (w1,w2);
-    let dummy2: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy2);
     let mty2: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c3: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty2, 3u64);
     let x·2: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -10260,8 +9981,6 @@ parse_header_map
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int)
     =
         (w11,w21);
-    let dummy3: [u64; 1] = [0u64; 1usize];
-    crate::lowstar::ignore::ignore::<&[u64]>(&dummy3);
     let mty3: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c4: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty3, 4u64);
     let x·3: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -10323,7 +10042,7 @@ parse_header_map
     option__Pulse_Lib_Slice_slice·uint8_t)
     =
         (w12,w22);
-    let mut dummy4: [u64; 1] = [0u64; 1usize];
+    let mut dummy: [u64; 1] = [0u64; 1usize];
     let mty4: crate::cbordetver::cbor_det_int_kind = crate::cbordetver::cbor_det_int_kind::UInt64;
     let c5: crate::cbordetveraux::cbor_raw = crate::cbordetver::cbor_det_mk_int64(mty4, 5u64);
     let x·4: crate::cbordetver::cbor_det_view = crate::cbordetver::cbor_det_destruct(c);
@@ -10354,7 +10073,7 @@ parse_header_map
         {
             crate::cbordetveraux::impl_map_group_result::MGOK =>
               {
-                  let i0: u64 = (&dummy4)[0usize];
+                  let i0: u64 = (&dummy)[0usize];
                   let mty5: crate::cbordetver::cbor_det_int_kind =
                       crate::cbordetver::cbor_det_int_kind::UInt64;
                   let c6: crate::cbordetveraux::cbor_raw =
@@ -10389,7 +10108,7 @@ parse_header_map
                         crate::cbordetveraux::impl_map_group_result::MGOK,
                       crate::cbordetveraux::impl_map_group_result::MGFail =>
                         {
-                            (&mut dummy4)[0usize] = i0;
+                            (&mut dummy)[0usize] = i0;
                             crate::cbordetveraux::impl_map_group_result::MGOK
                         },
                       crate::cbordetveraux::impl_map_group_result::MGCutFail =>
@@ -10430,8 +10149,6 @@ parse_header_map
                       parse_bstr(w),
                     _ => panic!("Incomplete pattern matching")
                 };
-            let dummy5: [u64; 1] = [0u64; 1usize];
-            crate::lowstar::ignore::ignore::<&[u64]>(&dummy5);
             let mty6: crate::cbordetver::cbor_det_int_kind =
                 crate::cbordetver::cbor_det_int_kind::UInt64;
             let c7: crate::cbordetveraux::cbor_raw =
@@ -10504,7 +10221,7 @@ parse_header_map
         }
         else
         {
-            let mut dummy5: [u64; 1] = [0u64; 1usize];
+            let mut dummy1: [u64; 1] = [0u64; 1usize];
             let mty5: crate::cbordetver::cbor_det_int_kind =
                 crate::cbordetver::cbor_det_int_kind::UInt64;
             let c6: crate::cbordetveraux::cbor_raw =
@@ -10537,7 +10254,7 @@ parse_header_map
                 {
                     crate::cbordetveraux::impl_map_group_result::MGOK =>
                       {
-                          let i0: u64 = (&dummy5)[0usize];
+                          let i0: u64 = (&dummy1)[0usize];
                           let mty6: crate::cbordetver::cbor_det_int_kind =
                               crate::cbordetver::cbor_det_int_kind::UInt64;
                           let c7: crate::cbordetveraux::cbor_raw =
@@ -10574,7 +10291,7 @@ parse_header_map
                                 crate::cbordetveraux::impl_map_group_result::MGOK,
                               crate::cbordetveraux::impl_map_group_result::MGFail =>
                                 {
-                                    (&mut dummy5)[0usize] = i0;
+                                    (&mut dummy1)[0usize] = i0;
                                     crate::cbordetveraux::impl_map_group_result::MGOK
                                 },
                               crate::cbordetveraux::impl_map_group_result::MGCutFail =>
@@ -10618,8 +10335,6 @@ parse_header_map
                             => parse_bstr(w),
                             _ => panic!("Incomplete pattern matching")
                         };
-                    let dummy6: [u64; 1] = [0u64; 1usize];
-                    crate::lowstar::ignore::ignore::<&[u64]>(&dummy6);
                     let mty7: crate::cbordetver::cbor_det_int_kind =
                         crate::cbordetver::cbor_det_int_kind::UInt64;
                     let c8: crate::cbordetveraux::cbor_raw =
@@ -10696,8 +10411,6 @@ parse_header_map
                 }
                 else
                 {
-                    let dummy6: [u64; 1] = [0u64; 1usize];
-                    crate::lowstar::ignore::ignore::<&[u64]>(&dummy6);
                     let mty6: crate::cbordetver::cbor_det_int_kind =
                         crate::cbordetver::cbor_det_int_kind::UInt64;
                     let c7: crate::cbordetveraux::cbor_raw =
@@ -10763,8 +10476,6 @@ parse_header_map
                         {
                             crate::cbordetveraux::option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw_tags::None
                         };
-                    let dummy7: [u64; 1] = [0u64; 1usize];
-                    crate::lowstar::ignore::ignore::<&[u64]>(&dummy7);
                     let mty7: crate::cbordetver::cbor_det_int_kind =
                         crate::cbordetver::cbor_det_int_kind::UInt64;
                     let c8: crate::cbordetveraux::cbor_raw =
@@ -11177,28 +10888,18 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                 let slen: usize =
                                                                                     c16.len();
                                                                                 while
-                                                                                true
+                                                                                (&pres)[0usize]
+                                                                                &&
+                                                                                (&pi)[0usize] < slen
                                                                                 {
-                                                                                    let res2: bool =
-                                                                                        (&pres)[0usize];
                                                                                     let i: usize =
-                                                                                        (&pi)[0usize];
-                                                                                    if
-                                                                                    !
-                                                                                    (res2
-                                                                                    &&
-                                                                                    i < slen)
-                                                                                    { break };
-                                                                                    let i0: usize =
                                                                                         (&pi)[0usize];
                                                                                     let
                                                                                     x:
                                                                                     evercddl_label
                                                                                     =
-                                                                                        c16[i0];
-                                                                                    let
-                                                                                    res20: bool
-                                                                                    =
+                                                                                        c16[i];
+                                                                                    let res2: bool =
                                                                                         aux_env34_serialize_1(
                                                                                             x,
                                                                                             out2,
@@ -11207,12 +10908,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                             &mut
                                                                                             psize1
                                                                                         );
-                                                                                    if res20
+                                                                                    if res2
                                                                                     {
                                                                                         let
                                                                                         i·: usize
                                                                                         =
-                                                                                            i0.wrapping_add(
+                                                                                            i.wrapping_add(
                                                                                                 1usize
                                                                                             );
                                                                                         (&mut pi)[0usize] =
@@ -11257,23 +10958,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                     true
                                                                                     {
                                                                                         let
-                                                                                        c4:
-                                                                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                                                                        =
-                                                                                            (&pc)[0usize];
-                                                                                        let
                                                                                         em1: bool
                                                                                         =
                                                                                             crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                                                                c4
+                                                                                                (&pc)[0usize]
                                                                                             );
-                                                                                        let
-                                                                                        res2: bool
-                                                                                        =
-                                                                                            (&pres)[0usize];
                                                                                         if
                                                                                         !
-                                                                                        (res2
+                                                                                        ((&pres)[0usize]
                                                                                         &&
                                                                                         ! em1)
                                                                                         { break };
@@ -11337,7 +11029,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                                 tri
                                                                                             );
                                                                                         let
-                                                                                        res20: bool
+                                                                                        res2: bool
                                                                                         =
                                                                                             aux_env34_serialize_1(
                                                                                                 x,
@@ -11347,7 +11039,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                                                 &mut
                                                                                                 psize1
                                                                                             );
-                                                                                        if ! res20
+                                                                                        if ! res2
                                                                                         {
                                                                                             (&mut
                                                                                             pres)[0usize] =
@@ -11370,14 +11062,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let res21: usize =
                                                                       if res2
                                                                       {
-                                                                          let size: usize =
-                                                                              (&psize1)[0usize];
-                                                                          let count1: u64 =
-                                                                              (&pcount1)[0usize];
                                                                           crate::cbordetver::cbor_det_serialize_array(
-                                                                              count1,
+                                                                              (&pcount1)[0usize],
                                                                               out2,
-                                                                              size
+                                                                              (&psize1)[0usize]
                                                                           )
                                                                       }
                                                                       else
@@ -12201,21 +11889,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                     { v: c11 }
                     =>
                       {
-                          let pi: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
-                              [c11; 1usize];
-                          crate::lowstar::ignore::ignore::<&[&[(evercddl_label,
-                          crate::cbordetveraux::cbor_raw)]]>(&pi);
                           let mut pres: [bool; 1] = [true; 1usize];
                           let mut pc: [&[(evercddl_label, crate::cbordetveraux::cbor_raw)]; 1] =
                               [c11; 1usize];
                           let em0: bool = c11.len() == 0usize;
                           let mut pem: [bool; 1] = [em0; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -12378,15 +12059,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let
-                                                                      __anf00:
-                                                                      &[(evercddl_label,
-                                                                      crate::cbordetveraux::cbor_raw)]
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let __anf10: bool =
-                                                                          __anf00.len() == 0usize;
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      let __anf1: bool =
+                                                                          ((&pc)[0usize]).len()
+                                                                          ==
+                                                                          0usize;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -12429,14 +12106,9 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                           while
                           true
                           {
-                              let
-                              j:
-                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                              =
-                                  (&pj)[0usize];
-                              let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-                              let res: bool = (&pres1)[0usize];
-                              if ! (res && ! test) { break };
+                              let test: bool =
+                                  crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+                              if ! ((&pres1)[0usize] && ! test) { break };
                               let elt: crate::cbordetveraux::cbor_map_entry =
                                   crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
                               let elt_key: crate::cbordetveraux::cbor_raw =
@@ -12454,14 +12126,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   }
                               }
                           };
-                          let em0: bool = (&pres1)[0usize];
-                          let mut pem: [bool; 1] = [em0; 1usize];
+                          let mut pem: [bool; 1] = [(&pres1)[0usize]; 1usize];
                           while
-                          true
+                          (&pres)[0usize] && ! (&pem)[0usize]
                           {
-                              let __anf1: bool = (&pres)[0usize];
-                              let __anf0: bool = (&pem)[0usize];
-                              if ! (__anf1 && ! __anf0) { break };
                               let count: u64 = (&pcount)[0usize];
                               if count == 18446744073709551615u64
                               { (&mut pres)[0usize] = false }
@@ -12469,17 +12137,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                               {
                                   let count·: u64 = count.wrapping_add(1u64);
                                   let
-                                  i:
-                                  crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                  =
-                                      (&pc)[0usize];
-                                  let
                                   mut
                                   pj1:
                                   [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                   1]
                                   =
-                                      [i; 1usize];
+                                      [(&pc)[0usize]; 1usize];
                                   let hd0: crate::cbordetveraux::cbor_map_entry =
                                       crate::cbordetver::cbor_det_map_iterator_next(&mut pj1);
                                   let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] =
@@ -12657,34 +12320,26 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   if no_dup
                                                                   {
                                                                       let
-                                                                      __anf00:
-                                                                      crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                      =
-                                                                          (&pc)[0usize];
-                                                                      let
                                                                       mut
                                                                       pj2:
                                                                       [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry;
                                                                       1]
                                                                       =
-                                                                          [__anf00; 1usize];
+                                                                          [(&pc)[0usize]; 1usize];
                                                                       let mut pres2: [bool; 1] =
                                                                           [true; 1usize];
                                                                       while
                                                                       true
                                                                       {
-                                                                          let
-                                                                          j1:
-                                                                          crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
-                                                                          =
-                                                                              (&pj2)[0usize];
                                                                           let test: bool =
                                                                               crate::cbordetver::cbor_det_map_iterator_is_empty(
-                                                                                  j1
+                                                                                  (&pj2)[0usize]
                                                                               );
-                                                                          let res3: bool =
-                                                                              (&pres2)[0usize];
-                                                                          if ! (res3 && ! test)
+                                                                          if
+                                                                          !
+                                                                          ((&pres2)[0usize]
+                                                                          &&
+                                                                          ! test)
                                                                           { break };
                                                                           let
                                                                           elt:
@@ -12730,9 +12385,9 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf10: bool =
+                                                                      let __anf1: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf10;
+                                                                      (&mut pem)[0usize] = __anf1;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -12759,11 +12414,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_map(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_map((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -12845,11 +12496,8 @@ pub fn is_empty_iterate_map_evercddl_label_and_values_except_aux_env34_map_const
     while
     true
     {
-        let j: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-            (&pj)[0usize];
-        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty(j);
-        let res: bool = (&pres)[0usize];
-        if ! (res && ! test) { break };
+        let test: bool = crate::cbordetver::cbor_det_map_iterator_is_empty((&pj)[0usize]);
+        if ! ((&pres)[0usize] && ! test) { break };
         let elt: crate::cbordetveraux::cbor_map_entry =
             crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
         let elt_key: crate::cbordetveraux::cbor_raw =
@@ -12875,10 +12523,8 @@ pub fn next_iterate_map_evercddl_label_and_values_except_aux_env34_map_constrain
 ) ->
     (evercddl_label <'a>, crate::cbordetveraux::cbor_raw <'a>)
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-        pi[0usize];
     let mut pj: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
-        [i; 1usize];
+        [pi[0usize]; 1usize];
     let hd0: crate::cbordetveraux::cbor_map_entry =
         crate::cbordetver::cbor_det_map_iterator_next(&mut pj);
     let mut phd: [crate::cbordetveraux::cbor_map_entry; 1] = [hd0; 1usize];
@@ -13286,9 +12932,7 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         let mut pi: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
             [i; 1usize];
-        let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-            (&pi)[0usize];
-        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
         let test1: bool =
             if is_done
             { false }
@@ -13470,9 +13114,8 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
         let b_success: bool =
             if test1
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 let test11: bool =
                     if is_done1
                     { false }
@@ -13484,11 +13127,10 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                     };
                 if test11
                 {
-                    let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
+                    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
                         (&pi)[0usize];
-                    let i4: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i4);
+                    let is_done2: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     let test12: bool =
                         if is_done2
                         { false }
@@ -13501,13 +13143,8 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                     let test13: bool =
                         if test12
                         {
-                            let
-                            i5:
-                            crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                            =
-                                (&pi)[0usize];
                             let is_done3: bool =
-                                crate::cbordetver::cbor_det_array_iterator_is_empty(i5);
+                                crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                             let test13: bool =
                                 if is_done3
                                 { false }
@@ -13519,13 +13156,10 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                                 };
                             if test13
                             {
-                                let
-                                i6:
-                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                =
-                                    (&pi)[0usize];
                                 let is_done4: bool =
-                                    crate::cbordetver::cbor_det_array_iterator_is_empty(i6);
+                                    crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                        (&pi)[0usize]
+                                    );
                                 if is_done4
                                 { false }
                                 else
@@ -13544,13 +13178,9 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                     { true }
                     else
                     {
-                        (&mut pi)[0usize] = i3;
-                        let
-                        i5: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                        =
-                            (&pi)[0usize];
+                        (&mut pi)[0usize] = i1;
                         let is_done3: bool =
-                            crate::cbordetver::cbor_det_array_iterator_is_empty(i5);
+                            crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                         let test14: bool =
                             if is_done3
                             { false }
@@ -13562,13 +13192,8 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                             };
                         if test14
                         {
-                            let
-                            i6:
-                            crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                            =
-                                (&pi)[0usize];
                             let is_done4: bool =
-                                crate::cbordetver::cbor_det_array_iterator_is_empty(i6);
+                                crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                             if is_done4
                             { false }
                             else
@@ -13588,11 +13213,7 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
             else
             { false };
         if b_success
-        {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pi)[0usize];
-            crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-        }
+        { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
         else
         { false }
     }
@@ -13659,8 +13280,7 @@ parse_sig_structure
     let rlen0: u64 = crate::cbordetver::cbor_det_array_iterator_length(ar);
     let mut pc: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [ar; 1usize];
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc)[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
     let _tmp: bool =
         if is_done
         { false }
@@ -13933,8 +13553,7 @@ parse_sig_structure
     let rlen01: u64 = crate::cbordetver::cbor_det_array_iterator_length(c1);
     let mut pc2: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c1; 1usize];
-    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc2)[0usize];
-    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc2)[0usize]);
     let _tmp1: bool =
         if is_done1
         { false }
@@ -13957,8 +13576,7 @@ parse_sig_structure
     let w11: empty_or_serialized_map = parse_empty_or_serialized_map(x1);
     let mut pc4: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c11; 1usize];
-    let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc4)[0usize];
-    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc4)[0usize]);
     let test11: bool =
         if is_done2
         { false }
@@ -13971,9 +13589,8 @@ parse_sig_structure
     let test12: bool =
         if test11
         {
-            let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc4)[0usize];
-            let is_done3: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i3);
+            let is_done3: bool =
+                crate::cbordetver::cbor_det_array_iterator_is_empty((&pc4)[0usize]);
             let test12: bool =
                 if is_done3
                 { false }
@@ -13985,9 +13602,8 @@ parse_sig_structure
                 };
             if test12
             {
-                let i4: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pc4)[0usize];
-                let is_done4: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i4);
+                let is_done4: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pc4)[0usize]);
                 if is_done4
                 { false }
                 else
@@ -14013,9 +13629,8 @@ parse_sig_structure
             mut pc5: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
             =
                 [c11; 1usize];
-            let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc5)[0usize];
-            let is_done3: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i3);
+            let is_done3: bool =
+                crate::cbordetver::cbor_det_array_iterator_is_empty((&pc5)[0usize]);
             let _tmp2: bool =
                 if is_done3
                 { false }
@@ -14046,9 +13661,8 @@ parse_sig_structure
             mut pc7: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
             =
                 [c12; 1usize];
-            let i4: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc7)[0usize];
-            let is_done4: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i4);
+            let is_done4: bool =
+                crate::cbordetver::cbor_det_array_iterator_is_empty((&pc7)[0usize]);
             let _tmp3: bool =
                 if is_done4
                 { false }
@@ -14093,9 +13707,8 @@ parse_sig_structure
             mut pc5: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1]
             =
                 [c11; 1usize];
-            let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc5)[0usize];
-            let is_done3: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i3);
+            let is_done3: bool =
+                crate::cbordetver::cbor_det_array_iterator_is_empty((&pc5)[0usize]);
             let _tmp2: bool =
                 if is_done3
                 { false }
@@ -14474,11 +14087,7 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_array(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_array((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -14538,9 +14147,7 @@ pub fn validate_cose_sign1(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         let mut pi: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
             [i; 1usize];
-        let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-            (&pi)[0usize];
-        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
         let test1: bool =
             if is_done
             { false }
@@ -14553,9 +14160,8 @@ pub fn validate_cose_sign1(c: crate::cbordetveraux::cbor_raw) -> bool
         let test11: bool =
             if test1
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 if is_done1
                 { false }
                 else
@@ -14570,9 +14176,8 @@ pub fn validate_cose_sign1(c: crate::cbordetveraux::cbor_raw) -> bool
         let b_success: bool =
             if test11
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 let test12: bool =
                     if is_done1
                     { false }
@@ -14585,9 +14190,8 @@ pub fn validate_cose_sign1(c: crate::cbordetveraux::cbor_raw) -> bool
                     };
                 if test12
                 {
-                    let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i3);
+                    let is_done2: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     if is_done2
                     { false }
                     else
@@ -14603,11 +14207,7 @@ pub fn validate_cose_sign1(c: crate::cbordetveraux::cbor_raw) -> bool
             else
             { false };
         if b_success
-        {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pi)[0usize];
-            crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-        }
+        { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
         else
         { false }
     }
@@ -14671,8 +14271,7 @@ parse_cose_sign1
     let rlen0: u64 = crate::cbordetver::cbor_det_array_iterator_length(ar);
     let mut pc: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [ar; 1usize];
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc)[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
     let test1: bool =
         if is_done
         { false }
@@ -14685,9 +14284,7 @@ parse_cose_sign1
     let _tmp: bool =
         if test1
         {
-            let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc)[0usize];
-            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
             if is_done1
             { false }
             else
@@ -14707,8 +14304,7 @@ parse_cose_sign1
     let rlen01: u64 = crate::cbordetver::cbor_det_array_iterator_length(c0·);
     let mut pc1: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c0·; 1usize];
-    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc1)[0usize];
-    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc1)[0usize]);
     let _tmp1: bool =
         if is_done1
         { false }
@@ -14738,8 +14334,7 @@ parse_cose_sign1
     let rlen02: u64 = crate::cbordetver::cbor_det_array_iterator_length(c1);
     let mut pc4: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c1; 1usize];
-    let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc4)[0usize];
-    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc4)[0usize]);
     let _tmp2: bool =
         if is_done2
         { false }
@@ -14914,11 +14509,7 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_array(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_array((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -15084,9 +14675,7 @@ pub fn validate_cose_signature(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         let mut pi: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
             [i; 1usize];
-        let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-            (&pi)[0usize];
-        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
         let test1: bool =
             if is_done
             { false }
@@ -15099,9 +14688,8 @@ pub fn validate_cose_signature(c: crate::cbordetveraux::cbor_raw) -> bool
         let test11: bool =
             if test1
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 if is_done1
                 { false }
                 else
@@ -15116,9 +14704,8 @@ pub fn validate_cose_signature(c: crate::cbordetveraux::cbor_raw) -> bool
         let b_success: bool =
             if test11
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 if is_done1
                 { false }
                 else
@@ -15131,11 +14718,7 @@ pub fn validate_cose_signature(c: crate::cbordetveraux::cbor_raw) -> bool
             else
             { false };
         if b_success
-        {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pi)[0usize];
-            crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-        }
+        { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
         else
         { false }
     }
@@ -15182,8 +14765,7 @@ parse_cose_signature
     let rlen0: u64 = crate::cbordetver::cbor_det_array_iterator_length(ar);
     let mut pc: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [ar; 1usize];
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc)[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
     let test1: bool =
         if is_done
         { false }
@@ -15196,9 +14778,7 @@ parse_cose_signature
     let _tmp: bool =
         if test1
         {
-            let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc)[0usize];
-            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
             if is_done1
             { false }
             else
@@ -15218,8 +14798,7 @@ parse_cose_signature
     let rlen01: u64 = crate::cbordetver::cbor_det_array_iterator_length(c0·);
     let mut pc1: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c0·; 1usize];
-    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc1)[0usize];
-    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc1)[0usize]);
     let _tmp1: bool =
         if is_done1
         { false }
@@ -15344,11 +14923,7 @@ serialize_cose_signature(c: cose_signature, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_array(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_array((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }
@@ -15398,8 +14973,7 @@ pub fn aux_env41_validate_1(
 ) ->
     bool
 {
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(pi[0usize]);
     if is_done
     { false }
     else
@@ -15475,9 +15049,7 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
             };
         let mut pi: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
             [i; 1usize];
-        let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-            (&pi)[0usize];
-        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+        let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
         let test1: bool =
             if is_done
             { false }
@@ -15490,9 +15062,8 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
         let test11: bool =
             if test1
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 if is_done1
                 { false }
                 else
@@ -15507,9 +15078,8 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
         let b_success: bool =
             if test11
             {
-                let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                    (&pi)[0usize];
-                let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+                let is_done1: bool =
+                    crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                 let test12: bool =
                     if is_done1
                     { false }
@@ -15522,9 +15092,8 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
                     };
                 if test12
                 {
-                    let i3: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                        (&pi)[0usize];
-                    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i3);
+                    let is_done2: bool =
+                        crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]);
                     if is_done2
                     { false }
                     else
@@ -15537,7 +15106,7 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
                             let v1: crate::cbordetver::cbor_det_view =
                                 crate::cbordetver::cbor_det_destruct(c1);
                             let
-                            i4:
+                            i1:
                             crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                             =
                                 match v1
@@ -15552,14 +15121,9 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
                             [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw;
                             1]
                             =
-                                [i4; 1usize];
-                            let
-                            i5:
-                            crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                            =
-                                (&pi1)[0usize];
+                                [i1; 1usize];
                             let is_done3: bool =
-                                crate::cbordetver::cbor_det_array_iterator_is_empty(i5);
+                                crate::cbordetver::cbor_det_array_iterator_is_empty((&pi1)[0usize]);
                             let test13: bool =
                                 if is_done3
                                 { false }
@@ -15581,13 +15145,10 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
                                         crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
                                         =
                                             (&pi1)[0usize];
-                                        let
-                                        i6:
-                                        crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                        =
-                                            (&pi1)[0usize];
                                         let is_done4: bool =
-                                            crate::cbordetver::cbor_det_array_iterator_is_empty(i6);
+                                            crate::cbordetver::cbor_det_array_iterator_is_empty(
+                                                (&pi1)[0usize]
+                                            );
                                         let cont: bool =
                                             if is_done4
                                             { false }
@@ -15610,14 +15171,7 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
                                 else
                                 { false };
                             if b_success
-                            {
-                                let
-                                i·:
-                                crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                =
-                                    (&pi1)[0usize];
-                                crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-                            }
+                            { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi1)[0usize]) }
                             else
                             { false }
                         }
@@ -15631,11 +15185,7 @@ pub fn validate_cose_sign(c: crate::cbordetveraux::cbor_raw) -> bool
             else
             { false };
         if b_success
-        {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pi)[0usize];
-            crate::cbordetver::cbor_det_array_iterator_is_empty(i·)
-        }
+        { crate::cbordetver::cbor_det_array_iterator_is_empty((&pi)[0usize]) }
         else
         { false }
     }
@@ -15709,8 +15259,7 @@ parse_cose_sign
     let rlen0: u64 = crate::cbordetver::cbor_det_array_iterator_length(ar);
     let mut pc: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [ar; 1usize];
-    let i: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc)[0usize];
-    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i);
+    let is_done: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
     let test1: bool =
         if is_done
         { false }
@@ -15723,9 +15272,7 @@ parse_cose_sign
     let _tmp: bool =
         if test1
         {
-            let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw =
-                (&pc)[0usize];
-            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+            let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc)[0usize]);
             if is_done1
             { false }
             else
@@ -15745,8 +15292,7 @@ parse_cose_sign
     let rlen01: u64 = crate::cbordetver::cbor_det_array_iterator_length(c0·);
     let mut pc1: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c0·; 1usize];
-    let i1: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc1)[0usize];
-    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i1);
+    let is_done1: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc1)[0usize]);
     let _tmp1: bool =
         if is_done1
         { false }
@@ -15776,8 +15322,7 @@ parse_cose_sign
     let rlen02: u64 = crate::cbordetver::cbor_det_array_iterator_length(c1);
     let mut pc4: [crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw; 1] =
         [c1; 1usize];
-    let i2: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pc4)[0usize];
-    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty(i2);
+    let is_done2: bool = crate::cbordetver::cbor_det_array_iterator_is_empty((&pc4)[0usize]);
     let _tmp2: bool =
         if is_done2
         { false }
@@ -15979,23 +15524,20 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                       let mut pi: [usize; 1] = [0usize; 1usize];
                                       let slen: usize = c12.len();
                                       while
-                                      true
+                                      (&pres)[0usize] && (&pi)[0usize] < slen
                                       {
-                                          let res: bool = (&pres)[0usize];
                                           let i: usize = (&pi)[0usize];
-                                          if ! (res && i < slen) { break };
-                                          let i0: usize = (&pi)[0usize];
-                                          let x: cose_signature = c12[i0];
-                                          let res0: bool =
+                                          let x: cose_signature = c12[i];
+                                          let res: bool =
                                               aux_env41_serialize_1(
                                                   x,
                                                   out1,
                                                   &mut pcount1,
                                                   &mut psize1
                                               );
-                                          if res0
+                                          if res
                                           {
-                                              let i·: usize = i0.wrapping_add(1usize);
+                                              let i·: usize = i.wrapping_add(1usize);
                                               (&mut pi)[0usize] = i·
                                           }
                                           else
@@ -16024,17 +15566,11 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                           while
                                           true
                                           {
-                                              let
-                                              c3:
-                                              crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
-                                              =
-                                                  (&pc)[0usize];
                                               let em1: bool =
                                                   crate::cbordetver::cbor_det_array_iterator_is_empty(
-                                                      c3
+                                                      (&pc)[0usize]
                                                   );
-                                              let res: bool = (&pres)[0usize];
-                                              if ! (res && ! em1) { break };
+                                              if ! ((&pres)[0usize] && ! em1) { break };
                                               let
                                               i:
                                               crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw
@@ -16072,14 +15608,14 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                                                       len0.wrapping_sub(len1)
                                                   );
                                               let x: cose_signature = aux_env41_parse_1(tri);
-                                              let res0: bool =
+                                              let res: bool =
                                                   aux_env41_serialize_1(
                                                       x,
                                                       out1,
                                                       &mut pcount1,
                                                       &mut psize1
                                                   );
-                                              if ! res0 { (&mut pres)[0usize] = false }
+                                              if ! res { (&mut pres)[0usize] = false }
                                           };
                                           let ret: bool = (&pres)[0usize];
                                           if ret { ret } else { ret }
@@ -16090,9 +15626,11 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                         let size1: usize =
                             if res
                             {
-                                let size1: usize = (&psize1)[0usize];
-                                let count2: u64 = (&pcount1)[0usize];
-                                crate::cbordetver::cbor_det_serialize_array(count2, out1, size1)
+                                crate::cbordetver::cbor_det_serialize_array(
+                                    (&pcount1)[0usize],
+                                    out1,
+                                    (&psize1)[0usize]
+                                )
                             }
                             else
                             { 0usize };
@@ -16115,11 +15653,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
             { false }
         };
     if res
-    {
-        let size: usize = (&psize)[0usize];
-        let count: u64 = (&pcount)[0usize];
-        crate::cbordetver::cbor_det_serialize_array(count, out, size)
-    }
+    { crate::cbordetver::cbor_det_serialize_array((&pcount)[0usize], out, (&psize)[0usize]) }
     else
     { 0usize }
 }

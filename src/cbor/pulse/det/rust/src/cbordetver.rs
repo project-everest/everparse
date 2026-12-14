@@ -303,8 +303,7 @@ pub fn cbor_det_destruct <'a>(c: crate::cbordetveraux::cbor_raw <'a>) -> cbor_de
                   { size: c·.cbor_int_size, value: c·.cbor_int_value },
                 _ => panic!("Incomplete pattern matching")
             };
-        let i: u64 = res.value;
-        cbor_det_view::Int64 { kind: k, value: i }
+        cbor_det_view::Int64 { kind: k, value: res.value }
     }
     else if
     ty == crate::cbordetveraux::cbor_major_type_byte_string
@@ -338,10 +337,9 @@ pub fn cbor_det_destruct <'a>(c: crate::cbordetveraux::cbor_raw <'a>) -> cbor_de
                   c·.cbor_serialized_header,
                 _ => panic!("Incomplete pattern matching")
             };
-        let tag: u64 = res.value;
         let payload: crate::cbordetveraux::cbor_raw =
             crate::cbordetveraux::cbor_match_tagged_get_payload(c);
-        cbor_det_view::Tagged { tag, payload }
+        cbor_det_view::Tagged { tag: res.value, payload }
     }
     else
     {
@@ -487,28 +485,24 @@ pub fn cbor_det_map_get <'a>(
     {
         let entry: crate::cbordetveraux::cbor_map_entry =
             crate::cbordetveraux::cbor_map_iterator_next(&mut pi);
-        let key: crate::cbordetveraux::cbor_raw = entry.cbor_map_entry_key;
-        let comp: i16 = crate::cbordetveraux::impl_cbor_det_compare(key, k);
+        let comp: i16 = crate::cbordetveraux::impl_cbor_det_compare(entry.cbor_map_entry_key, k);
         if comp == 0i16
         {
-            let value: crate::cbordetveraux::cbor_raw = entry.cbor_map_entry_value;
-            (&mut pres)[0usize] = option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: value };
+            (&mut pres)[0usize] =
+                option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: entry.cbor_map_entry_value };
             (&mut pcont)[0usize] = false
         }
         else if comp > 0i16
         { (&mut pcont)[0usize] = false }
         else
         {
-            let i·: crate::cbordetveraux::cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry =
-                (&pi)[0usize];
-            let is_empty: bool = crate::cbordetveraux::cbor_map_iterator_is_empty(i·);
+            let is_empty: bool = crate::cbordetveraux::cbor_map_iterator_is_empty((&pi)[0usize]);
             let cont1: bool = ! is_empty;
             (&mut pcont)[0usize] = cont1
         }
     };
-    let res: option__CBOR_Pulse_Raw_Type_cbor_raw = (&pres)[0usize];
     let bres: bool =
-        match res
+        match (&pres)[0usize]
         {
             option__CBOR_Pulse_Raw_Type_cbor_raw::None => false,
             option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: vres } =>
@@ -520,8 +514,8 @@ pub fn cbor_det_map_get <'a>(
         };
     if bres
     {
-        let res1: crate::cbordetveraux::cbor_raw = (&dest)[0usize];
-        option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res1 }
+        let res: crate::cbordetveraux::cbor_raw = (&dest)[0usize];
+        option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res }
     }
     else
     { option__CBOR_Pulse_Raw_Type_cbor_raw::None }

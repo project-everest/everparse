@@ -3844,7 +3844,7 @@ bool COSE_Format_aux_env29_map_constraint_2(cbor_det_map_entry_t x)
           bool pcont = true;
           while (pcont)
           {
-            cbor_det_array_iterator_t i11 = pi;
+            cbor_det_array_iterator_t i1 = pi;
             bool ite;
             if (cbor_det_array_iterator_is_empty(pi))
               ite = false;
@@ -3858,7 +3858,7 @@ bool COSE_Format_aux_env29_map_constraint_2(cbor_det_map_entry_t x)
             }
             if (!ite)
             {
-              pi = i11;
+              pi = i1;
               pcont = false;
             }
           }
@@ -4153,7 +4153,7 @@ bool COSE_Format_validate_cose_key_generic(cbor_det_t c)
                 bool pcont = true;
                 while (pcont)
                 {
-                  cbor_det_array_iterator_t i11 = pi;
+                  cbor_det_array_iterator_t i1 = pi;
                   bool ite;
                   if (cbor_det_array_iterator_is_empty(pi))
                     ite = false;
@@ -4167,7 +4167,7 @@ bool COSE_Format_validate_cose_key_generic(cbor_det_t c)
                   }
                   if (!ite)
                   {
-                    pi = i11;
+                    pi = i1;
                     pcont = false;
                   }
                 }
@@ -4418,7 +4418,7 @@ bool COSE_Format_validate_cose_key_generic(cbor_det_t c)
                       bool pcont = true;
                       while (pcont)
                       {
-                        cbor_det_array_iterator_t i11 = pi;
+                        cbor_det_array_iterator_t i1 = pi;
                         bool ite;
                         if (cbor_det_array_iterator_is_empty(pi))
                           ite = false;
@@ -4432,7 +4432,7 @@ bool COSE_Format_validate_cose_key_generic(cbor_det_t c)
                         }
                         if (!ite)
                         {
-                          pi = i11;
+                          pi = i1;
                           pcont = false;
                         }
                       }
@@ -4645,8 +4645,6 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
     w1 =
       KRML_EABORT(FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int,
         "unreachable (pattern matches are exhaustive in F*)");
-  uint64_t buf0 = 0ULL;
-  KRML_HOST_IGNORE(&buf0);
   cbor_det_t c2 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 2ULL);
   cbor_det_t dest1 = c2;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -4725,8 +4723,6 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t
   w11 = { ._1 = w1, ._2 = ite1 };
-  uint64_t buf1 = 0ULL;
-  KRML_HOST_IGNORE(&buf1);
   cbor_det_t c3 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 3ULL);
   cbor_det_t dest2 = c3;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut2;
@@ -4830,8 +4826,6 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int
   w12 = { ._1 = w11, ._2 = ite3 };
-  uint64_t buf2 = 0ULL;
-  KRML_HOST_IGNORE(&buf2);
   cbor_det_t c4 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 4ULL);
   cbor_det_t dest3 = c4;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut3;
@@ -4872,7 +4866,7 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
         bool pcont = true;
         while (pcont)
         {
-          cbor_det_array_iterator_t i11 = pi;
+          cbor_det_array_iterator_t i1 = pi;
           bool ite;
           if (cbor_det_array_iterator_is_empty(pi))
             ite = false;
@@ -4886,7 +4880,7 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
           }
           if (!ite)
           {
-            pi = i11;
+            pi = i1;
             pcont = false;
           }
         }
@@ -4969,8 +4963,6 @@ COSE_Format_cose_key_generic COSE_Format_parse_cose_key_generic(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__COSE_Format_aux_env29_type_1_CBOR_Pulse_API_Det_Type_cbor_det_array_iterator_t
   w13 = { ._1 = w12, ._2 = ite5 };
-  uint64_t buf = 0ULL;
-  KRML_HOST_IGNORE(&buf);
   cbor_det_t c5 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 5ULL);
   cbor_det_t dest4 = c5;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut4;
@@ -5418,21 +5410,18 @@ COSE_Format_serialize_cose_key_generic(
               bool pres = true;
               size_t pi = (size_t)0U;
               size_t slen1 = len__COSE_Format_aux_env29_type_1(c14);
-              while (true)
+              while (pres && pi < slen1)
               {
                 size_t i = pi;
-                if (!(pres && i < slen1))
-                  break;
-                size_t i0 = pi;
                 if
                 (
                   COSE_Format_aux_env29_serialize_1(op_Array_Access__COSE_Format_aux_env29_type_1(c14,
-                      i0),
+                      i),
                     out2,
                     &pcount1,
                     &psize1)
                 )
-                  pi = i0 + (size_t)1U;
+                  pi = i + (size_t)1U;
                 else
                   pres = false;
               }
@@ -5606,9 +5595,6 @@ COSE_Format_serialize_cose_key_generic(
     {
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       c11 = c2.case_Inl;
-      Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
-      buf = c11;
-      KRML_HOST_IGNORE(&buf);
       bool pres = true;
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       pc = c11;
@@ -5616,11 +5602,8 @@ COSE_Format_serialize_cose_key_generic(
       pem =
         len__FStar_Pervasives_Native_tuple2_COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t(c11)
         == (size_t)0U;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -5843,11 +5826,8 @@ COSE_Format_serialize_cose_key_generic(
             pres1 = !COSE_Format_validate_values(cbor_det_map_entry_value(elt));
       }
       bool pem = pres1;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -6293,7 +6273,7 @@ bool COSE_Format_validate_cose_keyset(cbor_det_t c)
       bool pcont = true;
       while (pcont)
       {
-        cbor_det_array_iterator_t i11 = pi;
+        cbor_det_array_iterator_t i1 = pi;
         bool ite;
         if (cbor_det_array_iterator_is_empty(pi))
           ite = false;
@@ -6301,7 +6281,7 @@ bool COSE_Format_validate_cose_keyset(cbor_det_t c)
           ite = COSE_Format_validate_cose_key_generic(cbor_det_array_iterator_next(&pi));
         if (!ite)
         {
-          pi = i11;
+          pi = i1;
           pcont = false;
         }
       }
@@ -6444,20 +6424,17 @@ COSE_Format_serialize_cose_keyset(
       bool pres = true;
       size_t pi = (size_t)0U;
       size_t slen = len__COSE_Format_cose_key_generic(c1);
-      while (true)
+      while (pres && pi < slen)
       {
         size_t i = pi;
-        if (!(pres && i < slen))
-          break;
-        size_t i0 = pi;
         if
         (
-          COSE_Format_aux_env30_serialize_1(op_Array_Access__COSE_Format_cose_key_generic(c1, i0),
+          COSE_Format_aux_env30_serialize_1(op_Array_Access__COSE_Format_cose_key_generic(c1, i),
             out,
             &pcount,
             &psize)
         )
-          pi = i0 + (size_t)1U;
+          pi = i + (size_t)1U;
         else
           pres = false;
       }
@@ -7138,8 +7115,8 @@ Parser for cose_key_okp
 COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
 {
   cbor_det_t c1 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 1ULL);
-  cbor_det_t buf0 = c1;
-  cbor_det_map_get(c, c1, &buf0);
+  cbor_det_t buf = c1;
+  cbor_det_map_get(c, c1, &buf);
   cbor_det_t c2 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_NEG_INT64, 0ULL);
   cbor_det_t dest1 = c2;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut0;
@@ -7178,8 +7155,6 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
     w1 =
       KRML_EABORT(FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t,
         "unreachable (pattern matches are exhaustive in F*)");
-  uint64_t buf1 = 0ULL;
-  KRML_HOST_IGNORE(&buf1);
   cbor_det_t c3 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_NEG_INT64, 1ULL);
   cbor_det_t dest2 = c3;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -7258,8 +7233,6 @@ COSE_Format_cose_key_okp COSE_Format_parse_cose_key_okp(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_tuple2_____FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t
   w11 = { ._1 = w1, ._2 = ite1 };
-  uint64_t buf = 0ULL;
-  KRML_HOST_IGNORE(&buf);
   cbor_det_t c4 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_NEG_INT64, 3ULL);
   cbor_det_t dest3 = c4;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut2;
@@ -7674,9 +7647,6 @@ COSE_Format_serialize_cose_key_okp(
     {
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       c11 = c2.case_Inl;
-      Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
-      buf = c11;
-      KRML_HOST_IGNORE(&buf);
       bool pres = true;
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       pc = c11;
@@ -7684,11 +7654,8 @@ COSE_Format_serialize_cose_key_okp(
       pem =
         len__FStar_Pervasives_Native_tuple2_COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t(c11)
         == (size_t)0U;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -7911,11 +7878,8 @@ COSE_Format_serialize_cose_key_okp(
             pres1 = !COSE_Format_validate_values(cbor_det_map_entry_value(elt));
       }
       bool pem = pres1;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -8472,7 +8436,7 @@ bool COSE_Format_aux_env34_map_constraint_2(cbor_det_map_entry_t x)
           bool pcont = true;
           while (pcont)
           {
-            cbor_det_array_iterator_t i11 = pi;
+            cbor_det_array_iterator_t i1 = pi;
             bool ite;
             if (cbor_det_array_iterator_is_empty(pi))
               ite = false;
@@ -8480,7 +8444,7 @@ bool COSE_Format_aux_env34_map_constraint_2(cbor_det_map_entry_t x)
               ite = COSE_Format_validate_evercddl_label(cbor_det_array_iterator_next(&pi));
             if (!ite)
             {
-              pi = i11;
+              pi = i1;
               pcont = false;
             }
           }
@@ -8684,7 +8648,7 @@ bool COSE_Format_validate_header_map(cbor_det_t c)
                 bool pcont = true;
                 while (pcont)
                 {
-                  cbor_det_array_iterator_t i11 = pi;
+                  cbor_det_array_iterator_t i1 = pi;
                   bool ite;
                   if (cbor_det_array_iterator_is_empty(pi))
                     ite = false;
@@ -8692,7 +8656,7 @@ bool COSE_Format_validate_header_map(cbor_det_t c)
                     ite = COSE_Format_validate_evercddl_label(cbor_det_array_iterator_next(&pi));
                   if (!ite)
                   {
-                    pi = i11;
+                    pi = i1;
                     pcont = false;
                   }
                 }
@@ -9441,7 +9405,7 @@ bool COSE_Format_validate_header_map(cbor_det_t c)
                       bool pcont = true;
                       while (pcont)
                       {
-                        cbor_det_array_iterator_t i11 = pi;
+                        cbor_det_array_iterator_t i1 = pi;
                         bool ite;
                         if (cbor_det_array_iterator_is_empty(pi))
                           ite = false;
@@ -9450,7 +9414,7 @@ bool COSE_Format_validate_header_map(cbor_det_t c)
                             COSE_Format_validate_evercddl_label(cbor_det_array_iterator_next(&pi));
                         if (!ite)
                         {
-                          pi = i11;
+                          pi = i1;
                           pcont = false;
                         }
                       }
@@ -9687,8 +9651,6 @@ Parser for header_map
 */
 COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
 {
-  uint64_t buf0 = 0ULL;
-  KRML_HOST_IGNORE(&buf0);
   cbor_det_t c1 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 1ULL);
   cbor_det_t dest = c1;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut0;
@@ -9790,8 +9752,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
           .tag = FStar_Pervasives_Native_None
         }
       );
-  uint64_t buf1 = 0ULL;
-  KRML_HOST_IGNORE(&buf1);
   cbor_det_t c2 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 2ULL);
   cbor_det_t dest1 = c2;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -9826,7 +9786,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
         bool pcont = true;
         while (pcont)
         {
-          cbor_det_array_iterator_t i11 = pi;
+          cbor_det_array_iterator_t i1 = pi;
           bool ite;
           if (cbor_det_array_iterator_is_empty(pi))
             ite = false;
@@ -9834,7 +9794,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
             ite = COSE_Format_validate_evercddl_label(cbor_det_array_iterator_next(&pi));
           if (!ite)
           {
-            pi = i11;
+            pi = i1;
             pcont = false;
           }
         }
@@ -9917,8 +9877,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_array_iterator_t
   w11 = { ._1 = w1, ._2 = ite2 };
-  uint64_t buf2 = 0ULL;
-  KRML_HOST_IGNORE(&buf2);
   cbor_det_t c3 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 3ULL);
   cbor_det_t dest2 = c3;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut2;
@@ -10022,8 +9980,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_array_iterator_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int
   w12 = { ._1 = w11, ._2 = ite4 };
-  uint64_t buf3 = 0ULL;
-  KRML_HOST_IGNORE(&buf3);
   cbor_det_t c4 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 4ULL);
   cbor_det_t dest3 = c4;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut3;
@@ -10102,7 +10058,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
       );
   tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_tuple2__FStar_Pervasives_Native_option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice__uint8_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_array_iterator_t_FStar_Pervasives_Native_option__FStar_Pervasives_either__Pulse_Lib_Slice_slice__uint8_t_COSE_Format_evercddl_int_FStar_Pervasives_Native_option__Pulse_Lib_Slice_slice__uint8_t
   w13 = { ._1 = w12, ._2 = ite6 };
-  uint64_t dummy4 = 0ULL;
+  uint64_t dummy = 0ULL;
   cbor_det_t c5 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 5ULL);
   cbor_det_t dest4 = c5;
   option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut4;
@@ -10133,7 +10089,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
   {
     case MGOK:
       {
-        uint64_t i0 = dummy4;
+        uint64_t i0 = dummy;
         cbor_det_t c6 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 6ULL);
         cbor_det_t dest5 = c6;
         option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut;
@@ -10171,7 +10127,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
             }
           case MGFail:
             {
-              dummy4 = i0;
+              dummy = i0;
               sw4 = MGOK;
               break;
             }
@@ -10241,8 +10197,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
       w14 =
         KRML_EABORT(Pulse_Lib_Slice_slice__uint8_t,
           "unreachable (pattern matches are exhaustive in F*)");
-    uint64_t buf = 0ULL;
-    KRML_HOST_IGNORE(&buf);
     cbor_det_t c7 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 6ULL);
     cbor_det_t dest6 = c7;
     option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -10324,7 +10278,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
   }
   else
   {
-    uint64_t dummy5 = 0ULL;
+    uint64_t dummy1 = 0ULL;
     cbor_det_t c6 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 6ULL);
     cbor_det_t dest5 = c6;
     option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut0;
@@ -10357,7 +10311,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
     {
       case MGOK:
         {
-          uint64_t i0 = dummy5;
+          uint64_t i0 = dummy1;
           cbor_det_t c7 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 5ULL);
           cbor_det_t dest6 = c7;
           option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut;
@@ -10395,7 +10349,7 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
               }
             case MGFail:
               {
-                dummy5 = i0;
+                dummy1 = i0;
                 sw0 = MGOK;
                 break;
               }
@@ -10466,8 +10420,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
         w14 =
           KRML_EABORT(Pulse_Lib_Slice_slice__uint8_t,
             "unreachable (pattern matches are exhaustive in F*)");
-      uint64_t buf = 0ULL;
-      KRML_HOST_IGNORE(&buf);
       cbor_det_t c8 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 5ULL);
       cbor_det_t dest7 = c8;
       option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -10550,8 +10502,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
     }
     else
     {
-      uint64_t buf0 = 0ULL;
-      KRML_HOST_IGNORE(&buf0);
       cbor_det_t c7 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 6ULL);
       cbor_det_t dest6 = c7;
       option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut0;
@@ -10624,8 +10574,6 @@ COSE_Format_header_map COSE_Format_parse_header_map(cbor_det_t c)
       }
       else
         w14 = FStar_Pervasives_Native_None;
-      uint64_t buf = 0ULL;
-      KRML_HOST_IGNORE(&buf);
       cbor_det_t c8 = cbor_det_mk_int64(CBOR_MAJOR_TYPE_UINT64, 5ULL);
       cbor_det_t dest7 = c8;
       option__CBOR_Pulse_API_Det_Type_cbor_det_t scrut1;
@@ -10895,21 +10843,18 @@ COSE_Format_serialize_header_map(COSE_Format_header_map c, Pulse_Lib_Slice_slice
               bool pres = true;
               size_t pi = (size_t)0U;
               size_t slen1 = len__COSE_Format_evercddl_label(c16);
-              while (true)
+              while (pres && pi < slen1)
               {
                 size_t i = pi;
-                if (!(pres && i < slen1))
-                  break;
-                size_t i0 = pi;
                 if
                 (
                   COSE_Format_aux_env34_serialize_1(op_Array_Access__COSE_Format_evercddl_label(c16,
-                      i0),
+                      i),
                     out2,
                     &pcount1,
                     &psize1)
                 )
-                  pi = i0 + (size_t)1U;
+                  pi = i + (size_t)1U;
                 else
                   pres = false;
               }
@@ -11640,9 +11585,6 @@ COSE_Format_serialize_header_map(COSE_Format_header_map c, Pulse_Lib_Slice_slice
     {
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       c11 = c2.case_Inl;
-      Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
-      buf = c11;
-      KRML_HOST_IGNORE(&buf);
       bool pres = true;
       Pulse_Lib_Slice_slice__FStar_Pervasives_Native_tuple2__COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t
       pc = c11;
@@ -11650,11 +11592,8 @@ COSE_Format_serialize_header_map(COSE_Format_header_map c, Pulse_Lib_Slice_slice
       pem =
         len__FStar_Pervasives_Native_tuple2_COSE_Format_evercddl_label_CBOR_Pulse_API_Det_Type_cbor_det_t(c11)
         == (size_t)0U;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -11877,11 +11816,8 @@ COSE_Format_serialize_header_map(COSE_Format_header_map c, Pulse_Lib_Slice_slice
             pres1 = !COSE_Format_validate_values(cbor_det_map_entry_value(elt));
       }
       bool pem = pres1;
-      while (true)
+      while (pres && !pem)
       {
-        bool __anf0 = pem;
-        if (!(pres && !__anf0))
-          break;
         uint64_t count = pcount;
         if (count == 18446744073709551615ULL)
           pres = false;
@@ -12897,7 +12833,7 @@ bool COSE_Format_validate_sig_structure(cbor_det_t c)
         ite0 = COSE_Format_validate_empty_or_serialized_map(cbor_det_array_iterator_next(&pi));
       if (ite0)
       {
-        cbor_det_array_iterator_t i3 = pi;
+        cbor_det_array_iterator_t i1 = pi;
         bool ite0;
         if (cbor_det_array_iterator_is_empty(pi))
           ite0 = false;
@@ -12927,7 +12863,7 @@ bool COSE_Format_validate_sig_structure(cbor_det_t c)
           ite1 = true;
         else
         {
-          pi = i3;
+          pi = i1;
           bool ite;
           if (cbor_det_array_iterator_is_empty(pi))
             ite = false;
@@ -14919,21 +14855,18 @@ COSE_Format_serialize_cose_sign(COSE_Format_cose_sign c, Pulse_Lib_Slice_slice__
             bool pres = true;
             size_t pi = (size_t)0U;
             size_t slen = len__COSE_Format_cose_signature(c12);
-            while (true)
+            while (pres && pi < slen)
             {
               size_t i = pi;
-              if (!(pres && i < slen))
-                break;
-              size_t i0 = pi;
               if
               (
                 COSE_Format_aux_env41_serialize_1(op_Array_Access__COSE_Format_cose_signature(c12,
-                    i0),
+                    i),
                   out1,
                   &pcount1,
                   &psize1)
               )
-                pi = i0 + (size_t)1U;
+                pi = i + (size_t)1U;
               else
                 pres = false;
             }
