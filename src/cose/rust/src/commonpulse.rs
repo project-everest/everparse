@@ -337,9 +337,8 @@ pub fn verify1 <'a>(pubkey: &'a [u8], aad: &'a [u8], msg: &'a [u8]) ->
                   _ => false
               }
               {
-                  let sig: &[u8] = x.signature;
                   let success: bool =
-                      if sig.len() == 64usize
+                      if (x.signature).len() == 64usize
                       {
                           verify_sig(
                               pubkey,
@@ -352,7 +351,7 @@ pub fn verify1 <'a>(pubkey: &'a [u8], aad: &'a [u8], msg: &'a [u8]) ->
                                   => v,
                                   _ => panic!("Incomplete pattern matching")
                               },
-                              sig
+                              x.signature
                           )
                       }
                       else
@@ -408,9 +407,8 @@ pub fn verify1_simple <'a>(pubkey: &'a [u8], msg: &'a [u8]) ->
                   _ => false
               }
               {
-                  let sig: &[u8] = x.signature;
                   let success: bool =
-                      if sig.len() == 64usize
+                      if (x.signature).len() == 64usize
                       {
                           verify_sig(
                               pubkey,
@@ -423,7 +421,7 @@ pub fn verify1_simple <'a>(pubkey: &'a [u8], msg: &'a [u8]) ->
                                   => v,
                                   _ => panic!("Incomplete pattern matching")
                               },
-                              sig
+                              x.signature
                           )
                       }
                       else

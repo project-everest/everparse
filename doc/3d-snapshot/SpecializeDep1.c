@@ -34,29 +34,25 @@ static void SpecializeDep1CopyBytes(uint64_t numbytes, const char * tn, const ch
 static void SpecializeDep1Specialized32ProbeUnion(uint8_t tag, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   if (tag == 0) {
     SpecializeDep1CopyBytes(1, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-    BOOLEAN hasFailed = failed[0];
-    if (hasFailed != 0) {
+    if (failed[0] != 0) {
       (void)(err(tn, fieldName, "case0", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     }
   }
   else {
     if (tag == 1) {
       SpecializeDep1CopyBytes(2, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-      BOOLEAN hasFailed_1 = failed[0];
-      if (hasFailed_1 != 0) {
+      if (failed[0] != 0) {
         (void)(err(tn, fieldName, "case1", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
       }
     }
     else {
       SpecializeDep1CopyBytes(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-      BOOLEAN hasFailed_2 = failed[0];
-      if (hasFailed_2 != 0) {
+      if (failed[0] != 0) {
         (void)(err(tn, fieldName, "other", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
       }
     }
   }
-  BOOLEAN hasFailed_3 = failed[0];
-  if (hasFailed_3 != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "field", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
 }
@@ -64,9 +60,8 @@ static void SpecializeDep1Specialized32ProbeUnion(uint8_t tag, const char * tn, 
 static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   uint64_t rd = readOffset[0];
   uint8_t v = (ProbeAndReadU8(failed, rd, src, dest));
-  BOOLEAN hasFailed = failed[0];
   uint8_t res1;
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     res1 = v;
   }
@@ -74,8 +69,7 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
     readOffset[0] = (rd + 1);
     res1 = v;
   }
-  BOOLEAN hasFailed1 = failed[0];
-  if (hasFailed1 != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "tag", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {
@@ -87,14 +81,12 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
     else {
       failed[0] = 1;
     }
-    BOOLEAN hasFailed2 = failed[0];
-    if (hasFailed2 != 0) {
+    if (failed[0] != 0) {
       (void)(err(tn, fieldName, "tag", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
     }
     else {
       SpecializeDep1CopyBytes(4, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-      BOOLEAN hasFailed3 = failed[0];
-      if (hasFailed3 != 0) {
+      if (failed[0] != 0) {
         (void)(err(tn, fieldName, "length", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
       }
       else {
@@ -102,8 +94,7 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
         BOOLEAN stop = FALSE;
         while (!(stop)) {
           uint64_t c0 = ctr;
-          BOOLEAN hf0 = failed[0];
-          if (hf0 != 0) {
+          if (failed[0] != 0) {
             stop = TRUE;
           }
           else {
@@ -113,13 +104,11 @@ static void SpecializeDep1Specialized32ProbeTlv(uint16_t ___Len, const char * tn
             else {
               uint64_t r0 = readOffset[0];
               SpecializeDep1Specialized32ProbeUnion(res1, tn, fieldName, fd, ctxt, err, readOffset, writeOffset, failed, src, sz, dest);
-              BOOLEAN hasFailed4 = failed[0];
-              if (hasFailed4 != 0) {
+              if (failed[0] != 0) {
                 (void)(err(tn, fieldName, "payload", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
               }
-              BOOLEAN hf1 = failed[0];
               uint64_t r1 = readOffset[0];
-              if (hf1 != 0) {
+              if (failed[0] != 0) {
                 (void)(err(tn, fieldName, fd, 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
                 stop = TRUE;
               }
@@ -237,20 +226,17 @@ static inline uint8_t SpecializeDep1ValidateTlvCore(uint16_t ___Len, EVERPARSE_A
         /* Validating field payload */
         size_t fieldStartTlv2 = slPos[0];
         size_t nSz = (size_t)(uint32_t)___Len;
-        size_t positionBefore = slPos[0];
-        BOOLEAN hasBytes = (nSz <= (slLen - positionBefore));
+        BOOLEAN hasBytes = (nSz <= (slLen - slPos[0]));
         uint8_t resultAfterTlv_1;
         if (!(hasBytes)) {
           resultAfterTlv_1 = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
         }
         else {
-          size_t currentPosition = slPos[0];
-          size_t tr = (currentPosition + nSz);
+          size_t tr = (slPos[0] + nSz);
           uint8_t res = EVERPARSE_STATUS_SUCCESS;
           BOOLEAN stop = FALSE;
           while (!(stop)) {
-            size_t positionBeforeListElement = slPos[0];
-            BOOLEAN hasMore = (1 <= (tr - positionBeforeListElement));
+            BOOLEAN hasMore = (1 <= (tr - slPos[0]));
             if (!(hasMore)) {
               stop = TRUE;
             }
@@ -426,8 +412,7 @@ static inline uint8_t SpecializeDep1ValidateWrapperCore(void (*___probe_tlv)(uin
 static void SpecializeDep1EntryProbeWrapper0Tlv(uint16_t ____arg0, const char * tn, const char * fieldName, const char * fd, EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER err, uint64_t *readOffset, uint64_t *writeOffset, BOOLEAN *failed, uint64_t src, uint64_t sz, EVERPARSE_COPY_BUFFER_T dest) {
   (void)____arg0;
   (void)fd;
-  BOOLEAN hasFailed = failed[0];
-  if (hasFailed != 0) {
+  if (failed[0] != 0) {
     (void)(err(tn, fieldName, "probe_and_copy_init_sz", 0, ctxt, (uint8_t *)(EverParseStreamOf(dest)), 0));
   }
   else {
