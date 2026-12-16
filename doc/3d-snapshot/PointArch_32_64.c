@@ -7,12 +7,12 @@ static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVER
   #if defined(ARCH64)
   {
     /* Validating field x */
-    size_t fieldStartInt = *slPos;
+    size_t fieldStartInt = slPos[0];
     /* Checking that we have enough space for a UINT64, i.e., 8 bytes */
     BOOLEAN hasBytesForX = ((size_t)8 <= (slLen - fieldStartInt));
     uint8_t resultAfterInt;
     if (hasBytesForX) {
-      *slPos = (fieldStartInt + (size_t)8);
+      slPos[0] = (fieldStartInt + (size_t)8);
       resultAfterInt = EVERPARSE_STATUS_SUCCESS;
     }
     else {
@@ -26,12 +26,12 @@ static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVER
   #else
   {
     /* Validating field x */
-    size_t fieldStartInt_1 = *slPos;
+    size_t fieldStartInt_1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
     BOOLEAN hasBytesForX_1 = ((size_t)4 <= (slLen - fieldStartInt_1));
     uint8_t resultAfterInt_1;
     if (hasBytesForX_1) {
-      *slPos = (fieldStartInt_1 + (size_t)4);
+      slPos[0] = (fieldStartInt_1 + (size_t)4);
       resultAfterInt_1 = EVERPARSE_STATUS_SUCCESS;
     }
     else {
@@ -47,7 +47,7 @@ static inline uint8_t PointArch3264ValidateIntCore(EVERPARSE_APP_CTXT ctxt, EVER
 
 static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Validating field x */
-  size_t fieldStartPoint = *slPos;
+  size_t fieldStartPoint = slPos[0];
   uint8_t resultAfterPoint = PointArch3264ValidateIntCore(ctxt, errorHandlerFn, slBase, slLen, slPos);
   if (resultAfterPoint != EVERPARSE_STATUS_SUCCESS) {
     (void)(errorHandlerFn("_POINT", "x", EverParse3dErrorReasonOfResult(resultAfterPoint), EverParse3dLegacyKind(resultAfterPoint), ctxt, slBase, (uint64_t)fieldStartPoint));
@@ -57,7 +57,7 @@ static uint8_t PointArch3264ValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE
   }
   else {
     /* Validating field y */
-    size_t fieldStartPoint1 = *slPos;
+    size_t fieldStartPoint1 = slPos[0];
     uint8_t resultAfterPoint1 = PointArch3264ValidateIntCore(ctxt, errorHandlerFn, slBase, slLen, slPos);
     if (resultAfterPoint1 != EVERPARSE_STATUS_SUCCESS) {
       (void)(errorHandlerFn("_POINT", "y", EverParse3dErrorReasonOfResult(resultAfterPoint1), EverParse3dLegacyKind(resultAfterPoint1), ctxt, slBase, (uint64_t)fieldStartPoint1));
