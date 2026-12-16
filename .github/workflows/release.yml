@@ -534,15 +534,13 @@ jobs:
 
       - run: git config --global core.autocrlf input
 
-      - name: Set-up OCaml
-        uses: ocaml/setup-ocaml@v3
-        with:
-          ocaml-compiler: 4.14.2
-        # This will install Cygwin as well
-
       # The F* source package builds its fstar.exe with Cherry, which needs
       # clang on Windows (opt/FStar/doc/ref/cherry.md, "Windows"): we use
       # MSYS2's CLANG64 clang, passed as CHERRY_CC (see deps.Makefile)
+      # NOTE: this must come before setup-ocaml, which exports HOME: MSYS2
+      # runs its first-start setup (including pacman-key --init) only if
+      # $HOME does not exist yet, otherwise pacman fails with "keyring is
+      # not writable" / "key ... is unknown".
       - name: Set-up clang (MSYS2 CLANG64)
         id: msys2
         uses: msys2/setup-msys2@v2
@@ -552,6 +550,12 @@ jobs:
           install: >-
             mingw-w64-clang-x86_64-clang
             mingw-w64-clang-x86_64-lld
+
+      - name: Set-up OCaml
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: 4.14.2
+        # This will install Cygwin as well
 
       - name: Install Cygwin packages
         shell: C:\.opam\.cygwin\root\bin\bash.exe --login '{0}'
