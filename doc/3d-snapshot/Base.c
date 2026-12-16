@@ -4,11 +4,11 @@ static uint8_t BaseValidateUlongCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HA
 static uint8_t BaseValidatePairCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t BaseValidateUlongCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos, size_t *pos) {
-  size_t streamPositionAtMissing = slPos[0];
-  size_t offsetOfMissing = pos[0];
+  size_t streamPositionAtMissing = *slPos;
+  size_t offsetOfMissing = *pos;
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t offsetBeforeMissing = pos[0];
-  size_t positionBeforeMissing = slPos[0];
+  size_t offsetBeforeMissing = *pos;
+  size_t positionBeforeMissing = *slPos;
   BOOLEAN hasBytesForMissing;
   if (offsetBeforeMissing <= (slLen - positionBeforeMissing)) {
     hasBytesForMissing = (4 <= ((slLen - positionBeforeMissing) - offsetBeforeMissing));
@@ -18,7 +18,7 @@ static uint8_t BaseValidateUlongCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HA
   }
   uint8_t resultAfterMissing;
   if (hasBytesForMissing) {
-    pos[0] = (offsetBeforeMissing + 4);
+    *pos = (offsetBeforeMissing + 4);
     resultAfterMissing = EVERPARSE_STATUS_SUCCESS;
   }
   else {
@@ -47,11 +47,11 @@ uint64_t BaseValidateUlong(uint8_t *ctxt, EVERPARSE_ERROR_HANDLER handler, uint8
 }
 
 static uint8_t BaseValidatePairCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t fieldStartPair = slPos[0];
+  size_t fieldStartPair = *slPos;
   BOOLEAN hasBytesForFirst = ((size_t)8 <= (slLen - fieldStartPair));
   uint8_t resultAfterPair;
   if (hasBytesForFirst) {
-    slPos[0] = (fieldStartPair + (size_t)8);
+    *slPos = (fieldStartPair + (size_t)8);
     resultAfterPair = EVERPARSE_STATUS_SUCCESS;
   }
   else {
