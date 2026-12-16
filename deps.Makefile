@@ -143,10 +143,24 @@ $(EVERPARSE_OPT_PATH)/FStar/karamel/Makefile: $(EVERPARSE_OPT_PATH)/FStar/Makefi
 $(EVERPARSE_OPT_PATH)/opam.done: $(EVERPARSE_OPT_PATH)/opam/opam-init/init.sh $(EVERPARSE_OPT_PATH)/FStar/Makefile $(if $(NEED_KRML),$(EVERPARSE_OPT_PATH)/FStar/karamel/Makefile)
 	+$(MAKE) -C $(EVERPARSE_OPT_PATH) opam.done
 
+# On Windows, F* builds its (Cherry) fstar.exe with a native clang targeting
+# MinGW-w64, such as MSYS2's CLANG64 clang (see
+# opt/FStar/doc/ref/cherry.md, "Windows"), which must be given in
+# CHERRY_CC. Such a clang does not understand Cygwin paths, so, for an F*
+# source package (which carries the compiler's C in fstarc.c/), pass it the
+# Cherry runtime include directory as a relative path (the source package
+# runs mk/cherry-exe.mk from its root directory), instead of the /cygdrive/
+# path that F*'s mk/cherry-exe.mk would compute. (Recursively expanded, so
+# that the wildcard is evaluated once F* is there.)
+FSTAR_CHERRY_FLAGS =
+ifeq ($(OS),Windows_NT)
+FSTAR_CHERRY_FLAGS = $(if $(wildcard $(EVERPARSE_OPT_PATH)/FStar/fstarc.c/),CHERRY_INC=ulib/c)
+endif
+
 $(EVERPARSE_OPT_PATH)/FStar.done: $(EVERPARSE_OPT_PATH)/FStar/Makefile $(NEED_OPAM)
 	rm -f $@
 # Source packages install KaRaMeL unconditionally; deps builds it separately.
-	+$(with_opam) $(MAKE) -C $(EVERPARSE_OPT_PATH)/FStar -o install_karamel ADMIT=1 FSTAR_USE_KRML_EXE=1 KRML_EXE=$(KRML_EXE)
+	+$(with_opam) $(MAKE) -C $(EVERPARSE_OPT_PATH)/FStar -o install_karamel ADMIT=1 FSTAR_USE_KRML_EXE=1 KRML_EXE=$(KRML_EXE) $(FSTAR_CHERRY_FLAGS)
 	touch $@
 
 $(EVERPARSE_OPT_PATH)/z3: $(EVERPARSE_OPT_PATH)/FStar/Makefile
