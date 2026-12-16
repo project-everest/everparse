@@ -32,14 +32,11 @@ pub(crate) fn impl_correct(s: &[u8]) -> bool
     let mut pi: [usize; 1] = [0usize; 1usize];
     let len: usize = s.len();
     while
-    true
+    (&pres)[0usize] && (&pi)[0usize] < len
     {
-        let res: bool = (&pres)[0usize];
         let i: usize = (&pi)[0usize];
-        if ! (res && i < len) { break };
-        let i0: usize = (&pi)[0usize];
-        let byte1: u8 = s[i0];
-        let i1: usize = i0.wrapping_add(1usize);
+        let byte1: u8 = s[i];
+        let i1: usize = i.wrapping_add(1usize);
         if byte1 <= 0x7fu8
         { (&mut pi)[0usize] = i1 }
         else if i1 == len
@@ -572,14 +569,11 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
     let mut pn: [usize; 1] = [1usize; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn)[0usize] > 0usize
     {
-        let res: bool = (&pres)[0usize];
-        let n: usize = (&pn)[0usize];
-        if ! (res && n > 0usize) { break };
         let off: usize = poffset[0usize];
-        let n0: usize = (&pn)[0usize];
-        if n0 > input.len().wrapping_sub(off)
+        let n: usize = (&pn)[0usize];
+        if n > input.len().wrapping_sub(off)
         { (&mut pres)[0usize] = false }
         else
         {
@@ -605,11 +599,10 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                     =
                         read_header(input·);
-                    let b: initial_byte_t = x._1;
                     if
-                    b.major_type == cbor_major_type_byte_string
+                    x._1.major_type == cbor_major_type_byte_string
                     ||
-                    b.major_type == cbor_major_type_text_string
+                    x._1.major_type == cbor_major_type_text_string
                     {
                         let offset1: usize = poffset[0usize];
                         let offset2: usize = poffset[0usize];
@@ -678,14 +671,14 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                         let _input3: &[u8] = _letpattern1.1;
                         input2
                     };
-                let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n0);
+                let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n);
                 let res2: bool = validate_recursive_step_count_leaf(input1, bound, &mut pn);
                 let count: usize = (&pn)[0usize];
                 if res2 || count > bound
                 { (&mut pres)[0usize] = false }
                 else
                 {
-                    let n·: usize = n0.wrapping_sub(1usize).wrapping_add(count);
+                    let n·: usize = n.wrapping_sub(1usize).wrapping_add(count);
                     (&mut pn)[0usize] = n·
                 }
             }
@@ -730,10 +723,8 @@ fn jump_raw_data_item(input: &[u8], offset: usize) -> usize
     let mut poffset: [usize; 1] = [offset; 1usize];
     let mut pn: [usize; 1] = [1usize; 1usize];
     while
-    true
+    (&pn)[0usize] > 0usize
     {
-        let n: usize = (&pn)[0usize];
-        if n <= 0usize { break };
         let off: usize = (&poffset)[0usize];
         let off1: usize = jump_header(input, off);
         let _letpattern: (&[u8], &[u8]) = input.split_at(off);
@@ -751,12 +742,11 @@ fn jump_raw_data_item(input: &[u8], offset: usize) -> usize
         x: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
         =
             read_header(input·);
-        let b: initial_byte_t = x._1;
         let off11: usize =
             if
-            b.major_type == cbor_major_type_byte_string
+            x._1.major_type == cbor_major_type_byte_string
             ||
-            b.major_type == cbor_major_type_text_string
+            x._1.major_type == cbor_major_type_text_string
             { off1.wrapping_add(argument_as_uint64(x._1, x._2) as usize) }
             else
             { off1 };
@@ -772,11 +762,11 @@ fn jump_raw_data_item(input: &[u8], offset: usize) -> usize
                 let _input3: &[u8] = _letpattern2.1;
                 input2
             };
-        let n0: usize = (&pn)[0usize];
+        let n: usize = (&pn)[0usize];
         let unused: usize = input.len().wrapping_sub(off11);
         crate::lowstar::ignore::ignore::<usize>(unused);
         let count: usize = jump_recursive_step_count_leaf(input1);
-        (&mut pn)[0usize] = n0.wrapping_sub(1usize).wrapping_add(count)
+        (&mut pn)[0usize] = n.wrapping_sub(1usize).wrapping_add(count)
     };
     (&poffset)[0usize]
 }
@@ -787,14 +777,11 @@ fn validate_raw_data_item_map_length_bounded(n: usize, input: &[u8], poffset: &m
     let mut pn: [usize; 1] = [1usize; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn)[0usize] > 0usize
     {
-        let res: bool = (&pres)[0usize];
-        let n1: usize = (&pn)[0usize];
-        if ! (res && n1 > 0usize) { break };
         let off: usize = poffset[0usize];
-        let n10: usize = (&pn)[0usize];
-        if n10 > input.len().wrapping_sub(off)
+        let n1: usize = (&pn)[0usize];
+        if n1 > input.len().wrapping_sub(off)
         { (&mut pres)[0usize] = false }
         else
         {
@@ -820,11 +807,10 @@ fn validate_raw_data_item_map_length_bounded(n: usize, input: &[u8], poffset: &m
                     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                     =
                         read_header(input·);
-                    let b: initial_byte_t = x._1;
                     if
-                    b.major_type == cbor_major_type_byte_string
+                    x._1.major_type == cbor_major_type_byte_string
                     ||
-                    b.major_type == cbor_major_type_text_string
+                    x._1.major_type == cbor_major_type_text_string
                     {
                         let offset1: usize = poffset[0usize];
                         let offset2: usize = poffset[0usize];
@@ -927,14 +913,14 @@ fn validate_raw_data_item_map_length_bounded(n: usize, input: &[u8], poffset: &m
                 { (&mut pres)[0usize] = false }
                 else
                 {
-                    let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n10);
+                    let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n1);
                     let res2: bool = validate_recursive_step_count_leaf(input1, bound, &mut pn);
                     let count: usize = (&pn)[0usize];
                     if res2 || count > bound
                     { (&mut pres)[0usize] = false }
                     else
                     {
-                        let n·: usize = n10.wrapping_sub(1usize).wrapping_add(count);
+                        let n·: usize = n1.wrapping_sub(1usize).wrapping_add(count);
                         (&mut pn)[0usize] = n·
                     }
                 }
@@ -971,14 +957,11 @@ fn validate_raw_data_item_nlist_bounded(
     let mut pn: [usize; 1] = [n; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn)[0usize] > 0usize
     {
-        let res: bool = (&pres)[0usize];
-        let n1: usize = (&pn)[0usize];
-        if ! (res && n1 > 0usize) { break };
         let off: usize = poffset[0usize];
-        let n10: usize = (&pn)[0usize];
-        if n10 > input.len().wrapping_sub(off)
+        let n1: usize = (&pn)[0usize];
+        if n1 > input.len().wrapping_sub(off)
         { (&mut pres)[0usize] = false }
         else
         {
@@ -1004,11 +987,10 @@ fn validate_raw_data_item_nlist_bounded(
                     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                     =
                         read_header(input·);
-                    let b: initial_byte_t = x._1;
                     if
-                    b.major_type == cbor_major_type_byte_string
+                    x._1.major_type == cbor_major_type_byte_string
                     ||
-                    b.major_type == cbor_major_type_text_string
+                    x._1.major_type == cbor_major_type_text_string
                     {
                         let offset1: usize = poffset[0usize];
                         let offset2: usize = poffset[0usize];
@@ -1077,7 +1059,7 @@ fn validate_raw_data_item_nlist_bounded(
                         let _input3: &[u8] = _letpattern1.1;
                         input2
                     };
-                let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n10);
+                let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n1);
                 let i: usize = jump_header(input1, 0usize);
                 let _letpattern1: (&[u8], &[u8]) = input1.split_at(i);
                 let r: u8 =
@@ -1215,7 +1197,7 @@ fn validate_raw_data_item_nlist_bounded(
                                 if ! res3
                                 { (&mut pres)[0usize] = false }
                                 else
-                                { (&mut pn)[0usize] = n10.wrapping_sub(1usize) }
+                                { (&mut pn)[0usize] = n1.wrapping_sub(1usize) }
                             }
                             else
                             {
@@ -1223,12 +1205,9 @@ fn validate_raw_data_item_nlist_bounded(
                                 let mut pfirst: [bool; 1] = [true; 1usize];
                                 let mut pres1: [bool; 1] = [true; 1usize];
                                 while
-                                true
+                                (&pres1)[0usize] && (&pn1)[0usize] > 0usize
                                 {
-                                    let res0: bool = (&pres1)[0usize];
                                     let n2: usize = (&pn1)[0usize];
-                                    if ! (res0 && n2 > 0usize) { break };
-                                    let n20: usize = (&pn1)[0usize];
                                     let first: bool = (&pfirst)[0usize];
                                     let dc: usize =
                                         if first
@@ -1264,20 +1243,19 @@ fn validate_raw_data_item_nlist_bounded(
                                     { (&mut pres1)[0usize] = false }
                                     else
                                     {
-                                        (&mut pn1)[0usize] = n20.wrapping_sub(1usize);
+                                        (&mut pn1)[0usize] = n2.wrapping_sub(1usize);
                                         (&mut pfirst)[0usize] = ! first
                                     }
                                 };
-                                let res3: bool = (&pres1)[0usize];
-                                if ! res3
+                                if ! (&pres1)[0usize]
                                 { (&mut pres)[0usize] = false }
                                 else
-                                { (&mut pn)[0usize] = n10.wrapping_sub(1usize) }
+                                { (&mut pn)[0usize] = n1.wrapping_sub(1usize) }
                             }
                         }
                     }
                     else
-                    { (&mut pn)[0usize] = n10.wrapping_sub(1usize).wrapping_add(count) }
+                    { (&mut pn)[0usize] = n1.wrapping_sub(1usize).wrapping_add(count) }
                 }
             }
         }
@@ -1421,8 +1399,7 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
         };
     let h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument =
         (&ph)[0usize];
-    let typ: u8 = h._1.major_type;
-    if typ == cbor_major_type_uint64 || typ == cbor_major_type_neg_int64
+    if h._1.major_type == cbor_major_type_uint64 || h._1.major_type == cbor_major_type_neg_int64
     {
         let i1: raw_uint64 =
             match h._2
@@ -1436,10 +1413,14 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
                 _ => panic!("Incomplete pattern matching")
             };
         let resi: cbor_int =
-            cbor_int { cbor_int_type: typ, cbor_int_size: i1.size, cbor_int_value: i1.value };
+            cbor_int
+            { cbor_int_type: h._1.major_type, cbor_int_size: i1.size, cbor_int_value: i1.value };
         cbor_raw::CBOR_Case_Int { v: resi }
     }
-    else if typ == cbor_major_type_text_string || typ == cbor_major_type_byte_string
+    else if
+    h._1.major_type == cbor_major_type_text_string
+    ||
+    h._1.major_type == cbor_major_type_byte_string
     {
         let i1: raw_uint64 =
             match h._2
@@ -1453,10 +1434,11 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
                 _ => panic!("Incomplete pattern matching")
             };
         let ress: cbor_string =
-            cbor_string { cbor_string_type: typ, cbor_string_size: i1.size, cbor_string_ptr: pc };
+            cbor_string
+            { cbor_string_type: h._1.major_type, cbor_string_size: i1.size, cbor_string_ptr: pc };
         cbor_raw::CBOR_Case_String { v: ress }
     }
-    else if typ == cbor_major_type_tagged
+    else if h._1.major_type == cbor_major_type_tagged
     {
         let tag: raw_uint64 =
             match h._2
@@ -1473,7 +1455,7 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
             cbor_serialized { cbor_serialized_header: tag, cbor_serialized_payload: pc };
         cbor_raw::CBOR_Case_Serialized_Tagged { v: rest }
     }
-    else if typ == cbor_major_type_array
+    else if h._1.major_type == cbor_major_type_array
     {
         let len: raw_uint64 =
             match h._2
@@ -1490,7 +1472,7 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
             cbor_serialized { cbor_serialized_header: len, cbor_serialized_payload: pc };
         cbor_raw::CBOR_Case_Serialized_Array { v: resa }
     }
-    else if typ == cbor_major_type_map
+    else if h._1.major_type == cbor_major_type_map
     {
         let len: raw_uint64 =
             match h._2
@@ -1663,12 +1645,10 @@ fn cbor_serialized_array_item <'a>(c: cbor_serialized <'a>, i: u64) -> cbor_raw 
     let mut pi: [usize; 1] = [0usize; 1usize];
     let mut pres: [&[u8]; 1] = [c.cbor_serialized_payload; 1usize];
     while
-    true
+    (&pi)[0usize] < j
     {
-        let i1: usize = (&pi)[0usize];
-        if i1 >= j { break };
         let res: &[u8] = (&pres)[0usize];
-        let i10: usize = (&pi)[0usize];
+        let i1: usize = (&pi)[0usize];
         let i2: usize = jump_raw_data_item(res, 0usize);
         let _letpattern: (&[u8], &[u8]) = res.split_at(i2);
         let res2: &[u8] =
@@ -1677,7 +1657,7 @@ fn cbor_serialized_array_item <'a>(c: cbor_serialized <'a>, i: u64) -> cbor_raw 
                 let input2: &[u8] = _letpattern.1;
                 input2
             };
-        (&mut pi)[0usize] = i10.wrapping_add(1usize);
+        (&mut pi)[0usize] = i1.wrapping_add(1usize);
         (&mut pres)[0usize] = res2
     };
     let res: &[u8] = (&pres)[0usize];
@@ -1746,10 +1726,8 @@ fn cbor_array_iterator_init_with_depth <'a>(c: cbor_raw <'a>) ->
               { _0: i· }
           },
         cbor_raw::CBOR_Case_Array { v: c· } =>
-          {
-              let i: &[cbor_raw] = c·.cbor_array_ptr;
-              cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: i }
-          },
+          cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice
+          { _0: c·.cbor_array_ptr },
         _ => panic!("Incomplete pattern matching")
     }
 }
@@ -1773,8 +1751,7 @@ fn cbor_array_iterator_next_with_depth <'b, 'a>(
     cbor_raw
     <'a>
 {
-    let iter: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    match iter
+    match pi[0usize]
     {
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
@@ -1810,11 +1787,8 @@ fn cbor_map_iterator_init_with_depth <'a>(c: cbor_raw <'a>) ->
               { _0: i· }
           },
         cbor_raw::CBOR_Case_Map { v: c· } =>
-          {
-              let i: &[cbor_map_entry] = c·.cbor_map_ptr;
-              cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice
-              { _0: i }
-          },
+          cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice
+          { _0: c·.cbor_map_ptr },
         _ => panic!("Incomplete pattern matching")
     }
 }
@@ -1842,8 +1816,7 @@ fn cbor_map_iterator_next_with_depth <'b, 'a>(
     cbor_map_entry
     <'a>
 {
-    let iter: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = pi[0usize];
-    match iter
+    match pi[0usize]
     {
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
@@ -1891,10 +1864,8 @@ fn cbor_array_iterator_init <'a>(c: cbor_raw <'a>) ->
               { _0: i· }
           },
         cbor_raw::CBOR_Case_Array { v: c· } =>
-          {
-              let i: &[cbor_raw] = c·.cbor_array_ptr;
-              cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: i }
-          },
+          cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice
+          { _0: c·.cbor_array_ptr },
         _ => panic!("Incomplete pattern matching")
     }
 }
@@ -1917,8 +1888,7 @@ fn cbor_array_iterator_next <'b, 'a>(
     cbor_raw
     <'a>
 {
-    let iter: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = pi[0usize];
-    match iter
+    match pi[0usize]
     {
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
@@ -2004,11 +1974,8 @@ fn cbor_map_iterator_init <'a>(c: cbor_raw <'a>) ->
               { _0: i· }
           },
         cbor_raw::CBOR_Case_Map { v: c· } =>
-          {
-              let i: &[cbor_map_entry] = c·.cbor_map_ptr;
-              cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice
-              { _0: i }
-          },
+          cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice
+          { _0: c·.cbor_map_ptr },
         _ => panic!("Incomplete pattern matching")
     }
 }
@@ -2033,8 +2000,7 @@ fn cbor_map_iterator_next <'b, 'a>(
     cbor_map_entry
     <'a>
 {
-    let iter: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = pi[0usize];
-    match iter
+    match pi[0usize]
     {
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
@@ -2351,11 +2317,10 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
         let res1: bool = size_header(xh1, out);
         if res1
         {
-            let b: initial_byte_t = xh1._1;
             if
-            b.major_type == cbor_major_type_byte_string
+            xh1._1.major_type == cbor_major_type_byte_string
             ||
-            b.major_type == cbor_major_type_text_string
+            xh1._1.major_type == cbor_major_type_text_string
             {
                 let x2·: &[u8] =
                     match x·
@@ -2373,186 +2338,159 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
                     true
                 }
             }
-            else
+            else if xh1._1.major_type == cbor_major_type_array
             {
-                let b0: initial_byte_t = xh1._1;
-                if b0.major_type == cbor_major_type_array
+                if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
                 {
-                    if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
-                    {
-                        let a: &[cbor_raw] =
-                            match
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Array { v: a } =>
-                                  option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
-                                  { v: a.cbor_array_ptr },
-                                _ =>
-                                  option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::None
-                            }
-                            {
-                                option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
-                                { v: v1 }
-                                => v1,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let mut pres: [bool; 1] = [true; 1usize];
-                        let mut pi: [usize; 1] = [0usize; 1usize];
-                        let len: usize = a.len();
-                        while
-                        true
+                    let a: &[cbor_raw] =
+                        match
+                        match x·
                         {
-                            let res: bool = (&pres)[0usize];
-                            let i: usize = (&pi)[0usize];
-                            if ! (res && i < len) { break };
-                            let i0: usize = (&pi)[0usize];
-                            let e: cbor_raw = a[i0];
-                            let res0: bool = siz·_d(e, out);
-                            if res0
-                            {
-                                let i·: usize = i0.wrapping_add(1usize);
-                                (&mut pi)[0usize] = i·
-                            }
-                            else
-                            { (&mut pres)[0usize] = false }
-                        };
-                        (&pres)[0usize]
-                    }
-                    else
-                    {
-                        let x2·: &[u8] =
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
-                                  xs.cbor_serialized_payload,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let length: usize = x2·.len();
-                        let cur: usize = out[0usize];
-                        if cur < length
-                        { false }
-                        else
-                        {
-                            out[0usize] = cur.wrapping_sub(length);
-                            true
+                            cbor_raw::CBOR_Case_Array { v: a } =>
+                              option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
+                              { v: a.cbor_array_ptr },
+                            _ => option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::None
                         }
-                    }
+                        {
+                            option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
+                            { v: v1 }
+                            => v1,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let mut pres: [bool; 1] = [true; 1usize];
+                    let mut pi: [usize; 1] = [0usize; 1usize];
+                    let len: usize = a.len();
+                    while
+                    (&pres)[0usize] && (&pi)[0usize] < len
+                    {
+                        let i: usize = (&pi)[0usize];
+                        let e: cbor_raw = a[i];
+                        let res: bool = siz·_d(e, out);
+                        if res
+                        {
+                            let i·: usize = i.wrapping_add(1usize);
+                            (&mut pi)[0usize] = i·
+                        }
+                        else
+                        { (&mut pres)[0usize] = false }
+                    };
+                    (&pres)[0usize]
                 }
                 else
                 {
-                    let b1: initial_byte_t = xh1._1;
-                    if b1.major_type == cbor_major_type_map
-                    {
-                        if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+                    let x2·: &[u8] =
+                        match x·
                         {
-                            let a: &[cbor_map_entry] =
-                                match
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Map { v: a } =>
-                                      option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
-                                      { v: a.cbor_map_ptr },
-                                    _ =>
-                                      option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::None
-                                }
-                                {
-                                    option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
-                                    { v: v1 }
-                                    => v1,
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            let mut pres: [bool; 1] = [true; 1usize];
-                            let mut pi: [usize; 1] = [0usize; 1usize];
-                            let len: usize = a.len();
-                            while
-                            true
-                            {
-                                let res: bool = (&pres)[0usize];
-                                let i: usize = (&pi)[0usize];
-                                if ! (res && i < len) { break };
-                                let i0: usize = (&pi)[0usize];
-                                let e: cbor_map_entry = a[i0];
-                                let x1: cbor_raw = e.cbor_map_entry_key;
-                                let res11: bool = siz·_d(x1, out);
-                                let res0: bool =
-                                    if res11
-                                    {
-                                        let x2: cbor_raw = e.cbor_map_entry_value;
-                                        siz·_d(x2, out)
-                                    }
-                                    else
-                                    { false };
-                                if res0
-                                {
-                                    let i·: usize = i0.wrapping_add(1usize);
-                                    (&mut pi)[0usize] = i·
-                                }
-                                else
-                                { (&mut pres)[0usize] = false }
-                            };
-                            (&pres)[0usize]
-                        }
-                        else
-                        {
-                            let x2·: &[u8] =
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
-                                      xs.cbor_serialized_payload,
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            let length: usize = x2·.len();
-                            let cur: usize = out[0usize];
-                            if cur < length
-                            { false }
-                            else
-                            {
-                                out[0usize] = cur.wrapping_sub(length);
-                                true
-                            }
-                        }
-                    }
+                            cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
+                              xs.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
                     else
                     {
-                        let b2: initial_byte_t = xh1._1;
-                        if b2.major_type == cbor_major_type_tagged
-                        {
-                            if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
-                            {
-                                let x2·: cbor_raw =
-                                    match x·
-                                    {
-                                        cbor_raw::CBOR_Case_Tagged { v: tg } =>
-                                          tg.cbor_tagged_ptr[0usize],
-                                        _ => panic!("Incomplete pattern matching")
-                                    };
-                                siz·_d(x2·, out)
-                            }
-                            else
-                            {
-                                let x2·: &[u8] =
-                                    match x·
-                                    {
-                                        cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
-                                          ser.cbor_serialized_payload,
-                                        _ => panic!("Incomplete pattern matching")
-                                    };
-                                let length: usize = x2·.len();
-                                let cur: usize = out[0usize];
-                                if cur < length
-                                { false }
-                                else
-                                {
-                                    out[0usize] = cur.wrapping_sub(length);
-                                    true
-                                }
-                            }
-                        }
-                        else
-                        { true }
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
                     }
                 }
             }
+            else if xh1._1.major_type == cbor_major_type_map
+            {
+                if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+                {
+                    let a: &[cbor_map_entry] =
+                        match
+                        match x·
+                        {
+                            cbor_raw::CBOR_Case_Map { v: a } =>
+                              option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
+                              { v: a.cbor_map_ptr },
+                            _ =>
+                              option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::None
+                        }
+                        {
+                            option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
+                            { v: v1 }
+                            => v1,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let mut pres: [bool; 1] = [true; 1usize];
+                    let mut pi: [usize; 1] = [0usize; 1usize];
+                    let len: usize = a.len();
+                    while
+                    (&pres)[0usize] && (&pi)[0usize] < len
+                    {
+                        let i: usize = (&pi)[0usize];
+                        let e: cbor_map_entry = a[i];
+                        let res11: bool = siz·_d(e.cbor_map_entry_key, out);
+                        let res: bool =
+                            if res11 { siz·_d(e.cbor_map_entry_value, out) } else { false };
+                        if res
+                        {
+                            let i·: usize = i.wrapping_add(1usize);
+                            (&mut pi)[0usize] = i·
+                        }
+                        else
+                        { (&mut pres)[0usize] = false }
+                    };
+                    (&pres)[0usize]
+                }
+                else
+                {
+                    let x2·: &[u8] =
+                        match x·
+                        {
+                            cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
+                              xs.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
+                    else
+                    {
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
+                    }
+                }
+            }
+            else if xh1._1.major_type == cbor_major_type_tagged
+            {
+                if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
+                {
+                    let x2·: cbor_raw =
+                        match x·
+                        {
+                            cbor_raw::CBOR_Case_Tagged { v: tg } => tg.cbor_tagged_ptr[0usize],
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    siz·_d(x2·, out)
+                }
+                else
+                {
+                    let x2·: &[u8] =
+                        match x·
+                        {
+                            cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
+                              ser.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
+                    else
+                    {
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
+                    }
+                }
+            }
+            else
+            { true }
         }
         else
         { false }
@@ -2566,11 +2504,10 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
         let res1: bool = size_header(xh1, out);
         if res1
         {
-            let b: initial_byte_t = xh1._1;
             if
-            b.major_type == cbor_major_type_byte_string
+            xh1._1.major_type == cbor_major_type_byte_string
             ||
-            b.major_type == cbor_major_type_text_string
+            xh1._1.major_type == cbor_major_type_text_string
             {
                 let x2·: &[u8] =
                     match x·
@@ -2588,98 +2525,86 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
                     true
                 }
             }
-            else
+            else if xh1._1.major_type == cbor_major_type_array
             {
-                let b0: initial_byte_t = xh1._1;
-                if b0.major_type == cbor_major_type_array
+                if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
+                { true }
+                else
                 {
-                    if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
-                    { true }
+                    let x2·: &[u8] =
+                        match x·
+                        {
+                            cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
+                              xs.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
                     else
                     {
-                        let x2·: &[u8] =
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
-                                  xs.cbor_serialized_payload,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let length: usize = x2·.len();
-                        let cur: usize = out[0usize];
-                        if cur < length
-                        { false }
-                        else
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
+                    }
+                }
+            }
+            else if xh1._1.major_type == cbor_major_type_map
+            {
+                if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+                { true }
+                else
+                {
+                    let x2·: &[u8] =
+                        match x·
                         {
-                            out[0usize] = cur.wrapping_sub(length);
-                            true
-                        }
+                            cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
+                              xs.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
+                    else
+                    {
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
+                    }
+                }
+            }
+            else if xh1._1.major_type == cbor_major_type_tagged
+            {
+                if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
+                {
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Tagged { .. } => false,
+                        _ => panic!("Incomplete pattern matching")
                     }
                 }
                 else
                 {
-                    let b1: initial_byte_t = xh1._1;
-                    if b1.major_type == cbor_major_type_map
-                    {
-                        if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
-                        { true }
-                        else
+                    let x2·: &[u8] =
+                        match x·
                         {
-                            let x2·: &[u8] =
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
-                                      xs.cbor_serialized_payload,
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            let length: usize = x2·.len();
-                            let cur: usize = out[0usize];
-                            if cur < length
-                            { false }
-                            else
-                            {
-                                out[0usize] = cur.wrapping_sub(length);
-                                true
-                            }
-                        }
-                    }
+                            cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
+                              ser.cbor_serialized_payload,
+                            _ => panic!("Incomplete pattern matching")
+                        };
+                    let length: usize = x2·.len();
+                    let cur: usize = out[0usize];
+                    if cur < length
+                    { false }
                     else
                     {
-                        let b2: initial_byte_t = xh1._1;
-                        if b2.major_type == cbor_major_type_tagged
-                        {
-                            if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
-                            {
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Tagged { .. } => false,
-                                    _ => panic!("Incomplete pattern matching")
-                                }
-                            }
-                            else
-                            {
-                                let x2·: &[u8] =
-                                    match x·
-                                    {
-                                        cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
-                                          ser.cbor_serialized_payload,
-                                        _ => panic!("Incomplete pattern matching")
-                                    };
-                                let length: usize = x2·.len();
-                                let cur: usize = out[0usize];
-                                if cur < length
-                                { false }
-                                else
-                                {
-                                    out[0usize] = cur.wrapping_sub(length);
-                                    true
-                                }
-                            }
-                        }
-                        else
-                        { true }
+                        out[0usize] = cur.wrapping_sub(length);
+                        true
                     }
                 }
             }
+            else
+            { true }
         }
         else
         { false }
@@ -2690,13 +2615,7 @@ fn cbor_size(x: cbor_raw, bound: usize) -> usize
 {
     let mut output: [usize; 1] = [bound; 1usize];
     let res: bool = siz·_d(x, &mut output);
-    if res
-    {
-        let rem: usize = (&output)[0usize];
-        bound.wrapping_sub(rem)
-    }
-    else
-    { 0usize }
+    if res { bound.wrapping_sub((&output)[0usize]) } else { 0usize }
 }
 
 fn dsnd__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument(
@@ -2867,9 +2786,10 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
         =
             cbor_raw_with_perm_get_header_d(x·);
         let res1: usize = write_header(xh1, out, offset);
-        let b: initial_byte_t = xh1._1;
         if
-        b.major_type == cbor_major_type_byte_string || b.major_type == cbor_major_type_text_string
+        xh1._1.major_type == cbor_major_type_byte_string
+        ||
+        xh1._1.major_type == cbor_major_type_text_string
         {
             let x2·: &[u8] =
                 match x·
@@ -2887,171 +2807,149 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
             sp21.copy_from_slice(x2·);
             res1.wrapping_add(length)
         }
-        else
+        else if xh1._1.major_type == cbor_major_type_array
         {
-            let b0: initial_byte_t = xh1._1;
-            if b0.major_type == cbor_major_type_array
+            if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
             {
-                if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
-                {
-                    let a: &[cbor_raw] =
-                        match
-                        match x·
-                        {
-                            cbor_raw::CBOR_Case_Array { v: a } =>
-                              option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
-                              { v: a.cbor_array_ptr },
-                            _ => option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::None
-                        }
-                        {
-                            option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
-                            { v: v1 }
-                            => v1,
-                            _ => panic!("Incomplete pattern matching")
-                        };
-                    let mut pres: [usize; 1] = [res1; 1usize];
-                    let mut pi: [usize; 1] = [0usize; 1usize];
-                    let len: usize = a.len();
-                    while
-                    true
+                let a: &[cbor_raw] =
+                    match
+                    match x·
                     {
-                        let i: usize = (&pi)[0usize];
-                        if i >= len { break };
-                        let i0: usize = (&pi)[0usize];
-                        let off: usize = (&pres)[0usize];
-                        let e: cbor_raw = a[i0];
-                        let i·: usize = i0.wrapping_add(1usize);
-                        let res: usize = ser·_d(e, out, off);
-                        (&mut pi)[0usize] = i·;
-                        (&mut pres)[0usize] = res
+                        cbor_raw::CBOR_Case_Array { v: a } =>
+                          option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
+                          { v: a.cbor_array_ptr },
+                        _ => option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::None
+                    }
+                    {
+                        option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_raw::Some
+                        { v: v1 }
+                        => v1,
+                        _ => panic!("Incomplete pattern matching")
                     };
-                    (&pres)[0usize]
-                }
-                else
+                let mut pres: [usize; 1] = [res1; 1usize];
+                let mut pi: [usize; 1] = [0usize; 1usize];
+                let len: usize = a.len();
+                while
+                (&pi)[0usize] < len
                 {
-                    let x2·: &[u8] =
-                        match x·
-                        {
-                            cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
-                              xs.cbor_serialized_payload,
-                            _ => panic!("Incomplete pattern matching")
-                        };
-                    let length: usize = x2·.len();
-                    let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                    let _sp11: &[u8] = _letpattern.0;
-                    let sp12: &mut [u8] = _letpattern.1;
-                    let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                    let sp21: &mut [u8] = _letpattern1.0;
-                    let _sp22: &[u8] = _letpattern1.1;
-                    sp21.copy_from_slice(x2·);
-                    res1.wrapping_add(length)
-                }
+                    let i: usize = (&pi)[0usize];
+                    let off: usize = (&pres)[0usize];
+                    let e: cbor_raw = a[i];
+                    let i·: usize = i.wrapping_add(1usize);
+                    let res: usize = ser·_d(e, out, off);
+                    (&mut pi)[0usize] = i·;
+                    (&mut pres)[0usize] = res
+                };
+                (&pres)[0usize]
             }
             else
             {
-                let b1: initial_byte_t = xh1._1;
-                if b1.major_type == cbor_major_type_map
-                {
-                    if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+                let x2·: &[u8] =
+                    match x·
                     {
-                        let a: &[cbor_map_entry] =
-                            match
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Map { v: a } =>
-                                  option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
-                                  { v: a.cbor_map_ptr },
-                                _ =>
-                                  option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::None
-                            }
-                            {
-                                option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
-                                { v: v1 }
-                                => v1,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let mut pres: [usize; 1] = [res1; 1usize];
-                        let mut pi: [usize; 1] = [0usize; 1usize];
-                        let len: usize = a.len();
-                        while
-                        true
-                        {
-                            let i: usize = (&pi)[0usize];
-                            if i >= len { break };
-                            let i0: usize = (&pi)[0usize];
-                            let off: usize = (&pres)[0usize];
-                            let e: cbor_map_entry = a[i0];
-                            let i·: usize = i0.wrapping_add(1usize);
-                            let x1: cbor_raw = e.cbor_map_entry_key;
-                            let res11: usize = ser·_d(x1, out, off);
-                            let x2: cbor_raw = e.cbor_map_entry_value;
-                            let res: usize = ser·_d(x2, out, res11);
-                            (&mut pi)[0usize] = i·;
-                            (&mut pres)[0usize] = res
-                        };
-                        (&pres)[0usize]
-                    }
-                    else
-                    {
-                        let x2·: &[u8] =
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
-                                  xs.cbor_serialized_payload,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let length: usize = x2·.len();
-                        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                        let _sp11: &[u8] = _letpattern.0;
-                        let sp12: &mut [u8] = _letpattern.1;
-                        let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                        let sp21: &mut [u8] = _letpattern1.0;
-                        let _sp22: &[u8] = _letpattern1.1;
-                        sp21.copy_from_slice(x2·);
-                        res1.wrapping_add(length)
-                    }
-                }
-                else
-                {
-                    let b2: initial_byte_t = xh1._1;
-                    if b2.major_type == cbor_major_type_tagged
-                    {
-                        if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
-                        {
-                            let x2·: cbor_raw =
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Tagged { v: tg } =>
-                                      tg.cbor_tagged_ptr[0usize],
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            ser·_d(x2·, out, res1)
-                        }
-                        else
-                        {
-                            let x2·: &[u8] =
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
-                                      ser.cbor_serialized_payload,
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            let length: usize = x2·.len();
-                            let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                            let _sp11: &[u8] = _letpattern.0;
-                            let sp12: &mut [u8] = _letpattern.1;
-                            let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                            let sp21: &mut [u8] = _letpattern1.0;
-                            let _sp22: &[u8] = _letpattern1.1;
-                            sp21.copy_from_slice(x2·);
-                            res1.wrapping_add(length)
-                        }
-                    }
-                    else
-                    { res1 }
-                }
+                        cbor_raw::CBOR_Case_Serialized_Array { v: xs } => xs.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
             }
         }
+        else if xh1._1.major_type == cbor_major_type_map
+        {
+            if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+            {
+                let a: &[cbor_map_entry] =
+                    match
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Map { v: a } =>
+                          option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
+                          { v: a.cbor_map_ptr },
+                        _ => option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::None
+                    }
+                    {
+                        option__Pulse_Lib_Slice_slice·CBOR_Pulse_Raw_Type_cbor_map_entry::Some
+                        { v: v1 }
+                        => v1,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let mut pres: [usize; 1] = [res1; 1usize];
+                let mut pi: [usize; 1] = [0usize; 1usize];
+                let len: usize = a.len();
+                while
+                (&pi)[0usize] < len
+                {
+                    let i: usize = (&pi)[0usize];
+                    let off: usize = (&pres)[0usize];
+                    let e: cbor_map_entry = a[i];
+                    let i·: usize = i.wrapping_add(1usize);
+                    let res11: usize = ser·_d(e.cbor_map_entry_key, out, off);
+                    let res: usize = ser·_d(e.cbor_map_entry_value, out, res11);
+                    (&mut pi)[0usize] = i·;
+                    (&mut pres)[0usize] = res
+                };
+                (&pres)[0usize]
+            }
+            else
+            {
+                let x2·: &[u8] =
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Serialized_Map { v: xs } => xs.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
+            }
+        }
+        else if xh1._1.major_type == cbor_major_type_tagged
+        {
+            if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
+            {
+                let x2·: cbor_raw =
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Tagged { v: tg } => tg.cbor_tagged_ptr[0usize],
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                ser·_d(x2·, out, res1)
+            }
+            else
+            {
+                let x2·: &[u8] =
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
+                          ser.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
+            }
+        }
+        else
+        { res1 }
     }
     else
     {
@@ -3060,9 +2958,10 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
         =
             cbor_raw_with_perm_get_header_d(x·);
         let res1: usize = write_header(xh1, out, offset);
-        let b: initial_byte_t = xh1._1;
         if
-        b.major_type == cbor_major_type_byte_string || b.major_type == cbor_major_type_text_string
+        xh1._1.major_type == cbor_major_type_byte_string
+        ||
+        xh1._1.major_type == cbor_major_type_text_string
         {
             let x2·: &[u8] =
                 match x·
@@ -3080,98 +2979,84 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
             sp21.copy_from_slice(x2·);
             res1.wrapping_add(length)
         }
-        else
+        else if xh1._1.major_type == cbor_major_type_array
         {
-            let b0: initial_byte_t = xh1._1;
-            if b0.major_type == cbor_major_type_array
+            if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
+            { res1 }
+            else
             {
-                if match x· { cbor_raw::CBOR_Case_Array { .. } => true, _ => false }
-                { res1 }
-                else
+                let x2·: &[u8] =
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Serialized_Array { v: xs } => xs.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
+            }
+        }
+        else if xh1._1.major_type == cbor_major_type_map
+        {
+            if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
+            { res1 }
+            else
+            {
+                let x2·: &[u8] =
+                    match x·
+                    {
+                        cbor_raw::CBOR_Case_Serialized_Map { v: xs } => xs.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
+            }
+        }
+        else if xh1._1.major_type == cbor_major_type_tagged
+        {
+            if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
+            {
+                match x·
                 {
-                    let x2·: &[u8] =
-                        match x·
-                        {
-                            cbor_raw::CBOR_Case_Serialized_Array { v: xs } =>
-                              xs.cbor_serialized_payload,
-                            _ => panic!("Incomplete pattern matching")
-                        };
-                    let length: usize = x2·.len();
-                    let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                    let _sp11: &[u8] = _letpattern.0;
-                    let sp12: &mut [u8] = _letpattern.1;
-                    let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                    let sp21: &mut [u8] = _letpattern1.0;
-                    let _sp22: &[u8] = _letpattern1.1;
-                    sp21.copy_from_slice(x2·);
-                    res1.wrapping_add(length)
+                    cbor_raw::CBOR_Case_Tagged { .. } => res1,
+                    _ => panic!("Incomplete pattern matching")
                 }
             }
             else
             {
-                let b1: initial_byte_t = xh1._1;
-                if b1.major_type == cbor_major_type_map
-                {
-                    if match x· { cbor_raw::CBOR_Case_Map { .. } => true, _ => false }
-                    { res1 }
-                    else
+                let x2·: &[u8] =
+                    match x·
                     {
-                        let x2·: &[u8] =
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Serialized_Map { v: xs } =>
-                                  xs.cbor_serialized_payload,
-                                _ => panic!("Incomplete pattern matching")
-                            };
-                        let length: usize = x2·.len();
-                        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                        let _sp11: &[u8] = _letpattern.0;
-                        let sp12: &mut [u8] = _letpattern.1;
-                        let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                        let sp21: &mut [u8] = _letpattern1.0;
-                        let _sp22: &[u8] = _letpattern1.1;
-                        sp21.copy_from_slice(x2·);
-                        res1.wrapping_add(length)
-                    }
-                }
-                else
-                {
-                    let b2: initial_byte_t = xh1._1;
-                    if b2.major_type == cbor_major_type_tagged
-                    {
-                        if match x· { cbor_raw::CBOR_Case_Tagged { .. } => true, _ => false }
-                        {
-                            match x·
-                            {
-                                cbor_raw::CBOR_Case_Tagged { .. } => res1,
-                                _ => panic!("Incomplete pattern matching")
-                            }
-                        }
-                        else
-                        {
-                            let x2·: &[u8] =
-                                match x·
-                                {
-                                    cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
-                                      ser.cbor_serialized_payload,
-                                    _ => panic!("Incomplete pattern matching")
-                                };
-                            let length: usize = x2·.len();
-                            let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                            let _sp11: &[u8] = _letpattern.0;
-                            let sp12: &mut [u8] = _letpattern.1;
-                            let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                            let sp21: &mut [u8] = _letpattern1.0;
-                            let _sp22: &[u8] = _letpattern1.1;
-                            sp21.copy_from_slice(x2·);
-                            res1.wrapping_add(length)
-                        }
-                    }
-                    else
-                    { res1 }
-                }
+                        cbor_raw::CBOR_Case_Serialized_Tagged { v: ser } =>
+                          ser.cbor_serialized_payload,
+                        _ => panic!("Incomplete pattern matching")
+                    };
+                let length: usize = x2·.len();
+                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = _letpattern.0;
+                let sp12: &mut [u8] = _letpattern.1;
+                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = _letpattern1.0;
+                let _sp22: &[u8] = _letpattern1.1;
+                sp21.copy_from_slice(x2·);
+                res1.wrapping_add(length)
             }
         }
+        else
+        { res1 }
     }
 }
 
@@ -3192,19 +3077,16 @@ fn lex_compare_bytes(s1: &[u8], s2: &[u8]) -> i16
             else if 0usize < n2 { -1i16 } else { 0i16 };
             1usize];
     while
-    true
+    (&pres)[0usize] == 0i16 && (&pi1)[0usize] < n1
     {
-        let res: i16 = (&pres)[0usize];
         let i1: usize = (&pi1)[0usize];
-        if ! (res == 0i16 && i1 < n1) { break };
-        let i10: usize = (&pi1)[0usize];
-        let x1: u8 = s1[i10];
+        let x1: u8 = s1[i1];
         let i2: usize = (&pi2)[0usize];
         let x2: u8 = s2[i2];
         let c: i16 = impl_uint8_compare(x1, x2);
         if c == 0i16
         {
-            let i1·: usize = i10.wrapping_add(1usize);
+            let i1·: usize = i1.wrapping_add(1usize);
             let i2·: usize = i2.wrapping_add(1usize);
             let ci1·: bool = i1· < n1;
             let ci2·: bool = i2· < n2;
@@ -3245,14 +3127,10 @@ fn impl_check_map_depth_aux(bound: usize, pl: &mut [&[u8]], n1: usize) -> bool
     let mut pn: [usize; 1] = [n1; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn)[0usize] > 0usize
     {
-        let res: bool = (&pres)[0usize];
-        let n: usize = (&pn)[0usize];
-        if ! (res && n > 0usize) { break };
         let l: &[u8] = pl[0usize];
-        let n0: usize = (&pn)[0usize];
-        let n·: usize = n0.wrapping_sub(1usize);
+        let n·: usize = ((&pn)[0usize]).wrapping_sub(1usize);
         let i: usize = jump_header(l, 0usize);
         let _letpattern: (&[u8], &[u8]) = l.split_at(i);
         let hd: &[u8] = _letpattern.0;
@@ -3261,12 +3139,11 @@ fn impl_check_map_depth_aux(bound: usize, pl: &mut [&[u8]], n1: usize) -> bool
         h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
         =
             read_header(hd);
-        let b: initial_byte_t = h._1;
         let i1: usize =
             if
-            b.major_type == cbor_major_type_byte_string
+            h._1.major_type == cbor_major_type_byte_string
             ||
-            b.major_type == cbor_major_type_text_string
+            h._1.major_type == cbor_major_type_text_string
             { argument_as_uint64(h._1, h._2) as usize }
             else
             { 0usize };
@@ -3287,13 +3164,13 @@ fn impl_check_map_depth_aux(bound: usize, pl: &mut [&[u8]], n1: usize) -> bool
             else
             {
                 pl[0usize] = tl;
-                let res0: bool =
+                let res: bool =
                     impl_check_map_depth_aux(
                         bound.wrapping_sub(1usize),
                         pl,
                         impl_remaining_data_items_header(h)
                     );
-                if res0 { (&mut pn)[0usize] = n· } else { (&mut pres)[0usize] = false }
+                if res { (&mut pn)[0usize] = n· } else { (&mut pres)[0usize] = false }
             }
         }
         else
@@ -3373,25 +3250,20 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                     let _input2: &[u8] = _letpattern2.1;
                     input1
                 };
-            let
-            mut
-            ph:
-            [dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument;
-            1]
-            =
-                [h1; 1usize];
             let i3: usize = jump_header(map1, 0usize);
             let _letpattern3: (&[u8], &[u8]) = map1.split_at(i3);
             let c1: &[u8] =
                 {
-                    let ph3: &[u8] = _letpattern3.0;
+                    let ph: &[u8] = _letpattern3.0;
                     let outc: &[u8] = _letpattern3.1;
                     let
                     h:
                     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                     =
-                        read_header(ph3);
-                    (&mut ph)[0usize] = h;
+                        read_header(ph);
+                    crate::lowstar::ignore::ignore::<dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument>(
+                        h
+                    );
                     outc
                 };
             let nv1: usize =
@@ -3417,14 +3289,16 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
             let _letpattern5: (&[u8], &[u8]) = map2.split_at(i5);
             let c2: &[u8] =
                 {
-                    let ph3: &[u8] = _letpattern5.0;
+                    let ph: &[u8] = _letpattern5.0;
                     let outc: &[u8] = _letpattern5.1;
                     let
                     h:
                     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                     =
-                        read_header(ph3);
-                    (&mut ph)[0usize] = h;
+                        read_header(ph);
+                    crate::lowstar::ignore::ignore::<dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument>(
+                        h
+                    );
                     outc
                 };
             let nv2: usize =
@@ -3442,14 +3316,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
             let mut pn: [usize; 1] = [nv1; 1usize];
             let mut pres: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
             while
-            true
+            (&pn)[0usize] > 0usize && eq_Some_true((&pres)[0usize])
             {
-                let n: usize = (&pn)[0usize];
-                let res: option__bool = (&pres)[0usize];
-                if ! (n > 0usize && eq_Some_true(res)) { break };
                 let l: &[u8] = (&pl)[0usize];
-                let n0: usize = (&pn)[0usize];
-                let n·: usize = n0.wrapping_sub(1usize);
+                let n·: usize = ((&pn)[0usize]).wrapping_sub(1usize);
                 let i6: usize = jump_raw_data_item(l, 0usize);
                 let _letpattern6: (&[u8], &[u8]) = l.split_at(i6);
                 let lh: &[u8] = _letpattern6.0;
@@ -3463,15 +3333,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                 let mut pres1: [option__bool; 1] = [option__bool::Some { v: false }; 1usize];
                 let mut pcont: [bool; 1] = [true; 1usize];
                 while
-                true
+                (&pn1)[0usize] > 0usize && eq_Some_false((&pres1)[0usize]) && (&pcont)[0usize]
                 {
-                    let n1: usize = (&pn1)[0usize];
-                    let res0: option__bool = (&pres1)[0usize];
-                    let cont: bool = (&pcont)[0usize];
-                    if ! (n1 > 0usize && eq_Some_false(res0) && cont) { break };
                     let l3: &[u8] = (&pll)[0usize];
-                    let n10: usize = (&pn1)[0usize];
-                    let n·1: usize = n10.wrapping_sub(1usize);
+                    let n·1: usize = ((&pn1)[0usize]).wrapping_sub(1usize);
                     let i8: usize = jump_raw_data_item(l3, 0usize);
                     let _letpattern8: (&[u8], &[u8]) = l3.split_at(i8);
                     let lh1: &[u8] = _letpattern8.0;
@@ -3481,11 +3346,8 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                     let mut pl2: [&[u8]; 1] = [lh1; 1usize];
                     let mut pres2: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
                     while
-                    true
+                    eq_Some_true((&pres2)[0usize]) && (&pn2)[0usize] > 0usize
                     {
-                        let res1: option__bool = (&pres2)[0usize];
-                        let n2: usize = (&pn2)[0usize];
-                        if ! (eq_Some_true(res1) && n2 > 0usize) { break };
                         let l1·: &[u8] = (&pl1)[0usize];
                         let l2·: &[u8] = (&pl2)[0usize];
                         let r: option__bool =
@@ -3494,10 +3356,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                         { (&mut pres2)[0usize] = r }
                         else
                         {
-                            let n20: usize = (&pn2)[0usize];
+                            let n: usize = (&pn2)[0usize];
                             if eq_Some_true(r)
                             {
-                                let n·2: usize = n20.wrapping_sub(1usize);
+                                let n·2: usize = n.wrapping_sub(1usize);
                                 let i9: usize = jump_raw_data_item(l1·, 0usize);
                                 let _letpattern9: (&[u8], &[u8]) = l1·.split_at(i9);
                                 let tl1: &[u8] =
@@ -3544,12 +3406,11 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                 { (&mut pres2)[0usize] = option__bool::Some { v: false } }
                                 else
                                 {
-                                    let b: initial_byte_t = h11._1;
                                     let i11: usize =
                                         if
-                                        b.major_type == cbor_major_type_byte_string
+                                        h11._1.major_type == cbor_major_type_byte_string
                                         ||
-                                        b.major_type == cbor_major_type_text_string
+                                        h11._1.major_type == cbor_major_type_text_string
                                         { argument_as_uint64(h11._1, h11._2) as usize }
                                         else
                                         { 0usize };
@@ -3558,14 +3419,13 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                     let tl1·: &[u8] = _letpattern11.1;
                                     let n·2: usize =
                                         (impl_remaining_data_items_header(h11)).wrapping_add(
-                                            n20.wrapping_sub(1usize)
+                                            n.wrapping_sub(1usize)
                                         );
-                                    let b0: initial_byte_t = h21._1;
                                     let i12: usize =
                                         if
-                                        b0.major_type == cbor_major_type_byte_string
+                                        h21._1.major_type == cbor_major_type_byte_string
                                         ||
-                                        b0.major_type == cbor_major_type_text_string
+                                        h21._1.major_type == cbor_major_type_text_string
                                         { argument_as_uint64(h21._1, h21._2) as usize }
                                         else
                                         { 0usize };
@@ -3651,9 +3511,9 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                             }
                         }
                     };
-                    let res1: option__bool = (&pres2)[0usize];
-                    if match res1 { option__bool::None => true, _ => false }
-                    { (&mut pres1)[0usize] = res1 }
+                    let res: option__bool = (&pres2)[0usize];
+                    if match res { option__bool::None => true, _ => false }
+                    { (&mut pres1)[0usize] = res }
                     else
                     {
                         let i9: usize = jump_raw_data_item(lt1, 0usize);
@@ -3661,7 +3521,7 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                         let lv1: &[u8] = _letpattern9.0;
                         let lt·1: &[u8] = _letpattern9.1;
                         if
-                        match res1
+                        match res
                         {
                             option__bool::Some { v } => v,
                             _ => panic!("Incomplete pattern matching")
@@ -3673,11 +3533,8 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                             let mut pres3: [option__bool; 1] =
                                 [option__bool::Some { v: true }; 1usize];
                             while
-                            true
+                            eq_Some_true((&pres3)[0usize]) && (&pn3)[0usize] > 0usize
                             {
-                                let res10: option__bool = (&pres3)[0usize];
-                                let n2: usize = (&pn3)[0usize];
-                                if ! (eq_Some_true(res10) && n2 > 0usize) { break };
                                 let l1·: &[u8] = (&pl11)[0usize];
                                 let l2·: &[u8] = (&pl21)[0usize];
                                 let r: option__bool =
@@ -3686,10 +3543,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                 { (&mut pres3)[0usize] = r }
                                 else
                                 {
-                                    let n20: usize = (&pn3)[0usize];
+                                    let n: usize = (&pn3)[0usize];
                                     if eq_Some_true(r)
                                     {
-                                        let n·2: usize = n20.wrapping_sub(1usize);
+                                        let n·2: usize = n.wrapping_sub(1usize);
                                         let i10: usize = jump_raw_data_item(l1·, 0usize);
                                         let _letpattern10: (&[u8], &[u8]) = l1·.split_at(i10);
                                         let tl1: &[u8] =
@@ -3736,12 +3593,11 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                         { (&mut pres3)[0usize] = option__bool::Some { v: false } }
                                         else
                                         {
-                                            let b: initial_byte_t = h11._1;
                                             let i12: usize =
                                                 if
-                                                b.major_type == cbor_major_type_byte_string
+                                                h11._1.major_type == cbor_major_type_byte_string
                                                 ||
-                                                b.major_type == cbor_major_type_text_string
+                                                h11._1.major_type == cbor_major_type_text_string
                                                 { argument_as_uint64(h11._1, h11._2) as usize }
                                                 else
                                                 { 0usize };
@@ -3750,14 +3606,13 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                             let tl1·: &[u8] = _letpattern12.1;
                                             let n·2: usize =
                                                 (impl_remaining_data_items_header(h11)).wrapping_add(
-                                                    n20.wrapping_sub(1usize)
+                                                    n.wrapping_sub(1usize)
                                                 );
-                                            let b0: initial_byte_t = h21._1;
                                             let i13: usize =
                                                 if
-                                                b0.major_type == cbor_major_type_byte_string
+                                                h21._1.major_type == cbor_major_type_byte_string
                                                 ||
-                                                b0.major_type == cbor_major_type_text_string
+                                                h21._1.major_type == cbor_major_type_text_string
                                                 { argument_as_uint64(h21._1, h21._2) as usize }
                                                 else
                                                 { 0usize };
@@ -3861,14 +3716,14 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                         }
                     }
                 };
-                let res0: option__bool = (&pres1)[0usize];
-                if eq_Some_true(res0)
+                let res: option__bool = (&pres1)[0usize];
+                if eq_Some_true(res)
                 {
                     (&mut pl)[0usize] = lt·;
                     (&mut pn)[0usize] = n·
                 }
                 else
-                { (&mut pres)[0usize] = res0 }
+                { (&mut pres)[0usize] = res }
             };
             let res: option__bool = (&pres)[0usize];
             if eq_Some_true(res)
@@ -3877,14 +3732,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                 let mut pn1: [usize; 1] = [nv2; 1usize];
                 let mut pres1: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
                 while
-                true
+                (&pn1)[0usize] > 0usize && eq_Some_true((&pres1)[0usize])
                 {
-                    let n: usize = (&pn1)[0usize];
-                    let res1: option__bool = (&pres1)[0usize];
-                    if ! (n > 0usize && eq_Some_true(res1)) { break };
                     let l: &[u8] = (&pl1)[0usize];
-                    let n0: usize = (&pn1)[0usize];
-                    let n·: usize = n0.wrapping_sub(1usize);
+                    let n·: usize = ((&pn1)[0usize]).wrapping_sub(1usize);
                     let i6: usize = jump_raw_data_item(l, 0usize);
                     let _letpattern6: (&[u8], &[u8]) = l.split_at(i6);
                     let lh: &[u8] = _letpattern6.0;
@@ -3898,15 +3749,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                     let mut pres2: [option__bool; 1] = [option__bool::Some { v: false }; 1usize];
                     let mut pcont: [bool; 1] = [true; 1usize];
                     while
-                    true
+                    (&pn2)[0usize] > 0usize && eq_Some_false((&pres2)[0usize]) && (&pcont)[0usize]
                     {
-                        let n1: usize = (&pn2)[0usize];
-                        let res10: option__bool = (&pres2)[0usize];
-                        let cont: bool = (&pcont)[0usize];
-                        if ! (n1 > 0usize && eq_Some_false(res10) && cont) { break };
                         let l3: &[u8] = (&pll)[0usize];
-                        let n10: usize = (&pn2)[0usize];
-                        let n·1: usize = n10.wrapping_sub(1usize);
+                        let n·1: usize = ((&pn2)[0usize]).wrapping_sub(1usize);
                         let i8: usize = jump_raw_data_item(l3, 0usize);
                         let _letpattern8: (&[u8], &[u8]) = l3.split_at(i8);
                         let lh1: &[u8] = _letpattern8.0;
@@ -3916,11 +3762,8 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                         let mut pl2: [&[u8]; 1] = [lh1; 1usize];
                         let mut pres3: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
                         while
-                        true
+                        eq_Some_true((&pres3)[0usize]) && (&pn3)[0usize] > 0usize
                         {
-                            let res11: option__bool = (&pres3)[0usize];
-                            let n2: usize = (&pn3)[0usize];
-                            if ! (eq_Some_true(res11) && n2 > 0usize) { break };
                             let l1·: &[u8] = (&pl11)[0usize];
                             let l2·: &[u8] = (&pl2)[0usize];
                             let r: option__bool =
@@ -3929,10 +3772,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                             { (&mut pres3)[0usize] = r }
                             else
                             {
-                                let n20: usize = (&pn3)[0usize];
+                                let n: usize = (&pn3)[0usize];
                                 if eq_Some_true(r)
                                 {
-                                    let n·2: usize = n20.wrapping_sub(1usize);
+                                    let n·2: usize = n.wrapping_sub(1usize);
                                     let i9: usize = jump_raw_data_item(l1·, 0usize);
                                     let _letpattern9: (&[u8], &[u8]) = l1·.split_at(i9);
                                     let tl1: &[u8] =
@@ -3979,12 +3822,11 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                     { (&mut pres3)[0usize] = option__bool::Some { v: false } }
                                     else
                                     {
-                                        let b: initial_byte_t = h11._1;
                                         let i11: usize =
                                             if
-                                            b.major_type == cbor_major_type_byte_string
+                                            h11._1.major_type == cbor_major_type_byte_string
                                             ||
-                                            b.major_type == cbor_major_type_text_string
+                                            h11._1.major_type == cbor_major_type_text_string
                                             { argument_as_uint64(h11._1, h11._2) as usize }
                                             else
                                             { 0usize };
@@ -3993,14 +3835,13 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                         let tl1·: &[u8] = _letpattern11.1;
                                         let n·2: usize =
                                             (impl_remaining_data_items_header(h11)).wrapping_add(
-                                                n20.wrapping_sub(1usize)
+                                                n.wrapping_sub(1usize)
                                             );
-                                        let b0: initial_byte_t = h21._1;
                                         let i12: usize =
                                             if
-                                            b0.major_type == cbor_major_type_byte_string
+                                            h21._1.major_type == cbor_major_type_byte_string
                                             ||
-                                            b0.major_type == cbor_major_type_text_string
+                                            h21._1.major_type == cbor_major_type_text_string
                                             { argument_as_uint64(h21._1, h21._2) as usize }
                                             else
                                             { 0usize };
@@ -4088,9 +3929,9 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                 }
                             }
                         };
-                        let res11: option__bool = (&pres3)[0usize];
-                        if match res11 { option__bool::None => true, _ => false }
-                        { (&mut pres2)[0usize] = res11 }
+                        let res1: option__bool = (&pres3)[0usize];
+                        if match res1 { option__bool::None => true, _ => false }
+                        { (&mut pres2)[0usize] = res1 }
                         else
                         {
                             let i9: usize = jump_raw_data_item(lt1, 0usize);
@@ -4098,7 +3939,7 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                             let lv1: &[u8] = _letpattern9.0;
                             let lt·1: &[u8] = _letpattern9.1;
                             if
-                            match res11
+                            match res1
                             {
                                 option__bool::Some { v } => v,
                                 _ => panic!("Incomplete pattern matching")
@@ -4110,11 +3951,8 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                 let mut pres4: [option__bool; 1] =
                                     [option__bool::Some { v: true }; 1usize];
                                 while
-                                true
+                                eq_Some_true((&pres4)[0usize]) && (&pn4)[0usize] > 0usize
                                 {
-                                    let res2: option__bool = (&pres4)[0usize];
-                                    let n2: usize = (&pn4)[0usize];
-                                    if ! (eq_Some_true(res2) && n2 > 0usize) { break };
                                     let l1·: &[u8] = (&pl12)[0usize];
                                     let l2·: &[u8] = (&pl21)[0usize];
                                     let r: option__bool =
@@ -4123,10 +3961,10 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                     { (&mut pres4)[0usize] = r }
                                     else
                                     {
-                                        let n20: usize = (&pn4)[0usize];
+                                        let n: usize = (&pn4)[0usize];
                                         if eq_Some_true(r)
                                         {
-                                            let n·2: usize = n20.wrapping_sub(1usize);
+                                            let n·2: usize = n.wrapping_sub(1usize);
                                             let i10: usize = jump_raw_data_item(l1·, 0usize);
                                             let _letpattern10: (&[u8], &[u8]) = l1·.split_at(i10);
                                             let tl1: &[u8] =
@@ -4176,12 +4014,11 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                             }
                                             else
                                             {
-                                                let b: initial_byte_t = h11._1;
                                                 let i12: usize =
                                                     if
-                                                    b.major_type == cbor_major_type_byte_string
+                                                    h11._1.major_type == cbor_major_type_byte_string
                                                     ||
-                                                    b.major_type == cbor_major_type_text_string
+                                                    h11._1.major_type == cbor_major_type_text_string
                                                     { argument_as_uint64(h11._1, h11._2) as usize }
                                                     else
                                                     { 0usize };
@@ -4191,14 +4028,13 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                                                 let tl1·: &[u8] = _letpattern12.1;
                                                 let n·2: usize =
                                                     (impl_remaining_data_items_header(h11)).wrapping_add(
-                                                        n20.wrapping_sub(1usize)
+                                                        n.wrapping_sub(1usize)
                                                     );
-                                                let b0: initial_byte_t = h21._1;
                                                 let i13: usize =
                                                     if
-                                                    b0.major_type == cbor_major_type_byte_string
+                                                    h21._1.major_type == cbor_major_type_byte_string
                                                     ||
-                                                    b0.major_type == cbor_major_type_text_string
+                                                    h21._1.major_type == cbor_major_type_text_string
                                                     { argument_as_uint64(h21._1, h21._2) as usize }
                                                     else
                                                     { 0usize };
@@ -4308,14 +4144,14 @@ fn impl_check_equiv_map_hd_basic(map_bound: option__size_t, l1: &[u8], l2: &[u8]
                             }
                         }
                     };
-                    let res10: option__bool = (&pres2)[0usize];
-                    if eq_Some_true(res10)
+                    let res1: option__bool = (&pres2)[0usize];
+                    if eq_Some_true(res1)
                     {
                         (&mut pl1)[0usize] = lt·;
                         (&mut pn1)[0usize] = n·
                     }
                     else
-                    { (&mut pres1)[0usize] = res10 }
+                    { (&mut pres1)[0usize] = res1 }
                 };
                 (&pres1)[0usize]
             }
@@ -4345,11 +4181,8 @@ fn impl_check_equiv_list_basic(
         let mut pl2: [&[u8]; 1] = [l2; 1usize];
         let mut pres: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
         while
-        true
+        eq_Some_true((&pres)[0usize]) && (&pn)[0usize] > 0usize
         {
-            let res: option__bool = (&pres)[0usize];
-            let n: usize = (&pn)[0usize];
-            if ! (eq_Some_true(res) && n > 0usize) { break };
             let l1·: &[u8] = (&pl1)[0usize];
             let l2·: &[u8] = (&pl2)[0usize];
             let r: option__bool = impl_check_equiv_map_hd_basic(map_bound, l1·, l2·);
@@ -4357,10 +4190,10 @@ fn impl_check_equiv_list_basic(
             { (&mut pres)[0usize] = r }
             else
             {
-                let n0: usize = (&pn)[0usize];
+                let n: usize = (&pn)[0usize];
                 if eq_Some_true(r)
                 {
-                    let n·: usize = n0.wrapping_sub(1usize);
+                    let n·: usize = n.wrapping_sub(1usize);
                     let i: usize = jump_raw_data_item(l1·, 0usize);
                     let _letpattern: (&[u8], &[u8]) = l1·.split_at(i);
                     let tl1: &[u8] =
@@ -4407,12 +4240,11 @@ fn impl_check_equiv_list_basic(
                     { (&mut pres)[0usize] = option__bool::Some { v: false } }
                     else
                     {
-                        let b: initial_byte_t = h1._1;
                         let i2: usize =
                             if
-                            b.major_type == cbor_major_type_byte_string
+                            h1._1.major_type == cbor_major_type_byte_string
                             ||
-                            b.major_type == cbor_major_type_text_string
+                            h1._1.major_type == cbor_major_type_text_string
                             { argument_as_uint64(h1._1, h1._2) as usize }
                             else
                             { 0usize };
@@ -4421,14 +4253,13 @@ fn impl_check_equiv_list_basic(
                         let tl1·: &[u8] = _letpattern2.1;
                         let n·: usize =
                             (impl_remaining_data_items_header(h1)).wrapping_add(
-                                n0.wrapping_sub(1usize)
+                                n.wrapping_sub(1usize)
                             );
-                        let b0: initial_byte_t = h2._1;
                         let i3: usize =
                             if
-                            b0.major_type == cbor_major_type_byte_string
+                            h2._1.major_type == cbor_major_type_byte_string
                             ||
-                            b0.major_type == cbor_major_type_text_string
+                            h2._1.major_type == cbor_major_type_text_string
                             { argument_as_uint64(h2._1, h2._2) as usize }
                             else
                             { 0usize };
@@ -4531,16 +4362,13 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
     let mut pres: [bool; 1] = [true; 1usize];
     let mut ppi: [&[u8]; 1] = [l1; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn)[0usize] > 0usize
     {
-        let res: bool = (&pres)[0usize];
         let n: usize = (&pn)[0usize];
-        if ! (res && n > 0usize) { break };
-        let n0: usize = (&pn)[0usize];
         let pi: &[u8] = (&ppi)[0usize];
         let i: usize = jump_header(pi, 0usize);
         let _letpattern: (&[u8], &[u8]) = pi.split_at(i);
-        let res0: bool =
+        let res: bool =
             {
                 let ah: &[u8] = _letpattern.0;
                 let _a1: &[u8] = _letpattern.1;
@@ -4559,25 +4387,20 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
                             let _input2: &[u8] = _letpattern1.1;
                             input1
                         };
-                    let
-                    mut
-                    ph:
-                    [dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument;
-                    1]
-                    =
-                        [h; 1usize];
                     let i2: usize = jump_header(hd, 0usize);
                     let _letpattern2: (&[u8], &[u8]) = hd.split_at(i2);
                     let c: &[u8] =
                         {
-                            let ph1: &[u8] = _letpattern2.0;
+                            let ph: &[u8] = _letpattern2.0;
                             let outc: &[u8] = _letpattern2.1;
                             let
                             h1:
                             dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
                             =
-                                read_header(ph1);
-                            (&mut ph)[0usize] = h1;
+                                read_header(ph);
+                            crate::lowstar::ignore::ignore::<dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument>(
+                                h1
+                            );
                             outc
                         };
                     let mut pl: [&[u8]; 1] = [c; 1usize];
@@ -4595,13 +4418,9 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
                             1usize];
                     let mut pres1: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
                     while
-                    true
+                    (&pn1)[0usize] > 0usize && eq_Some_true((&pres1)[0usize])
                     {
-                        let n1: usize = (&pn1)[0usize];
-                        let res0: option__bool = (&pres1)[0usize];
-                        if ! (n1 > 0usize && eq_Some_true(res0)) { break };
-                        let n10: usize = (&pn1)[0usize];
-                        let n·: usize = n10.wrapping_sub(1usize);
+                        let n·: usize = ((&pn1)[0usize]).wrapping_sub(1usize);
                         let l: &[u8] = (&pl)[0usize];
                         let i3: usize = jump_raw_data_item(l, 0usize);
                         let _letpattern3: (&[u8], &[u8]) = l.split_at(i3);
@@ -4616,20 +4435,16 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
                         let mut pres2: [option__bool; 1] =
                             [option__bool::Some { v: false }; 1usize];
                         while
-                        true
+                        (&pn2)[0usize] > 0usize && eq_Some_false((&pres2)[0usize])
                         {
-                            let n2: usize = (&pn2)[0usize];
-                            let res1: option__bool = (&pres2)[0usize];
-                            if ! (n2 > 0usize && eq_Some_false(res1)) { break };
-                            let n20: usize = (&pn2)[0usize];
-                            let n·1: usize = n20.wrapping_sub(1usize);
+                            let n·1: usize = ((&pn2)[0usize]).wrapping_sub(1usize);
                             let l2: &[u8] = (&pl1)[0usize];
                             let i5: usize = jump_raw_data_item(l2, 0usize);
                             let _letpattern5: (&[u8], &[u8]) = l2.split_at(i5);
                             let lh1: &[u8] = _letpattern5.0;
                             let lt1: &[u8] = _letpattern5.1;
-                            let res2: option__bool = impl_check_equiv_basic(map_bound, lh, lh1);
-                            if eq_Some_false(res2)
+                            let res: option__bool = impl_check_equiv_basic(map_bound, lh, lh1);
+                            if eq_Some_false(res)
                             {
                                 let i6: usize = jump_raw_data_item(lt1, 0usize);
                                 let _letpattern6: (&[u8], &[u8]) = lt1.split_at(i6);
@@ -4639,13 +4454,13 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
                                 (&mut pn2)[0usize] = n·1
                             }
                             else
-                            { (&mut pres2)[0usize] = res2 }
+                            { (&mut pres2)[0usize] = res }
                         };
-                        let res1: option__bool = (&pres2)[0usize];
-                        if match res1 { option__bool::None => true, _ => false }
+                        let res: option__bool = (&pres2)[0usize];
+                        if match res { option__bool::None => true, _ => false }
                         { (&mut pres1)[0usize] = option__bool::None }
                         else if
-                        match res1
+                        match res
                         {
                             option__bool::Some { v } => v,
                             _ => panic!("Incomplete pattern matching")
@@ -4671,13 +4486,12 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
                             { (&mut pres1)[0usize] = option__bool::None }
                         }
                     };
-                    let res0: option__bool = (&pres1)[0usize];
-                    eq_Some_true(res0)
+                    eq_Some_true((&pres1)[0usize])
                 }
                 else
                 { true }
             };
-        if ! res0
+        if ! res
         { (&mut pres)[0usize] = false }
         else
         {
@@ -4697,12 +4511,11 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
             x: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
             =
                 read_header(input·);
-            let b: initial_byte_t = x._1;
             let i1: usize =
                 if
-                b.major_type == cbor_major_type_byte_string
+                x._1.major_type == cbor_major_type_byte_string
                 ||
-                b.major_type == cbor_major_type_text_string
+                x._1.major_type == cbor_major_type_text_string
                 { off1.wrapping_add(argument_as_uint64(x._1, x._2) as usize) }
                 else
                 { off1 };
@@ -4712,7 +4525,7 @@ fn impl_check_valid_basic(map_bound: option__size_t, strict_bound_check: bool, l
             let unused: usize = pc.len();
             crate::lowstar::ignore::ignore::<usize>(unused);
             let count: usize = jump_recursive_step_count_leaf(ph);
-            let n·: usize = n0.wrapping_sub(1usize).wrapping_add(count);
+            let n·: usize = n.wrapping_sub(1usize).wrapping_add(count);
             (&mut pn)[0usize] = n·;
             (&mut ppi)[0usize] = pc
         }
@@ -4732,14 +4545,10 @@ fn impl_list_for_all_with_overflow_setoid_assoc_eq_with_overflow_basic(
     let mut pn: [usize; 1] = [nl2; 1usize];
     let mut pres: [option__bool; 1] = [option__bool::Some { v: true }; 1usize];
     while
-    true
+    (&pn)[0usize] > 0usize && eq_Some_true((&pres)[0usize])
     {
-        let n: usize = (&pn)[0usize];
-        let res: option__bool = (&pres)[0usize];
-        if ! (n > 0usize && eq_Some_true(res)) { break };
         let l: &[u8] = (&pl)[0usize];
-        let n0: usize = (&pn)[0usize];
-        let n·: usize = n0.wrapping_sub(1usize);
+        let n·: usize = ((&pn)[0usize]).wrapping_sub(1usize);
         let i: usize = jump_raw_data_item(l, 0usize);
         let _letpattern: (&[u8], &[u8]) = l.split_at(i);
         let lh: &[u8] = _letpattern.0;
@@ -4753,22 +4562,17 @@ fn impl_list_for_all_with_overflow_setoid_assoc_eq_with_overflow_basic(
         let mut pres1: [option__bool; 1] = [option__bool::Some { v: false }; 1usize];
         let mut pcont: [bool; 1] = [true; 1usize];
         while
-        true
+        (&pn1)[0usize] > 0usize && eq_Some_false((&pres1)[0usize]) && (&pcont)[0usize]
         {
-            let n1: usize = (&pn1)[0usize];
-            let res0: option__bool = (&pres1)[0usize];
-            let cont: bool = (&pcont)[0usize];
-            if ! (n1 > 0usize && eq_Some_false(res0) && cont) { break };
             let l3: &[u8] = (&pll)[0usize];
-            let n10: usize = (&pn1)[0usize];
-            let n·1: usize = n10.wrapping_sub(1usize);
+            let n·1: usize = ((&pn1)[0usize]).wrapping_sub(1usize);
             let i2: usize = jump_raw_data_item(l3, 0usize);
             let _letpattern2: (&[u8], &[u8]) = l3.split_at(i2);
             let lh1: &[u8] = _letpattern2.0;
             let lt1: &[u8] = _letpattern2.1;
-            let res1: option__bool = impl_check_equiv_basic(option__size_t::None, lh, lh1);
-            if match res1 { option__bool::None => true, _ => false }
-            { (&mut pres1)[0usize] = res1 }
+            let res: option__bool = impl_check_equiv_basic(option__size_t::None, lh, lh1);
+            if match res { option__bool::None => true, _ => false }
+            { (&mut pres1)[0usize] = res }
             else
             {
                 let i3: usize = jump_raw_data_item(lt1, 0usize);
@@ -4776,7 +4580,7 @@ fn impl_list_for_all_with_overflow_setoid_assoc_eq_with_overflow_basic(
                 let lv1: &[u8] = _letpattern3.0;
                 let lt·1: &[u8] = _letpattern3.1;
                 if
-                match res1
+                match res
                 { option__bool::Some { v } => v, _ => panic!("Incomplete pattern matching") }
                 {
                     let __anf0: option__bool =
@@ -4791,14 +4595,14 @@ fn impl_list_for_all_with_overflow_setoid_assoc_eq_with_overflow_basic(
                 }
             }
         };
-        let res0: option__bool = (&pres1)[0usize];
-        if eq_Some_true(res0)
+        let res: option__bool = (&pres1)[0usize];
+        if eq_Some_true(res)
         {
             (&mut pl)[0usize] = lt·;
             (&mut pn)[0usize] = n·
         }
         else
-        { (&mut pres)[0usize] = res0 }
+        { (&mut pres)[0usize] = res }
     };
     (&pres)[0usize]
 }
@@ -5085,8 +4889,7 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
                 true
                 {
                     let res: bool = (&pres)[0usize];
-                    let i11: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw = (&pi1)[0usize];
-                    let __anf0: bool = cbor_array_iterator_is_empty_with_depth(i11);
+                    let __anf0: bool = cbor_array_iterator_is_empty_with_depth((&pi1)[0usize]);
                     if ! (res && ! __anf0) { break };
                     let y1: cbor_raw = cbor_array_iterator_next_with_depth(&mut pi1);
                     let y2: cbor_raw = cbor_array_iterator_next_with_depth(&mut pi2);
@@ -5129,8 +4932,7 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
         true
         {
             let res: bool = (&pres)[0usize];
-            let i21: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = (&pi2)[0usize];
-            let __anf0: bool = cbor_map_iterator_is_empty_with_depth(i21);
+            let __anf0: bool = cbor_map_iterator_is_empty_with_depth((&pi2)[0usize]);
             if ! (res && ! __anf0) { break };
             let x21: cbor_map_entry = cbor_map_iterator_next_with_depth(&mut pi2);
             let mut pi1: [cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] = [i2; 1usize];
@@ -5139,8 +4941,7 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
             true
             {
                 let res0: option__bool = (&pres1)[0usize];
-                let i11: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = (&pi1)[0usize];
-                let __anf00: bool = cbor_map_iterator_is_empty_with_depth(i11);
+                let __anf00: bool = cbor_map_iterator_is_empty_with_depth((&pi1)[0usize]);
                 if ! (match res0 { option__bool::None => true, _ => false } && ! __anf00) { break };
                 let x11: cbor_map_entry = cbor_map_iterator_next_with_depth(&mut pi1);
                 let __anf01: bool =
@@ -5155,12 +4956,10 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
                     (&mut pres1)[0usize] = option__bool::Some { v: __anf010 }
                 }
             };
-            let __anf00: option__bool = (&pres1)[0usize];
-            let __anf01: bool = eq_Some_true(__anf00);
-            (&mut pres)[0usize] = __anf01
+            let __anf00: bool = eq_Some_true((&pres1)[0usize]);
+            (&mut pres)[0usize] = __anf00
         };
-        let __anf0: bool = (&pres)[0usize];
-        if ! __anf0
+        if ! (&pres)[0usize]
         { false }
         else
         {
@@ -5170,9 +4969,8 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
             true
             {
                 let res: bool = (&pres1)[0usize];
-                let i21: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = (&pi21)[0usize];
-                let __anf01: bool = cbor_map_iterator_is_empty_with_depth(i21);
-                if ! (res && ! __anf01) { break };
+                let __anf0: bool = cbor_map_iterator_is_empty_with_depth((&pi21)[0usize]);
+                if ! (res && ! __anf0) { break };
                 let x21: cbor_map_entry = cbor_map_iterator_next_with_depth(&mut pi21);
                 let mut pi1: [cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry; 1] =
                     [i1; 1usize];
@@ -5181,26 +4979,24 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
                 true
                 {
                     let res0: option__bool = (&pres2)[0usize];
-                    let i11: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = (&pi1)[0usize];
-                    let __anf010: bool = cbor_map_iterator_is_empty_with_depth(i11);
-                    if ! (match res0 { option__bool::None => true, _ => false } && ! __anf010)
+                    let __anf00: bool = cbor_map_iterator_is_empty_with_depth((&pi1)[0usize]);
+                    if ! (match res0 { option__bool::None => true, _ => false } && ! __anf00)
                     { break };
                     let x11: cbor_map_entry = cbor_map_iterator_next_with_depth(&mut pi1);
-                    let __anf011: bool =
+                    let __anf01: bool =
                         cbor_nondet_equiv_with_depth(x21.cbor_map_entry_key, x11.cbor_map_entry_key);
-                    if __anf011
+                    if __anf01
                     {
-                        let __anf02: bool =
+                        let __anf010: bool =
                             cbor_nondet_equiv_with_depth(
                                 x21.cbor_map_entry_value,
                                 x11.cbor_map_entry_value
                             );
-                        (&mut pres2)[0usize] = option__bool::Some { v: __anf02 }
+                        (&mut pres2)[0usize] = option__bool::Some { v: __anf010 }
                     }
                 };
-                let __anf010: option__bool = (&pres2)[0usize];
-                let __anf02: bool = eq_Some_true(__anf010);
-                (&mut pres1)[0usize] = __anf02
+                let __anf00: bool = eq_Some_true((&pres2)[0usize]);
+                (&mut pres1)[0usize] = __anf00
             };
             (&pres1)[0usize]
         }
@@ -5215,26 +5011,20 @@ fn cbor_nondet_no_setoid_repeats(x: &[cbor_map_entry]) -> bool
     let mut pn1: [usize; 1] = [0usize; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pn1)[0usize] < x.len()
     {
-        let res: bool = (&pres)[0usize];
-        let __anf0: usize = (&pn1)[0usize];
-        if ! (res && __anf0 < x.len()) { break };
         let n1: usize = (&pn1)[0usize];
         let x1: cbor_map_entry = x[n1];
         let n2: usize = n1.wrapping_add(1usize);
         (&mut pn1)[0usize] = n2;
         let mut pn2: [usize; 1] = [n2; 1usize];
         while
-        true
+        (&pres)[0usize] && (&pn2)[0usize] < x.len()
         {
-            let res0: bool = (&pres)[0usize];
-            let __anf00: usize = (&pn2)[0usize];
-            if ! (res0 && __anf00 < x.len()) { break };
             let n21: usize = (&pn2)[0usize];
             let x2: cbor_map_entry = x[n21];
-            let __anf01: bool = cbor_nondet_equiv(x1.cbor_map_entry_key, x2.cbor_map_entry_key);
-            (&mut pres)[0usize] = ! __anf01;
+            let __anf0: bool = cbor_nondet_equiv(x1.cbor_map_entry_key, x2.cbor_map_entry_key);
+            (&mut pres)[0usize] = ! __anf0;
             (&mut pn2)[0usize] = n21.wrapping_add(1usize)
         }
     };
@@ -5284,13 +5074,10 @@ fn hash_word(b: &[u8], x: usize, c: usize) -> u64
     let mut pj: [usize; 1] = [c; 1usize];
     let mut pw: [u64; 1] = [0u64; 1usize];
     while
-    true
+    (&pj)[0usize] > 0usize
     {
-        let j: usize = (&pj)[0usize];
-        if j <= 0usize { break };
-        let j0: usize = (&pj)[0usize];
         let w: u64 = (&pw)[0usize];
-        let j·: usize = j0.wrapping_sub(1usize);
+        let j·: usize = ((&pj)[0usize]).wrapping_sub(1usize);
         let y: u8 = b[x.wrapping_add(j·)];
         (&mut pw)[0usize] = y as u64 | w.wrapping_shl(8u32);
         (&mut pj)[0usize] = j·
@@ -5303,18 +5090,16 @@ fn hash_bytes(b: &[u8], st0: sip, o: usize, len: usize) -> sip
     let mut pi: [usize; 1] = [0usize; 1usize];
     let mut pst: [sip; 1] = [st0; 1usize];
     while
-    true
+    (&pi)[0usize] < len
     {
         let i: usize = (&pi)[0usize];
-        if i >= len { break };
-        let i0: usize = (&pi)[0usize];
         let st: sip = (&pst)[0usize];
-        let rem: usize = len.wrapping_sub(i0);
+        let rem: usize = len.wrapping_sub(i);
         let c: usize = if rem < 8usize { rem } else { 8usize };
-        let x: usize = o.wrapping_add(i0);
+        let x: usize = o.wrapping_add(i);
         let w: u64 = hash_word(b, x, c);
         (&mut pst)[0usize] = sip_absorb(st, w);
-        (&mut pi)[0usize] = i0.wrapping_add(c)
+        (&mut pi)[0usize] = i.wrapping_add(c)
     };
     (&pst)[0usize]
 }
@@ -5329,12 +5114,10 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
     let mut pc: [usize; 1] = [c0; 1usize];
     let mut pst: [sip; 1] = [st0; 1usize];
     while
-    true
+    (&pc)[0usize] > 0usize
     {
-        let c: usize = (&pc)[0usize];
-        if c <= 0usize { break };
         let o: usize = (&po)[0usize];
-        let c1: usize = (&pc)[0usize];
+        let c: usize = (&pc)[0usize];
         let st: sip = (&pst)[0usize];
         let oh: usize = jump_header(b, o);
         let _letpattern: (&[u8], &[u8]) = b.split_at(o);
@@ -5478,12 +5261,9 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
             let mut pe: [usize; 1] = [oh; 1usize];
             let mut pacc: [u64; 1] = [0u64; 1usize];
             while
-            true
+            (&pi)[0usize] < k
             {
                 let i: usize = (&pi)[0usize];
-                if i >= k { break };
-                let i0: usize = (&pi)[0usize];
-                let e: usize = (&pe)[0usize];
                 let acc: u64 = (&pacc)[0usize];
                 let sk: sip =
                     hash_items(
@@ -5498,11 +5278,10 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
                             v3: k1 ^ 0x7465646279746573u64,
                             nw: 0u64
                         },
-                        e,
+                        (&pe)[0usize],
                         1usize,
                         pout
                     );
-                let o1: usize = pout[0usize];
                 let sv: sip =
                     hash_items(
                         b,
@@ -5516,7 +5295,7 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
                             v3: k1 ^ 0x7465646279746573u64,
                             nw: 0u64
                         },
-                        o1,
+                        pout[0usize],
                         1usize,
                         pout
                     );
@@ -5541,13 +5320,13 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
                         )
                     );
                 (&mut pe)[0usize] = o2;
-                (&mut pi)[0usize] = i0.wrapping_add(1usize)
+                (&mut pi)[0usize] = i.wrapping_add(1usize)
             };
             let e: usize = (&pe)[0usize];
             let acc: u64 = (&pacc)[0usize];
             (&mut pst)[0usize] = sip_absorb(st1, acc);
             (&mut po)[0usize] = e;
-            (&mut pc)[0usize] = c1.wrapping_sub(1usize)
+            (&mut pc)[0usize] = c.wrapping_sub(1usize)
         }
         else
         {
@@ -5578,7 +5357,7 @@ fn hash_items(b: &[u8], k0: u64, k1: u64, st0: sip, o0: usize, c0: usize, pout: 
             let rem: usize = impl_remaining_data_items_header(h);
             (&mut pst)[0usize] = st2;
             (&mut po)[0usize] = oh.wrapping_add(leaf);
-            (&mut pc)[0usize] = rem.wrapping_add(c1.wrapping_sub(1usize))
+            (&mut pc)[0usize] = rem.wrapping_add(c.wrapping_sub(1usize))
         }
     };
     let o: usize = (&po)[0usize];
@@ -5592,16 +5371,14 @@ fn fill_offsets(b: &[u8], ks: &mut [usize], o0: usize) -> usize
     let mut pi: [usize; 1] = [0usize; 1usize];
     let mut po: [usize; 1] = [o0; 1usize];
     while
-    true
+    (&pi)[0usize] < k
     {
         let i: usize = (&pi)[0usize];
-        if i >= k { break };
-        let i0: usize = (&pi)[0usize];
         let o: usize = (&po)[0usize];
-        ks[i0] = o;
+        ks[i] = o;
         let o1: usize = jump_raw_data_item(b, o);
         let o2: usize = jump_raw_data_item(b, o1);
-        (&mut pi)[0usize] = i0.wrapping_add(1usize);
+        (&mut pi)[0usize] = i.wrapping_add(1usize);
         (&mut po)[0usize] = o2
     };
     (&po)[0usize]
@@ -5624,14 +5401,11 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
     let mut pc: [usize; 1] = [1usize; 1usize];
     let mut pres: [i16; 1] = [0i16; 1usize];
     while
-    true
+    (&pres)[0usize] == 0i16 && (&pc)[0usize] > 0usize
     {
-        let r: i16 = (&pres)[0usize];
-        let c: usize = (&pc)[0usize];
-        if ! (r == 0i16 && c > 0usize) { break };
         let o1: usize = (&po1)[0usize];
         let o2: usize = (&po2)[0usize];
-        let c0: usize = (&pc)[0usize];
+        let c: usize = (&pc)[0usize];
         let oh1: usize = jump_header(b, o1);
         let _letpattern: (&[u8], &[u8]) = b.split_at(o1);
         let input·: &[u8] =
@@ -5668,8 +5442,8 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
         let mt2: u8 = get_header_major_type(h2);
         if mt1 != mt2
         {
-            let r0: i16 = if mt1 < mt2 { -1i16 } else { 1i16 };
-            (&mut pres)[0usize] = r0
+            let r: i16 = if mt1 < mt2 { -1i16 } else { 1i16 };
+            (&mut pres)[0usize] = r
         }
         else
         {
@@ -6039,7 +5813,7 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                     as
                     usize;
                 let _letpattern2: (&mut [usize], &mut [usize]) = sc.split_at_mut(k);
-                let r0: i16 =
+                let r: i16 =
                     {
                         let ks1: &mut [usize] = _letpattern2.0;
                         let r1: &mut [usize] = _letpattern2.1;
@@ -6055,83 +5829,71 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                         let mut pok: [bool; 1] = [true; 1usize];
                         let mut pdone: [bool; 1] = [n <= 1usize; 1usize];
                         while
-                        true
+                        (&pok)[0usize] && ! (&pdone)[0usize]
                         {
-                            let ok: bool = (&pok)[0usize];
-                            let done: bool = (&pdone)[0usize];
-                            if ! (ok && ! done) { break };
                             let w: usize = (&pw)[0usize];
                             let n1: usize = ks1.len();
                             let mut plo: [usize; 1] = [0usize; 1usize];
                             let mut pok1: [bool; 1] = [true; 1usize];
                             while
-                            true
+                            (&pok1)[0usize] && (&plo)[0usize] < n1
                             {
-                                let ok0: bool = (&pok1)[0usize];
                                 let lo: usize = (&plo)[0usize];
-                                if ! (ok0 && lo < n1) { break };
-                                let lo0: usize = (&plo)[0usize];
                                 let mid: usize =
-                                    if w <= n1.wrapping_sub(lo0) { lo0.wrapping_add(w) } else { n1 };
+                                    if w <= n1.wrapping_sub(lo) { lo.wrapping_add(w) } else { n1 };
                                 let hi: usize =
                                     if w <= n1.wrapping_sub(mid) { mid.wrapping_add(w) } else { n1 };
-                                let mut pi1: [usize; 1] = [lo0; 1usize];
+                                let mut pi1: [usize; 1] = [lo; 1usize];
                                 let mut pi2: [usize; 1] = [mid; 1usize];
-                                let mut pk: [usize; 1] = [lo0; 1usize];
+                                let mut pk: [usize; 1] = [lo; 1usize];
                                 let mut pok2: [bool; 1] = [true; 1usize];
                                 while
-                                true
+                                (&pok2)[0usize] && ((&pi1)[0usize] != mid || (&pi2)[0usize] != hi)
                                 {
-                                    let ok1: bool = (&pok2)[0usize];
                                     let i1: usize = (&pi1)[0usize];
                                     let i2: usize = (&pi2)[0usize];
-                                    if ! (ok1 && (i1 != mid || i2 != hi)) { break };
-                                    let i10: usize = (&pi1)[0usize];
-                                    let i20: usize = (&pi2)[0usize];
                                     let k1: usize = (&pk)[0usize];
-                                    if i10 == mid
+                                    if i1 == mid
                                     {
-                                        let x1: usize = ks1[i20];
+                                        let x1: usize = ks1[i2];
                                         tmp[k1] = x1;
-                                        (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                        (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                     }
-                                    else if i20 == hi
+                                    else if i2 == hi
                                     {
-                                        let x1: usize = ks1[i10];
+                                        let x1: usize = ks1[i1];
                                         tmp[k1] = x1;
-                                        (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                        (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                     }
                                     else
                                     {
-                                        let x1: usize = ks1[i10];
-                                        let x2: usize = ks1[i20];
+                                        let x1: usize = ks1[i1];
+                                        let x2: usize = ks1[i2];
                                         let c1: i16 = cmp_one(b, rest, x1, x2);
                                         if c1 == 0i16
                                         { (&mut pok2)[0usize] = false }
                                         else if c1 < 0i16
                                         {
                                             tmp[k1] = x1;
-                                            (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                            (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                         }
                                         else
                                         {
                                             tmp[k1] = x2;
-                                            (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                            (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                         }
                                     }
                                 };
-                                let res: bool = (&pok2)[0usize];
-                                if res
+                                if (&pok2)[0usize]
                                 { (&mut plo)[0usize] = hi }
                                 else
                                 { (&mut pok1)[0usize] = false }
                             };
-                            let res: bool = (&pok1)[0usize];
-                            if res
+                            if (&pok1)[0usize]
                             {
                                 ks1.copy_from_slice(tmp);
                                 if n.wrapping_sub(w) <= w
@@ -6148,83 +5910,71 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                         let mut pok1: [bool; 1] = [true; 1usize];
                         let mut pdone1: [bool; 1] = [n1 <= 1usize; 1usize];
                         while
-                        true
+                        (&pok1)[0usize] && ! (&pdone1)[0usize]
                         {
-                            let ok: bool = (&pok1)[0usize];
-                            let done: bool = (&pdone1)[0usize];
-                            if ! (ok && ! done) { break };
                             let w: usize = (&pw1)[0usize];
                             let n2: usize = ks2.len();
                             let mut plo: [usize; 1] = [0usize; 1usize];
                             let mut pok2: [bool; 1] = [true; 1usize];
                             while
-                            true
+                            (&pok2)[0usize] && (&plo)[0usize] < n2
                             {
-                                let ok0: bool = (&pok2)[0usize];
                                 let lo: usize = (&plo)[0usize];
-                                if ! (ok0 && lo < n2) { break };
-                                let lo0: usize = (&plo)[0usize];
                                 let mid: usize =
-                                    if w <= n2.wrapping_sub(lo0) { lo0.wrapping_add(w) } else { n2 };
+                                    if w <= n2.wrapping_sub(lo) { lo.wrapping_add(w) } else { n2 };
                                 let hi: usize =
                                     if w <= n2.wrapping_sub(mid) { mid.wrapping_add(w) } else { n2 };
-                                let mut pi1: [usize; 1] = [lo0; 1usize];
+                                let mut pi1: [usize; 1] = [lo; 1usize];
                                 let mut pi2: [usize; 1] = [mid; 1usize];
-                                let mut pk: [usize; 1] = [lo0; 1usize];
+                                let mut pk: [usize; 1] = [lo; 1usize];
                                 let mut pok3: [bool; 1] = [true; 1usize];
                                 while
-                                true
+                                (&pok3)[0usize] && ((&pi1)[0usize] != mid || (&pi2)[0usize] != hi)
                                 {
-                                    let ok1: bool = (&pok3)[0usize];
                                     let i1: usize = (&pi1)[0usize];
                                     let i2: usize = (&pi2)[0usize];
-                                    if ! (ok1 && (i1 != mid || i2 != hi)) { break };
-                                    let i10: usize = (&pi1)[0usize];
-                                    let i20: usize = (&pi2)[0usize];
                                     let k1: usize = (&pk)[0usize];
-                                    if i10 == mid
+                                    if i1 == mid
                                     {
-                                        let x1: usize = ks2[i20];
+                                        let x1: usize = ks2[i2];
                                         tmp[k1] = x1;
-                                        (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                        (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                     }
-                                    else if i20 == hi
+                                    else if i2 == hi
                                     {
-                                        let x1: usize = ks2[i10];
+                                        let x1: usize = ks2[i1];
                                         tmp[k1] = x1;
-                                        (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                        (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                     }
                                     else
                                     {
-                                        let x1: usize = ks2[i10];
-                                        let x2: usize = ks2[i20];
+                                        let x1: usize = ks2[i1];
+                                        let x2: usize = ks2[i2];
                                         let c1: i16 = cmp_one(b, rest, x1, x2);
                                         if c1 == 0i16
                                         { (&mut pok3)[0usize] = false }
                                         else if c1 < 0i16
                                         {
                                             tmp[k1] = x1;
-                                            (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                            (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                         }
                                         else
                                         {
                                             tmp[k1] = x2;
-                                            (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                            (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k1.wrapping_add(1usize)
                                         }
                                     }
                                 };
-                                let res: bool = (&pok3)[0usize];
-                                if res
+                                if (&pok3)[0usize]
                                 { (&mut plo)[0usize] = hi }
                                 else
                                 { (&mut pok2)[0usize] = false }
                             };
-                            let res: bool = (&pok2)[0usize];
-                            if res
+                            if (&pok2)[0usize]
                             {
                                 ks2.copy_from_slice(tmp);
                                 if n1.wrapping_sub(w) <= w
@@ -6239,14 +5989,11 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                         let mut pi: [usize; 1] = [0usize; 1usize];
                         let mut pr: [i16; 1] = [0i16; 1usize];
                         while
-                        true
+                        (&pr)[0usize] == 0i16 && (&pi)[0usize] < k1
                         {
                             let i: usize = (&pi)[0usize];
-                            let r0: i16 = (&pr)[0usize];
-                            if ! (r0 == 0i16 && i < k1) { break };
-                            let i0: usize = (&pi)[0usize];
-                            let x1: usize = ks1[i0];
-                            let x2: usize = ks2[i0];
+                            let x1: usize = ks1[i];
+                            let x2: usize = ks2[i];
                             let rk: i16 = cmp_one(b, rest, x1, x2);
                             if rk == 0i16
                             {
@@ -6254,28 +6001,28 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                                 let v2: usize = jump_raw_data_item(b, x2);
                                 let rv: i16 = cmp_one(b, rest, v1, v2);
                                 (&mut pr)[0usize] = rv;
-                                (&mut pi)[0usize] = i0.wrapping_add(1usize)
+                                (&mut pi)[0usize] = i.wrapping_add(1usize)
                             }
                             else
                             {
                                 (&mut pr)[0usize] = rk;
-                                (&mut pi)[0usize] = i0.wrapping_add(1usize)
+                                (&mut pi)[0usize] = i.wrapping_add(1usize)
                             }
                         };
-                        let r0: i16 = (&pr)[0usize];
-                        let r3: i16 = if r0 == 0i16 { r0 } else { r0 };
+                        let r: i16 = (&pr)[0usize];
+                        let r3: i16 = if r == 0i16 { r } else { r };
                         (&mut po1)[0usize] = o·;
                         (&mut po2)[0usize] = o·1;
                         r3
                     };
-                if r0 != 0i16
+                if r != 0i16
                 {
                     (&mut po1)[0usize] = o1;
                     (&mut po2)[0usize] = o2;
-                    (&mut pres)[0usize] = r0
+                    (&mut pres)[0usize] = r
                 }
                 else
-                { (&mut pc)[0usize] = c0.wrapping_sub(1usize) }
+                { (&mut pc)[0usize] = c.wrapping_sub(1usize) }
             }
             else
             {
@@ -6311,7 +6058,7 @@ fn cmp_one(b: &[u8], sc: &mut [usize], x: usize, y: usize) -> i16
                     let rem: usize = impl_remaining_data_items_header(h1);
                     (&mut po1)[0usize] = oh1.wrapping_add(leaf);
                     (&mut po2)[0usize] = oh2.wrapping_add(leaf);
-                    (&mut pc)[0usize] = rem.wrapping_add(c0.wrapping_sub(1usize))
+                    (&mut pc)[0usize] = rem.wrapping_add(c.wrapping_sub(1usize))
                 }
             }
         }
@@ -6336,13 +6083,10 @@ fn check_items(
     let mut pc: [usize; 1] = [c0; 1usize];
     let mut pres: [bool; 1] = [true; 1usize];
     while
-    true
+    (&pres)[0usize] && (&pc)[0usize] > 0usize
     {
-        let r: bool = (&pres)[0usize];
-        let c: usize = (&pc)[0usize];
-        if ! (r && c > 0usize) { break };
         let o: usize = (&po)[0usize];
-        let c1: usize = (&pc)[0usize];
+        let c: usize = (&pc)[0usize];
         let oh: usize = jump_header(b, o);
         let _letpattern: (&[u8], &[u8]) = b.split_at(o);
         let input·: &[u8] =
@@ -6387,28 +6131,24 @@ fn check_items(
             let mut pe: [usize; 1] = [oh; 1usize];
             let mut pr: [bool; 1] = [true; 1usize];
             while
-            true
+            (&pr)[0usize] && (&pi)[0usize] < k
             {
-                let r0: bool = (&pr)[0usize];
                 let i: usize = (&pi)[0usize];
-                if ! (r0 && i < k) { break };
-                let i0: usize = (&pi)[0usize];
                 let e: usize = (&pe)[0usize];
                 let ok: bool = check_items(b, rest, k0, k1, hv, idx, e, 2usize, pout);
                 if ok
                 {
                     let o·: usize = pout[0usize];
-                    ks[i0] = e;
-                    (&mut pi)[0usize] = i0.wrapping_add(1usize);
+                    ks[i] = e;
+                    (&mut pi)[0usize] = i.wrapping_add(1usize);
                     (&mut pe)[0usize] = o·
                 }
                 else
                 { (&mut pr)[0usize] = false }
             };
-            let r0: bool = (&pr)[0usize];
             let e: usize = (&pe)[0usize];
             let ok: bool =
-                if r0
+                if (&pr)[0usize]
                 {
                     pout[0usize] = e;
                     let k2: usize = ks.len();
@@ -6424,12 +6164,10 @@ fn check_items(
                         let mut pi1: [usize; 1] = [0usize; 1usize];
                         let mut po1: [usize; 1] = [0usize; 1usize];
                         while
-                        true
+                        (&pi1)[0usize] < k3
                         {
                             let i: usize = (&pi1)[0usize];
-                            if i >= k3 { break };
-                            let i0: usize = (&pi1)[0usize];
-                            let x: usize = ks[i0];
+                            let x: usize = ks[i];
                             let sh: sip =
                                 hash_items(
                                     b,
@@ -6448,70 +6186,60 @@ fn check_items(
                                     &mut po1
                                 );
                             let h1: u64 = sip_fin(sh);
-                            hv1[i0] = h1;
-                            idx1[i0] = i0;
-                            (&mut pi1)[0usize] = i0.wrapping_add(1usize)
+                            hv1[i] = h1;
+                            idx1[i] = i;
+                            (&mut pi1)[0usize] = i.wrapping_add(1usize)
                         };
                         let n: usize = idx1.len();
                         let mut pw: [usize; 1] = [1usize; 1usize];
                         let mut pok: [bool; 1] = [true; 1usize];
                         let mut pdone: [bool; 1] = [n <= 1usize; 1usize];
                         while
-                        true
+                        (&pok)[0usize] && ! (&pdone)[0usize]
                         {
-                            let ok: bool = (&pok)[0usize];
-                            let done: bool = (&pdone)[0usize];
-                            if ! (ok && ! done) { break };
                             let w: usize = (&pw)[0usize];
                             let n1: usize = idx1.len();
                             let mut plo: [usize; 1] = [0usize; 1usize];
                             let mut pok1: [bool; 1] = [true; 1usize];
                             while
-                            true
+                            (&pok1)[0usize] && (&plo)[0usize] < n1
                             {
-                                let ok0: bool = (&pok1)[0usize];
                                 let lo: usize = (&plo)[0usize];
-                                if ! (ok0 && lo < n1) { break };
-                                let lo0: usize = (&plo)[0usize];
                                 let mid: usize =
-                                    if w <= n1.wrapping_sub(lo0) { lo0.wrapping_add(w) } else { n1 };
+                                    if w <= n1.wrapping_sub(lo) { lo.wrapping_add(w) } else { n1 };
                                 let hi: usize =
                                     if w <= n1.wrapping_sub(mid) { mid.wrapping_add(w) } else { n1 };
-                                let mut pi11: [usize; 1] = [lo0; 1usize];
+                                let mut pi11: [usize; 1] = [lo; 1usize];
                                 let mut pi2: [usize; 1] = [mid; 1usize];
-                                let mut pk: [usize; 1] = [lo0; 1usize];
+                                let mut pk: [usize; 1] = [lo; 1usize];
                                 let mut pok2: [bool; 1] = [true; 1usize];
                                 while
-                                true
+                                (&pok2)[0usize] && ((&pi11)[0usize] != mid || (&pi2)[0usize] != hi)
                                 {
-                                    let ok1: bool = (&pok2)[0usize];
                                     let i1: usize = (&pi11)[0usize];
                                     let i2: usize = (&pi2)[0usize];
-                                    if ! (ok1 && (i1 != mid || i2 != hi)) { break };
-                                    let i10: usize = (&pi11)[0usize];
-                                    let i20: usize = (&pi2)[0usize];
                                     let k4: usize = (&pk)[0usize];
-                                    if i10 == mid
+                                    if i1 == mid
                                     {
-                                        let x: usize = idx1[i20];
+                                        let x: usize = idx1[i2];
                                         tmp[k4] = x;
-                                        (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                        (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k4.wrapping_add(1usize)
                                     }
-                                    else if i20 == hi
+                                    else if i2 == hi
                                     {
-                                        let x: usize = idx1[i10];
+                                        let x: usize = idx1[i1];
                                         tmp[k4] = x;
-                                        (&mut pi11)[0usize] = i10.wrapping_add(1usize);
+                                        (&mut pi11)[0usize] = i1.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k4.wrapping_add(1usize)
                                     }
                                     else
                                     {
-                                        let x1: usize = idx1[i10];
-                                        let x2: usize = idx1[i20];
+                                        let x1: usize = idx1[i1];
+                                        let x2: usize = idx1[i2];
                                         let hi1: u64 = hv1[x1];
                                         let hj: u64 = hv1[x2];
-                                        let c10: i16 =
+                                        let c1: i16 =
                                             if hi1 < hj
                                             { -1i16 }
                                             else if hj < hi1
@@ -6522,30 +6250,28 @@ fn check_items(
                                                 let xj: usize = ks[x2];
                                                 cmp_one(b, rest, xi, xj)
                                             };
-                                        if c10 == 0i16
+                                        if c1 == 0i16
                                         { (&mut pok2)[0usize] = false }
-                                        else if c10 < 0i16
+                                        else if c1 < 0i16
                                         {
                                             tmp[k4] = x1;
-                                            (&mut pi11)[0usize] = i10.wrapping_add(1usize);
+                                            (&mut pi11)[0usize] = i1.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k4.wrapping_add(1usize)
                                         }
                                         else
                                         {
                                             tmp[k4] = x2;
-                                            (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                            (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k4.wrapping_add(1usize)
                                         }
                                     }
                                 };
-                                let res: bool = (&pok2)[0usize];
-                                if res
+                                if (&pok2)[0usize]
                                 { (&mut plo)[0usize] = hi }
                                 else
                                 { (&mut pok1)[0usize] = false }
                             };
-                            let res: bool = (&pok1)[0usize];
-                            if res
+                            if (&pok1)[0usize]
                             {
                                 idx1.copy_from_slice(tmp);
                                 if n.wrapping_sub(w) <= w
@@ -6565,83 +6291,71 @@ fn check_items(
                         let mut pok: [bool; 1] = [true; 1usize];
                         let mut pdone: [bool; 1] = [n <= 1usize; 1usize];
                         while
-                        true
+                        (&pok)[0usize] && ! (&pdone)[0usize]
                         {
-                            let ok: bool = (&pok)[0usize];
-                            let done: bool = (&pdone)[0usize];
-                            if ! (ok && ! done) { break };
                             let w: usize = (&pw)[0usize];
                             let n1: usize = ks.len();
                             let mut plo: [usize; 1] = [0usize; 1usize];
                             let mut pok1: [bool; 1] = [true; 1usize];
                             while
-                            true
+                            (&pok1)[0usize] && (&plo)[0usize] < n1
                             {
-                                let ok0: bool = (&pok1)[0usize];
                                 let lo: usize = (&plo)[0usize];
-                                if ! (ok0 && lo < n1) { break };
-                                let lo0: usize = (&plo)[0usize];
                                 let mid: usize =
-                                    if w <= n1.wrapping_sub(lo0) { lo0.wrapping_add(w) } else { n1 };
+                                    if w <= n1.wrapping_sub(lo) { lo.wrapping_add(w) } else { n1 };
                                 let hi: usize =
                                     if w <= n1.wrapping_sub(mid) { mid.wrapping_add(w) } else { n1 };
-                                let mut pi1: [usize; 1] = [lo0; 1usize];
+                                let mut pi1: [usize; 1] = [lo; 1usize];
                                 let mut pi2: [usize; 1] = [mid; 1usize];
-                                let mut pk: [usize; 1] = [lo0; 1usize];
+                                let mut pk: [usize; 1] = [lo; 1usize];
                                 let mut pok2: [bool; 1] = [true; 1usize];
                                 while
-                                true
+                                (&pok2)[0usize] && ((&pi1)[0usize] != mid || (&pi2)[0usize] != hi)
                                 {
-                                    let ok1: bool = (&pok2)[0usize];
                                     let i1: usize = (&pi1)[0usize];
                                     let i2: usize = (&pi2)[0usize];
-                                    if ! (ok1 && (i1 != mid || i2 != hi)) { break };
-                                    let i10: usize = (&pi1)[0usize];
-                                    let i20: usize = (&pi2)[0usize];
                                     let k3: usize = (&pk)[0usize];
-                                    if i10 == mid
+                                    if i1 == mid
                                     {
-                                        let x: usize = ks[i20];
+                                        let x: usize = ks[i2];
                                         tmp[k3] = x;
-                                        (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                        (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k3.wrapping_add(1usize)
                                     }
-                                    else if i20 == hi
+                                    else if i2 == hi
                                     {
-                                        let x: usize = ks[i10];
+                                        let x: usize = ks[i1];
                                         tmp[k3] = x;
-                                        (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                        (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                         (&mut pk)[0usize] = k3.wrapping_add(1usize)
                                     }
                                     else
                                     {
-                                        let x1: usize = ks[i10];
-                                        let x2: usize = ks[i20];
-                                        let c10: i16 = cmp_one(b, rest, x1, x2);
-                                        if c10 == 0i16
+                                        let x1: usize = ks[i1];
+                                        let x2: usize = ks[i2];
+                                        let c1: i16 = cmp_one(b, rest, x1, x2);
+                                        if c1 == 0i16
                                         { (&mut pok2)[0usize] = false }
-                                        else if c10 < 0i16
+                                        else if c1 < 0i16
                                         {
                                             tmp[k3] = x1;
-                                            (&mut pi1)[0usize] = i10.wrapping_add(1usize);
+                                            (&mut pi1)[0usize] = i1.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k3.wrapping_add(1usize)
                                         }
                                         else
                                         {
                                             tmp[k3] = x2;
-                                            (&mut pi2)[0usize] = i20.wrapping_add(1usize);
+                                            (&mut pi2)[0usize] = i2.wrapping_add(1usize);
                                             (&mut pk)[0usize] = k3.wrapping_add(1usize)
                                         }
                                     }
                                 };
-                                let res: bool = (&pok2)[0usize];
-                                if res
+                                if (&pok2)[0usize]
                                 { (&mut plo)[0usize] = hi }
                                 else
                                 { (&mut pok1)[0usize] = false }
                             };
-                            let res: bool = (&pok1)[0usize];
-                            if res
+                            if (&pok1)[0usize]
                             {
                                 ks.copy_from_slice(tmp);
                                 if n.wrapping_sub(w) <= w
@@ -6662,7 +6376,7 @@ fn check_items(
             {
                 let o·: usize = pout[0usize];
                 (&mut po)[0usize] = o·;
-                (&mut pc)[0usize] = c1.wrapping_sub(1usize)
+                (&mut pc)[0usize] = c.wrapping_sub(1usize)
             }
             else
             { (&mut pres)[0usize] = false }
@@ -6694,7 +6408,7 @@ fn check_items(
                 { 0usize };
             let rem: usize = impl_remaining_data_items_header(h);
             (&mut po)[0usize] = oh.wrapping_add(leaf);
-            (&mut pc)[0usize] = rem.wrapping_add(c1.wrapping_sub(1usize))
+            (&mut pc)[0usize] = rem.wrapping_add(c.wrapping_sub(1usize))
         }
     };
     let r: bool = (&pres)[0usize];
@@ -7389,11 +7103,8 @@ pub(crate) fn cbor_nondet_map_get <'a>(x: cbor_raw <'a>, k: cbor_raw <'a>) ->
     let cont: bool = ! __anf0;
     let mut pcont: [bool; 1] = [cont; 1usize];
     while
-    true
+    (&pcont)[0usize] && ! (&pres)[0usize]
     {
-        let res: bool = (&pres)[0usize];
-        let cont1: bool = (&pcont)[0usize];
-        if ! (cont1 && ! res) { break };
         let y: cbor_map_entry = cbor_nondet_map_iterator_next(&mut pi);
         let __anf01: bool = cbor_nondet_equal(y.cbor_map_entry_key, k);
         if __anf01
@@ -7403,14 +7114,12 @@ pub(crate) fn cbor_nondet_map_get <'a>(x: cbor_raw <'a>, k: cbor_raw <'a>) ->
         }
         else
         {
-            let i1: cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry = (&pi)[0usize];
-            let __anf02: bool = cbor_nondet_map_iterator_is_empty(i1);
-            let cont10: bool = ! __anf02;
-            (&mut pcont)[0usize] = cont10
+            let __anf02: bool = cbor_nondet_map_iterator_is_empty((&pi)[0usize]);
+            let cont1: bool = ! __anf02;
+            (&mut pcont)[0usize] = cont1
         }
     };
-    let bres: bool = (&pres)[0usize];
-    if bres
+    if (&pres)[0usize]
     {
         let res: cbor_raw = (&dest)[0usize];
         option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res }

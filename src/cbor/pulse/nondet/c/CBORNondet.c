@@ -32,14 +32,11 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
   bool pres = true;
   size_t pi = (size_t)0U;
   size_t len = Pulse_Lib_Slice_len__uint8_t(s);
-  while (true)
+  while (pres && pi < len)
   {
     size_t i = pi;
-    if (!(pres && i < len))
-      break;
-    size_t i0 = pi;
-    uint8_t byte1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s, i0);
-    size_t i1 = i0 + (size_t)1U;
+    uint8_t byte1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s, i);
+    size_t i1 = i + (size_t)1U;
     if (byte1 <= 0x7fU)
       pi = i1;
     else if (i1 == len)
@@ -665,11 +662,8 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item(
 {
   size_t pn = (size_t)1U;
   bool pres = true;
-  while (true)
+  while (pres && pn > (size_t)0U)
   {
-    size_t n0 = pn;
-    if (!(pres && n0 > (size_t)0U))
-      break;
     size_t off = *poffset;
     size_t n = pn;
     if (n > Pulse_Lib_Slice_len__uint8_t(input) - off)
@@ -686,9 +680,11 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item(
           CBOR_Pulse_Raw_EverParse_Format_read_header(Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(input,
                 offset)._2,
               off1 - offset)._1);
-        CBOR_Spec_Raw_EverParse_initial_byte_t b = x._1;
         if
-        (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+        (
+          x._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+            x._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+        )
         {
           size_t offset1 = *poffset;
           size_t offset2 = *poffset;
@@ -803,9 +799,12 @@ CBOR_Pulse_Raw_EverParse_Format_jump_raw_data_item(
       CBOR_Pulse_Raw_EverParse_Format_read_header(Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(input,
             off)._2,
           off1 - off)._1);
-    CBOR_Spec_Raw_EverParse_initial_byte_t b = x._1;
     size_t off11;
-    if (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+    if
+    (
+      x._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+        x._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+    )
       off11 = off1 + (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(x._1, x._2);
     else
       off11 = off1;
@@ -831,11 +830,8 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_map_length_bounded(
 {
   size_t pn = (size_t)1U;
   bool pres = true;
-  while (true)
+  while (pres && pn > (size_t)0U)
   {
-    size_t n10 = pn;
-    if (!(pres && n10 > (size_t)0U))
-      break;
     size_t off = *poffset;
     size_t n1 = pn;
     if (n1 > Pulse_Lib_Slice_len__uint8_t(input) - off)
@@ -852,9 +848,11 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_map_length_bounded(
           CBOR_Pulse_Raw_EverParse_Format_read_header(Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(input,
                 offset)._2,
               off1 - offset)._1);
-        CBOR_Spec_Raw_EverParse_initial_byte_t b = x._1;
         if
-        (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+        (
+          x._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+            x._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+        )
         {
           size_t offset1 = *poffset;
           size_t offset2 = *poffset;
@@ -968,11 +966,8 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_nlist_bounded(
 {
   size_t pn = n;
   bool pres = true;
-  while (true)
+  while (pres && pn > (size_t)0U)
   {
-    size_t n10 = pn;
-    if (!(pres && n10 > (size_t)0U))
-      break;
     size_t off = *poffset;
     size_t n1 = pn;
     if (n1 > Pulse_Lib_Slice_len__uint8_t(input) - off)
@@ -989,9 +984,11 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_nlist_bounded(
           CBOR_Pulse_Raw_EverParse_Format_read_header(Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(input,
                 offset)._2,
               off1 - offset)._1);
-        CBOR_Spec_Raw_EverParse_initial_byte_t b = x._1;
         if
-        (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+        (
+          x._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+            x._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+        )
         {
           size_t offset1 = *poffset;
           size_t offset2 = *poffset;
@@ -1151,12 +1148,9 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_nlist_bounded(
                 size_t pn1 = count;
                 bool pfirst = true;
                 bool pres1 = true;
-                while (true)
+                while (pres1 && pn1 > (size_t)0U)
                 {
                   size_t n2 = pn1;
-                  if (!(pres1 && n2 > (size_t)0U))
-                    break;
-                  size_t n20 = pn1;
                   bool first = pfirst;
                   size_t ite;
                   if (first)
@@ -1189,7 +1183,7 @@ CBOR_Pulse_Raw_EverParse_Format_validate_raw_data_item_nlist_bounded(
                     pres1 = false;
                   else
                   {
-                    pn1 = n20 - (size_t)1U;
+                    pn1 = n2 - (size_t)1U;
                     pfirst = !first;
                   }
                 }
@@ -1245,8 +1239,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
   CBOR_Pulse_Raw_Slice_byte_slice pc = outc;
   prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
   h = ph;
-  uint8_t typ = h._1.major_type;
-  if (typ == CBOR_MAJOR_TYPE_UINT64 || typ == CBOR_MAJOR_TYPE_NEG_INT64)
+  if (h._1.major_type == CBOR_MAJOR_TYPE_UINT64 || h._1.major_type == CBOR_MAJOR_TYPE_NEG_INT64)
   {
     CBOR_Spec_Raw_Base_raw_uint64 i1;
     if (h._2.tag == CBOR_Spec_Raw_EverParse_LongArgumentU8)
@@ -1293,7 +1286,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
           .tag = CBOR_Case_Int,
           {
             .case_CBOR_Case_Int = {
-              .cbor_int_type = typ,
+              .cbor_int_type = h._1.major_type,
               .cbor_int_size = i1.size,
               .cbor_int_value = i1.value
             }
@@ -1301,7 +1294,11 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
         }
       );
   }
-  else if (typ == CBOR_MAJOR_TYPE_TEXT_STRING || typ == CBOR_MAJOR_TYPE_BYTE_STRING)
+  else if
+  (
+    h._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING ||
+      h._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING
+  )
   {
     CBOR_Spec_Raw_Base_raw_uint64 ite;
     if (h._2.tag == CBOR_Spec_Raw_EverParse_LongArgumentU8)
@@ -1348,7 +1345,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
           .tag = CBOR_Case_String,
           {
             .case_CBOR_Case_String = {
-              .cbor_string_type = typ,
+              .cbor_string_type = h._1.major_type,
               .cbor_string_size = ite.size,
               .cbor_string_ptr = pc
             }
@@ -1356,7 +1353,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
         }
       );
   }
-  else if (typ == CBOR_MAJOR_TYPE_TAGGED)
+  else if (h._1.major_type == CBOR_MAJOR_TYPE_TAGGED)
   {
     CBOR_Spec_Raw_Base_raw_uint64 ite;
     if (h._2.tag == CBOR_Spec_Raw_EverParse_LongArgumentU8)
@@ -1410,7 +1407,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
         }
       );
   }
-  else if (typ == CBOR_MAJOR_TYPE_ARRAY)
+  else if (h._1.major_type == CBOR_MAJOR_TYPE_ARRAY)
   {
     CBOR_Spec_Raw_Base_raw_uint64 ite;
     if (h._2.tag == CBOR_Spec_Raw_EverParse_LongArgumentU8)
@@ -1464,7 +1461,7 @@ CBOR_Pulse_Raw_EverParse_Serialized_Base_cbor_read(CBOR_Pulse_Raw_Slice_byte_sli
         }
       );
   }
-  else if (typ == CBOR_MAJOR_TYPE_MAP)
+  else if (h._1.major_type == CBOR_MAJOR_TYPE_MAP)
   {
     CBOR_Spec_Raw_Base_raw_uint64 ite;
     if (h._2.tag == CBOR_Spec_Raw_EverParse_LongArgumentU8)
@@ -2678,9 +2675,11 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
     xh1 = CBOR_Pulse_Raw_Format_Serialize_cbor_raw_with_perm_get_header_d(x_);
     if (CBOR_Pulse_Raw_Format_Serialize_size_header(xh1, out))
     {
-      CBOR_Spec_Raw_EverParse_initial_byte_t b = xh1._1;
       if
-      (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+      (
+        xh1._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+          xh1._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+      )
       {
         CBOR_Pulse_Raw_Slice_byte_slice ite;
         if (x_.tag == CBOR_Case_String)
@@ -2726,19 +2725,16 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
           bool pres = true;
           size_t pi = (size_t)0U;
           size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
-          while (true)
+          while (pres && pi < len)
           {
             size_t i = pi;
-            if (!(pres && i < len))
-              break;
-            size_t i0 = pi;
             if
             (
               CBOR_Pulse_Raw_Format_Serialize_siz__d(Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_raw(a,
-                  i0),
+                  i),
                 out)
             )
-              pi = i0 + (size_t)1U;
+              pi = i + (size_t)1U;
             else
               pres = false;
           }
@@ -2791,21 +2787,18 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
           bool pres = true;
           size_t pi = (size_t)0U;
           size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
-          while (true)
+          while (pres && pi < len)
           {
             size_t i = pi;
-            if (!(pres && i < len))
-              break;
-            size_t i0 = pi;
             cbor_map_entry
-            e = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i0);
+            e = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i);
             bool ite;
             if (CBOR_Pulse_Raw_Format_Serialize_siz__d(e.cbor_map_entry_key, out))
               ite = CBOR_Pulse_Raw_Format_Serialize_siz__d(e.cbor_map_entry_value, out);
             else
               ite = false;
             if (ite)
-              pi = i0 + (size_t)1U;
+              pi = i + (size_t)1U;
             else
               pres = false;
           }
@@ -2874,9 +2867,11 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
     xh1 = CBOR_Pulse_Raw_Format_Serialize_cbor_raw_with_perm_get_header_d(x_);
     if (CBOR_Pulse_Raw_Format_Serialize_size_header(xh1, out))
     {
-      CBOR_Spec_Raw_EverParse_initial_byte_t b = xh1._1;
       if
-      (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+      (
+        xh1._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+          xh1._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+      )
       {
         CBOR_Pulse_Raw_Slice_byte_slice ite;
         if (x_.tag == CBOR_Case_String)
@@ -3177,8 +3172,11 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
     prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
     xh1 = CBOR_Pulse_Raw_Format_Serialize_cbor_raw_with_perm_get_header_d(x_);
     size_t res1 = CBOR_Pulse_Raw_Format_Serialize_write_header(xh1, out, offset);
-    CBOR_Spec_Raw_EverParse_initial_byte_t b = xh1._1;
-    if (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+    if
+    (
+      xh1._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+        xh1._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+    )
     {
       CBOR_Pulse_Raw_Slice_byte_slice x2_;
       if (x_.tag == CBOR_Case_String)
@@ -3351,8 +3349,11 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
     prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
     xh1 = CBOR_Pulse_Raw_Format_Serialize_cbor_raw_with_perm_get_header_d(x_);
     size_t res1 = CBOR_Pulse_Raw_Format_Serialize_write_header(xh1, out, offset);
-    CBOR_Spec_Raw_EverParse_initial_byte_t b = xh1._1;
-    if (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+    if
+    (
+      xh1._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+        xh1._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+    )
     {
       CBOR_Pulse_Raw_Slice_byte_slice x2_;
       if (x_.tag == CBOR_Case_String)
@@ -3472,13 +3473,10 @@ CBOR_Pulse_Raw_Compare_Bytes_lex_compare_bytes(
   size_t n1 = Pulse_Lib_Slice_len__uint8_t(s1);
   size_t n2 = Pulse_Lib_Slice_len__uint8_t(s2);
   int16_t pres = (size_t)0U < n1 ? (size_t)0U < n2 ? 0 : 1 : (size_t)0U < n2 ? -1 : 0;
-  while (true)
+  while (pres == 0 && pi1 < n1)
   {
     size_t i1 = pi1;
-    if (!(pres == 0 && i1 < n1))
-      break;
-    size_t i10 = pi1;
-    uint8_t x1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s1, i10);
+    uint8_t x1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s1, i1);
     size_t i2 = pi2;
     int16_t
     c =
@@ -3486,7 +3484,7 @@ CBOR_Pulse_Raw_Compare_Bytes_lex_compare_bytes(
         Pulse_Lib_Slice_op_Array_Access__uint8_t(s2, i2));
     if (c == 0)
     {
-      size_t i1_ = i10 + (size_t)1U;
+      size_t i1_ = i1 + (size_t)1U;
       size_t i2_ = i2 + (size_t)1U;
       bool ci1_ = i1_ < n1;
       bool ci2_ = i2_ < n2;
@@ -3537,11 +3535,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Gen_impl_check_map_depth_aux(
 {
   size_t pn = n1;
   bool pres = true;
-  while (true)
+  while (pres && pn > (size_t)0U)
   {
-    size_t n = pn;
-    if (!(pres && n > (size_t)0U))
-      break;
     CBOR_Pulse_Raw_Slice_byte_slice l = *pl;
     size_t n_ = pn - (size_t)1U;
     FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -3551,9 +3546,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Gen_impl_check_map_depth_aux(
     CBOR_Pulse_Raw_Slice_byte_slice tl_ = scrut._2;
     prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
     h = CBOR_Pulse_Raw_EverParse_Format_read_header(scrut._1);
-    CBOR_Spec_Raw_EverParse_initial_byte_t b = h._1;
     size_t ite;
-    if (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+    if
+    (
+      h._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+        h._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+    )
       ite = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h._1, h._2);
     else
       ite = (size_t)0U;
@@ -3667,14 +3665,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
       map1 =
         Pulse_Lib_Slice_split__uint8_t(l1,
           CBOR_Pulse_Raw_EverParse_Format_jump_raw_data_item(l1, (size_t)0U))._1;
-      prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
-      ph = h1;
       FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
       scrut0 =
         Pulse_Lib_Slice_split__uint8_t(map1,
           CBOR_Pulse_Raw_EverParse_Format_jump_header(map1, (size_t)0U));
       CBOR_Pulse_Raw_Slice_byte_slice outc0 = scrut0._2;
-      ph = CBOR_Pulse_Raw_EverParse_Format_read_header(scrut0._1);
+      CBOR_Pulse_Raw_EverParse_Format_read_header(scrut0._1);
       CBOR_Pulse_Raw_Slice_byte_slice c1 = outc0;
       size_t
       nv1 =
@@ -3689,7 +3685,7 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
         Pulse_Lib_Slice_split__uint8_t(map2,
           CBOR_Pulse_Raw_EverParse_Format_jump_header(map2, (size_t)0U));
       CBOR_Pulse_Raw_Slice_byte_slice outc = scrut1._2;
-      ph = CBOR_Pulse_Raw_EverParse_Format_read_header(scrut1._1);
+      CBOR_Pulse_Raw_EverParse_Format_read_header(scrut1._1);
       CBOR_Pulse_Raw_Slice_byte_slice c2 = outc;
       size_t
       nv2 =
@@ -3699,11 +3695,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
       size_t pn = nv1;
       FStar_Pervasives_Native_option__bool
       pres = { .tag = FStar_Pervasives_Native_Some, .v = true };
-      while (true)
+      while (pn > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(pres))
       {
-        FStar_Pervasives_Native_option__bool res0 = pres;
-        if (!(pn > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(res0)))
-          break;
         CBOR_Pulse_Raw_Slice_byte_slice l = pl;
         size_t n_ = pn - (size_t)1U;
         FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -3723,12 +3716,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
         FStar_Pervasives_Native_option__bool
         pres1 = { .tag = FStar_Pervasives_Native_Some, .v = false };
         bool pcont = true;
-        while (true)
+        while (pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(pres1) && pcont)
         {
-          FStar_Pervasives_Native_option__bool res = pres1;
-          bool cont = pcont;
-          if (!(pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(res) && cont))
-            break;
           CBOR_Pulse_Raw_Slice_byte_slice l3 = pll;
           size_t n_1 = pn1 - (size_t)1U;
           FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -3741,11 +3730,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
           CBOR_Pulse_Raw_Slice_byte_slice pl2 = scrut0._1;
           FStar_Pervasives_Native_option__bool
           pres2 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-          while (true)
+          while (CBOR_Pulse_Raw_Util_eq_Some_true(pres2) && pn2 > (size_t)0U)
           {
-            size_t n20 = pn2;
-            if (!(CBOR_Pulse_Raw_Util_eq_Some_true(pres2) && n20 > (size_t)0U))
-              break;
             CBOR_Pulse_Raw_Slice_byte_slice l1_ = pl1;
             CBOR_Pulse_Raw_Slice_byte_slice l2_ = pl2;
             FStar_Pervasives_Native_option__bool
@@ -3757,10 +3743,10 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
               pres2 = r;
             else
             {
-              size_t n2 = pn2;
+              size_t n = pn2;
               if (CBOR_Pulse_Raw_Util_eq_Some_true(r))
               {
-                size_t n_2 = n2 - (size_t)1U;
+                size_t n_2 = n - (size_t)1U;
                 CBOR_Pulse_Raw_Slice_byte_slice
                 tl1 =
                   Pulse_Lib_Slice_split__uint8_t(l1_,
@@ -3800,12 +3786,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                     );
                 else
                 {
-                  CBOR_Spec_Raw_EverParse_initial_byte_t b0 = h11._1;
                   size_t ite0;
                   if
                   (
-                    b0.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                      b0.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                    h11._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                      h11._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                   )
                     ite0 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h11._1, h11._2);
                   else
@@ -3817,13 +3802,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                   size_t
                   n_2 =
                     CBOR_Pulse_Raw_EverParse_Format_impl_remaining_data_items_header(h11) +
-                      (n2 - (size_t)1U);
-                  CBOR_Spec_Raw_EverParse_initial_byte_t b = h21._1;
+                      (n - (size_t)1U);
                   size_t ite1;
                   if
                   (
-                    b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                      b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                    h21._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                      h21._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                   )
                     ite1 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h21._1, h21._2);
                   else
@@ -3901,9 +3885,9 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
               }
             }
           }
-          FStar_Pervasives_Native_option__bool res0 = pres2;
-          if (res0.tag == FStar_Pervasives_Native_None)
-            pres1 = res0;
+          FStar_Pervasives_Native_option__bool res = pres2;
+          if (res.tag == FStar_Pervasives_Native_None)
+            pres1 = res;
           else
           {
             FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -3913,8 +3897,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
             CBOR_Pulse_Raw_Slice_byte_slice lv1 = scrut0._1;
             CBOR_Pulse_Raw_Slice_byte_slice lt_1 = scrut0._2;
             bool ite0;
-            if (res0.tag == FStar_Pervasives_Native_Some)
-              ite0 = res0.v;
+            if (res.tag == FStar_Pervasives_Native_Some)
+              ite0 = res.v;
             else
               ite0 = KRML_EABORT(bool, "unreachable (pattern matches are exhaustive in F*)");
             if (ite0)
@@ -3924,11 +3908,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
               CBOR_Pulse_Raw_Slice_byte_slice pl21 = lv1;
               FStar_Pervasives_Native_option__bool
               pres3 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-              while (true)
+              while (CBOR_Pulse_Raw_Util_eq_Some_true(pres3) && pn3 > (size_t)0U)
               {
-                size_t n20 = pn3;
-                if (!(CBOR_Pulse_Raw_Util_eq_Some_true(pres3) && n20 > (size_t)0U))
-                  break;
                 CBOR_Pulse_Raw_Slice_byte_slice l1_ = pl11;
                 CBOR_Pulse_Raw_Slice_byte_slice l2_ = pl21;
                 FStar_Pervasives_Native_option__bool
@@ -3940,10 +3921,10 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                   pres3 = r;
                 else
                 {
-                  size_t n2 = pn3;
+                  size_t n = pn3;
                   if (CBOR_Pulse_Raw_Util_eq_Some_true(r))
                   {
-                    size_t n_2 = n2 - (size_t)1U;
+                    size_t n_2 = n - (size_t)1U;
                     CBOR_Pulse_Raw_Slice_byte_slice
                     tl1 =
                       Pulse_Lib_Slice_split__uint8_t(l1_,
@@ -3983,12 +3964,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                         );
                     else
                     {
-                      CBOR_Spec_Raw_EverParse_initial_byte_t b0 = h11._1;
                       size_t ite0;
                       if
                       (
-                        b0.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                          b0.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                        h11._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                          h11._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                       )
                         ite0 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h11._1, h11._2);
                       else
@@ -4000,13 +3980,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                       size_t
                       n_2 =
                         CBOR_Pulse_Raw_EverParse_Format_impl_remaining_data_items_header(h11) +
-                          (n2 - (size_t)1U);
-                      CBOR_Spec_Raw_EverParse_initial_byte_t b = h21._1;
+                          (n - (size_t)1U);
                       size_t ite1;
                       if
                       (
-                        b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                          b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                        h21._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                          h21._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                       )
                         ite1 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h21._1, h21._2);
                       else
@@ -4110,11 +4089,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
         size_t pn1 = nv2;
         FStar_Pervasives_Native_option__bool
         pres1 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-        while (true)
+        while (pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(pres1))
         {
-          FStar_Pervasives_Native_option__bool res10 = pres1;
-          if (!(pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(res10)))
-            break;
           CBOR_Pulse_Raw_Slice_byte_slice l = pl1;
           size_t n_ = pn1 - (size_t)1U;
           FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4134,12 +4110,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
           FStar_Pervasives_Native_option__bool
           pres2 = { .tag = FStar_Pervasives_Native_Some, .v = false };
           bool pcont = true;
-          while (true)
+          while (pn2 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(pres2) && pcont)
           {
-            FStar_Pervasives_Native_option__bool res1 = pres2;
-            bool cont = pcont;
-            if (!(pn2 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(res1) && cont))
-              break;
             CBOR_Pulse_Raw_Slice_byte_slice l3 = pll;
             size_t n_1 = pn2 - (size_t)1U;
             FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4152,11 +4124,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
             CBOR_Pulse_Raw_Slice_byte_slice pl2 = scrut0._1;
             FStar_Pervasives_Native_option__bool
             pres3 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-            while (true)
+            while (CBOR_Pulse_Raw_Util_eq_Some_true(pres3) && pn3 > (size_t)0U)
             {
-              size_t n20 = pn3;
-              if (!(CBOR_Pulse_Raw_Util_eq_Some_true(pres3) && n20 > (size_t)0U))
-                break;
               CBOR_Pulse_Raw_Slice_byte_slice l1_ = pl11;
               CBOR_Pulse_Raw_Slice_byte_slice l2_ = pl2;
               FStar_Pervasives_Native_option__bool
@@ -4168,10 +4137,10 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                 pres3 = r;
               else
               {
-                size_t n2 = pn3;
+                size_t n = pn3;
                 if (CBOR_Pulse_Raw_Util_eq_Some_true(r))
                 {
-                  size_t n_2 = n2 - (size_t)1U;
+                  size_t n_2 = n - (size_t)1U;
                   CBOR_Pulse_Raw_Slice_byte_slice
                   tl1 =
                     Pulse_Lib_Slice_split__uint8_t(l1_,
@@ -4211,12 +4180,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                       );
                   else
                   {
-                    CBOR_Spec_Raw_EverParse_initial_byte_t b0 = h11._1;
                     size_t ite0;
                     if
                     (
-                      b0.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                        b0.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                      h11._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                        h11._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                     )
                       ite0 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h11._1, h11._2);
                     else
@@ -4228,13 +4196,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                     size_t
                     n_2 =
                       CBOR_Pulse_Raw_EverParse_Format_impl_remaining_data_items_header(h11) +
-                        (n2 - (size_t)1U);
-                    CBOR_Spec_Raw_EverParse_initial_byte_t b = h21._1;
+                        (n - (size_t)1U);
                     size_t ite1;
                     if
                     (
-                      b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                        b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                      h21._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                        h21._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                     )
                       ite1 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h21._1, h21._2);
                     else
@@ -4312,9 +4279,9 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                 }
               }
             }
-            FStar_Pervasives_Native_option__bool res10 = pres3;
-            if (res10.tag == FStar_Pervasives_Native_None)
-              pres2 = res10;
+            FStar_Pervasives_Native_option__bool res1 = pres3;
+            if (res1.tag == FStar_Pervasives_Native_None)
+              pres2 = res1;
             else
             {
               FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4324,8 +4291,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
               CBOR_Pulse_Raw_Slice_byte_slice lv1 = scrut0._1;
               CBOR_Pulse_Raw_Slice_byte_slice lt_1 = scrut0._2;
               bool ite0;
-              if (res10.tag == FStar_Pervasives_Native_Some)
-                ite0 = res10.v;
+              if (res1.tag == FStar_Pervasives_Native_Some)
+                ite0 = res1.v;
               else
                 ite0 = KRML_EABORT(bool, "unreachable (pattern matches are exhaustive in F*)");
               if (ite0)
@@ -4335,11 +4302,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                 CBOR_Pulse_Raw_Slice_byte_slice pl21 = lv1;
                 FStar_Pervasives_Native_option__bool
                 pres4 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-                while (true)
+                while (CBOR_Pulse_Raw_Util_eq_Some_true(pres4) && pn4 > (size_t)0U)
                 {
-                  size_t n20 = pn4;
-                  if (!(CBOR_Pulse_Raw_Util_eq_Some_true(pres4) && n20 > (size_t)0U))
-                    break;
                   CBOR_Pulse_Raw_Slice_byte_slice l1_ = pl12;
                   CBOR_Pulse_Raw_Slice_byte_slice l2_ = pl21;
                   FStar_Pervasives_Native_option__bool
@@ -4351,10 +4315,10 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                     pres4 = r;
                   else
                   {
-                    size_t n2 = pn4;
+                    size_t n = pn4;
                     if (CBOR_Pulse_Raw_Util_eq_Some_true(r))
                     {
-                      size_t n_2 = n2 - (size_t)1U;
+                      size_t n_2 = n - (size_t)1U;
                       CBOR_Pulse_Raw_Slice_byte_slice
                       tl1 =
                         Pulse_Lib_Slice_split__uint8_t(l1_,
@@ -4394,12 +4358,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                           );
                       else
                       {
-                        CBOR_Spec_Raw_EverParse_initial_byte_t b0 = h11._1;
                         size_t ite0;
                         if
                         (
-                          b0.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                            b0.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                          h11._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                            h11._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                         )
                           ite0 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h11._1, h11._2);
                         else
@@ -4411,13 +4374,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_map_hd_basic(
                         size_t
                         n_2 =
                           CBOR_Pulse_Raw_EverParse_Format_impl_remaining_data_items_header(h11) +
-                            (n2 - (size_t)1U);
-                        CBOR_Spec_Raw_EverParse_initial_byte_t b = h21._1;
+                            (n - (size_t)1U);
                         size_t ite1;
                         if
                         (
-                          b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                            b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+                          h21._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                            h21._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
                         )
                           ite1 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h21._1, h21._2);
                         else
@@ -4546,11 +4508,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_list_basic(
     CBOR_Pulse_Raw_Slice_byte_slice pl1 = l1;
     CBOR_Pulse_Raw_Slice_byte_slice pl2 = l2;
     FStar_Pervasives_Native_option__bool pres = { .tag = FStar_Pervasives_Native_Some, .v = true };
-    while (true)
+    while (CBOR_Pulse_Raw_Util_eq_Some_true(pres) && pn > (size_t)0U)
     {
-      size_t n0 = pn;
-      if (!(CBOR_Pulse_Raw_Util_eq_Some_true(pres) && n0 > (size_t)0U))
-        break;
       CBOR_Pulse_Raw_Slice_byte_slice l1_ = pl1;
       CBOR_Pulse_Raw_Slice_byte_slice l2_ = pl2;
       FStar_Pervasives_Native_option__bool
@@ -4602,12 +4561,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_list_basic(
               );
           else
           {
-            CBOR_Spec_Raw_EverParse_initial_byte_t b0 = h1._1;
             size_t ite0;
             if
             (
-              b0.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                b0.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+              h1._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                h1._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
             )
               ite0 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h1._1, h1._2);
             else
@@ -4620,12 +4578,11 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_equiv_list_basic(
             n_ =
               CBOR_Pulse_Raw_EverParse_Format_impl_remaining_data_items_header(h1) +
                 (n - (size_t)1U);
-            CBOR_Spec_Raw_EverParse_initial_byte_t b = h2._1;
             size_t ite1;
             if
             (
-              b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
-                b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+              h2._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+                h2._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
             )
               ite1 = (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(h2._1, h2._2);
             else
@@ -4731,12 +4688,9 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
   size_t pn = (size_t)1U;
   bool pres = true;
   CBOR_Pulse_Raw_Slice_byte_slice ppi = l1;
-  while (true)
+  while (pres && pn > (size_t)0U)
   {
     size_t n = pn;
-    if (!(pres && n > (size_t)0U))
-      break;
-    size_t n0 = pn;
     CBOR_Pulse_Raw_Slice_byte_slice pi = ppi;
     prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
     h =
@@ -4749,14 +4703,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
       hd =
         Pulse_Lib_Slice_split__uint8_t(pi,
           CBOR_Pulse_Raw_EverParse_Format_jump_raw_data_item(pi, (size_t)0U))._1;
-      prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
-      ph = h;
       FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
       scrut =
         Pulse_Lib_Slice_split__uint8_t(hd,
           CBOR_Pulse_Raw_EverParse_Format_jump_header(hd, (size_t)0U));
       CBOR_Pulse_Raw_Slice_byte_slice outc = scrut._2;
-      ph = CBOR_Pulse_Raw_EverParse_Format_read_header(scrut._1);
+      CBOR_Pulse_Raw_EverParse_Format_read_header(scrut._1);
       CBOR_Pulse_Raw_Slice_byte_slice pl = outc;
       size_t
       pn1 =
@@ -4764,11 +4716,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
           fstar_pervasives_dsnd__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument(h));
       FStar_Pervasives_Native_option__bool
       pres1 = { .tag = FStar_Pervasives_Native_Some, .v = true };
-      while (true)
+      while (pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(pres1))
       {
-        FStar_Pervasives_Native_option__bool res0 = pres1;
-        if (!(pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(res0)))
-          break;
         size_t n_ = pn1 - (size_t)1U;
         CBOR_Pulse_Raw_Slice_byte_slice l = pl;
         FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4785,11 +4734,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
         size_t pn2 = n_;
         FStar_Pervasives_Native_option__bool
         pres2 = { .tag = FStar_Pervasives_Native_Some, .v = false };
-        while (true)
+        while (pn2 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(pres2))
         {
-          FStar_Pervasives_Native_option__bool res0 = pres2;
-          if (!(pn2 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(res0)))
-            break;
           size_t n_1 = pn2 - (size_t)1U;
           CBOR_Pulse_Raw_Slice_byte_slice l2 = pl1;
           FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4863,10 +4809,12 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
         CBOR_Pulse_Raw_EverParse_Format_read_header(Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(pi,
               (size_t)0U)._2,
             off1 - (size_t)0U)._1);
-      CBOR_Spec_Raw_EverParse_initial_byte_t b = x._1;
       size_t ite;
       if
-      (b.major_type == CBOR_MAJOR_TYPE_BYTE_STRING || b.major_type == CBOR_MAJOR_TYPE_TEXT_STRING)
+      (
+        x._1.major_type == CBOR_MAJOR_TYPE_BYTE_STRING ||
+          x._1.major_type == CBOR_MAJOR_TYPE_TEXT_STRING
+      )
         ite = off1 + (size_t)CBOR_Spec_Raw_EverParse_argument_as_uint64(x._1, x._2);
       else
         ite = off1;
@@ -4876,7 +4824,7 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_check_valid_basic(
       CBOR_Pulse_Raw_Slice_byte_slice pc = scrut._2;
       size_t unused = Pulse_Lib_Slice_len__uint8_t(pc);
       KRML_MAYBE_UNUSED_VAR(unused);
-      pn = n0 - (size_t)1U + CBOR_Pulse_Raw_EverParse_Format_jump_recursive_step_count_leaf(ph);
+      pn = n - (size_t)1U + CBOR_Pulse_Raw_EverParse_Format_jump_recursive_step_count_leaf(ph);
       ppi = pc;
     }
   }
@@ -4894,11 +4842,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_list_for_all_with_overflow_setoid_ass
   CBOR_Pulse_Raw_Slice_byte_slice pl = l2;
   size_t pn = nl2;
   FStar_Pervasives_Native_option__bool pres = { .tag = FStar_Pervasives_Native_Some, .v = true };
-  while (true)
+  while (pn > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(pres))
   {
-    FStar_Pervasives_Native_option__bool res0 = pres;
-    if (!(pn > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_true(res0)))
-      break;
     CBOR_Pulse_Raw_Slice_byte_slice l = pl;
     size_t n_ = pn - (size_t)1U;
     FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -4918,12 +4863,8 @@ CBOR_Pulse_Raw_EverParse_Nondet_Basic_impl_list_for_all_with_overflow_setoid_ass
     FStar_Pervasives_Native_option__bool
     pres1 = { .tag = FStar_Pervasives_Native_Some, .v = false };
     bool pcont = true;
-    while (true)
+    while (pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(pres1) && pcont)
     {
-      FStar_Pervasives_Native_option__bool res0 = pres1;
-      bool cont = pcont;
-      if (!(pn1 > (size_t)0U && CBOR_Pulse_Raw_Util_eq_Some_false(res0) && cont))
-        break;
       CBOR_Pulse_Raw_Slice_byte_slice l3 = pll;
       size_t n_1 = pn1 - (size_t)1U;
       FStar_Pervasives_Native_tuple2__CBOR_Pulse_Raw_Slice_byte_slice_CBOR_Pulse_Raw_Slice_byte_slice
@@ -5462,8 +5403,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
         while (true)
         {
           bool res0 = pres1;
-          bool __anf010 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi21);
-          if (!(res0 && !__anf010))
+          bool __anf00 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi21);
+          if (!(res0 && !__anf00))
             break;
           cbor_map_entry x21 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi21);
           cbor_nondet_map_iterator_t pi1 = i1;
@@ -5471,8 +5412,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
           while (true)
           {
             FStar_Pervasives_Native_option__bool res = pres2;
-            bool __anf01 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
-            if (!(res.tag == FStar_Pervasives_Native_None && !__anf01))
+            bool __anf0 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
+            if (!(res.tag == FStar_Pervasives_Native_None && !__anf0))
               break;
             cbor_map_entry x11 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi1);
             if
@@ -5509,21 +5450,15 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_no_setoid_repeats(
 {
   size_t pn1 = (size_t)0U;
   bool pres = true;
-  while (true)
+  while (pres && pn1 < Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(x))
   {
-    size_t __anf00 = pn1;
-    if (!(pres && __anf00 < Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(x)))
-      break;
     size_t n1 = pn1;
     cbor_map_entry x1 = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(x, n1);
     size_t n2 = n1 + (size_t)1U;
     pn1 = n2;
     size_t pn2 = n2;
-    while (true)
+    while (pres && pn2 < Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(x))
     {
-      size_t __anf0 = pn2;
-      if (!(pres && __anf0 < Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(x)))
-        break;
       size_t n21 = pn2;
       pres =
         !CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv(x1.cbor_map_entry_key,
@@ -6218,11 +6153,8 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
   size_t po2 = y;
   size_t pc = (size_t)1U;
   int16_t pres = 0;
-  while (true)
+  while (pres == 0 && pc > (size_t)0U)
   {
-    size_t c0 = pc;
-    if (!(pres == 0 && c0 > (size_t)0U))
-      break;
     size_t o1 = po1;
     size_t o2 = po2;
     size_t c = pc;
@@ -7205,37 +7137,27 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
         size_t pw = (size_t)1U;
         bool pok = true;
         bool pdone = n <= (size_t)1U;
-        while (true)
+        while (pok && !pdone)
         {
-          bool done = pdone;
-          if (!(pok && !done))
-            break;
           size_t w = pw;
           size_t n1 = Pulse_Lib_Slice_len__size_t(ks1);
           size_t plo = (size_t)0U;
           bool pok1 = true;
-          while (true)
+          while (pok1 && plo < n1)
           {
             size_t lo = plo;
-            if (!(pok1 && lo < n1))
-              break;
-            size_t lo0 = plo;
-            size_t mid = w <= n1 - lo0 ? lo0 + w : n1;
+            size_t mid = w <= n1 - lo ? lo + w : n1;
             size_t hi = w <= n1 - mid ? mid + w : n1;
-            size_t pi1 = lo0;
+            size_t pi1 = lo;
             size_t pi2 = mid;
-            size_t pk = lo0;
+            size_t pk = lo;
             bool pok2 = true;
-            while (true)
+            while (pok2 && (pi1 != mid || pi2 != hi))
             {
               size_t i1 = pi1;
-              size_t i20 = pi2;
-              if (!(pok2 && (i1 != mid || i20 != hi)))
-                break;
-              size_t i10 = pi1;
               size_t i2 = pi2;
               size_t k1 = pk;
-              if (i10 == mid)
+              if (i1 == mid)
               {
                 Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                   k1,
@@ -7247,13 +7169,13 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
               {
                 Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                   k1,
-                  Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i10));
-                pi1 = i10 + (size_t)1U;
+                  Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i1));
+                pi1 = i1 + (size_t)1U;
                 pk = k1 + (size_t)1U;
               }
               else
               {
-                size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i10);
+                size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i1);
                 size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i2);
                 int16_t c1 = CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(b, rest, x1, x2);
                 if (c1 == 0)
@@ -7261,7 +7183,7 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
                 else if (c1 < 0)
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp, k1, x1);
-                  pi1 = i10 + (size_t)1U;
+                  pi1 = i1 + (size_t)1U;
                   pk = k1 + (size_t)1U;
                 }
                 else
@@ -7293,37 +7215,27 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
         size_t pw1 = (size_t)1U;
         bool pok1 = true;
         bool pdone1 = n1 <= (size_t)1U;
-        while (true)
+        while (pok1 && !pdone1)
         {
-          bool done = pdone1;
-          if (!(pok1 && !done))
-            break;
           size_t w = pw1;
           size_t n2 = Pulse_Lib_Slice_len__size_t(ks2);
           size_t plo = (size_t)0U;
           bool pok2 = true;
-          while (true)
+          while (pok2 && plo < n2)
           {
             size_t lo = plo;
-            if (!(pok2 && lo < n2))
-              break;
-            size_t lo0 = plo;
-            size_t mid = w <= n2 - lo0 ? lo0 + w : n2;
+            size_t mid = w <= n2 - lo ? lo + w : n2;
             size_t hi = w <= n2 - mid ? mid + w : n2;
-            size_t pi1 = lo0;
+            size_t pi1 = lo;
             size_t pi2 = mid;
-            size_t pk = lo0;
+            size_t pk = lo;
             bool pok3 = true;
-            while (true)
+            while (pok3 && (pi1 != mid || pi2 != hi))
             {
               size_t i1 = pi1;
-              size_t i20 = pi2;
-              if (!(pok3 && (i1 != mid || i20 != hi)))
-                break;
-              size_t i10 = pi1;
               size_t i2 = pi2;
               size_t k1 = pk;
-              if (i10 == mid)
+              if (i1 == mid)
               {
                 Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                   k1,
@@ -7335,13 +7247,13 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
               {
                 Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                   k1,
-                  Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i10));
-                pi1 = i10 + (size_t)1U;
+                  Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i1));
+                pi1 = i1 + (size_t)1U;
                 pk = k1 + (size_t)1U;
               }
               else
               {
-                size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i10);
+                size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i1);
                 size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i2);
                 int16_t c1 = CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(b, rest, x1, x2);
                 if (c1 == 0)
@@ -7349,7 +7261,7 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
                 else if (c1 < 0)
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp, k1, x1);
-                  pi1 = i10 + (size_t)1U;
+                  pi1 = i1 + (size_t)1U;
                   pk = k1 + (size_t)1U;
                 }
                 else
@@ -7379,14 +7291,11 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
         size_t k1 = Pulse_Lib_Slice_len__size_t(ks1);
         size_t pi = (size_t)0U;
         int16_t pr = 0;
-        while (true)
+        while (pr == 0 && pi < k1)
         {
           size_t i = pi;
-          if (!(pr == 0 && i < k1))
-            break;
-          size_t i0 = pi;
-          size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i0);
-          size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i0);
+          size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks1, i);
+          size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(ks2, i);
           int16_t rk = CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(b, rest, x1, x2);
           if (rk == 0)
           {
@@ -7396,12 +7305,12 @@ CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(
                 rest,
                 v1,
                 CBOR_Pulse_Raw_EverParse_Format_jump_raw_data_item(b, x2));
-            pi = i0 + (size_t)1U;
+            pi = i + (size_t)1U;
           }
           else
           {
             pr = rk;
-            pi = i0 + (size_t)1U;
+            pi = i + (size_t)1U;
           }
         }
         int16_t r = pr;
@@ -7548,11 +7457,8 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
   size_t po = o0;
   size_t pc = c0;
   bool pres = true;
-  while (true)
+  while (pres && pc > (size_t)0U)
   {
-    size_t c0 = pc;
-    if (!(pres && c0 > (size_t)0U))
-      break;
     size_t o = po;
     size_t c = pc;
     size_t oh = CBOR_Pulse_Raw_EverParse_Format_jump_header(b, o);
@@ -7614,12 +7520,9 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
       size_t pi = (size_t)0U;
       size_t pe = oh;
       bool pr = true;
-      while (true)
+      while (pr && pi < k)
       {
         size_t i = pi;
-        if (!(pr && i < k))
-          break;
-        size_t i0 = pi;
         size_t e = pe;
         if
         (
@@ -7635,8 +7538,8 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
         )
         {
           size_t o_ = *pout;
-          Pulse_Lib_Slice_op_Array_Assignment__size_t(ks, i0, e);
-          pi = i0 + (size_t)1U;
+          Pulse_Lib_Slice_op_Array_Assignment__size_t(ks, i, e);
+          pi = i + (size_t)1U;
           pe = o_;
         }
         else
@@ -7682,37 +7585,27 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
           size_t pw = (size_t)1U;
           bool pok = true;
           bool pdone = n <= (size_t)1U;
-          while (true)
+          while (pok && !pdone)
           {
-            bool done = pdone;
-            if (!(pok && !done))
-              break;
             size_t w = pw;
             size_t n1 = Pulse_Lib_Slice_len__size_t(idx1);
             size_t plo = (size_t)0U;
             bool pok1 = true;
-            while (true)
+            while (pok1 && plo < n1)
             {
               size_t lo = plo;
-              if (!(pok1 && lo < n1))
-                break;
-              size_t lo0 = plo;
-              size_t mid = w <= n1 - lo0 ? lo0 + w : n1;
+              size_t mid = w <= n1 - lo ? lo + w : n1;
               size_t hi = w <= n1 - mid ? mid + w : n1;
-              size_t pi11 = lo0;
+              size_t pi11 = lo;
               size_t pi2 = mid;
-              size_t pk = lo0;
+              size_t pk = lo;
               bool pok2 = true;
-              while (true)
+              while (pok2 && (pi11 != mid || pi2 != hi))
               {
                 size_t i1 = pi11;
-                size_t i20 = pi2;
-                if (!(pok2 && (i1 != mid || i20 != hi)))
-                  break;
-                size_t i10 = pi11;
                 size_t i2 = pi2;
                 size_t k4 = pk;
-                if (i10 == mid)
+                if (i1 == mid)
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                     k4,
@@ -7724,13 +7617,13 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                     k4,
-                    Pulse_Lib_Slice_op_Array_Access__size_t(idx1, i10));
-                  pi11 = i10 + (size_t)1U;
+                    Pulse_Lib_Slice_op_Array_Access__size_t(idx1, i1));
+                  pi11 = i1 + (size_t)1U;
                   pk = k4 + (size_t)1U;
                 }
                 else
                 {
-                  size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(idx1, i10);
+                  size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(idx1, i1);
                   size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(idx1, i2);
                   uint64_t hi1 = Pulse_Lib_Slice_op_Array_Access__uint64_t(hv1, x1);
                   uint64_t hj = Pulse_Lib_Slice_op_Array_Access__uint64_t(hv1, x2);
@@ -7753,7 +7646,7 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
                   else if (c1 < 0)
                   {
                     Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp, k4, x1);
-                    pi11 = i10 + (size_t)1U;
+                    pi11 = i1 + (size_t)1U;
                     pk = k4 + (size_t)1U;
                   }
                   else
@@ -7788,37 +7681,27 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
           size_t pw = (size_t)1U;
           bool pok = true;
           bool pdone = n <= (size_t)1U;
-          while (true)
+          while (pok && !pdone)
           {
-            bool done = pdone;
-            if (!(pok && !done))
-              break;
             size_t w = pw;
             size_t n1 = Pulse_Lib_Slice_len__size_t(ks);
             size_t plo = (size_t)0U;
             bool pok1 = true;
-            while (true)
+            while (pok1 && plo < n1)
             {
               size_t lo = plo;
-              if (!(pok1 && lo < n1))
-                break;
-              size_t lo0 = plo;
-              size_t mid = w <= n1 - lo0 ? lo0 + w : n1;
+              size_t mid = w <= n1 - lo ? lo + w : n1;
               size_t hi = w <= n1 - mid ? mid + w : n1;
-              size_t pi1 = lo0;
+              size_t pi1 = lo;
               size_t pi2 = mid;
-              size_t pk = lo0;
+              size_t pk = lo;
               bool pok2 = true;
-              while (true)
+              while (pok2 && (pi1 != mid || pi2 != hi))
               {
                 size_t i1 = pi1;
-                size_t i20 = pi2;
-                if (!(pok2 && (i1 != mid || i20 != hi)))
-                  break;
-                size_t i10 = pi1;
                 size_t i2 = pi2;
                 size_t k3 = pk;
-                if (i10 == mid)
+                if (i1 == mid)
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                     k3,
@@ -7830,13 +7713,13 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
                 {
                   Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp,
                     k3,
-                    Pulse_Lib_Slice_op_Array_Access__size_t(ks, i10));
-                  pi1 = i10 + (size_t)1U;
+                    Pulse_Lib_Slice_op_Array_Access__size_t(ks, i1));
+                  pi1 = i1 + (size_t)1U;
                   pk = k3 + (size_t)1U;
                 }
                 else
                 {
-                  size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks, i10);
+                  size_t x1 = Pulse_Lib_Slice_op_Array_Access__size_t(ks, i1);
                   size_t x2 = Pulse_Lib_Slice_op_Array_Access__size_t(ks, i2);
                   int16_t c1 = CBOR_Pulse_Raw_EverParse_DupCheck_cmp_one(b, rest, x1, x2);
                   if (c1 == 0)
@@ -7844,7 +7727,7 @@ CBOR_Pulse_Raw_EverParse_DupCheck_check_items(
                   else if (c1 < 0)
                   {
                     Pulse_Lib_Slice_op_Array_Assignment__size_t(tmp, k3, x1);
-                    pi1 = i10 + (size_t)1U;
+                    pi1 = i1 + (size_t)1U;
                     pk = k3 + (size_t)1U;
                   }
                   else
@@ -8611,11 +8494,8 @@ CBOR_Pulse_Raw_Nondet_cbor_nondet_map_get(cbor_raw x, cbor_raw k)
   cbor_nondet_map_iterator_t pi = i;
   bool pres = false;
   bool pcont = !CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_is_empty(i);
-  while (true)
+  while (pcont && !pres)
   {
-    bool res = pres;
-    if (!(pcont && !res))
-      break;
     cbor_map_entry y = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_next(&pi);
     if (CBOR_Pulse_Raw_Nondet_cbor_nondet_equal(y.cbor_map_entry_key, k))
     {
@@ -9105,8 +8985,8 @@ cbor_nondet_parse_bounded_hash(
     else
     {
       bool __anf1 = scratch == NULL;
-      bool __anf02 = hash_scratch == NULL;
-      if (__anf1 || __anf02)
+      bool __anf01 = hash_scratch == NULL;
+      if (__anf1 || __anf01)
         return false;
       else
       {
@@ -10033,55 +9913,48 @@ cbor_nondet_map_get_multiple(
       Pulse_Lib_Slice_arrayptr_to_slice_intro__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dest,
         len);
     size_t pi = (size_t)0U;
-    while (true)
+    while
+    (
+      pi <
+        Pulse_Lib_Slice_len__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests)
+    )
     {
       size_t i = pi;
-      if
-      (
-        i >=
-          Pulse_Lib_Slice_len__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests)
-      )
-        break;
-      size_t i0 = pi;
       cbor_nondet_map_get_multiple_entry_t
       x =
         Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests,
-          i0);
+          i);
       Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests,
-        i0,
+        i,
         ((cbor_nondet_map_get_multiple_entry_t){ .key = x.key, .value = x.value, .found = false }));
-      pi = i0 + (size_t)1U;
+      pi = i + (size_t)1U;
     }
     cbor_nondet_map_iterator_t piter = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_start(map);
     while (true)
     {
-      size_t i0 = pi;
+      size_t i = pi;
       bool __anf02 = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_is_empty(piter);
-      if (!(i0 != (size_t)0U && !__anf02))
+      if (!(i != (size_t)0U && !__anf02))
         break;
       cbor_map_entry entry = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_next(&piter);
       size_t pj = (size_t)0U;
-      while (true)
+      while
+      (
+        pj <
+          Pulse_Lib_Slice_len__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests)
+        && pi > (size_t)0U
+      )
       {
         size_t j = pj;
-        size_t i = pi;
-        if
-        (
-          !(j <
-            Pulse_Lib_Slice_len__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests)
-          && i > (size_t)0U)
-        )
-          break;
-        size_t j0 = pj;
-        pj = j0 + (size_t)1U;
+        pj = j + (size_t)1U;
         cbor_nondet_map_get_multiple_entry_t
         dest_entry =
           Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests,
-            j0);
+            j);
         if (CBOR_Pulse_Raw_Nondet_cbor_nondet_equal(dest_entry.key, entry.cbor_map_entry_key))
         {
           Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dests,
-            j0,
+            j,
             (
               (cbor_nondet_map_get_multiple_entry_t){
                 .key = dest_entry.key,

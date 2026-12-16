@@ -3,11 +3,11 @@
 static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t HelloWorldValidatePointCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t fieldStartPoint = slPos[0];
+  size_t fieldStartPoint = *slPos;
   BOOLEAN hasBytesForX = ((size_t)4 <= (slLen - fieldStartPoint));
   uint8_t resultAfterPoint;
   if (hasBytesForX) {
-    slPos[0] = (fieldStartPoint + (size_t)4);
+    *slPos = (fieldStartPoint + (size_t)4);
     resultAfterPoint = EVERPARSE_STATUS_SUCCESS;
   }
   else {
