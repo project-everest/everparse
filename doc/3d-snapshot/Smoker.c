@@ -3,7 +3,7 @@
 static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t fieldStartSmoker = *slPos;
+  size_t fieldStartSmoker = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   BOOLEAN hasBytesForAge = ((size_t)4 <= (slLen - fieldStartSmoker));
   uint8_t resultAfterSmoker;
@@ -11,7 +11,7 @@ static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
     resultAfterSmoker = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   else {
-    *slPos = (fieldStartSmoker + (size_t)4);
+    slPos[0] = (fieldStartSmoker + (size_t)4);
     uint32_t age = EverParse3dReadUint32(slBase, fieldStartSmoker);
     BOOLEAN ageConstraintIsOk = (age >= (uint32_t)21);
     if (!(ageConstraintIsOk)) {
@@ -19,12 +19,12 @@ static uint8_t SmokerValidateSmokerCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR
     }
     else {
       /* Validating field cigarettesConsumed */
-      size_t fieldStartSmoker1 = *slPos;
+      size_t fieldStartSmoker1 = slPos[0];
       /* Checking that we have enough space for a UINT8, i.e., 1 byte */
       BOOLEAN hasBytesForCigarettesConsumed = ((size_t)1 <= (slLen - fieldStartSmoker1));
       uint8_t resultAfterSmoker_1;
       if (hasBytesForCigarettesConsumed) {
-        *slPos = (fieldStartSmoker1 + (size_t)1);
+        slPos[0] = (fieldStartSmoker1 + (size_t)1);
         resultAfterSmoker_1 = EVERPARSE_STATUS_SUCCESS;
       }
       else {

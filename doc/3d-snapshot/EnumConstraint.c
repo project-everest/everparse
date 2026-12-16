@@ -3,7 +3,7 @@
 static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos);
 
 static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
-  size_t fieldStartEnumConstraint = *slPos;
+  size_t fieldStartEnumConstraint = slPos[0];
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
   BOOLEAN hasBytesForCol = ((size_t)4 <= (slLen - fieldStartEnumConstraint));
   uint8_t resultAfterEnumConstraint;
@@ -11,7 +11,7 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
     resultAfterEnumConstraint = EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   else {
-    *slPos = (fieldStartEnumConstraint + (size_t)4);
+    slPos[0] = (fieldStartEnumConstraint + (size_t)4);
     uint32_t col = EverParse3dReadUint32(slBase, fieldStartEnumConstraint);
     BOOLEAN colConstraintIsOk = (((col == ENUMCONSTRAINT_RED) || (col == ENUMCONSTRAINT_GREEN)) || (col == ENUMCONSTRAINT_BLUE));
     if (!(colConstraintIsOk)) {
@@ -19,13 +19,13 @@ static uint8_t EnumConstraintValidateEnumConstraintCore(EVERPARSE_APP_CTXT ctxt,
     }
     else {
       /* Validating field x */
-      size_t fieldStartEnumConstraint1 = *slPos;
+      size_t fieldStartEnumConstraint1 = slPos[0];
       /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
       BOOLEAN hasBytesForXRefinement = ((size_t)4 <= (slLen - fieldStartEnumConstraint1));
       uint8_t resultAfterEnumConstraint_1;
       if (hasBytesForXRefinement) {
         /* reading field_value */
-        *slPos = (fieldStartEnumConstraint1 + (size_t)4);
+        slPos[0] = (fieldStartEnumConstraint1 + (size_t)4);
         uint32_t xRefinement = EverParse3dReadUint32(slBase, fieldStartEnumConstraint1);
         /* start: checking constraint */
         BOOLEAN xRefinementConstraintIsOk = ((xRefinement == (uint32_t)0) || (col == ENUMCONSTRAINT_GREEN));

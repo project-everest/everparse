@@ -4,23 +4,23 @@ static uint8_t BoundedSumConstValidateBoundedSumCore(EVERPARSE_APP_CTXT ctxt, EV
 
 static uint8_t BoundedSumConstValidateBoundedSumCore(EVERPARSE_APP_CTXT ctxt, EVERPARSE_ERROR_HANDLER errorHandlerFn, uint8_t *slBase, size_t slLen, size_t *slPos) {
   /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
-  size_t fieldStartBoundedSum = *slPos;
+  size_t fieldStartBoundedSum = slPos[0];
   BOOLEAN hasBytesForLeft = ((size_t)4 <= (slLen - fieldStartBoundedSum));
   if (!(hasBytesForLeft)) {
     (void)(errorHandlerFn("_boundedSum", "left", EverParse3dErrorReasonOfResult(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), EverParse3dLegacyKind(EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA), ctxt, slBase, (uint64_t)fieldStartBoundedSum));
     return EVERPARSE_STATUS_ERROR_NOT_ENOUGH_DATA;
   }
   else {
-    *slPos = (fieldStartBoundedSum + (size_t)4);
+    slPos[0] = (fieldStartBoundedSum + (size_t)4);
     uint32_t left = EverParse3dReadUint32(slBase, fieldStartBoundedSum);
     /* Validating field right */
-    size_t fieldStartBoundedSum1 = *slPos;
+    size_t fieldStartBoundedSum1 = slPos[0];
     /* Checking that we have enough space for a UINT32, i.e., 4 bytes */
     BOOLEAN hasBytesForRightRefinement = ((size_t)4 <= (slLen - fieldStartBoundedSum1));
     uint8_t resultAfterBoundedSum;
     if (hasBytesForRightRefinement) {
       /* reading field_value */
-      *slPos = (fieldStartBoundedSum1 + (size_t)4);
+      slPos[0] = (fieldStartBoundedSum1 + (size_t)4);
       uint32_t rightRefinement = EverParse3dReadUint32(slBase, fieldStartBoundedSum1);
       /* start: checking constraint */
       BOOLEAN rightRefinementConstraintIsOk = ((left <= (uint32_t)42) && (rightRefinement <= ((uint32_t)42 - left)));
