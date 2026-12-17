@@ -103,6 +103,23 @@ jobs:
         with:
           submodules: true
 
+      # The F* source package builds its fstar.exe with Cherry, which needs
+      # clang on Windows (opt/FStar/doc/ref/cherry.md, "Windows"): we use
+      # MSYS2's CLANG64 clang, passed as CHERRY_CC (see deps.Makefile)
+      # NOTE: this must come before setup-ocaml, which exports HOME: MSYS2
+      # runs its first-start setup (including pacman-key --init) only if
+      # $HOME does not exist yet, otherwise pacman fails with "keyring is
+      # not writable" / "key ... is unknown".
+      - name: Set-up clang (MSYS2 CLANG64)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: false
+          install: >-
+            mingw-w64-clang-x86_64-clang
+            mingw-w64-clang-x86_64-lld
+
       - name: Set-up OCaml
         uses: ocaml/setup-ocaml@v3
         with:
@@ -133,8 +150,10 @@ jobs:
 
       - name: Run tests
         shell: C:\.opam\.cygwin\root\bin\bash.exe --login '{0}'
+        env:
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: >-
-          cd $GITHUB_WORKSPACE && eval $(opam env) && export PATH="$(cygpath -u "$DOTNET_ROOT"):$PATH" && env V=1 MAKE=make make test -kj$(nproc)
+          cd $GITHUB_WORKSPACE && eval $(opam env) && export CHERRY_CC="$(cygpath -u "$MSYS2_LOCATION")/clang64/bin/clang.exe" && "$CHERRY_CC" --version && export PATH="$(cygpath -u "$DOTNET_ROOT"):$PATH" && env V=1 MAKE=make make test -kj$(nproc)
 
   build:
     needs: fstar-src
@@ -146,6 +165,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: true
+
+      # The F* source package builds its fstar.exe with Cherry, which needs
+      # clang on Windows (opt/FStar/doc/ref/cherry.md, "Windows"): we use
+      # MSYS2's CLANG64 clang, passed as CHERRY_CC (see deps.Makefile)
+      # NOTE: this must come before setup-ocaml, which exports HOME: MSYS2
+      # runs its first-start setup (including pacman-key --init) only if
+      # $HOME does not exist yet, otherwise pacman fails with "keyring is
+      # not writable" / "key ... is unknown".
+      - name: Set-up clang (MSYS2 CLANG64)
+        id: msys2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: false
+          install: >-
+            mingw-w64-clang-x86_64-clang
+            mingw-w64-clang-x86_64-lld
 
       - name: Set-up OCaml
         uses: ocaml/setup-ocaml@v3
@@ -174,8 +210,9 @@ jobs:
         shell: C:\.opam\.cygwin\root\bin\bash.exe --login '{0}'
         env:
           EVERPARSE_ONLY_3D: ${{ inputs.only_build_3d && '1' || '' }}
+          MSYS2_LOCATION: ${{ steps.msys2.outputs.msys2-location }}
         run: >-
-          cd $GITHUB_WORKSPACE && eval $(opam env) && env V=1 MAKE=make make -f package.Makefile nuget-noversion -kj$(nproc)
+          cd $GITHUB_WORKSPACE && eval $(opam env) && export CHERRY_CC="$(cygpath -u "$MSYS2_LOCATION")/clang64/bin/clang.exe" && "$CHERRY_CC" --version && env V=1 MAKE=make make -f package.Makefile nuget-noversion -kj$(nproc)
 
       - uses: actions/upload-artifact@v4
         with:

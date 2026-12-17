@@ -294,7 +294,14 @@ Releases tag. (Such tagged EverParse commits contain sources of F\*
 that can natively build on Windows, which is not the case for the
 regular F\* repository.) In that case, you may need to install
 additional Cygwin packages by running
-`src/package/windows/install-cygwin-packages.sh` beforehand. Then, you
+`src/package/windows/install-cygwin-packages.sh` beforehand. Since F\*
+is now built with its Cherry C backend, which needs clang on Windows,
+you also need a clang targeting MinGW-w64, such as the one from
+[MSYS2](https://www.msys2.org/)'s CLANG64 environment (packages
+`mingw-w64-clang-x86_64-clang` and `mingw-w64-clang-x86_64-lld`), and
+you need to set the `CHERRY_CC` environment variable to its full
+path (e.g. `export CHERRY_CC=/cygdrive/c/msys64/clang64/bin/clang.exe`).
+Then, you
 can also run `make -f package.Makefile nuget` to build a NuGet
 package.
 

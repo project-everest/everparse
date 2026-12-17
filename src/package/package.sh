@@ -98,15 +98,17 @@ make_everparse() {
     mkdir -p everparse/bin
     if $is_windows
     then
-	# F* was built in this cygwin environment, and can run. There is
-	# somewhere a libgmp DLL that is being used, and that we must ship in
-	# order for systems without this DLL to able to run F*. Using `which
-	# libgmp-10.dll` returns a hit, but it seems to be (sometimes?) wrong and
-	# point to a 32-bit version of the library that does not work. Here, we
-	# use (Cygwin's) `ldd` to find out which dll we are using exactly, and
-	# ship that.
+	# KaRaMeL and the EverParse tools are OCaml programs built in this
+	# cygwin environment, and can run. There is somewhere a libgmp DLL
+	# that they use, and that we must ship in order for systems without
+	# this DLL to able to run them. Using `which libgmp-10.dll` returns a
+	# hit, but it seems to be (sometimes?) wrong and point to a 32-bit
+	# version of the library that does not work. Here, we use (Cygwin's)
+	# `ldd` to find out which dll we are using exactly, and ship that.
 	# (See FStarLang/FStar#4064)
-	LIBGMP10_DLL="$(ldd "$FSTAR_EXE" | grep x86_64 | sed -n 's/^[[:space:]]libgmp-10.dll => *\([^ ]*\) .*$/\1/p')"
+	# NOTE: F* itself (the Cherry fstar.exe) is linked statically and
+	# does not need libgmp, so we look at krml.exe instead.
+	LIBGMP10_DLL="$(ldd "$EVERPARSE_HOME/opt/FStar/karamel/out/bin/krml$exe" | grep x86_64 | sed -n 's/^[[:space:]]libgmp-10.dll => *\([^ ]*\) .*$/\1/p' | head -n 1)"
 	if [[ -z "$LIBGMP10_DLL" ]] ; then
             echo libgmp-10.dll is missing
             exit 1
