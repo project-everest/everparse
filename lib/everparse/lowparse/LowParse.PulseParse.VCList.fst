@@ -2346,9 +2346,15 @@ let parse_nlist_append_strong_prefix
   // From parsed_data_is_serialize: (ser_l1 ++ w[consumed1..]) `Seq.equal` w
   // and: (ser_l2 ++ w2[consumed2..]) `Seq.equal` w2
   // So w == ser_l1 ++ w2 == ser_l1 ++ ser_l2 ++ rest
+  let rest = Seq.slice w2 consumed2 (Seq.length w2) in
+  Seq.lemma_eq_elim w (Seq.append ser_l1 w2);
+  Seq.lemma_eq_elim w2 (Seq.append ser_l2 rest);
+  Seq.append_assoc ser_l1 ser_l2 rest;
+  Seq.lemma_eq_elim ser_combined (Seq.append ser_l1 ser_l2);
+  Seq.append_slices ser_combined rest;
   assert (Seq.length ser_combined == consumed1 + consumed2);
   assert (consumed1 + consumed2 <= Seq.length w);
-  Seq.lemma_eq_intro (Seq.slice w 0 (consumed1 + consumed2)) ser_combined;
+  Seq.lemma_eq_elim (Seq.slice w 0 (consumed1 + consumed2)) ser_combined;
   parser_kind_prop_equiv (parse_nlist_kind (n1 + n2) k) (parse_nlist (n1 + n2) p);
   parse_serialize (serialize_nlist (n1 + n2) s) (List.Tot.append l1 l2);
   parse_strong_prefix (parse_nlist (n1 + n2) p) ser_combined w
