@@ -321,13 +321,13 @@ let dec_rel_default_none (id0: asn1_id_t) (#k: asn1_terminal_k) (defv: asn1_key_
 
 inline_for_extraction
 fn dec_default_absent
-  (id0: Ghost.erased asn1_id_t) (#k: Ghost.erased asn1_terminal_k) (defv: Ghost.erased (asn1_key_lit k))
-: dabsent (DD_DEFAULT (Ghost.reveal id0) #(Ghost.reveal k) defv)
+  (id0: Ghost.erased asn1_id_t) (#k: asn1_terminal_k) (defv: Ghost.erased (asn1_key_lit k))
+: dabsent (DD_DEFAULT (Ghost.reveal id0) #k defv)
 = (pm: _) (v: _)
 {
   let res : option (asn1_terminal_impl_t k) = None;
   dec_rel_default_none id0 #k defv pm v;
-  rewrite emp as (drel true (DD_DEFAULT (Ghost.reveal id0) #(Ghost.reveal k) defv) pm res v);
+  rewrite emp as (drel true (DD_DEFAULT (Ghost.reveal id0) #k defv) pm res v);
   res
 }
 
@@ -370,13 +370,13 @@ let dec_rel_default_restricted_none (id0: asn1_id_t) (#k: asn1_terminal_k) (r: a
 
 inline_for_extraction
 fn dec_default_restricted_absent
-  (id0: Ghost.erased asn1_id_t) (#k: Ghost.erased asn1_terminal_k) (r: Ghost.erased (asn1_restriction k)) (defv: Ghost.erased (d: asn1_key_lit k { restriction_pred r (key_of_lit k d) }))
-: dabsent (DD_DEFAULT_RESTRICTED (Ghost.reveal id0) #(Ghost.reveal k) r defv)
+  (id0: Ghost.erased asn1_id_t) (#k: asn1_terminal_k) (r: asn1_restriction k) (defv: Ghost.erased (d: asn1_key_lit k { restriction_pred r (key_of_lit k d) }))
+: dabsent (DD_DEFAULT_RESTRICTED (Ghost.reveal id0) #k r defv)
 = (pm: _) (v: _)
 {
   let res : option (asn1_terminal_impl_t k) = None;
   dec_rel_default_restricted_none id0 #k r defv pm v;
-  rewrite emp as (drel true (DD_DEFAULT_RESTRICTED (Ghost.reveal id0) #(Ghost.reveal k) r defv) pm res v);
+  rewrite emp as (drel true (DD_DEFAULT_RESTRICTED (Ghost.reveal id0) #k r defv) pm res v);
   res
 }
 

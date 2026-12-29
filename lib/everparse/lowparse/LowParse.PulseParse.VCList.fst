@@ -2297,6 +2297,7 @@ let parse_consumed_eq_serialize_length
   (ensures Seq.length (serialize s y) == c)
 = parsed_data_is_serialize s x
 
+#push-options "--z3rlimit 32"
 let parse_nlist_append_strong_prefix
   (#k: parser_kind)
   (#t: Type)
@@ -2352,6 +2353,7 @@ let parse_nlist_append_strong_prefix
   parser_kind_prop_equiv (parse_nlist_kind (n1 + n2) k) (parse_nlist (n1 + n2) p);
   parse_serialize (serialize_nlist (n1 + n2) s) (List.Tot.append l1 l2);
   parse_strong_prefix (parse_nlist (n1 + n2) p) ser_combined w
+#pop-options
 
 (* parse_nlist_split_strong_prefix: reverse of append - from parse_nlist (n1+n2) to nondep_then *)
 
