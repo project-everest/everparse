@@ -204,7 +204,7 @@ let itype_as_validator
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-  (#[@@@erasable] d: state_dict)
+  (#d: state_dict)
   (#use_error_handler:bool)
   (name: string)
   (i:itype)
@@ -254,7 +254,7 @@ noeq
 type global_binding
   (base_t: Type0) (len_t: Type0) (pos_t: Type0)
   (inst: I.input_stream_inst base_t len_t pos_t)
-  ([@@@erasable] d: state_dict)
+  (d: state_dict)
   (use_error_handler:bool)
 = {
   //Parser metadata
@@ -327,7 +327,7 @@ noeq
 type dtyp
   (base_t: Type0) (len_t: Type0) (pos_t: Type0)
   (inst: I.input_stream_inst base_t len_t pos_t)
-  ([@@@erasable] d: state_dict)
+  (d: state_dict)
   (use_error_handler:bool)
   : #nz:bool -> #wk:P.weak_kind ->
     P.parser_kind nz wk ->
@@ -478,7 +478,7 @@ let dtyp_space_comment #base_t #len_t #pos_t #inst #d (#use_error_handler:bool)
     | DT_App _ _ _ _ _ -> None
 
 [@@specialize]
-let dtyp_as_validator #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#[@@@erasable] d: state_dict) (#use_error_handler:bool)
+let dtyp_as_validator #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#d: state_dict) (#use_error_handler:bool)
                       #nz #wk (#pk:P.parser_kind nz wk) (#ha #hr:_)
                       (name: string)
                       (t:dtyp base_t len_t pos_t inst d use_error_handler pk ha hr)
@@ -502,7 +502,7 @@ let dtyp_as_validator #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t l
    validator, which is what the combinators that are followed by a leaf reader
    expect. *)
 [@@specialize]
-let dtyp_as_validator_no_read #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#[@@@erasable] d: state_dict) (#use_error_handler:bool)
+let dtyp_as_validator_no_read #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#d: state_dict) (#use_error_handler:bool)
                       #nz #wk (#pk:P.parser_kind nz wk) (#ha:_)
                       (name: string)
                       (t:dtyp base_t len_t pos_t inst d use_error_handler pk ha true)
@@ -514,7 +514,7 @@ let dtyp_as_validator_no_read #base_t #len_t #pos_t (#inst: I.input_stream_inst 
   = dtyp_as_validator name t
 
 [@@specialize]
-let dtyp_as_leaf_reader #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#[@@@erasable] d: state_dict) (#use_error_handler:bool)
+let dtyp_as_leaf_reader #base_t #len_t #pos_t (#inst: I.input_stream_inst base_t len_t pos_t) (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t) (#d: state_dict) (#use_error_handler:bool)
                         #nz (#pk:P.parser_kind nz P.WeakKindStrongPrefix) #ha
                         (t:dtyp base_t len_t pos_t inst d use_error_handler pk ha true)
   : A.leaf_reader #base_t #len_t #pos_t #inst (dtyp_as_parser t)
@@ -704,7 +704,7 @@ let mk_action_binding
     (#state: vt -> slprop)
     (#spec: vt -> Tot (t & vt))
     ($f: A.external_action_spec name state t spec)
-    ([@@@erasable] d: state_dict)
+    (d: state_dict)
     (sq: squash (state_dict_weaken_prop (state_dict_singleton name state) d))
   : A.action #base_t #len_t #pos_t #inst d t use_error_handler
       (S.aspec_weaken (S.aspec_extern name state spec) d sq)
@@ -733,7 +733,7 @@ let mk_field_ptr_after_with_setter
     (sz: U64.t)
     (write_to: (p: EverParse3d.PtrModel.ptr -> A.external_action_spec name state unit (sp p)))
     (sq_disj: squash (forall x . ~ ((state_dict_singleton name state).state_p x /\ A.peep_world_dict.state_p x)))
-    ([@@@erasable] d: state_dict)
+    (d: state_dict)
     (sq: squash (state_dict_weaken_prop (state_dict_prod (state_dict_singleton name state) A.peep_world_dict) d))
   : A.action #base_t #len_t #pos_t #inst d bool use_error_handler
       (S.aspec_weaken (S.aspec_field_ptr_after_with_setter name state sp A.peep_world sq_disj) d sq)
@@ -745,7 +745,7 @@ noeq
 type atomic_action
   (base_t: Type0) (len_t: Type0) (pos_t: Type0)
   (inst: I.input_stream_inst base_t len_t pos_t)
-  ([@@@erasable] d: state_dict)
+  (d: state_dict)
   (use_error_handler:bool)
   : bool -> bool -> Type0 -> Type u#4 =
   | Action_return:
@@ -813,7 +813,7 @@ type atomic_action
   | Action_call:
       #b:bool ->
       #t:Type0 ->
-      #[@@@erasable] sp:S.action_spec d t ->
+      #sp:S.action_spec d t ->
       A.action #base_t #len_t #pos_t #inst d t use_error_handler sp ->
       atomic_action base_t len_t pos_t inst d use_error_handler b false t
 
@@ -861,7 +861,7 @@ let atomic_action_as_action
    (#base_t #len_t #pos_t: Type0)
    (#inst: I.input_stream_inst base_t len_t pos_t)
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-   (#[@@@erasable] d: state_dict)
+   (#d: state_dict)
    (#use_error_handler:bool)
    (#b #rt #t:_)
    (a:atomic_action base_t len_t pos_t inst d use_error_handler b rt t)
@@ -897,7 +897,7 @@ noeq
 type action
   (base_t: Type0) (len_t: Type0) (pos_t: Type0)
   (inst: I.input_stream_inst base_t len_t pos_t)
-  ([@@@erasable] d: state_dict)
+  (d: state_dict)
   (use_error_handler:bool)
   : bool -> bool -> Type0 -> Type u#4 =
   | Atomic_action:
@@ -955,7 +955,7 @@ let rec action_as_action
    (#base_t #len_t #pos_t: Type0)
    (#inst: I.input_stream_inst base_t len_t pos_t)
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-   (#[@@@erasable] d: state_dict)
+   (#d: state_dict)
    (#use_error_handler:bool)
    (#b #rt #t:_)
    (a:action base_t len_t pos_t inst d use_error_handler b rt t)
@@ -1009,7 +1009,7 @@ noeq
 type typ
   (base_t: Type0) (len_t: Type0) (pos_t: Type0)
   (inst: I.input_stream_inst base_t len_t pos_t)
-  ([@@@erasable] d: state_dict)
+  (d: state_dict)
   (use_error_handler:bool)
   : #nz:bool -> #wk:P.weak_kind ->
     P.parser_kind nz wk ->
@@ -1163,7 +1163,7 @@ type typ
       #nz1:_ -> #pk1:P.parser_kind nz1 P.WeakKindStrongPrefix ->
       #ha1:_ ->
       head:dtyp base_t len_t pos_t inst d use_error_handler pk1 ha1 true ->
-      #[@@@erasable] sp:(dtyp_as_type head -> S.vaction_spec d) ->
+      #sp:(dtyp_as_type head -> S.vaction_spec d) ->
       act:(typename:string -> x:dtyp_as_type head ->
            A.vaction #base_t #len_t #pos_t #inst d use_error_handler (sp x)) ->
       typ base_t len_t pos_t inst d use_error_handler pk1 true false
@@ -1220,7 +1220,7 @@ type typ
 let rec as_type
           (#base_t #len_t #pos_t: Type0)
           (#inst: I.input_stream_inst base_t len_t pos_t)
-          (#[@@@erasable] d: state_dict)
+          (#d: state_dict)
           (#use_error_handler:bool)
           #nz #wk (#pk:P.parser_kind nz wk) #ha #b
           (t:typ base_t len_t pos_t inst d use_error_handler pk ha b)
@@ -1285,7 +1285,7 @@ let rec as_type
 let rec as_parser
           (#base_t #len_t #pos_t: Type0)
           (#inst: I.input_stream_inst base_t len_t pos_t)
-          (#[@@@erasable] d: state_dict)
+          (#d: state_dict)
           (#use_error_handler:bool)
           #nz #wk (#pk:P.parser_kind nz wk) #ha #b
           (t:typ base_t len_t pos_t inst d use_error_handler pk ha b)
@@ -1369,7 +1369,7 @@ let rec as_reader
           (#base_t #len_t #pos_t: Type0)
           (#inst: I.input_stream_inst base_t len_t pos_t)
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-          (#[@@@erasable] d: state_dict)
+          (#d: state_dict)
           (#use_error_handler:bool)
           #nz (#pk:P.parser_kind nz P.WeakKindStrongPrefix) #ha
           (t:typ base_t len_t pos_t inst d use_error_handler pk ha true)
@@ -1842,7 +1842,7 @@ let as_validator_read
           (#base_t #len_t #pos_t: Type0)
           (#inst: I.input_stream_inst base_t len_t pos_t)
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-          (#[@@@erasable] d: state_dict)
+          (#d: state_dict)
           (#use_error_handler:bool)
           (ehm: error_handler #base_t #len_t #pos_t #inst)
           (typename:string)
@@ -1898,7 +1898,7 @@ let rec as_validator
           (#base_t #len_t #pos_t: Type0)
           (#inst: I.input_stream_inst base_t len_t pos_t)
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-          (#[@@@erasable] d: state_dict)
+          (#d: state_dict)
           (#use_error_handler:bool)
           (ehm: error_handler #base_t #len_t #pos_t #inst)
           (typename:string)
@@ -2166,7 +2166,7 @@ let rec as_validator
 let atomic_action_call
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
-      (#[@@@erasable] d: state_dict)
+      (#d: state_dict)
       (#use_error_handler:bool)
       (#t:Type0)
       (#sp: S.action_spec d t)
@@ -2182,7 +2182,7 @@ let atomic_action_call
 let atomic_action_call_extern
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
-      (#[@@@erasable] d: state_dict)
+      (#d: state_dict)
       (#use_error_handler:bool)
       (#t:Type0)
       (#sp: S.action_spec d t)
@@ -2192,11 +2192,28 @@ let atomic_action_call_extern
 
 [@@specialize]
 inline_for_extraction
-let coerce (#[@@@erasable]a:Type)
-           (#[@@@erasable]b:Type)
-           ( [@@@erasable]pf:squash (a == b))
+let coerce (#a:Type)
+           (#b:Type)
+           ( pf:squash (a == b))
            (x:a)
   : b
+  = x
+
+(* Same as `coerce`, but with erased type arguments, for `typ`s and
+   validators. Their types mention nested type definitions, so normalizing
+   the type arguments for extraction takes time exponential in the nesting
+   depth; erasing them avoids that.
+
+   The universe (that of `typ` and `validate_with_action_t`) is fixed
+   because F* does not infer it from the type of `x` through `reveal`. *)
+[@@specialize]
+inline_for_extraction
+let coerce_erased
+           (#a: Ghost.erased (Type u#4))
+           (#b: Ghost.erased (Type u#4))
+           (pf: squash (Ghost.reveal a == Ghost.reveal b))
+           (x: Ghost.reveal a)
+  : Ghost.reveal b
   = x
 
 (* Fix the (ghost) spec index of a validator. Used by generated code to
@@ -2207,9 +2224,9 @@ let with_vspec
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
       (#nz:_) (#wk:_) (#k:P.parser_kind nz wk) (#t:Type0) (#p:P.parser k t)
-      (#[@@@erasable] d: state_dict)
+      (#d: state_dict)
       (#ha #ar #eh: bool)
-      ([@@@erasable] s: S.vspec d)
+      (s: S.vspec d)
       (v: A.validate_with_action_t #base_t #len_t #pos_t #inst p d ha ar eh s)
   : A.validate_with_action_t #base_t #len_t #pos_t #inst p d ha ar eh s
   = v
@@ -2249,7 +2266,7 @@ let t_probe_then_validate
       (as_u64:itype_as_type pointer_size -> PA.pure_external_action U64.t)
       (#nz #wk:_) (#pk:P.parser_kind nz wk)
       (#ha #has_reader:_)
-      (#[@@@erasable] es: state_dict)
+      (#es: state_dict)
       (td:dtyp base_t len_t pos_t inst es use_error_handler pk ha has_reader)
       (sq: squash (forall x .
         ~ (es.state_p x /\
@@ -2290,7 +2307,7 @@ let t_probe_then_validate_alt
       (as_u64:itype_as_type pointer_size -> PA.pure_external_action U64.t)
       (#nz #wk:_) (#pk:P.parser_kind nz wk)
       (#ha #has_reader:_)
-      (#[@@@erasable] es: state_dict)
+      (#es: state_dict)
       (td:dtyp base_t len_t pos_t inst es use_error_handler pk ha has_reader)
       (sq: squash (forall x .
         ~ (es.state_p x /\
@@ -2335,12 +2352,12 @@ let t_probe_then_validate_gen
       (as_u64:itype_as_type pointer_size -> PA.pure_external_action U64.t)
       (#nz #wk:_) (#pk:P.parser_kind nz wk)
       (#ha #has_reader:_)
-      ([@@@erasable] es: state_dict)
+      (es: state_dict)
       (td:dtyp base_t len_t pos_t inst es use_error_handler pk ha has_reader)
       (sq: squash (forall x .
         ~ (es.state_p x /\
            (A.copy_buffer_state_dict #copy_buffer_t #base_t #len_t #pos_t #inst #cb_inst dest_name dest).state_p x)))
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (sq_weaken: squash (state_dict_weaken_prop
         (state_dict_prod es (A.copy_buffer_state_dict #copy_buffer_t #base_t #len_t #pos_t #inst #cb_inst dest_name dest))
         d))
@@ -2382,12 +2399,12 @@ let t_probe_then_validate_alt_gen
       (as_u64:itype_as_type pointer_size -> PA.pure_external_action U64.t)
       (#nz #wk:_) (#pk:P.parser_kind nz wk)
       (#ha #has_reader:_)
-      ([@@@erasable] es: state_dict)
+      (es: state_dict)
       (td:dtyp base_t len_t pos_t inst es use_error_handler pk ha has_reader)
       (sq: squash (forall x .
         ~ (es.state_p x /\
            (A.copy_buffer_state_dict #copy_buffer_t #base_t #len_t #pos_t #inst #cb_inst dest_name dest).state_p x)))
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (sq_weaken: squash (state_dict_weaken_prop
         (state_dict_prod es (A.copy_buffer_state_dict #copy_buffer_t #base_t #len_t #pos_t #inst #cb_inst dest_name dest))
         d))
@@ -2404,7 +2421,7 @@ inline_for_extraction noextract
 let validator_of
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (use_error_handler:bool)
       (typename: string)
       #ha #allow_reading #nz #wk (#k:P.parser_kind nz wk)
@@ -2422,7 +2439,7 @@ inline_for_extraction noextract
 let dtyp_of
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (use_error_handler:bool)
       #nz #wk (#k:P.parser_kind nz wk)
       #ha #b (t:typ base_t len_t pos_t inst d use_error_handler k ha b)
@@ -2461,19 +2478,19 @@ let specialize_tac steps (_:unit)
 let mk_global_binding
       (#base_t #len_t #pos_t: Type0)
       (inst: I.input_stream_inst base_t len_t pos_t)
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (use_error_handler:bool)
       #nz #wk
       (pk:P.parser_kind nz wk)
-      ([@@@erasable] p_t : Type0)
-      ([@@@erasable] p_p : P.parser pk p_t)
+      (p_t : Type0)
+      (p_p : P.parser pk p_t)
       (p_reader: option (leaf_reader #base_t #len_t #pos_t #inst p_p))
       (#ha b:bool)
-      (#[@@@erasable] p_s: S.vspec d)
+      (#p_s: S.vspec d)
       (p_v : A.validate_with_action_t #base_t #len_t #pos_t #inst p_p d ha b use_error_handler p_s)
-      ([@@@erasable] pf:squash (b == Some? p_reader))
-      ([@@@erasable] p_vs: VS.value_spec d p_t)
-      ([@@@erasable] pf_wf: squash (VS.vspec_wf ha p_p p_s p_vs))
+      (pf:squash (b == Some? p_reader))
+      (p_vs: VS.value_spec d p_t)
+      (pf_wf: squash (VS.vspec_wf ha p_p p_s p_vs))
    : global_binding base_t len_t pos_t inst d use_error_handler
    = {
        parser_kind_nz = nz;
@@ -2493,11 +2510,11 @@ let mk_global_binding
 let mk_dt_app
       (#base_t #len_t #pos_t: Type0)
       (#inst: I.input_stream_inst base_t len_t pos_t)
-      (#[@@@erasable] d: state_dict)
+      (#d: state_dict)
       (#use_error_handler:bool)
       #nz #wk (pk:P.parser_kind nz wk) (ha b:bool)
       (x:global_binding base_t len_t pos_t inst d use_error_handler)
-      ([@@@erasable] pf:squash (nz == nz_of_binding x /\
+      (pf:squash (nz == nz_of_binding x /\
                                 wk == wk_of_binding x /\
                                 pk == pk_of_binding x /\
                                 ha == has_action_of_binding x /\
@@ -2509,19 +2526,19 @@ let mk_dt_app
 let mk_dtyp_app
       (#base_t #len_t #pos_t: Type0)
       (inst: I.input_stream_inst base_t len_t pos_t)
-      ([@@@erasable] d: state_dict)
+      (d: state_dict)
       (use_error_handler:bool)
       #nz #wk
       (pk:P.parser_kind nz wk)
-      ([@@@erasable] p_t : Type0)
-      ([@@@erasable] p_p : P.parser pk p_t)
+      (p_t : Type0)
+      (p_p : P.parser pk p_t)
       (p_reader: option (leaf_reader #base_t #len_t #pos_t #inst p_p))
       (ha b:bool)
-      (#[@@@erasable] p_s: S.vspec d)
+      (#p_s: S.vspec d)
       (p_v : A.validate_with_action_t #base_t #len_t #pos_t #inst p_p d ha b use_error_handler p_s)
-      ([@@@erasable] pf:squash (b == Some? p_reader))
-      ([@@@erasable] p_vs: VS.value_spec d p_t)
-      ([@@@erasable] pf_wf: squash (VS.vspec_wf ha p_p p_s p_vs))
+      (pf:squash (b == Some? p_reader))
+      (p_vs: VS.value_spec d p_t)
+      (pf_wf: squash (VS.vspec_wf ha p_p p_s p_vs))
    : dtyp base_t len_t pos_t inst d use_error_handler #nz #wk pk ha b
    = let gb = {
        parser_kind_nz = nz;
@@ -2550,6 +2567,7 @@ let coerce_validator steps : T.Tac unit =
                                `%Mktuple2?._1;
                                `%Mktuple2?._2;
                                `%coerce;
+                               `%coerce_erased;
                                `%validator_of;
                                `%dtyp_of;
                               ]);

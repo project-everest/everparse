@@ -15,19 +15,19 @@ fn impl_serialize_map_group_ext
   (#p: Ghost.erased bare_cbor_map_parser)
   (#minl: Ghost.erased (cbor -> nat))
   (#maxl: Ghost.erased (cbor -> option nat))
-    (#[@@@erasable]t: Ghost.erased (det_map_group))
-    (# [@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased (det_map_group))
+    (# fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_map_group p minl maxl ps r)
-    (#[@@@erasable]t': Ghost.erased (det_map_group))
-    (# [@@@erasable] fp': Ghost.erased map_constraint)
-    (#[@@@erasable] inj': Ghost.erased bool)
-    ([@@@erasable]ps': Ghost.erased (mg_spec t' fp' tgt inj'))
-    ([@@@erasable]sq: squash (
+    (#t': Ghost.erased (det_map_group))
+    (# fp': Ghost.erased map_constraint)
+    (#inj': Ghost.erased bool)
+    (ps': Ghost.erased (mg_spec t' fp' tgt inj'))
+    (sq: squash (
       t' == t /\
       (forall (x: tgt) . (Ghost.reveal ps').mg_serializable x <==> (Ghost.reveal ps).mg_serializable x) /\
       (forall (x: tgt) . (Ghost.reveal ps').mg_serializable x ==> (

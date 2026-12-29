@@ -53,7 +53,7 @@ let peep_value k out sq extra pos v s =
     | S.VErr -> None? (S.peep_head w))
   by (T.norm [delta_namespace ["SpecPeep"];
               delta_only [`%I.as_value_spec; `%I.dtyp_as_value_spec; `%I.action_as_spec; `%I.atomic_action_as_spec;
-                          `%I.coerce];
+                          `%I.coerce; `%I.coerce_erased];
               zeta; iota; primops];
       T.smt ())
 

@@ -59,10 +59,10 @@ let coerce_spec
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_cast_rel
-    (#[@@@erasable] t: Ghost.erased typ)
+    (#t: Ghost.erased typ)
     (#tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] ps: Ghost.erased (spec t tgt inj))
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (spec t tgt inj))
     (#impl_tgt: Type0)
     (#r: rel impl_tgt tgt)
     (i: impl_serialize ps r)
@@ -115,12 +115,12 @@ let impl_serialize_elim_lemma
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_elim
-    (#[@@@erasable]t: Ghost.erased typ)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (spec t tgt inj))
+    (#t: Ghost.erased typ)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize ps r)
 : Gen.impl_serialize Gen.cbor_det_min_length Gen.cbor_det_max_length ps r
 =
@@ -149,12 +149,12 @@ let impl_serialize_intro_lemma
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_intro
-    (#[@@@erasable]t: Ghost.erased typ)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (spec t tgt inj))
+    (#t: Ghost.erased typ)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: Gen.impl_serialize Gen.cbor_det_min_length Gen.cbor_det_max_length ps r)
 : impl_serialize ps r
 =
@@ -181,17 +181,17 @@ fn impl_serialize_always_false
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_ext
-    (#[@@@erasable]t: Ghost.erased typ)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (spec t tgt inj))
+    (#t: Ghost.erased typ)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize ps r)
-    (#[@@@erasable]t': Ghost.erased typ)
-    (#[@@@erasable] inj': Ghost.erased bool)
-    ([@@@erasable]ps': Ghost.erased (spec t' tgt inj'))
-    ([@@@erasable]sq: squash (
+    (#t': Ghost.erased typ)
+    (#inj': Ghost.erased bool)
+    (ps': Ghost.erased (spec t' tgt inj'))
+    (sq: squash (
       (Ghost.reveal inj == true \/ Ghost.reveal inj' == true) /\
       typ_equiv t' t /\
       (forall (x: cbor) . Ghost.reveal t' x ==> (((Ghost.reveal ps').parser x <: tgt) == (Ghost.reveal ps).parser x))
@@ -207,23 +207,23 @@ fn impl_serialize_ext
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_bij
-    (#[@@@erasable]t: Ghost.erased typ)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (spec t tgt inj))
+    (#t: Ghost.erased typ)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize ps r)
-    (#[@@@erasable]tgt' : Type0)
-    ([@@@erasable]f12: Ghost.erased (tgt -> tgt'))
-    ([@@@erasable]f21: Ghost.erased (tgt' -> tgt))
-    ([@@@erasable]fprf_21_12: (x: tgt) -> squash (Ghost.reveal f21 (Ghost.reveal f12 x) == x))
-    ([@@@erasable]fprf_12_21: (x: tgt') -> squash (Ghost.reveal f12 (Ghost.reveal f21 x) == x))
+    (#tgt' : Type0)
+    (f12: Ghost.erased (tgt -> tgt'))
+    (f21: Ghost.erased (tgt' -> tgt))
+    (fprf_21_12: (x: tgt) -> squash (Ghost.reveal f21 (Ghost.reveal f12 x) == x))
+    (fprf_12_21: (x: tgt') -> squash (Ghost.reveal f12 (Ghost.reveal f21 x) == x))
     (#impl_tgt' : Type0)
     (g12: (impl_tgt -> impl_tgt'))
     (g21: (impl_tgt' -> impl_tgt))
-    ([@@@erasable]gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
-    ([@@@erasable]gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
+    (gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
+    (gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
 : impl_serialize #t #tgt' #inj (spec_inj ps f12 f21 fprf_21_12 fprf_12_21) #impl_tgt' (rel_fun r g21 (Ghost.reveal f21))
 =
     (c: _)
@@ -238,21 +238,21 @@ fn impl_serialize_bij
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_choice
-    (#[@@@erasable]t1: Ghost.erased typ)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (spec t1 tgt1 inj1))
+    (#t1: Ghost.erased typ)
+    (#tgt1: Type0)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (spec t1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize ps1 r1)
-    (#[@@@erasable]t2: Ghost.erased typ)
-    (#[@@@erasable]tgt2: Type0)
-    (#[@@@erasable] inj2: Ghost.erased bool)
-    (#[@@@erasable]ps2: Ghost.erased (spec t2 tgt2 inj2))
+    (#t2: Ghost.erased typ)
+    (#tgt2: Type0)
+    (#inj2: Ghost.erased bool)
+    (#ps2: Ghost.erased (spec t2 tgt2 inj2))
     (#impl_tgt2: Type0)
-    (#[@@@erasable]r2: rel impl_tgt2 tgt2)
+    (#r2: rel impl_tgt2 tgt2)
     (i2: impl_serialize ps2 r2)
-    ([@@@erasable]sq: squash (
+    (sq: squash (
       typ_disjoint t1 t2
     ))
 : impl_serialize #_ #_ #_ (spec_choice ps1 ps2) #_ (rel_either r1 r2)
@@ -286,15 +286,15 @@ fn impl_serialize_choice
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_either_left
-    (#[@@@erasable]t1: Ghost.erased typ)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (spec t1 tgt1 inj1))
+    (#t1: Ghost.erased typ)
+    (#tgt1: Type0)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (spec t1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize ps1 r1)
     (#impl_tgt2: Type0)
-    (#[@@@erasable]r2: rel impl_tgt2 tgt1)
+    (#r2: rel impl_tgt2 tgt1)
     (i2: impl_serialize ps1 r2)
 : impl_serialize #_ #_ #_ (ps1) #_ (rel_either_left r1 r2)
 =

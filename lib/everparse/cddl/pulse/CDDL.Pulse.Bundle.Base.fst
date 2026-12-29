@@ -67,10 +67,10 @@ type bundle
   (#cbor_t: Type)
   (vmatch: perm -> cbor_t -> cbor -> slprop)
 = {
-  [@@@erasable] b_typ: Ghost.erased typ;
+  b_typ: Ghost.erased typ;
   b_spec_type: Type0;
-  [@@@erasable] b_spec_type_eq: Ghost.erased (EqTest.eq_test b_spec_type);
-  [@@@erasable] b_spec: Ghost.erased (spec b_typ b_spec_type true);
+  b_spec_type_eq: Ghost.erased (EqTest.eq_test b_spec_type);
+  b_spec: Ghost.erased (spec b_typ b_spec_type true);
   b_impl_type: Type0;
   b_rel: rel b_impl_type b_spec_type;
   b_parser: impl_zero_copy_parse vmatch b_spec.parser b_rel;
@@ -93,8 +93,8 @@ let mk_eq_test_bij
   (#tgt' : Type0)
   (f12: (tgt -> tgt'))
   (f21: (tgt' -> tgt))
-  ([@@@erasable]fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
-  ([@@@erasable]fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
+  (fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
+  (fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
   (eq': EqTest.eq_test tgt)
 : EqTest.eq_test tgt'
 = EqTest.mk_eq_test (fun x1' x2' -> 
@@ -118,16 +118,16 @@ let bundle_bij
   (#tgt' : Type0)
   (f12: (tgt -> tgt'))
   (f21: (tgt' -> tgt))
-  ([@@@erasable]fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
-  ([@@@erasable]fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
-  ([@@@erasable] tgt_eq: squash (tgt == b.b_spec_type))
+  (fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
+  (fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
+  (tgt_eq: squash (tgt == b.b_spec_type))
   (#impl_tgt: Type0)
   (#impl_tgt' : Type0)
   (g12: (impl_tgt -> impl_tgt'))
   (g21: (impl_tgt' -> impl_tgt))
-  ([@@@erasable]gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
-  ([@@@erasable]gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
-  ([@@@erasable] impl_tgt_eq: squash (impl_tgt == b.b_impl_type))
+  (gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
+  (gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
+  (impl_tgt_eq: squash (impl_tgt == b.b_impl_type))
 : Tot (bundle vmatch)
 = match b with
   | Mkbundle b_typ b_spec_type b_spec_type_eq b_spec b_impl_type b_rel b_parser b_serializer ->
@@ -185,19 +185,19 @@ inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_att
 let bundle_set_parser_and_serializer
   (#cbor_t: Type)
   (#vmatch: perm -> cbor_t -> cbor -> slprop)
-  ([@@@erasable] b: Ghost.erased (bundle vmatch))
+  (b: Ghost.erased (bundle vmatch))
   (t: Type0)
-  ([@@@erasable] t_eq: squash (b.b_impl_type == t))
+  (t_eq: squash (b.b_impl_type == t))
   (spect: Type0)
-  ([@@@erasable] spect_eq: squash (b.b_spec_type == spect))
+  (spect_eq: squash (b.b_spec_type == spect))
   (r: rel t spect)
-  ([@@@erasable] r_eq: squash (r == coerce_eq () b.b_rel))
-  (#[@@@erasable] t': Type)
-  (p: t')
-  ([@@@erasable] p_eq: squash (bundle_parser_t b == t'))
-  (#[@@@erasable] ts: Type)
-  (s: ts)
-  ([@@@erasable] s_eq: squash (bundle_serializer_t b == ts))
+  (r_eq: squash (r == coerce_eq () b.b_rel))
+  (#t': Ghost.erased Type)
+  (p: Ghost.reveal t')
+  (p_eq: squash (bundle_parser_t b == Ghost.reveal t'))
+  (#ts: Ghost.erased Type)
+  (s: Ghost.reveal ts)
+  (s_eq: squash (bundle_serializer_t b == Ghost.reveal ts))
 : Tot (bundle vmatch)
 = {
     b_typ = b.b_typ;
@@ -206,16 +206,16 @@ let bundle_set_parser_and_serializer
     b_spec = b.b_spec;
     b_impl_type = t;
     b_rel = r;
-    b_parser = p;
-    b_serializer = s;
+    b_parser = coerce_eq () p;
+    b_serializer = coerce_eq () s;
   }
 
 inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
 let bundle_always_false
   (#cbor_t: Type)
   (vmatch: perm -> cbor_t -> cbor -> slprop)
-  (#[@@@erasable] ty: Ghost.erased typ)
-  ([@@@erasable] sp: Ghost.erased (spec ty (squash False) true))
+  (#ty: Ghost.erased typ)
+  (sp: Ghost.erased (spec ty (squash False) true))
 : bundle vmatch
 = {
   b_typ = _;
@@ -233,9 +233,9 @@ let bundle_ext
   (#cbor_t: Type)
   (#vmatch: perm -> cbor_t -> cbor -> slprop)
   (b: bundle vmatch)
-  (#[@@@erasable] t': Ghost.erased typ)
-  ([@@@erasable] sp': Ghost.erased (spec t' b.b_spec_type true))
-  ([@@@erasable] sq: squash (
+  (#t': Ghost.erased typ)
+  (sp': Ghost.erased (spec t' b.b_spec_type true))
+  (sq: squash (
     typ_equiv t' b.b_typ /\
     (forall (x: cbor) . Ghost.reveal t' x ==> ((sp'.parser x <: b.b_spec_type) == b.b_spec.parser x))
   ))
@@ -257,8 +257,8 @@ let bundle_type_ext
   (#cbor_t: Type)
   (#vmatch: perm -> cbor_t -> cbor -> slprop)
   (b: bundle vmatch)
-  ([@@@erasable] t': Ghost.erased typ)
-  ([@@@erasable] sq: squash (
+  (t': Ghost.erased typ)
+  (sq: squash (
     typ_equiv t' b.b_typ
   ))
 : Tot (bundle vmatch)
@@ -271,7 +271,7 @@ let bundle_choice
   (b1: bundle vmatch)
   (v1: impl_typ vmatch b1.b_typ)
   (b2: bundle vmatch)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     typ_disjoint b1.b_typ b2.b_typ
   ))
 = match b1 with

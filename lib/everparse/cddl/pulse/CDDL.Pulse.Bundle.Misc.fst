@@ -305,7 +305,7 @@ let bundle_literal
   (#cbor_t: Type)
   (vmatch: perm -> cbor_t -> cbor -> slprop)
   (cbor_serialize: cbor_det_serialize_t vmatch)
-  (# [@@@erasable] l: Ghost.erased cbor)
+  (# l: Ghost.erased cbor)
   (w: with_cbor_literal_t vmatch l)
 : bundle vmatch
 = {

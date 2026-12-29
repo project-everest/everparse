@@ -84,25 +84,25 @@ let impl_serialize_map_group
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_intro
-    (#[@@@erasable] t: Ghost.erased det_map_group)
-    (#[@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased det_map_group)
+    (#fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: Gen.impl_serialize_map_group Gen.cbor_det_parse_map Gen.cbor_det_min_length Gen.cbor_det_max_length s r)
 : impl_serialize_map_group s r
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_elim
-    (#[@@@erasable] t: Ghost.erased det_map_group)
-    (#[@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased det_map_group)
+    (#fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_map_group s r)
 : Gen.impl_serialize_map_group Gen.cbor_det_parse_map Gen.cbor_det_min_length Gen.cbor_det_max_length s r
 
@@ -128,32 +128,32 @@ val cbor_det_parse_elim
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map
    (cbor_det_serialize_map: cbor_det_serialize_map_t)
-    (# [@@@erasable] t: Ghost.erased det_map_group)
-    (# [@@@erasable] fp: Ghost.erased map_constraint)
-    (# [@@@erasable] tgt: Type0)
-    (# [@@@erasable] inj: Ghost.erased bool)
-    (# [@@@erasable] s: Ghost.erased (mg_spec t fp tgt inj))
+    (# t: Ghost.erased det_map_group)
+    (# fp: Ghost.erased map_constraint)
+    (# tgt: Type0)
+    (# inj: Ghost.erased bool)
+    (# s: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (# [@@@erasable] r: rel impl_tgt tgt)
+    (# r: rel impl_tgt tgt)
     (i: impl_serialize_map_group s r)
     (sq: squash (map_group_footprint t fp))
 : impl_serialize #_ #_ #_ (spec_map_group s) #_ r
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_ext
-    (#[@@@erasable]t: Ghost.erased (det_map_group))
-    (# [@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased (det_map_group))
+    (# fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_map_group ps r)
-    (#[@@@erasable]t': Ghost.erased (det_map_group))
-    (# [@@@erasable] fp': Ghost.erased map_constraint)
-    (#[@@@erasable] inj': Ghost.erased bool)
-    ([@@@erasable]ps': Ghost.erased (mg_spec t' fp' tgt inj'))
-    ([@@@erasable]sq: squash (
+    (#t': Ghost.erased (det_map_group))
+    (# fp': Ghost.erased map_constraint)
+    (#inj': Ghost.erased bool)
+    (ps': Ghost.erased (mg_spec t' fp' tgt inj'))
+    (sq: squash (
       t' == t /\
       (forall (x: tgt) . (Ghost.reveal ps').mg_serializable x <==> (Ghost.reveal ps).mg_serializable x) /\
       (forall (x: tgt) . (Ghost.reveal ps').mg_serializable x ==> (
@@ -166,15 +166,15 @@ val impl_serialize_map_group_ext
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_ext'
-    (#[@@@erasable]t: Ghost.erased (det_map_group))
-    (# [@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable]ps: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased (det_map_group))
+    (# fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#ps: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable]r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_map_group ps r)
-    ([@@@erasable] fp': Ghost.erased map_constraint)
+    (fp': Ghost.erased map_constraint)
     (sq: squash (
       map_constraint_equiv fp fp'
     ))
@@ -187,21 +187,21 @@ val impl_serialize_map_group_nop
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_choice
-    (#[@@@erasable]t1: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] fp1: Ghost.erased map_constraint)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
+    (#t1: Ghost.erased det_map_group)
+    (#tgt1: Type0)
+    (#fp1: Ghost.erased map_constraint)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_map_group ps1 r1)
-    (#[@@@erasable]t2: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt2: Type0)
-    (#[@@@erasable] fp2: Ghost.erased map_constraint)
-    (#[@@@erasable] inj2: Ghost.erased bool)
-    (#[@@@erasable]ps2: Ghost.erased (mg_spec t2 fp2 tgt2 inj2))
+    (#t2: Ghost.erased det_map_group)
+    (#tgt2: Type0)
+    (#fp2: Ghost.erased map_constraint)
+    (#inj2: Ghost.erased bool)
+    (#ps2: Ghost.erased (mg_spec t2 fp2 tgt2 inj2))
     (#impl_tgt2: Type0)
-    (#[@@@erasable]r2: rel impl_tgt2 tgt2)
+    (#r2: rel impl_tgt2 tgt2)
     (i2: impl_serialize_map_group ps2 r2)
     (sq: squash (
       map_group_footprint t1 fp1 /\
@@ -212,13 +212,13 @@ val impl_serialize_map_group_choice
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_zero_or_one
-    (#[@@@erasable]t1: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] fp1: Ghost.erased map_constraint)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
+    (#t1: Ghost.erased det_map_group)
+    (#tgt1: Type0)
+    (#fp1: Ghost.erased map_constraint)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_map_group ps1 r1)
     (sq: squash (
       map_group_footprint t1 fp1 /\
@@ -228,36 +228,36 @@ val impl_serialize_map_group_zero_or_one
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_either_left
-    (#[@@@erasable]t1: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] fp1: Ghost.erased map_constraint)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
+    (#t1: Ghost.erased det_map_group)
+    (#tgt1: Type0)
+    (#fp1: Ghost.erased map_constraint)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_map_group ps1 r1)
     (#impl_tgt2: Type0)
-    (#[@@@erasable]r2: rel impl_tgt2 tgt1)
+    (#r2: rel impl_tgt2 tgt1)
     (i2: impl_serialize_map_group ps1 r2)
 : impl_serialize_map_group #_ #_ #_ #_ ps1 #_ (rel_either_left r1 r2)
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 val impl_serialize_map_group_concat
-    (#[@@@erasable]t1: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] fp1: Ghost.erased map_constraint)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
+    (#t1: Ghost.erased det_map_group)
+    (#tgt1: Type0)
+    (#fp1: Ghost.erased map_constraint)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (mg_spec t1 fp1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize_map_group ps1 r1)
-    (#[@@@erasable]t2: Ghost.erased det_map_group)
-    (#[@@@erasable]tgt2: Type0)
-    (#[@@@erasable] fp2: Ghost.erased map_constraint)
-    (#[@@@erasable] inj2: Ghost.erased bool)
-    (#[@@@erasable]ps2: Ghost.erased (mg_spec t2 fp2 tgt2 inj2))
+    (#t2: Ghost.erased det_map_group)
+    (#tgt2: Type0)
+    (#fp2: Ghost.erased map_constraint)
+    (#inj2: Ghost.erased bool)
+    (#ps2: Ghost.erased (mg_spec t2 fp2 tgt2 inj2))
     (#impl_tgt2: Type0)
-    (#[@@@erasable]r2: rel impl_tgt2 tgt2)
+    (#r2: rel impl_tgt2 tgt2)
     (i2: impl_serialize_map_group ps2 r2)
     (sq: squash (
       map_group_footprint t1 fp1 /\
@@ -269,15 +269,15 @@ val impl_serialize_map_group_concat
 inline_for_extraction
 val impl_serialize_match_item_for
   (insert: cbor_det_serialize_map_insert_t)
-  (#[@@@erasable]key: Ghost.erased cbor)
+  (#key: Ghost.erased cbor)
   (ik: impl_serialize (spec_literal key) rel_unit)
-  ([@@@erasable]cut: Ghost.erased bool)
-  (#[@@@erasable]value: Ghost.erased typ)
-  (#[@@@erasable]tvalue: Type0)
-  (#[@@@erasable]vinj: Ghost.erased bool)
-  (#[@@@erasable]pvalue: Ghost.erased (spec value tvalue vinj))
+  (cut: Ghost.erased bool)
+  (#value: Ghost.erased typ)
+  (#tvalue: Type0)
+  (#vinj: Ghost.erased bool)
+  (#pvalue: Ghost.erased (spec value tvalue vinj))
   (#iv: Type0)
-  (#[@@@erasable]r: rel iv tvalue)
+  (#r: rel iv tvalue)
   (ivalue: impl_serialize pvalue r)
 : impl_serialize_map_group #_ #_ #_ #_ (mg_spec_match_item_for cut key pvalue) #_ r
 
@@ -298,21 +298,21 @@ val impl_serialize_map_zero_or_more
   (parse: cbor_det_parse_t vmatch')
   (mk_map_entry: mk_map_entry_t vmatch' vmatch2')
   (insert: cbor_det_serialize_map_insert_t)
-    (#[@@@erasable]key: Ghost.erased typ)
-    (#[@@@erasable]tkey: Type0)
-    ([@@@erasable]key_eq: Ghost.erased (EqTest.eq_test tkey))
-    (#[@@@erasable]sp1: Ghost.erased (spec key tkey true))
+    (#key: Ghost.erased typ)
+    (#tkey: Type0)
+    (key_eq: Ghost.erased (EqTest.eq_test tkey))
+    (#sp1: Ghost.erased (spec key tkey true))
     (#ikey: Type0)
-    (#[@@@erasable]r1: rel ikey tkey)
+    (#r1: rel ikey tkey)
     (pa1: impl_serialize sp1 r1)
-    (#[@@@erasable]value: Ghost.erased typ)
-    (#[@@@erasable]tvalue: Type0)
-    (#[@@@erasable]inj: Ghost.erased bool)
-    (#[@@@erasable]sp2: Ghost.erased (spec value tvalue inj))
+    (#value: Ghost.erased typ)
+    (#tvalue: Type0)
+    (#inj: Ghost.erased bool)
+    (#sp2: Ghost.erased (spec value tvalue inj))
     (#ivalue: Type0)
-    (#[@@@erasable]r2: rel ivalue tvalue)
+    (#r2: rel ivalue tvalue)
     (pa2: impl_serialize sp2 r2)
-    (#[@@@erasable]except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
+    (#except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
     (iva1: impl_typ vmatch key)
     (ipa1: impl_zero_copy_parse vmatch sp1.parser r1)

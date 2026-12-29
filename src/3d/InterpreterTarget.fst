@@ -1742,7 +1742,7 @@ let print_binding mname (td:type_decl)
           noextract\n\
           let def'_%s %s\n\
             : typ %s %s %b kind_%s %b %b\n\
-            = coerce (_ by (coerce_validator [`%%kind_%s])) (def_%s %s)"
+            = coerce_erased (_ by (coerce_validator [`%%kind_%s])) (def_%s %s)"
           root_name
           binders
           (pulse_inst_args ())
@@ -1848,7 +1848,7 @@ let print_binding mname (td:type_decl)
                                     %s\n\
                                     %b\n\
                                     %b\n\
-                                    (A.validate_weaken_gen \"%s\" %b (with_vspec (as_vspec \"%s\" (def'_%s %s)) (coerce (_ by %s) (validate_%s %s))) ___d ___sq)\n\
+                                    (A.validate_weaken_gen \"%s\" %b (with_vspec (as_vspec \"%s\" (def'_%s %s)) (coerce_erased (_ by %s) (validate_%s %s))) ___d ___sq)\n\
                                     (_ by (T.norm [delta_only [`%%Some?]; iota]; T.trefl()))\n\
                                     (as_value_spec_weaken \"%s\" (def'_%s %s) ___d ___sq)\n\
                                     (as_vspec_wf_weaken \"%s\" (def'_%s %s) ___d ___sq)\n"

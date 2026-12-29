@@ -166,11 +166,11 @@ fn impl_serialize_int_range_neg_int64
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_literal_cont
   (#ty: Type u#0)
-  (#[@@@erasable] vmatch: perm -> ty -> cbor -> slprop)
+  (#vmatch: perm -> ty -> cbor -> slprop)
   (cbor_det_serialize: cbor_det_serialize_t vmatch)
-  (#[@@@erasable] u: Ghost.erased cbor)
+  (#u: Ghost.erased cbor)
   (c: unit)
-  ([@@@erasable] v: Ghost.erased unit)
+  (v: Ghost.erased unit)
   (out: S.slice U8.t)
 : with_cbor_literal_cont_t #_ vmatch u
   (exists* w . rel_unit c v ** pts_to out w)
@@ -198,9 +198,9 @@ fn impl_serialize_literal_cont
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_literal
   (#ty: Type u#0)
-  (#[@@@erasable] vmatch: perm -> ty -> cbor -> slprop)
+  (#vmatch: perm -> ty -> cbor -> slprop)
   (cbor_det_serialize: cbor_det_serialize_t vmatch)
-  (#[@@@erasable] u: Ghost.erased cbor)
+  (#u: Ghost.erased cbor)
   (w: with_cbor_literal_t vmatch u)
 : impl_serialize #_ #_ #_ (spec_literal u) #_ (rel_unit)
 =
@@ -406,12 +406,12 @@ fn impl_serialize_bool
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_tagged_none
     (cbor_det_serialize_tag: cbor_det_serialize_tag_t)
-    (#[@@@erasable]t1: Ghost.erased typ)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (spec t1 tgt1 inj1))
+    (#t1: Ghost.erased typ)
+    (#tgt1: Type0)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (spec t1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize ps1 r1)
 : impl_serialize #_ #_ #_ (spec_tag_none ps1) #_ (rel_pair (rel_pure U64.t) r1)
 =
@@ -448,12 +448,12 @@ inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_tagged_some
     (cbor_det_serialize_tag: cbor_det_serialize_tag_t)
     (tag: U64.t)
-    (#[@@@erasable]t1: Ghost.erased typ)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable] inj1: Ghost.erased bool)
-    (#[@@@erasable]ps1: Ghost.erased (spec t1 tgt1 inj1))
+    (#t1: Ghost.erased typ)
+    (#tgt1: Type0)
+    (#inj1: Ghost.erased bool)
+    (#ps1: Ghost.erased (spec t1 tgt1 inj1))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize ps1 r1)
 : impl_serialize #_ #_ #_ (spec_tag_some tag ps1) #_ r1
 =
@@ -477,11 +477,11 @@ fn impl_serialize_tagged_some
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_bstr_cbor_det
   (cbor_det_serialize_string: cbor_det_serialize_string_t)
-    (#[@@@erasable]t1: Ghost.erased typ)
-    (#[@@@erasable]tgt1: Type0)
-    (#[@@@erasable]ps1: Ghost.erased (spec t1 tgt1 true))
+    (#t1: Ghost.erased typ)
+    (#tgt1: Type0)
+    (#ps1: Ghost.erased (spec t1 tgt1 true))
     (#impl_tgt1: Type0)
-    (#[@@@erasable]r1: rel impl_tgt1 tgt1)
+    (#r1: rel impl_tgt1 tgt1)
     (i1: impl_serialize ps1 r1)
 : impl_serialize #_ #_ #_ (spec_bstr_cbor_det ps1) #_ r1
 =

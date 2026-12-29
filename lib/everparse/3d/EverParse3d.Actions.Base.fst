@@ -209,12 +209,12 @@ fn validate_eta
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 =
@@ -238,15 +238,15 @@ fn validate_with_action_read_ext
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
-      ([@@@erasable] s2: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
+      (s2: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s1)
-      ([@@@erasable] prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
+      (prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
 : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s2
 =
   (ctxt: _)
@@ -268,15 +268,15 @@ fn validate_with_action_no_read_ext
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
-      ([@@@erasable] s2: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
+      (s2: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s1)
-      ([@@@erasable] prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
+      (prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
 : validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s2
 =
   (ctxt: _)
@@ -301,7 +301,7 @@ fn act_with_comment
       (extra_state: state_dict)
       (#use_error_handler:bool)
       (#res:Type)
-      (#[@@@erasable] sa: S.action_spec extra_state res)
+      (#sa: S.action_spec extra_state res)
       (a:action #base_t #len_t #pos_t extra_state res use_error_handler sa)
 : action #base_t #len_t #pos_t extra_state res use_error_handler (sa)
 =
@@ -389,14 +389,14 @@ fn validate_with_success_action
       (#nz:bool)
       (#wk: _)
       (#k1:parser_kind nz wk)
-      (#[@@@erasable] t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra: state_dict)
+      (#t1:Type)
+      (#p1:parser k1 t1)
+      (#extra: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra)
+      (#s1: S.vspec extra)
       (v1:validate_with_action_read #base_t #len_t #pos_t p1 extra has_action use_error_handler s1)
-      (#[@@@erasable] sa: S.action_spec extra bool)
+      (#sa: S.action_spec extra bool)
       (a:action #base_t #len_t #pos_t extra bool use_error_handler sa)
   : validate_with_action_read #base_t #len_t #pos_t p1 extra true use_error_handler (S.vspec_with_success_action p1 s1 sa)
 =
@@ -433,12 +433,12 @@ fn validate_with_error_handler
       (#nz: _)
       (#wk: _)
       (#k1:parser_kind nz wk)
-      (#[@@@erasable] t1: Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t1: Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action: _)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler s1)
   : validate_with_action_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler (s1)
 =
@@ -525,12 +525,12 @@ fn validate_with_error_handler_from
       (#nz: _)
       (#wk: _)
       (#k1:parser_kind nz wk)
-      (#[@@@erasable] t1: Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t1: Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action: _)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_read_from #base_t #len_t #pos_t p1 extra_state has_action use_error_handler s1)
   : validate_with_action_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler (s1)
 =
@@ -561,12 +561,12 @@ fn validate_of_from
       (#nz: _)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t: Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t: Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action: _)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read_from #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
   : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s
 =
@@ -591,15 +591,15 @@ fn validate_with_action_read_from_ext
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
-      ([@@@erasable] s2: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
+      (s2: S.vspec extra_state)
       (v:validate_with_action_read_from #base_t #len_t #pos_t p extra_state has_action use_error_handler s1)
-      ([@@@erasable] prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
+      (prf: squash (forall (i: S.vinput) (x: forevery_values extra_state) . s1 i x == s2 i x))
 : validate_with_action_read_from #base_t #len_t #pos_t p extra_state has_action use_error_handler s2
 =
   (p0: _)
@@ -648,22 +648,22 @@ fn validate_pair_slow
        (name1: string)
        (#nz1:_)
        (#k1:parser_kind nz1 WeakKindStrongPrefix)
-       (#[@@@erasable] t1:Type)
-       (#[@@@erasable] p1:parser k1 t1)
+       (#t1:Type)
+       (#p1:parser k1 t1)
        (k1_const: bool)
-       (#[@@@erasable] extra_state: state_dict)
+       (#extra_state: state_dict)
        (#has_action1:bool)
        (#use_error_handler:bool)
-       (#[@@@erasable] s1: S.vspec extra_state)
+       (#s1: S.vspec extra_state)
        (v1:validate_with_action_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
        (#nz2:_)
        (#wk2: _)
        (#k2:parser_kind nz2 wk2)
-       (#[@@@erasable] t2:Type)
-       (#[@@@erasable] p2:parser k2 t2)
+       (#t2:Type)
+       (#p2:parser k2 t2)
        (k2_const: bool)
        (#has_action2:bool)
-       (#[@@@erasable] s2: S.vspec extra_state)
+       (#s2: S.vspec extra_state)
        (v2:validate_with_action_read #base_t #len_t #pos_t p2 extra_state has_action2 use_error_handler s2)
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -702,24 +702,24 @@ fn validate_dep_pair_with_refinement_and_action'
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -771,25 +771,25 @@ fn validate_dep_pair_with_refinement_and_action_total_zero_parser'
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some 0 /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal
       ))
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -836,24 +836,24 @@ let validate_dep_pair_with_refinement_and_action
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -880,11 +880,11 @@ fn validate_filter_slow
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (r:leaf_reader #base_t #len_t #pos_t p)
        (f:t -> bool)
@@ -949,14 +949,14 @@ fn validate_filter_total_constant_size
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (has_action: bool)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (r:leaf_reader #base_t #len_t #pos_t p)
        (sz: SZ.t)
-       ([@@@erasable] u: squash (
+       (u: squash (
          k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
          k.LP.parser_kind_low == SZ.v sz /\
          k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -1010,15 +1010,15 @@ let validate_filter
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (r:leaf_reader #base_t #len_t #pos_t p)
        (c: option string)
-       ([@@@erasable] u: squash (not has_action ==>
+       (u: squash (not has_action ==>
          (forall (i: S.vinput) (x: forevery_values extra_state) .
            Seq.length i.S.rest <= Seq.length i.S.contents ==>
            s i x == S.vspec_of_parser p i x)))
@@ -1050,14 +1050,14 @@ fn validate_filter_total_constant_size_from
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (has_action: bool)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (r: P.reader p)
        (sz: SZ.t)
-       ([@@@erasable] u: squash (
+       (u: squash (
          k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
          k.LP.parser_kind_low == SZ.v sz /\
          k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -1115,16 +1115,16 @@ let validate_filter_with_error_handler
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (r:leaf_reader #base_t #len_t #pos_t p)
        (rr: option (P.reader p))
        (c: option string)
-       ([@@@erasable] u: squash (not has_action ==>
+       (u: squash (not has_action ==>
          (forall (i: S.vinput) (x: forevery_values extra_state) .
            Seq.length i.S.rest <= Seq.length i.S.contents ==>
            s i x == S.vspec_of_parser p i x)))
@@ -1160,18 +1160,18 @@ fn validate_filter_with_action
        (#nz:_)
        (#k:parser_kind nz WeakKindStrongPrefix)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (r:leaf_reader #base_t #len_t #pos_t p)
        (f:t -> bool)
        (err: t -> constraint_error_code)
        (cr:string)
        (cf:string)
-       (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+       (#sa: t -> S.action_spec extra_state bool)
        (a:(x_: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -1221,12 +1221,12 @@ fn validate_weaken_left
        (#nz:_)
        (#wk: _)
        (#k:parser_kind nz wk)
-       (#[@@@erasable] t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#t:Type)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (#nz':_)
        (#wk': _)
@@ -1252,12 +1252,12 @@ fn validate_weaken_right
        (#nz:_)
        (#wk: _)
        (#k:parser_kind nz wk)
-       (#[@@@erasable] t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: state_dict)
+       (#t:Type)
+       (#p:parser k t)
+       (#extra_state: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
        (#nz':_)
        (#wk': _)
@@ -1288,11 +1288,11 @@ fn validate_weaken
        (#wk:_)
        (#k:parser_kind nz wk)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] d1: state_dict)
+       (#p:parser k t)
+       (#d1: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec d1)
+       (#s: S.vspec d1)
        (v:validate_with_action_read #base_t #len_t #pos_t p d1 has_action use_error_handler s)
       (d2: state_dict)
       (d2_extends: squash (state_dict_weaken_prop d1 d2))
@@ -1332,16 +1332,16 @@ fn validate_call
        (#wk:_)
        (#k:parser_kind nz wk)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] d': state_dict)
+       (#p:parser k t)
+       (#d': state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec d')
+       (#s: S.vspec d')
        (v:validate_with_action_read #base_t #len_t #pos_t p d' has_action use_error_handler s)
       (d: state_dict)
-      (#[@@@erasable] f: Ghost.erased ((x: refine_bool_t string d.state_p) -> Tot (option (refine_bool_t string d'.state_p)))) // TODO: change to GTot once we switch to ghost bijections
-      (#[@@@erasable] g: Ghost.erased (refine_bool_t string d'.state_p -> Tot (refine_bool_t string d.state_p)))
-      ([@@@erasable] sq: squash (state_dict_rename_prop d d' f g))
+      (#f: Ghost.erased ((x: refine_bool_t string d.state_p) -> Tot (option (refine_bool_t string d'.state_p)))) // TODO: change to GTot once we switch to ghost bijections
+      (#g: Ghost.erased (refine_bool_t string d'.state_p -> Tot (refine_bool_t string d.state_p)))
+      (sq: squash (state_dict_rename_prop d d' f g))
 : validate_with_action_read #base_t #len_t #pos_t p d has_action use_error_handler (S.vspec_call s d f g sq)
 =
   (ctxt: _)
@@ -1389,17 +1389,17 @@ fn validate_ite
        (#wk: _)
        (#k:parser_kind nz wk)
        (e:bool)
-       (#[@@@erasable] a:squash e -> Type)
-       (#[@@@erasable] b:squash (not e) -> Type)
-       (#[@@@erasable] extra_state: _)
+       (#a:squash e -> Type)
+       (#b:squash (not e) -> Type)
+       (#extra_state: _)
        (#ha1:_)
        (#ha2:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s1: squash e -> S.vspec extra_state)
-       (#[@@@erasable] s2: squash (not e) -> S.vspec extra_state)
-       ([@@@erasable] p1:squash e -> parser k (a()))
+       (#s1: squash e -> S.vspec extra_state)
+       (#s2: squash (not e) -> S.vspec extra_state)
+       (p1:squash e -> parser k (a()))
        (v1:(x_: squash e -> validate_with_action_read #base_t #len_t #pos_t (p1()) extra_state ha1 use_error_handler (s1 x_)))
-       ([@@@erasable] p2:squash (not e) -> parser k (b()))
+       (p2:squash (not e) -> parser k (b()))
        (v2:(x_: squash (not e) -> validate_with_action_read #base_t #len_t #pos_t (p2()) extra_state ha2 use_error_handler (s2 x_)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -1639,12 +1639,12 @@ fn validate_nlist
        (n_is_const:option nat { memoizes_n_as_const n_is_const n})
        (#wk: _)
        (#k:parser_kind true wk)
-       (#[@@@erasable] t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: _)
+       (#t:Type)
+       (#p:parser k t)
+       (#extra_state: _)
        (#ha:bool)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state ha use_error_handler (S.vspec_nlist ha n n_is_const p s)
 =
@@ -1759,12 +1759,12 @@ fn validate_t_at_most
        (#nz: _)
        (#wk: _)
        (#k:parser_kind nz wk)
-       (#[@@@erasable] t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: _)
+       (#t:Type)
+       (#p:parser k t)
+       (#extra_state: _)
        (#ha:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
   : validate_with_action_read #base_t #len_t #pos_t (parse_t_at_most n p) extra_state ha use_error_handler (S.vspec_t_at_most n s)
 =
@@ -1828,12 +1828,12 @@ fn validate_t_exact
        (#nz: _)
        (#wk: _)
        (#k:parser_kind nz wk)
-       (#[@@@erasable] t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] extra_state: _)
+       (#t:Type)
+       (#p:parser k t)
+       (#extra_state: _)
        (#ha:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec extra_state)
+       (#s: S.vspec extra_state)
        (v:validate_with_action_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
   : validate_with_action_read #base_t #len_t #pos_t (parse_t_exact n p) extra_state ha use_error_handler (S.vspec_t_exact n p s)
 =
@@ -1899,7 +1899,7 @@ fn read_filter
        (#nz:_)
        (#k: parser_kind nz WeakKindStrongPrefix)
        (#t: Type0)
-       (#[@@@erasable] p: parser k t)
+       (#p: parser k t)
        (p32: leaf_reader #base_t #len_t #pos_t p)
        (f: (t -> bool))
     : leaf_reader #base_t #len_t #pos_t (parse_filter p f)
@@ -1947,10 +1947,10 @@ fn action_bind
       (#extra_state: state_dict)
       (#use_error_handler:bool)
       (#a: Type)
-      (#[@@@erasable] sf: S.action_spec extra_state a)
+      (#sf: S.action_spec extra_state a)
       (f:action #base_t #len_t #pos_t extra_state a use_error_handler sf)
       (#b:Type)
-      (#[@@@erasable] sg: a -> S.action_spec extra_state b)
+      (#sg: a -> S.action_spec extra_state b)
       (g: (x: a -> action #base_t #len_t #pos_t extra_state b use_error_handler (sg x)))
 : action #base_t #len_t #pos_t extra_state b use_error_handler (S.aspec_bind sf sg)
 =
@@ -1976,7 +1976,7 @@ fn action_weaken
       (#d1: state_dict)
       (#use_error_handler:bool)
       (#a: Type)
-      (#[@@@erasable] sf: S.action_spec d1 a)
+      (#sf: S.action_spec d1 a)
       (f:action #base_t #len_t #pos_t d1 a use_error_handler sf)
       (d2: state_dict)
       (d2_extends: squash (state_dict_weaken_prop d1 d2))
@@ -2008,7 +2008,7 @@ fn vaction_weaken
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
       (#d1: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] sf: S.vaction_spec d1)
+      (#sf: S.vaction_spec d1)
       (f:vaction #base_t #len_t #pos_t d1 use_error_handler sf)
       (d2: state_dict)
       (d2_extends: squash (state_dict_weaken_prop d1 d2))
@@ -2041,12 +2041,12 @@ fn action_call
       (#d': state_dict)
       (#use_error_handler:bool)
       (#a: Type)
-      (#[@@@erasable] sf: S.action_spec d' a)
+      (#sf: S.action_spec d' a)
       (act:action #base_t #len_t #pos_t d' a use_error_handler sf)
       (d: state_dict)
-      (#[@@@erasable] f: Ghost.erased ((x: refine_bool_t string d.state_p) -> Tot (option (refine_bool_t string d'.state_p)))) // TODO: change to GTot once we switch to ghost bijections
-      (#[@@@erasable] g: Ghost.erased (refine_bool_t string d'.state_p -> Tot (refine_bool_t string d.state_p)))
-      ([@@@erasable] sq: squash (state_dict_rename_prop d d' f g))
+      (#f: Ghost.erased ((x: refine_bool_t string d.state_p) -> Tot (option (refine_bool_t string d'.state_p)))) // TODO: change to GTot once we switch to ghost bijections
+      (#g: Ghost.erased (refine_bool_t string d'.state_p -> Tot (refine_bool_t string d.state_p)))
+      (sq: squash (state_dict_rename_prop d d' f g))
 : action #base_t #len_t #pos_t d a use_error_handler (S.aspec_call sf d f g sq)
 =
   (ctxt: _)
@@ -2240,7 +2240,7 @@ inline_for_extraction
 fn action_return
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
       (#a: Type)
       (x: a)
@@ -2264,7 +2264,7 @@ inline_for_extraction
 fn action_return_true
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : action #base_t #len_t #pos_t extra_state bool use_error_handler (S.aspec_return true)
 =
@@ -2286,7 +2286,7 @@ inline_for_extraction
 fn action_abort
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : action #base_t #len_t #pos_t extra_state bool use_error_handler (S.aspec_return false)
 =
@@ -2308,13 +2308,13 @@ inline_for_extraction
 fn action_seq
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
       (#a: Type)
-      (#[@@@erasable] sf: S.action_spec extra_state a)
+      (#sf: S.action_spec extra_state a)
       (f:action #base_t #len_t #pos_t extra_state a use_error_handler sf)
       (#b: Type)
-      (#[@@@erasable] sg: S.action_spec extra_state b)
+      (#sg: S.action_spec extra_state b)
       (g:action #base_t #len_t #pos_t extra_state b use_error_handler sg)
 : action #base_t #len_t #pos_t extra_state b use_error_handler (S.aspec_seq sf sg)
 =
@@ -2337,13 +2337,13 @@ inline_for_extraction
 fn action_ite
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
       (#a: Type)
       (guard: bool)
-      (#[@@@erasable] st: squash (guard == true) -> S.action_spec extra_state a)
+      (#st: squash (guard == true) -> S.action_spec extra_state a)
       (then_:(x_: squash (guard == true) -> action #base_t #len_t #pos_t extra_state a use_error_handler (st x_)))
-      (#[@@@erasable] se: squash (guard == false) -> S.action_spec extra_state a)
+      (#se: squash (guard == false) -> S.action_spec extra_state a)
       (else_:(x_: squash (guard == false) -> action #base_t #len_t #pos_t extra_state a use_error_handler (se x_)))
 : action #base_t #len_t #pos_t extra_state a use_error_handler (S.aspec_ite guard st se)
 =
@@ -2376,12 +2376,12 @@ fn validate_with_comment_no_read
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 =
@@ -2408,12 +2408,12 @@ fn validate_with_comment
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 =
@@ -2434,7 +2434,7 @@ inline_for_extraction noextract
 fn validate_unit
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_read #base_t #len_t #pos_t parse_unit extra_state false use_error_handler (S.vspec_of_parser parse_unit)
 =
@@ -2456,7 +2456,7 @@ fn validate_unit_refinement
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
       (f: unit -> bool)
       (cf: string)
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_read #base_t #len_t #pos_t (parse_filter parse_unit f) extra_state false use_error_handler (S.vspec_of_parser (parse_filter parse_unit f))
 =
@@ -2488,20 +2488,20 @@ fn validate_dep_pair
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x: t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2538,22 +2538,22 @@ fn validate_dep_pair_with_action
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x: t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2596,11 +2596,11 @@ fn validate_dep_pair_with_refinement'
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (f: t1 -> bool)
@@ -2608,10 +2608,10 @@ fn validate_dep_pair_with_refinement'
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2655,11 +2655,11 @@ fn validate_dep_pair_with_refinement_total_zero_parser'
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some 0 /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal
       ))
@@ -2668,11 +2668,11 @@ fn validate_dep_pair_with_refinement_total_zero_parser'
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
       (has_action1: bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2716,13 +2716,13 @@ fn validate_dep_pair_with_refinement_total_constant_size'
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
         k1.LP.parser_kind_low == SZ.v sz /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -2735,11 +2735,11 @@ fn validate_dep_pair_with_refinement_total_constant_size'
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
       (has_action1: bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2787,15 +2787,15 @@ let validate_dep_pair_with_refinement
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (c1: option string)
-      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+      (u1: squash (p1_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)))
@@ -2804,10 +2804,10 @@ let validate_dep_pair_with_refinement
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2844,13 +2844,13 @@ fn validate_dep_pair_with_refinement_total_constant_size_from
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (r1: P.reader p1)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
         k1.LP.parser_kind_low == SZ.v sz /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -2863,11 +2863,11 @@ fn validate_dep_pair_with_refinement_total_constant_size_from
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
       (has_action1: bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read_from
       #base_t #len_t #pos_t
@@ -2919,16 +2919,16 @@ let validate_dep_pair_with_refinement_with_error_handler
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (rr1: option (P.reader p1))
       (c1: option string)
-      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+      (u1: squash (p1_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)))
@@ -2937,10 +2937,10 @@ let validate_dep_pair_with_refinement_with_error_handler
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -2976,14 +2976,14 @@ fn validate_with_dep_action
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
       (r:leaf_reader #base_t #len_t #pos_t p)
-      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (#sa: t -> S.action_spec extra_state bool)
       (a:(x_: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
   : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
 =
@@ -3021,14 +3021,14 @@ fn validate_with_dep_vaction
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
       (r:leaf_reader #base_t #len_t #pos_t p)
-      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (#sa: t -> S.vaction_spec extra_state)
       (a:(x_: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x_)))
   : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
 =
@@ -3074,15 +3074,15 @@ fn validate_total_constant_size_no_read
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
+      (#t:Type0)
+      (p:parser k t)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
 =
@@ -3115,11 +3115,11 @@ fn lift_reader
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
       (#nz:bool)
       (#k:parser_kind nz WeakKindStrongPrefix)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
+      (#t:Type0)
+      (p:parser k t)
       (r: P.reader p)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz
       ))
@@ -3142,7 +3142,7 @@ let validate____UINT8
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT8 extra_state false use_error_handler (S.vspec_of_parser parse____UINT8)
 = validate_with_comment_no_read
@@ -3163,7 +3163,7 @@ let validate____UINT8BE
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT8BE extra_state false use_error_handler (S.vspec_of_parser parse____UINT8BE)
 = validate_with_comment_no_read
@@ -3184,7 +3184,7 @@ let validate____UINT16BE
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT16BE extra_state false use_error_handler (S.vspec_of_parser parse____UINT16BE)
 = validate_with_comment_no_read
@@ -3205,7 +3205,7 @@ let validate____UINT32BE
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT32BE extra_state false use_error_handler (S.vspec_of_parser parse____UINT32BE)
 = validate_with_comment_no_read
@@ -3226,7 +3226,7 @@ let validate____UINT64BE
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT64BE extra_state false use_error_handler (S.vspec_of_parser parse____UINT64BE)
 = validate_with_comment_no_read
@@ -3247,7 +3247,7 @@ let validate____UINT16
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT16 extra_state false use_error_handler (S.vspec_of_parser parse____UINT16)
 = validate_with_comment_no_read
@@ -3268,7 +3268,7 @@ let validate____UINT32
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT32 extra_state false use_error_handler (S.vspec_of_parser parse____UINT32)
 = validate_with_comment_no_read
@@ -3289,7 +3289,7 @@ let validate____UINT64
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
   (name: string)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse____UINT64 extra_state false use_error_handler (S.vspec_of_parser parse____UINT64)
 = validate_with_comment_no_read
@@ -3326,7 +3326,7 @@ fn validate_all_bytes
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_read #base_t #len_t #pos_t parse_all_bytes extra_state false use_error_handler (S.vspec_of_parser parse_all_bytes)
 =
@@ -3366,12 +3366,12 @@ fn validate_drop
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 =
@@ -3411,15 +3411,15 @@ fn validate_total_constant_size_from
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
+      (#t:Type0)
+      (p:parser k t)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_read_from #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
 =
@@ -3464,21 +3464,21 @@ let validate_pair_total_constant_size
        (name: string)
        (#nz1:_)
        (#k1:parser_kind nz1 WeakKindStrongPrefix)
-       (#[@@@erasable] t1:Type)
-       (#[@@@erasable] p1:parser k1 t1)
+       (#t1:Type)
+       (#p1:parser k1 t1)
        (#nz2:_)
        (#wk2: _)
        (#k2:parser_kind nz2 wk2)
-       (#[@@@erasable] t2:Type)
-       (#[@@@erasable] p2:parser k2 t2)
-       ([@@@erasable] u: squash (
+       (#t2:Type)
+       (#p2:parser k2 t2)
+       (u: squash (
          k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
          k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
          k2.LP.parser_kind_high == Some k2.LP.parser_kind_low /\
          k2.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
          k1.LP.parser_kind_low + k2.LP.parser_kind_low < 4294967296
        ))
-       (#[@@@erasable] extra_state: state_dict)
+       (#extra_state: state_dict)
        (#use_error_handler:bool)
 : validate_with_action_read_from #base_t #len_t #pos_t
     (p1 `parse_pair` p2) extra_state false use_error_handler (S.vspec_of_parser (p1 `parse_pair` p2))
@@ -3502,22 +3502,22 @@ let validate_pair
        (name1: string)
        (#nz1:_)
        (#k1:parser_kind nz1 WeakKindStrongPrefix)
-       (#[@@@erasable] t1:Type)
-       (#[@@@erasable] p1:parser k1 t1)
+       (#t1:Type)
+       (#p1:parser k1 t1)
        (k1_const: bool)
-       (#[@@@erasable] extra_state: state_dict)
+       (#extra_state: state_dict)
        (#has_action1:bool)
        (#use_error_handler:bool)
-       (#[@@@erasable] s1: S.vspec extra_state)
+       (#s1: S.vspec extra_state)
        (v1:validate_with_action_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
        (#nz2:_)
        (#wk2: _)
        (#k2:parser_kind nz2 wk2)
-       (#[@@@erasable] t2:Type)
-       (#[@@@erasable] p2:parser k2 t2)
+       (#t2:Type)
+       (#p2:parser k2 t2)
        (k2_const: bool)
        (#has_action2:bool)
-       (#[@@@erasable] s2: S.vspec extra_state)
+       (#s2: S.vspec extra_state)
        (v2:validate_with_action_read #base_t #len_t #pos_t p2 extra_state has_action2 use_error_handler s2)
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -3550,14 +3550,14 @@ let validate_total_constant_size_with_error_handler
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
         k.LP.parser_kind_low < 4294967296
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler (S.vspec_of_parser p)
 = validate_with_error_handler_from error_handler_macro typename fieldname
@@ -3572,12 +3572,12 @@ let validate_without_reading
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 = validate_drop v
@@ -3591,7 +3591,7 @@ inline_for_extraction
 fn action_field_pos_64
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : action #base_t #len_t #pos_t extra_state U64.t use_error_handler (S.aspec_field_pos_64)
 =
@@ -3614,7 +3614,7 @@ fn action_field_pos_32
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : action #base_t #len_t #pos_t extra_state U32.t use_error_handler (S.aspec_field_pos_32)
 =
@@ -3699,7 +3699,7 @@ fn action_field_ptr
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
       (f: field_ptr_t base_t len_t pos_t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : action #base_t #len_t #pos_t extra_state PM.ptr use_error_handler S.aspec_field_ptr
 =
@@ -3779,11 +3779,11 @@ fn validate_list
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler s)
 : validate_with_action_read
     #base_t #len_t #pos_t #inst
@@ -3858,7 +3858,7 @@ let validate_all_zeros
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
   (#[EverParse3d.Util.solve_from_ctx ()] _extra: inst.extra_t)
-  (#[@@@erasable] extra_state: state_dict)
+  (#extra_state: state_dict)
   (#use_error_handler:bool)
 : validate_with_action_read #base_t #len_t #pos_t parse_all_zeros extra_state false use_error_handler (S.vspec_of_parser parse_all_zeros)
 = validate_list
@@ -4004,15 +4004,15 @@ fn validate_list_up_to
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
       (#k: parser_kind true WeakKindStrongPrefix)
       (#t: eqtype)
-      (#[@@@erasable] p: parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p: parser k t)
+      (#extra_state: state_dict)
       (#ha:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
       (r: leaf_reader #base_t #len_t #pos_t p)
       (terminator: t)
-      ([@@@erasable] prf: LUT.consumes_if_not_cond (cond_string_up_to terminator) p)
+      (prf: LUT.consumes_if_not_cond (cond_string_up_to terminator) p)
 : validate_with_action_read
     #base_t #len_t #pos_t #inst
     #true #WeakKindStrongPrefix
@@ -4125,11 +4125,11 @@ fn validate_string
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
       (#k: parser_kind true WeakKindStrongPrefix)
       (#t: eqtype)
-      (#[@@@erasable] p: parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p: parser k t)
+      (#extra_state: state_dict)
       (#ha:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
       (r: leaf_reader #base_t #len_t #pos_t p)
       (terminator: t)
@@ -4162,16 +4162,16 @@ let validate_nlist_total_constant_size_mod_ok
       (n_is_const:option nat { memoizes_n_as_const n_is_const n})
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_subkind == Some LP.ParserStrong /\
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
         k.LP.parser_kind_low < 4294967296 /\
         U32.v n % k.LP.parser_kind_low == 0
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
 = [@inline_let] let _ = parse_nlist_total_fixed_size_kind_correct n n_is_const p in
@@ -4207,16 +4207,16 @@ let validate_nlist_total_constant_size_mod_ok_consume_from
       (n_is_const:option nat { memoizes_n_as_const n_is_const n})
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_subkind == Some LP.ParserStrong /\
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
         k.LP.parser_kind_low < 4294967296 /\
         U32.v n % k.LP.parser_kind_low == 0
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_read_from #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
 = [@inline_let] let _ = parse_nlist_total_fixed_size_kind_correct n n_is_const p in
@@ -4280,14 +4280,14 @@ fn validate_nlist_constant_size_mod_ko
       (n_is_const:option nat { memoizes_n_as_const n_is_const n})
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_subkind == Some LP.ParserStrong /\
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         U32.v n % k.LP.parser_kind_low <> 0
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
 =
@@ -4318,15 +4318,15 @@ fn validate_nlist_total_constant_size'
       (n_is_const:option nat { memoizes_n_as_const n_is_const n})
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_subkind == Some LP.ParserStrong /\
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
         k.LP.parser_kind_low < 4294967296
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
 =
@@ -4361,15 +4361,15 @@ let validate_nlist_total_constant_size
       (n_is_const:option nat { memoizes_n_as_const n_is_const n})
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type0)
-      ([@@@erasable] p:parser k t)
-      ([@@@erasable] u: squash (
+      (#t:Type0)
+      (p:parser k t)
+      (u: squash (
         k.LP.parser_kind_subkind == Some LP.ParserStrong /\
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
         k.LP.parser_kind_low < 4294967296
       ))
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_of_parser (parse_nlist n n_is_const p))
 = if
@@ -4399,11 +4399,11 @@ let validate_nlist_constant_size_without_actions
       (payload_is_constant_size: bool)
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_nlist false n n_is_const p s)
 = if payload_is_constant_size
@@ -4444,11 +4444,11 @@ let validate_nlist_constant_size_without_actions_with_error_handler
       (payload_is_constant_size: bool)
       (#wk: _)
       (#k:parser_kind true wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state false use_error_handler s)
 : validate_with_action_read #base_t #len_t #pos_t (parse_nlist n n_is_const p) extra_state false use_error_handler (S.vspec_nlist false n n_is_const p s)
 = if
@@ -4612,12 +4612,12 @@ fn probe_then_validate
       (#nz: bool)
       (#wk: _)
       (#k: parser_kind nz wk)
-      (#[@@@erasable] t: Type0)
-      (#[@@@erasable] p: parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t: Type0)
+      (#p: parser k t)
+      (#extra_state: state_dict)
       (#ha: bool)
       (#use_error_handler: bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_read #base_t #len_t #pos_t p extra_state ha use_error_handler s)
       (#ptr_t: Type0)
       (src: ptr_t)
@@ -4629,7 +4629,7 @@ fn probe_then_validate
       (prep_dest_sz: U64.t)
       (#mz: bool)
       (probe: PA.probe_m #_ #_ #_ #_ #inst #cb_inst #boolean_t #boolean_inst unit true mz use_error_handler)
-      ([@@@erasable] sq: squash (forall x .
+      (sq: squash (forall x .
         ~ (extra_state.state_p x /\
            (copy_buffer_state_dict #_ #base_t #len_t #pos_t dest_name dest).state_p x)))
 : vaction #base_t #len_t #pos_t
@@ -4731,7 +4731,7 @@ inline_for_extraction noextract
 fn validate_impos_no_read
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-       (#[@@@erasable] extra_state: _)
+       (#extra_state: _)
        (#use_error_handler:bool)
        (_:unit)
 : validate_with_action_no_read #base_t #len_t #pos_t (parse_impos ()) extra_state false use_error_handler (S.vspec_of_parser (parse_impos ()))
@@ -4757,12 +4757,12 @@ fn validate_eta_no_read
       (#nz:bool)
       (#wk: _)
       (#k:parser_kind nz wk)
-      (#[@@@erasable] t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t:Type)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
 : validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler (s)
 =
@@ -4790,12 +4790,12 @@ fn validate_with_error_handler_no_read
       (#nz: _)
       (#wk: _)
       (#k1:parser_kind nz wk)
-      (#[@@@erasable] t1: Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#t1: Type)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action: _)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler s1)
 : validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action use_error_handler (s1)
 =
@@ -4845,13 +4845,13 @@ fn validate_dep_pair_total_constant_size_with_error_handler
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (r1: P.reader p1)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
         k1.LP.parser_kind_low == SZ.v sz /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -4862,11 +4862,11 @@ fn validate_dep_pair_total_constant_size_with_error_handler
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
       (has_action1: bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -4915,26 +4915,26 @@ let validate_dep_pair_with_error_handler
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (rr1: option (P.reader p1))
       (c1: option string)
-      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+      (u1: squash (p1_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -4971,13 +4971,13 @@ fn validate_dep_pair_with_action_total_constant_size_from
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (r1: P.reader p1)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
         k1.LP.parser_kind_low == SZ.v sz /\
         k1.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -4985,15 +4985,15 @@ fn validate_dep_pair_with_action_total_constant_size_from
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)
       ))
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read_from
       #base_t #len_t #pos_t
@@ -5045,28 +5045,28 @@ let validate_dep_pair_with_action_with_error_handler
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (rr1: option (P.reader p1))
       (c1: option string)
-      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+      (u1: squash (p1_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)))
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:t1 -> Type)
-      (#[@@@erasable] p2:(x:t1 -> parser k2 (t2 x)))
+      (#t2:t1 -> Type)
+      (#p2:(x:t1 -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: t1 -> S.vspec extra_state)
+      (#s2: t1 -> S.vspec extra_state)
       (v2:(x:t1 -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -5106,13 +5106,13 @@ fn validate_with_dep_action_total_constant_size_from
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (r: P.reader p)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -5120,7 +5120,7 @@ fn validate_with_dep_action_total_constant_size_from
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s i x == S.vspec_of_parser p i x)
       ))
-      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (#sa: t -> S.action_spec extra_state bool)
       (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
   : validate_with_action_read_from #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
 =
@@ -5165,20 +5165,20 @@ let validate_with_dep_action_with_error_handler
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
       (r: leaf_reader #base_t #len_t #pos_t p)
       (rr: option (P.reader p))
       (c: option string)
-      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+      (u: squash (p_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s i x == S.vspec_of_parser p i x)))
-      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (#sa: t -> S.action_spec extra_state bool)
       (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
   : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_action p s sa)
 = match rr with
@@ -5212,13 +5212,13 @@ fn validate_with_dep_vaction_total_constant_size_from
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (r: P.reader p)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -5226,7 +5226,7 @@ fn validate_with_dep_vaction_total_constant_size_from
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s i x == S.vspec_of_parser p i x)
       ))
-      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (#sa: t -> S.vaction_spec extra_state)
       (a:(x: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x)))
   : validate_with_action_read_from #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
 =
@@ -5271,20 +5271,20 @@ let validate_with_dep_vaction_with_error_handler
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
       (r: leaf_reader #base_t #len_t #pos_t p)
       (rr: option (P.reader p))
       (c: option string)
-      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+      (u: squash (p_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s i x == S.vspec_of_parser p i x)))
-      (#[@@@erasable] sa: t -> S.vaction_spec extra_state)
+      (#sa: t -> S.vaction_spec extra_state)
       (a:(x: t -> vaction #base_t #len_t #pos_t extra_state use_error_handler (sa x)))
   : validate_with_action_read #base_t #len_t #pos_t p extra_state true use_error_handler (S.vspec_with_dep_vaction p s sa)
 = match rr with
@@ -5318,13 +5318,13 @@ fn validate_filter_with_action_total_constant_size_from
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (r: P.reader p)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k.LP.parser_kind_high == Some k.LP.parser_kind_low /\
         k.LP.parser_kind_low == SZ.v sz /\
         k.LP.parser_kind_metadata == Some LP.ParserKindMetadataTotal /\
@@ -5336,7 +5336,7 @@ fn validate_filter_with_action_total_constant_size_from
       (err: t -> constraint_error_code)
       (cr:string)
       (cf:string)
-      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (#sa: t -> S.action_spec extra_state bool)
       (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
   : validate_with_action_read_from #base_t #len_t #pos_t (p `parse_filter` f) extra_state true use_error_handler (S.vspec_filter p s f (Some sa))
 =
@@ -5390,16 +5390,16 @@ let validate_filter_with_action_with_error_handler
       (#nz:_)
       (#k:parser_kind nz WeakKindStrongPrefix)
       (#t:Type)
-      (#[@@@erasable] p:parser k t)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p:parser k t)
+      (#extra_state: state_dict)
       (#has_action:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s: S.vspec extra_state)
+      (#s: S.vspec extra_state)
       (v:validate_with_action_no_read #base_t #len_t #pos_t p extra_state has_action use_error_handler s)
       (r: leaf_reader #base_t #len_t #pos_t p)
       (rr: option (P.reader p))
       (c: option string)
-      ([@@@erasable] u: squash (p_is_constant_size_without_actions ==>
+      (u: squash (p_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s i x == S.vspec_of_parser p i x)))
@@ -5407,7 +5407,7 @@ let validate_filter_with_action_with_error_handler
       (err: t -> constraint_error_code)
       (cr:string)
       (cf:string)
-      (#[@@@erasable] sa: t -> S.action_spec extra_state bool)
+      (#sa: t -> S.action_spec extra_state bool)
       (a:(x: t -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x)))
   : validate_with_action_read #base_t #len_t #pos_t (p `parse_filter` f) extra_state true use_error_handler (S.vspec_filter p s f (Some sa))
 = match rr with
@@ -5446,13 +5446,13 @@ fn validate_dep_pair_with_refinement_and_action_total_constant_size_with_error_h
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (r1: P.reader p1)
       (sz: SZ.t)
-      ([@@@erasable] u: squash (
+      (u: squash (
         k1.LP.parser_kind_high == Some k1.LP.parser_kind_low /\
         k1.LP.parser_kind_low == SZ.v sz /\
         k1.LP.parser_kind_low > 0 /\
@@ -5463,15 +5463,15 @@ fn validate_dep_pair_with_refinement_and_action_total_constant_size_with_error_h
       ))
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -5530,30 +5530,30 @@ let validate_dep_pair_with_refinement_and_action_with_error_handler
       (#nz1:_)
       (#k1:parser_kind nz1 WeakKindStrongPrefix)
       (#t1:Type)
-      (#[@@@erasable] p1:parser k1 t1)
-      (#[@@@erasable] extra_state: state_dict)
+      (#p1:parser k1 t1)
+      (#extra_state: state_dict)
       (#has_action1:bool)
       (#use_error_handler:bool)
-      (#[@@@erasable] s1: S.vspec extra_state)
+      (#s1: S.vspec extra_state)
       (v1:validate_with_action_no_read #base_t #len_t #pos_t p1 extra_state has_action1 use_error_handler s1)
       (r1: leaf_reader #base_t #len_t #pos_t p1)
       (rr1: option (P.reader p1))
       (c1: option string)
-      ([@@@erasable] u1: squash (p1_is_constant_size_without_actions ==>
+      (u1: squash (p1_is_constant_size_without_actions ==>
         (forall (i: S.vinput) (x: forevery_values extra_state) .
           Seq.length i.S.rest <= Seq.length i.S.contents ==>
           s1 i x == S.vspec_of_parser p1 i x)))
       (f: t1 -> bool)
       (err: t1 -> constraint_error_code)
-      (#[@@@erasable] sa: t1 -> S.action_spec extra_state bool)
+      (#sa: t1 -> S.action_spec extra_state bool)
       (a:(x_: t1 -> action #base_t #len_t #pos_t extra_state bool use_error_handler (sa x_)))
       (#nz2:_)
       (#wk2: _)
       (#k2:parser_kind nz2 wk2)
-      (#[@@@erasable] t2:refine _ f -> Type)
-      (#[@@@erasable] p2:(x:refine _ f -> parser k2 (t2 x)))
+      (#t2:refine _ f -> Type)
+      (#p2:(x:refine _ f -> parser k2 (t2 x)))
       (#has_action2:bool)
-      (#[@@@erasable] s2: refine _ f -> S.vspec extra_state)
+      (#s2: refine _ f -> S.vspec extra_state)
       (v2:(x: refine _ f -> validate_with_action_read #base_t #len_t #pos_t (p2 x) extra_state has_action2 use_error_handler (s2 x)))
   : validate_with_action_read
       #base_t #len_t #pos_t
@@ -5583,7 +5583,7 @@ inline_for_extraction noextract
 fn validate_unit_no_read
   (#base_t #len_t #pos_t: Type0)
   {| inst: I.input_stream_inst base_t len_t pos_t  |}
-      (#[@@@erasable] extra_state: state_dict)
+      (#extra_state: state_dict)
       (#use_error_handler:bool)
 : validate_with_action_no_read #base_t #len_t #pos_t parse_unit extra_state false use_error_handler (S.vspec_of_parser parse_unit)
 =
@@ -5613,11 +5613,11 @@ fn validate_weaken_no_read
        (#wk:_)
        (#k:parser_kind nz wk)
        (#t:Type)
-       (#[@@@erasable] p:parser k t)
-       (#[@@@erasable] d1: state_dict)
+       (#p:parser k t)
+       (#d1: state_dict)
        (#has_action:_)
        (#use_error_handler:bool)
-       (#[@@@erasable] s: S.vspec d1)
+       (#s: S.vspec d1)
        (v:validate_with_action_no_read #base_t #len_t #pos_t p d1 has_action use_error_handler s)
       (d2: state_dict)
       (d2_extends: squash (state_dict_weaken_prop d1 d2))

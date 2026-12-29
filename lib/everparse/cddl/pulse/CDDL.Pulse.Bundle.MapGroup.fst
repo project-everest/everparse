@@ -13,12 +13,12 @@ type map_bundle
   (#ty: Type0)
   (vmatch: perm -> ty -> cbor -> slprop)
 = {
-  [@@@erasable] mb_typ: Ghost.erased (det_map_group);
-  [@@@erasable] mb_footprint: Ghost.erased map_constraint;
-  [@@@erasable] mb_footprint_correct: squash (map_group_footprint mb_typ mb_footprint);
+  mb_typ: Ghost.erased (det_map_group);
+  mb_footprint: Ghost.erased map_constraint;
+  mb_footprint_correct: squash (map_group_footprint mb_typ mb_footprint);
   mb_spec_type: Type0;
-  [@@@erasable] mb_spec_type_eq: Ghost.erased (EqTest.eq_test mb_spec_type);
-  [@@@erasable] mb_spec: Ghost.erased (mg_spec mb_typ mb_footprint mb_spec_type true);
+  mb_spec_type_eq: Ghost.erased (EqTest.eq_test mb_spec_type);
+  mb_spec: Ghost.erased (mg_spec mb_typ mb_footprint mb_spec_type true);
   mb_impl_type: Type0;
   mb_rel: rel mb_impl_type mb_spec_type;
   mb_parser: impl_zero_copy_map_group vmatch mb_spec.mg_parser mb_rel;
@@ -71,10 +71,10 @@ let bundle_map_ext
   (#ty: Type0)
   (#vmatch: perm -> ty -> cbor -> slprop)
   (mb1: map_bundle vmatch)
-  (#[@@@erasable] t2: Ghost.erased det_map_group)
-  (#[@@@erasable] fp2: Ghost.erased map_constraint)
-  ([@@@erasable] sp2: Ghost.erased (mg_spec t2 fp2 mb1.mb_spec_type true))
-  ([@@@erasable] sq: squash (
+  (#t2: Ghost.erased det_map_group)
+  (#fp2: Ghost.erased map_constraint)
+  (sp2: Ghost.erased (mg_spec t2 fp2 mb1.mb_spec_type true))
+  (sq: squash (
     impl_zero_copy_map_ext_precond (Ghost.reveal mb1.mb_typ) (mb1.mb_spec.mg_parser) (Ghost.reveal t2) sp2.mg_parser /\
     impl_serialize_map_ext_precond (Ghost.reveal mb1.mb_spec) (Ghost.reveal sp2)
   ))
@@ -99,8 +99,8 @@ let bundle_map_ext'
   (#ty: Type0)
   (#vmatch: perm -> ty -> cbor -> slprop)
   (mb1: map_bundle vmatch)
-  ([@@@erasable] fp2: Ghost.erased map_constraint)
-  ([@@@erasable] sq: squash (
+  (fp2: Ghost.erased map_constraint)
+  (sq: squash (
     map_constraint_equiv mb1.mb_footprint fp2
   ))
 : Tot (map_bundle vmatch)
@@ -159,7 +159,7 @@ let bundle_map_zero_or_one
   (mb1: map_bundle vmatch)
   (v1: impl_map_group_t vmatch mb1.mb_typ mb1.mb_footprint)
   (nm : option string)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     MapGroupFail? (apply_map_group_det mb1.mb_typ cbor_map_empty)
   ))
 : Tot (map_bundle vmatch)
@@ -181,12 +181,12 @@ let bundle_map_zero_or_one
 inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr]
 let bundle_map_concat
   (#ty: Type0)
-  (#[@@@erasable] vmatch: perm -> ty -> cbor -> slprop)
-  ([@@@erasable] share: share_t vmatch)
-  ([@@@erasable] gather: gather_t vmatch)
+  (#vmatch: perm -> ty -> cbor -> slprop)
+  (share: share_t vmatch)
+  (gather: gather_t vmatch)
   (mb1: map_bundle vmatch)
   (mb2: map_bundle vmatch)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     map_constraint_disjoint mb1.mb_footprint mb2.mb_footprint
   ))
 : Tot (map_bundle vmatch)
@@ -214,9 +214,9 @@ let bundle_map_match_item_for
   (get: map_get_t vmatch)
   (insert: cbor_det_serialize_map_insert_t)
   (serialize: cbor_det_serialize_t vmatch)
-  (#[@@@erasable] key: Ghost.erased cbor)
+  (#key: Ghost.erased cbor)
   (lkey: with_cbor_literal_t vmatch (Ghost.reveal key))
-  ([@@@erasable] cut: Ghost.erased bool)
+  (cut: Ghost.erased bool)
   (value: bundle vmatch)
   (nm : option string)
 : Tot (map_bundle vmatch)
@@ -260,7 +260,7 @@ let bundle_map_zero_or_more
   (va1: impl_typ vmatch key.b_typ) // MUST be a function pointer
   (value: bundle vmatch) // MUST contain function pointers ONLY
   (va2: impl_typ vmatch value.b_typ) // MUST be a function pointer
-  (#[@@@erasable] except: Ghost.erased map_constraint)
+  (#except: Ghost.erased map_constraint)
   (va_ex: impl_map_entry_cond vmatch2 except) // MUST be a function pointer
 : Tot (map_bundle vmatch)
 = match key with
@@ -301,7 +301,7 @@ let bundle_map_iterator_is_empty
   (#t2: Ghost.erased typ)
   (va2: impl_typ vmatch t2)
   (value: bundle vmatch { Ghost.reveal value.b_typ == Ghost.reveal t2 })
-  (#[@@@erasable] except: Ghost.erased map_constraint)
+  (#except: Ghost.erased map_constraint)
   (va_ex: impl_map_entry_cond vmatch2 except)
 = cddl_map_iterator_is_empty map_is_empty map_next map_entry_key map_entry_value key.b_spec_type_eq key.b_spec va1 key.b_parser value.b_spec va2 value.b_parser va_ex
 
@@ -325,6 +325,6 @@ let bundle_map_iterator_next
   (#t2: Ghost.erased typ)
   (va2: impl_typ vmatch t2)
   (value: bundle vmatch { Ghost.reveal value.b_typ == Ghost.reveal t2 })
-  (#[@@@erasable] except: Ghost.erased map_constraint)
+  (#except: Ghost.erased map_constraint)
   (va_ex: impl_map_entry_cond vmatch2 except)
 = cddl_map_iterator_next map_share map_gather map_next map_entry_key map_entry_value map_entry_share map_entry_gather key.b_spec_type_eq key.b_spec va1 key.b_parser value.b_spec va2 value.b_parser va_ex
