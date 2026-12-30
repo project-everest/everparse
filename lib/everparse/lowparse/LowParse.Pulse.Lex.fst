@@ -3,7 +3,7 @@ module LowParse.Pulse.Lex
 include LowParse.Spec.Sorted
 open Pulse.Lib.Pervasives
 module S = Pulse.Lib.Slice
-module A = Pulse.Lib.Sort.Merge.Slice
+module A = Pulse.Lib.Sort.Base
 module SM = Pulse.Lib.SeqMatch.Util
 module SZ = FStar.SizeT
 module I16 = FStar.Int16

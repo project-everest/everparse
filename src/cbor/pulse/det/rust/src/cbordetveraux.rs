@@ -10,6 +10,193 @@ pub struct cbor_raw_serialized_iterator <'a>
 
 #[derive(PartialEq, Clone, Copy)] pub struct raw_uint64 { pub size: u8, pub value: u64 }
 
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_int
+{ pub cbor_int_type: u8, pub cbor_int_size: u8, pub cbor_int_value: u64 }
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_string <'a>
+{ pub cbor_string_type: u8, pub cbor_string_size: u8, pub cbor_string_ptr: &'a [u8] }
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_tagged <'a>
+{ pub cbor_tagged_tag: raw_uint64, pub cbor_tagged_ptr: &'a [cbor_raw <'a>] }
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_map <'a>
+{ pub cbor_map_length_size: u8, pub cbor_map_ptr: &'a [cbor_map_entry <'a>] }
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_serialized <'a>
+{ pub cbor_serialized_header: raw_uint64, pub cbor_serialized_payload: &'a [u8] }
+
+#[derive(PartialEq, Clone, Copy)]
+enum cbor_raw_tags
+{
+    CBOR_Case_Int,
+    CBOR_Case_Simple,
+    CBOR_Case_String,
+    CBOR_Case_Tagged,
+    CBOR_Case_Array,
+    CBOR_Case_Map,
+    CBOR_Case_Serialized_Tagged,
+    CBOR_Case_Serialized_Array,
+    CBOR_Case_Serialized_Map
+}
+
+#[derive(PartialEq, Clone, Copy)]
+pub enum cbor_raw <'a>
+{
+    CBOR_Case_Int { v: cbor_int },
+    CBOR_Case_Simple { v: u8 },
+    CBOR_Case_String { v: cbor_string <'a> },
+    CBOR_Case_Tagged { v: cbor_tagged <'a> },
+    CBOR_Case_Array { v: cbor_array <'a> },
+    CBOR_Case_Map { v: cbor_map <'a> },
+    CBOR_Case_Serialized_Tagged { v: cbor_serialized <'a> },
+    CBOR_Case_Serialized_Array { v: cbor_serialized <'a> },
+    CBOR_Case_Serialized_Map { v: cbor_serialized <'a> }
+}
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_array <'a>
+{ pub cbor_array_length_size: u8, pub cbor_array_ptr: &'a [cbor_raw <'a>] }
+
+#[derive(PartialEq, Clone, Copy)]
+pub enum cbor_rawÂ· <'a>
+{
+    CBOR_Case_Int { v: cbor_int },
+    CBOR_Case_Simple { v: u8 },
+    CBOR_Case_String { v: cbor_string <'a> },
+    CBOR_Case_Tagged { v: cbor_tagged <'a> },
+    CBOR_Case_Array { v: cbor_array <'a> },
+    CBOR_Case_Map { v: cbor_map <'a> },
+    CBOR_Case_Serialized_Tagged { v: cbor_serialized <'a> },
+    CBOR_Case_Serialized_Array { v: cbor_serialized <'a> },
+    CBOR_Case_Serialized_Map { v: cbor_serialized <'a> }
+}
+
+#[derive(PartialEq, Clone, Copy)]
+pub struct cbor_map_entry <'a>
+{ pub cbor_map_entry_key: cbor_raw <'a>, pub cbor_map_entry_value: cbor_raw <'a> }
+
+fn swap_aux__slice_cbor_map_entry_cbor_map_entry(
+    a: &mut [cbor_map_entry],
+    lb: usize,
+    rb: usize,
+    mb: usize,
+    d: usize,
+    q: usize
+)
+{
+    let mut pi: [usize; 1] = [lb; 1usize];
+    while
+    ((&pi)[0usize]).wrapping_sub(lb) < d
+    {
+        let i: usize = (&pi)[0usize];
+        let save: cbor_map_entry = a[i];
+        let mut pj: [usize; 1] = [0usize; 1usize];
+        let mut pidx: [usize; 1] = [i; 1usize];
+        while
+        (&pj)[0usize] < q.wrapping_sub(1usize)
+        {
+            let j: usize = (&pj)[0usize];
+            let idx: usize = (&pidx)[0usize];
+            let idx·: usize =
+                if idx.wrapping_sub(lb) >= rb.wrapping_sub(mb)
+                { idx.wrapping_sub(rb.wrapping_sub(mb)) }
+                else
+                { idx.wrapping_add(mb.wrapping_sub(lb)) };
+            let x: cbor_map_entry = a[idx·];
+            a[idx] = x;
+            (&mut pj)[0usize] = j.wrapping_add(1usize);
+            (&mut pidx)[0usize] = idx·
+        };
+        let idx: usize = (&pidx)[0usize];
+        a[idx] = save;
+        (&mut pi)[0usize] = i.wrapping_add(1usize)
+    }
+}
+
+fn swap_range__slice_cbor_map_entry_cbor_map_entry(
+    a: &mut [cbor_map_entry],
+    lb: usize,
+    mb: usize,
+    rb: usize
+)
+{
+    if ! (lb == mb || mb == rb)
+    {
+        let mut pn: [usize; 1] = [rb.wrapping_sub(lb); 1usize];
+        let mut pl: [usize; 1] = [mb.wrapping_sub(lb); 1usize];
+        while
+        (&pl)[0usize] > 0usize
+        {
+            let l: usize = (&pl)[0usize];
+            let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
+            (&mut pn)[0usize] = l;
+            (&mut pl)[0usize] = l·
+        };
+        let d: usize = (&pn)[0usize];
+        let q: usize = rb.wrapping_sub(lb).wrapping_div(d);
+        swap_aux__slice_cbor_map_entry_cbor_map_entry(a, lb, rb, mb, d, q)
+    }
+}
+
+fn swap_aux__slice_t_t(a: &mut [u8], lb: usize, rb: usize, mb: usize, d: usize, q: usize)
+{
+    let mut pi: [usize; 1] = [lb; 1usize];
+    while
+    ((&pi)[0usize]).wrapping_sub(lb) < d
+    {
+        let i: usize = (&pi)[0usize];
+        let save: u8 = a[i];
+        let mut pj: [usize; 1] = [0usize; 1usize];
+        let mut pidx: [usize; 1] = [i; 1usize];
+        while
+        (&pj)[0usize] < q.wrapping_sub(1usize)
+        {
+            let j: usize = (&pj)[0usize];
+            let idx: usize = (&pidx)[0usize];
+            let idx·: usize =
+                if idx.wrapping_sub(lb) >= rb.wrapping_sub(mb)
+                { idx.wrapping_sub(rb.wrapping_sub(mb)) }
+                else
+                { idx.wrapping_add(mb.wrapping_sub(lb)) };
+            let x: u8 = a[idx·];
+            a[idx] = x;
+            (&mut pj)[0usize] = j.wrapping_add(1usize);
+            (&mut pidx)[0usize] = idx·
+        };
+        let idx: usize = (&pidx)[0usize];
+        a[idx] = save;
+        (&mut pi)[0usize] = i.wrapping_add(1usize)
+    }
+}
+
+fn swap_range__slice_t_t(a: &mut [u8], lb: usize, mb: usize, rb: usize)
+{
+    if ! (lb == mb || mb == rb)
+    {
+        let mut pn: [usize; 1] = [rb.wrapping_sub(lb); 1usize];
+        let mut pl: [usize; 1] = [mb.wrapping_sub(lb); 1usize];
+        while
+        (&pl)[0usize] > 0usize
+        {
+            let l: usize = (&pl)[0usize];
+            let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
+            (&mut pn)[0usize] = l;
+            (&mut pl)[0usize] = l·
+        };
+        let d: usize = (&pn)[0usize];
+        let q: usize = rb.wrapping_sub(lb).wrapping_div(d);
+        swap_aux__slice_t_t(a, lb, rb, mb, d, q)
+    }
+}
+
+fn swap__slice_t_t(a: &mut [u8], mb: usize, len: usize)
+{ swap_range__slice_t_t(a, 0usize, mb, len) }
+
 fn get_bitfield_gen8(x: u8, lo: u32, hi: u32) -> u8
 {
     let op1: u8 = x.wrapping_shl(8u32.wrapping_sub(hi));
@@ -815,94 +1002,6 @@ fn lex_compare_bytes(s1: &[u8], s2: &[u8]) -> i16
     (&pres)[0usize]
 }
 
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_int
-{ pub cbor_int_type: u8, pub cbor_int_size: u8, pub cbor_int_value: u64 }
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_string <'a>
-{ pub cbor_string_type: u8, pub cbor_string_size: u8, pub cbor_string_ptr: &'a [u8] }
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_tagged <'a>
-{ pub cbor_tagged_tag: raw_uint64, pub cbor_tagged_ptr: &'a [cbor_raw <'a>] }
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_array <'a>
-{ pub cbor_array_length_size: u8, pub cbor_array_ptr: &'a [cbor_raw <'a>] }
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_serialized <'a>
-{ pub cbor_serialized_header: raw_uint64, pub cbor_serialized_payload: &'a [u8] }
-
-#[derive(PartialEq, Clone, Copy)]
-enum cbor_raw_tags
-{
-    CBOR_Case_Int,
-    CBOR_Case_Simple,
-    CBOR_Case_String,
-    CBOR_Case_Tagged,
-    CBOR_Case_Array,
-    CBOR_Case_Map,
-    CBOR_Case_Serialized_Tagged,
-    CBOR_Case_Serialized_Array,
-    CBOR_Case_Serialized_Map
-}
-
-#[derive(PartialEq, Clone, Copy)]
-pub enum cbor_raw <'a>
-{
-    CBOR_Case_Int { v: cbor_int },
-    CBOR_Case_Simple { v: u8 },
-    CBOR_Case_String { v: cbor_string <'a> },
-    CBOR_Case_Tagged { v: cbor_tagged <'a> },
-    CBOR_Case_Array { v: cbor_array <'a> },
-    CBOR_Case_Map { v: cbor_map <'a> },
-    CBOR_Case_Serialized_Tagged { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Array { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Map { v: cbor_serialized <'a> }
-}
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_map_entry <'a>
-{ pub cbor_map_entry_key: cbor_raw <'a>, pub cbor_map_entry_value: cbor_raw <'a> }
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_map <'a>
-{ pub cbor_map_length_size: u8, pub cbor_map_ptr: &'a [cbor_map_entry <'a>] }
-
-#[derive(PartialEq, Clone, Copy)]
-pub enum cbor_rawÂ· <'a>
-{
-    CBOR_Case_Int { v: cbor_int },
-    CBOR_Case_Simple { v: u8 },
-    CBOR_Case_String { v: cbor_string <'a> },
-    CBOR_Case_Tagged { v: cbor_tagged <'a> },
-    CBOR_Case_Array { v: cbor_array <'a> },
-    CBOR_Case_Map { v: cbor_map <'a> },
-    CBOR_Case_Serialized_Tagged { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Array { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Map { v: cbor_serialized <'a> }
-}
-
-#[derive(PartialEq, Clone, Copy)]
-pub struct cbor_arrayÂ· <'a>
-{ pub cbor_array_length_size: u8, pub cbor_array_ptr: &'a [cbor_raw <'a>] }
-
-#[derive(PartialEq, Clone, Copy)]
-pub enum cbor_rawÂ·Â· <'a>
-{
-    CBOR_Case_Int { v: cbor_int },
-    CBOR_Case_Simple { v: u8 },
-    CBOR_Case_String { v: cbor_string <'a> },
-    CBOR_Case_Tagged { v: cbor_tagged <'a> },
-    CBOR_Case_Array { v: cbor_array <'a> },
-    CBOR_Case_Map { v: cbor_map <'a> },
-    CBOR_Case_Serialized_Tagged { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Array { v: cbor_serialized <'a> },
-    CBOR_Case_Serialized_Map { v: cbor_serialized <'a> }
-}
-
 fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
 {
     let
@@ -1356,53 +1455,7 @@ pub(crate) fn cbor_raw_map_insert(out: &mut [u8], off2: usize, off3: usize) -> b
         }
         else if c > 0i16
         {
-            if ! (off2.wrapping_sub(off) == 0usize || off2.wrapping_sub(off) == out2kv.len())
-            {
-                let mut pn: [usize; 1] = [out2kv.len(); 1usize];
-                let mut pl: [usize; 1] = [off2.wrapping_sub(off); 1usize];
-                while
-                (&pl)[0usize] > 0usize
-                {
-                    let l: usize = (&pl)[0usize];
-                    let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
-                    (&mut pn)[0usize] = l;
-                    (&mut pl)[0usize] = l·
-                };
-                let d: usize = (&pn)[0usize];
-                let q: usize = out2kv.len().wrapping_div(d);
-                let mut pi: [usize; 1] = [0usize; 1usize];
-                while
-                (&pi)[0usize] < d
-                {
-                    let i: usize = (&pi)[0usize];
-                    let save: u8 = out2kv[i];
-                    let mut pj: [usize; 1] = [0usize; 1usize];
-                    let mut pidx: [usize; 1] = [i; 1usize];
-                    while
-                    (&pj)[0usize] < q.wrapping_sub(1usize)
-                    {
-                        let j: usize = (&pj)[0usize];
-                        let idx: usize = (&pidx)[0usize];
-                        let idx·: usize =
-                            if
-                            idx.wrapping_sub(0usize)
-                            >=
-                            out2kv.len().wrapping_sub(off2.wrapping_sub(off))
-                            { idx.wrapping_sub(out2kv.len().wrapping_sub(off2.wrapping_sub(off))) }
-                            else
-                            { idx.wrapping_add(off2.wrapping_sub(off).wrapping_sub(0usize)) };
-                        let x: u8 = out2kv[idx·];
-                        let j·: usize = j.wrapping_add(1usize);
-                        out2kv[idx] = x;
-                        (&mut pj)[0usize] = j·;
-                        (&mut pidx)[0usize] = idx·
-                    };
-                    let idx: usize = (&pidx)[0usize];
-                    out2kv[idx] = save;
-                    let i·: usize = i.wrapping_add(1usize);
-                    (&mut pi)[0usize] = i·
-                }
-            };
+            swap__slice_t_t(out2kv, off2.wrapping_sub(off), out2kv.len());
             (&mut pres)[0usize] = cbor_raw_map_insert_result::CSuccess
         }
         else
@@ -3479,50 +3532,7 @@ pub(crate) fn cbor_serialize_string(ty: u8, off: raw_uint64, out: &mut [u8]) -> 
         let sp: (&mut [u8], &mut [u8]) = out.split_at_mut(llen);
         let sp1: &mut [u8] = sp.0;
         let _sp2: &[u8] = sp.1;
-        if ! (soff == 0usize || soff == sp1.len())
-        {
-            let mut pn: [usize; 1] = [sp1.len(); 1usize];
-            let mut pl: [usize; 1] = [soff; 1usize];
-            while
-            (&pl)[0usize] > 0usize
-            {
-                let l: usize = (&pl)[0usize];
-                let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
-                (&mut pn)[0usize] = l;
-                (&mut pl)[0usize] = l·
-            };
-            let d: usize = (&pn)[0usize];
-            let q: usize = sp1.len().wrapping_div(d);
-            let mut pi: [usize; 1] = [0usize; 1usize];
-            while
-            (&pi)[0usize] < d
-            {
-                let i: usize = (&pi)[0usize];
-                let save: u8 = sp1[i];
-                let mut pj: [usize; 1] = [0usize; 1usize];
-                let mut pidx: [usize; 1] = [i; 1usize];
-                while
-                (&pj)[0usize] < q.wrapping_sub(1usize)
-                {
-                    let j: usize = (&pj)[0usize];
-                    let idx: usize = (&pidx)[0usize];
-                    let idx·: usize =
-                        if idx.wrapping_sub(0usize) >= sp1.len().wrapping_sub(soff)
-                        { idx.wrapping_sub(sp1.len().wrapping_sub(soff)) }
-                        else
-                        { idx.wrapping_add(soff.wrapping_sub(0usize)) };
-                    let x: u8 = sp1[idx·];
-                    let j·: usize = j.wrapping_add(1usize);
-                    sp1[idx] = x;
-                    (&mut pj)[0usize] = j·;
-                    (&mut pidx)[0usize] = idx·
-                };
-                let idx: usize = (&pidx)[0usize];
-                sp1[idx] = save;
-                let i·: usize = i.wrapping_add(1usize);
-                (&mut pi)[0usize] = i·
-            }
-        };
+        swap__slice_t_t(sp1, soff, sp1.len());
         llen
     }
     else
@@ -3551,50 +3561,7 @@ fn cbor_serialize_array·(len: raw_uint64, out: &mut [u8], off: usize) -> usize
         let sp: (&mut [u8], &mut [u8]) = out.split_at_mut(llen);
         let sp1: &mut [u8] = sp.0;
         let _sp2: &[u8] = sp.1;
-        if ! (off == 0usize || off == sp1.len())
-        {
-            let mut pn: [usize; 1] = [sp1.len(); 1usize];
-            let mut pl: [usize; 1] = [off; 1usize];
-            while
-            (&pl)[0usize] > 0usize
-            {
-                let l: usize = (&pl)[0usize];
-                let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
-                (&mut pn)[0usize] = l;
-                (&mut pl)[0usize] = l·
-            };
-            let d: usize = (&pn)[0usize];
-            let q: usize = sp1.len().wrapping_div(d);
-            let mut pi: [usize; 1] = [0usize; 1usize];
-            while
-            (&pi)[0usize] < d
-            {
-                let i: usize = (&pi)[0usize];
-                let save: u8 = sp1[i];
-                let mut pj: [usize; 1] = [0usize; 1usize];
-                let mut pidx: [usize; 1] = [i; 1usize];
-                while
-                (&pj)[0usize] < q.wrapping_sub(1usize)
-                {
-                    let j: usize = (&pj)[0usize];
-                    let idx: usize = (&pidx)[0usize];
-                    let idx·: usize =
-                        if idx.wrapping_sub(0usize) >= sp1.len().wrapping_sub(off)
-                        { idx.wrapping_sub(sp1.len().wrapping_sub(off)) }
-                        else
-                        { idx.wrapping_add(off.wrapping_sub(0usize)) };
-                    let x: u8 = sp1[idx·];
-                    let j·: usize = j.wrapping_add(1usize);
-                    sp1[idx] = x;
-                    (&mut pj)[0usize] = j·;
-                    (&mut pidx)[0usize] = idx·
-                };
-                let idx: usize = (&pidx)[0usize];
-                sp1[idx] = save;
-                let i·: usize = i.wrapping_add(1usize);
-                (&mut pi)[0usize] = i·
-            }
-        };
+        swap__slice_t_t(sp1, off, sp1.len());
         llen
     }
     else
@@ -3617,50 +3584,7 @@ fn cbor_serialize_map·(len: raw_uint64, out: &mut [u8], off: usize) -> usize
         let sp: (&mut [u8], &mut [u8]) = out.split_at_mut(llen);
         let sp1: &mut [u8] = sp.0;
         let _sp2: &[u8] = sp.1;
-        if ! (off == 0usize || off == sp1.len())
-        {
-            let mut pn: [usize; 1] = [sp1.len(); 1usize];
-            let mut pl: [usize; 1] = [off; 1usize];
-            while
-            (&pl)[0usize] > 0usize
-            {
-                let l: usize = (&pl)[0usize];
-                let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
-                (&mut pn)[0usize] = l;
-                (&mut pl)[0usize] = l·
-            };
-            let d: usize = (&pn)[0usize];
-            let q: usize = sp1.len().wrapping_div(d);
-            let mut pi: [usize; 1] = [0usize; 1usize];
-            while
-            (&pi)[0usize] < d
-            {
-                let i: usize = (&pi)[0usize];
-                let save: u8 = sp1[i];
-                let mut pj: [usize; 1] = [0usize; 1usize];
-                let mut pidx: [usize; 1] = [i; 1usize];
-                while
-                (&pj)[0usize] < q.wrapping_sub(1usize)
-                {
-                    let j: usize = (&pj)[0usize];
-                    let idx: usize = (&pidx)[0usize];
-                    let idx·: usize =
-                        if idx.wrapping_sub(0usize) >= sp1.len().wrapping_sub(off)
-                        { idx.wrapping_sub(sp1.len().wrapping_sub(off)) }
-                        else
-                        { idx.wrapping_add(off.wrapping_sub(0usize)) };
-                    let x: u8 = sp1[idx·];
-                    let j·: usize = j.wrapping_add(1usize);
-                    sp1[idx] = x;
-                    (&mut pj)[0usize] = j·;
-                    (&mut pidx)[0usize] = idx·
-                };
-                let idx: usize = (&pidx)[0usize];
-                sp1[idx] = save;
-                let i·: usize = i.wrapping_add(1usize);
-                (&mut pi)[0usize] = i·
-            }
-        };
+        swap__slice_t_t(sp1, off, sp1.len());
         llen
     }
     else
@@ -3675,125 +3599,76 @@ fn cbor_raw_compare(x1: cbor_raw, x2: cbor_raw) -> i16 { impl_cbor_compare(x1, x
 fn cbor_map_entry_raw_compare(x1: cbor_map_entry, x2: cbor_map_entry) -> i16
 { cbor_raw_compare(x1.cbor_map_entry_key, x2.cbor_map_entry_key) }
 
-fn cbor_raw_sort_aux(a: &mut [cbor_map_entry]) -> bool
+fn merge__slice_cbor_map_entry_cbor_map_entry(
+    a: &mut [cbor_map_entry],
+    lo: usize,
+    mi: usize,
+    hi: usize
+) ->
+    bool
 {
-    let len: usize = a.len();
+    let mut pi1: [usize; 1] = [lo; 1usize];
+    let mut pi2: [usize; 1] = [mi; 1usize];
+    let mut pres: [bool; 1] = [true; 1usize];
+    while
+    true
+    {
+        let i2: usize = (&pi2)[0usize];
+        if ! ((&pres)[0usize] && ! ((&pi1)[0usize] == i2 || i2 == hi)) { break };
+        let i1: usize = (&pi1)[0usize];
+        let x1: cbor_map_entry = a[i1];
+        let i20: usize = (&pi2)[0usize];
+        let x2: cbor_map_entry = a[i20];
+        let comp: i16 = cbor_map_entry_raw_compare(x1, x2);
+        if comp == 0i16
+        { (&mut pres)[0usize] = false }
+        else if comp < 0i16
+        {
+            let i1·: usize = i1.wrapping_add(1usize);
+            (&mut pi1)[0usize] = i1·
+        }
+        else
+        {
+            let i2·: usize = i20.wrapping_add(1usize);
+            swap_range__slice_cbor_map_entry_cbor_map_entry(a, i1, i20, i2·);
+            let i1·: usize = i1.wrapping_add(1usize);
+            (&mut pi1)[0usize] = i1·;
+            (&mut pi2)[0usize] = i2·
+        }
+    };
+    (&pres)[0usize]
+}
+
+fn sort_range__slice_cbor_map_entry_cbor_map_entry(
+    a: &mut [cbor_map_entry],
+    lo: usize,
+    hi: usize
+) ->
+    bool
+{
+    let len: usize = hi.wrapping_sub(lo);
     if len < 2usize
     { true }
     else
     {
         let len_half: usize = len.wrapping_div(2usize);
-        let _letpattern: (&mut [cbor_map_entry], &mut [cbor_map_entry]) = a.split_at_mut(len_half);
-        let a1: &mut [cbor_map_entry] = _letpattern.0;
-        let a2: &mut [cbor_map_entry] = _letpattern.1;
-        let res: bool = cbor_raw_sort_aux(a1);
+        let mi: usize = lo.wrapping_add(len_half);
+        let res: bool = sort_range__slice_cbor_map_entry_cbor_map_entry(a, lo, mi);
         if ! res
         { false }
         else
         {
-            let res1: bool = cbor_raw_sort_aux(a2);
-            if ! res1
-            { false }
-            else
-            {
-                let mut pi1: [usize; 1] = [0usize; 1usize];
-                let mut pi2: [usize; 1] = [len_half; 1usize];
-                let mut pres: [bool; 1] = [true; 1usize];
-                while
-                true
-                {
-                    let i2: usize = (&pi2)[0usize];
-                    if ! ((&pres)[0usize] && ! ((&pi1)[0usize] == i2 || i2 == a.len())) { break };
-                    let i1: usize = (&pi1)[0usize];
-                    let x1: cbor_map_entry = a[i1];
-                    let i20: usize = (&pi2)[0usize];
-                    let x2: cbor_map_entry = a[i20];
-                    let comp: i16 = cbor_map_entry_raw_compare(x1, x2);
-                    if comp == 0i16
-                    { (&mut pres)[0usize] = false }
-                    else if comp < 0i16
-                    {
-                        let i1·: usize = i1.wrapping_add(1usize);
-                        (&mut pi1)[0usize] = i1·
-                    }
-                    else
-                    {
-                        let i2·: usize = i20.wrapping_add(1usize);
-                        let _letpattern1: (&mut [cbor_map_entry], &mut [cbor_map_entry]) =
-                            a.split_at_mut(i2·);
-                        let ac01: &mut [cbor_map_entry] = _letpattern1.0;
-                        let _ac2: &[cbor_map_entry] = _letpattern1.1;
-                        let _letpattern2: (&mut [cbor_map_entry], &mut [cbor_map_entry]) =
-                            ac01.split_at_mut(i1);
-                        let _ac: &[cbor_map_entry] = _letpattern2.0;
-                        let ac1: &mut [cbor_map_entry] = _letpattern2.1;
-                        if ! (i20.wrapping_sub(i1) == 0usize || i20.wrapping_sub(i1) == ac1.len())
-                        {
-                            let mut pn: [usize; 1] = [ac1.len(); 1usize];
-                            let mut pl: [usize; 1] = [i20.wrapping_sub(i1); 1usize];
-                            while
-                            (&pl)[0usize] > 0usize
-                            {
-                                let l: usize = (&pl)[0usize];
-                                let l·: usize = ((&pn)[0usize]).wrapping_rem(l);
-                                (&mut pn)[0usize] = l;
-                                (&mut pl)[0usize] = l·
-                            };
-                            let d: usize = (&pn)[0usize];
-                            let q: usize = ac1.len().wrapping_div(d);
-                            let mut pi: [usize; 1] = [0usize; 1usize];
-                            while
-                            (&pi)[0usize] < d
-                            {
-                                let i: usize = (&pi)[0usize];
-                                let save: cbor_map_entry = ac1[i];
-                                let mut pj: [usize; 1] = [0usize; 1usize];
-                                let mut pidx: [usize; 1] = [i; 1usize];
-                                while
-                                (&pj)[0usize] < q.wrapping_sub(1usize)
-                                {
-                                    let j: usize = (&pj)[0usize];
-                                    let idx: usize = (&pidx)[0usize];
-                                    let idx·: usize =
-                                        if
-                                        idx.wrapping_sub(0usize)
-                                        >=
-                                        ac1.len().wrapping_sub(i20.wrapping_sub(i1))
-                                        {
-                                            idx.wrapping_sub(
-                                                ac1.len().wrapping_sub(i20.wrapping_sub(i1))
-                                            )
-                                        }
-                                        else
-                                        {
-                                            idx.wrapping_add(
-                                                i20.wrapping_sub(i1).wrapping_sub(0usize)
-                                            )
-                                        };
-                                    let x: cbor_map_entry = ac1[idx·];
-                                    let j·: usize = j.wrapping_add(1usize);
-                                    ac1[idx] = x;
-                                    (&mut pj)[0usize] = j·;
-                                    (&mut pidx)[0usize] = idx·
-                                };
-                                let idx: usize = (&pidx)[0usize];
-                                ac1[idx] = save;
-                                let i·: usize = i.wrapping_add(1usize);
-                                (&mut pi)[0usize] = i·
-                            }
-                        };
-                        let i1·: usize = i1.wrapping_add(1usize);
-                        (&mut pi1)[0usize] = i1·;
-                        (&mut pi2)[0usize] = i2·
-                    }
-                };
-                (&pres)[0usize]
-            }
+            let res1: bool = sort_range__slice_cbor_map_entry_cbor_map_entry(a, mi, hi);
+            if ! res1 { false } else { merge__slice_cbor_map_entry_cbor_map_entry(a, lo, mi, hi) }
         }
     }
 }
 
-pub(crate) fn cbor_raw_sort(a: &mut [cbor_map_entry]) -> bool { cbor_raw_sort_aux(a) }
+fn sort__slice_cbor_map_entry_cbor_map_entry(a: &mut [cbor_map_entry], hi: usize) -> bool
+{ sort_range__slice_cbor_map_entry_cbor_map_entry(a, 0usize, hi) }
+
+pub(crate) fn cbor_raw_sort(a: &mut [cbor_map_entry]) -> bool
+{ sort__slice_cbor_map_entry_cbor_map_entry(a, a.len()) }
 
 pub(crate) fn impl_cbor_det_compare(x1: cbor_raw, x2: cbor_raw) -> i16
 { impl_cbor_compare(x1, x2) }

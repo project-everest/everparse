@@ -496,6 +496,153 @@ static void cbor_free0(cbor_freeable x)
   cbor_free_(x.footprint);
 }
 
+static void
+Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(
+  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
+  size_t i,
+  cbor_map_entry v
+)
+{
+  a.elt[i] = v;
+}
+
+static void
+Pulse_Lib_Swap_swap_aux__slice_cbor_map_entry_cbor_map_entry(
+  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
+  size_t lb,
+  size_t rb,
+  size_t mb,
+  size_t d,
+  size_t q
+)
+{
+  size_t pi = lb;
+  while (pi - lb < d)
+  {
+    size_t i = pi;
+    cbor_map_entry
+    save = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i);
+    size_t pj = (size_t)0U;
+    size_t pidx = i;
+    while (pj < q - (size_t)1U)
+    {
+      size_t j = pj;
+      size_t idx = pidx;
+      size_t idx_ = idx - lb >= rb - mb ? idx - (rb - mb) : idx + (mb - lb);
+      Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(a,
+        idx,
+        Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, idx_));
+      pj = j + (size_t)1U;
+      pidx = idx_;
+    }
+    Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(a, pidx, save);
+    pi = i + (size_t)1U;
+  }
+}
+
+static void
+Pulse_Lib_Swap_swap_range__slice_cbor_map_entry_cbor_map_entry(
+  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
+  size_t lb,
+  size_t mb,
+  size_t rb
+)
+{
+  if (!(lb == mb || mb == rb))
+  {
+    size_t pn = rb - lb;
+    size_t pl = mb - lb;
+    while (pl > (size_t)0U)
+    {
+      size_t l = pl;
+      size_t l_ = pn % l;
+      pn = l;
+      pl = l_;
+    }
+    size_t d = pn;
+    Pulse_Lib_Swap_swap_aux__slice_cbor_map_entry_cbor_map_entry(a, lb, rb, mb, d, (rb - lb) / d);
+  }
+}
+
+static uint8_t
+Pulse_Lib_Slice_op_Array_Access__uint8_t(CBOR_Pulse_Raw_Slice_byte_slice a, size_t i)
+{
+  return a.elt[i];
+}
+
+static void
+Pulse_Lib_Slice_op_Array_Assignment__uint8_t(
+  CBOR_Pulse_Raw_Slice_byte_slice a,
+  size_t i,
+  uint8_t v
+)
+{
+  a.elt[i] = v;
+}
+
+static void
+Pulse_Lib_Swap_swap_aux__slice_t_t(
+  CBOR_Pulse_Raw_Slice_byte_slice a,
+  size_t lb,
+  size_t rb,
+  size_t mb,
+  size_t d,
+  size_t q
+)
+{
+  size_t pi = lb;
+  while (pi - lb < d)
+  {
+    size_t i = pi;
+    uint8_t save = Pulse_Lib_Slice_op_Array_Access__uint8_t(a, i);
+    size_t pj = (size_t)0U;
+    size_t pidx = i;
+    while (pj < q - (size_t)1U)
+    {
+      size_t j = pj;
+      size_t idx = pidx;
+      size_t idx_ = idx - lb >= rb - mb ? idx - (rb - mb) : idx + (mb - lb);
+      Pulse_Lib_Slice_op_Array_Assignment__uint8_t(a,
+        idx,
+        Pulse_Lib_Slice_op_Array_Access__uint8_t(a, idx_));
+      pj = j + (size_t)1U;
+      pidx = idx_;
+    }
+    Pulse_Lib_Slice_op_Array_Assignment__uint8_t(a, pidx, save);
+    pi = i + (size_t)1U;
+  }
+}
+
+static void
+Pulse_Lib_Swap_swap_range__slice_t_t(
+  CBOR_Pulse_Raw_Slice_byte_slice a,
+  size_t lb,
+  size_t mb,
+  size_t rb
+)
+{
+  if (!(lb == mb || mb == rb))
+  {
+    size_t pn = rb - lb;
+    size_t pl = mb - lb;
+    while (pl > (size_t)0U)
+    {
+      size_t l = pl;
+      size_t l_ = pn % l;
+      pn = l;
+      pl = l_;
+    }
+    size_t d = pn;
+    Pulse_Lib_Swap_swap_aux__slice_t_t(a, lb, rb, mb, d, (rb - lb) / d);
+  }
+}
+
+static void
+Pulse_Lib_Swap_swap__slice_t_t(CBOR_Pulse_Raw_Slice_byte_slice a, size_t mb, size_t len)
+{
+  Pulse_Lib_Swap_swap_range__slice_t_t(a, (size_t)0U, mb, len);
+}
+
 static uint8_t LowParse_BitFields_get_bitfield_gen8(uint8_t x, uint32_t lo, uint32_t hi)
 {
   return ((uint32_t)x << (8U - hi) & 0xFFU) >> (8U - hi + lo);
@@ -505,12 +652,6 @@ static uint8_t
 LowParse_BitFields_set_bitfield_gen8(uint8_t x, uint32_t lo, uint32_t hi, uint8_t v)
 {
   return ((uint32_t)x & (~(255U >> (8U - (hi - lo)) << lo) & 0xFFU)) | (uint32_t)v << lo;
-}
-
-static uint8_t
-Pulse_Lib_Slice_op_Array_Access__uint8_t(CBOR_Pulse_Raw_Slice_byte_slice a, size_t i)
-{
-  return a.elt[i];
 }
 
 static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte_slice s)
@@ -1931,16 +2072,6 @@ CBOR_Pulse_Raw_Format_Parse_cbor_jump(CBOR_Pulse_Raw_Slice_byte_slice input, siz
 
 typedef uint8_t CBOR_Pulse_Raw_Insert_cbor_raw_map_insert_result;
 
-static void
-Pulse_Lib_Slice_op_Array_Assignment__uint8_t(
-  CBOR_Pulse_Raw_Slice_byte_slice a,
-  size_t i,
-  uint8_t v
-)
-{
-  a.elt[i] = v;
-}
-
 static bool
 CBOR_Pulse_Raw_Insert_cbor_raw_map_insert(
   CBOR_Pulse_Raw_Slice_byte_slice out,
@@ -1968,46 +2099,7 @@ CBOR_Pulse_Raw_Insert_cbor_raw_map_insert(
       poff = off + (offk + CBOR_Pulse_Raw_Format_Parse_cbor_jump(outvq, (size_t)0U));
     else if (c > 0)
     {
-      if (!(off2 - off == (size_t)0U || off2 - off == Pulse_Lib_Slice_len__uint8_t(out2kv)))
-      {
-        size_t pn = Pulse_Lib_Slice_len__uint8_t(out2kv);
-        size_t pl = off2 - off;
-        while (pl > (size_t)0U)
-        {
-          size_t l = pl;
-          size_t l_ = pn % l;
-          pn = l;
-          pl = l_;
-        }
-        size_t d = pn;
-        size_t q = Pulse_Lib_Slice_len__uint8_t(out2kv) / d;
-        size_t pi = (size_t)0U;
-        while (pi < d)
-        {
-          size_t i = pi;
-          uint8_t save = Pulse_Lib_Slice_op_Array_Access__uint8_t(out2kv, i);
-          size_t pj = (size_t)0U;
-          size_t pidx = i;
-          while (pj < q - (size_t)1U)
-          {
-            size_t j = pj;
-            size_t idx = pidx;
-            size_t idx_;
-            if (idx - (size_t)0U >= Pulse_Lib_Slice_len__uint8_t(out2kv) - (off2 - off))
-              idx_ = idx - (Pulse_Lib_Slice_len__uint8_t(out2kv) - (off2 - off));
-            else
-              idx_ = idx + (off2 - off - (size_t)0U);
-            size_t j_ = j + (size_t)1U;
-            Pulse_Lib_Slice_op_Array_Assignment__uint8_t(out2kv,
-              idx,
-              Pulse_Lib_Slice_op_Array_Access__uint8_t(out2kv, idx_));
-            pj = j_;
-            pidx = idx_;
-          }
-          Pulse_Lib_Slice_op_Array_Assignment__uint8_t(out2kv, pidx, save);
-          pi = i + (size_t)1U;
-        }
-      }
+      Pulse_Lib_Swap_swap__slice_t_t(out2kv, off2 - off, Pulse_Lib_Slice_len__uint8_t(out2kv));
       pres = CBOR_Pulse_Raw_Insert_CSuccess;
     }
     else
@@ -4592,46 +4684,7 @@ CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_array_(
   {
     size_t llen = CBOR_Pulse_Raw_Format_Serialize_write_header(h, out, off);
     CBOR_Pulse_Raw_Slice_byte_slice sp1 = Pulse_Lib_Slice_split__uint8_t(out, llen)._1;
-    if (!(off == (size_t)0U || off == Pulse_Lib_Slice_len__uint8_t(sp1)))
-    {
-      size_t pn = Pulse_Lib_Slice_len__uint8_t(sp1);
-      size_t pl = off;
-      while (pl > (size_t)0U)
-      {
-        size_t l = pl;
-        size_t l_ = pn % l;
-        pn = l;
-        pl = l_;
-      }
-      size_t d = pn;
-      size_t q = Pulse_Lib_Slice_len__uint8_t(sp1) / d;
-      size_t pi = (size_t)0U;
-      while (pi < d)
-      {
-        size_t i = pi;
-        uint8_t save = Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, i);
-        size_t pj = (size_t)0U;
-        size_t pidx = i;
-        while (pj < q - (size_t)1U)
-        {
-          size_t j = pj;
-          size_t idx = pidx;
-          size_t idx_;
-          if (idx - (size_t)0U >= Pulse_Lib_Slice_len__uint8_t(sp1) - off)
-            idx_ = idx - (Pulse_Lib_Slice_len__uint8_t(sp1) - off);
-          else
-            idx_ = idx + (off - (size_t)0U);
-          size_t j_ = j + (size_t)1U;
-          Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1,
-            idx,
-            Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, idx_));
-          pj = j_;
-          pidx = idx_;
-        }
-        Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1, pidx, save);
-        pi = i + (size_t)1U;
-      }
-    }
+    Pulse_Lib_Swap_swap__slice_t_t(sp1, off, Pulse_Lib_Slice_len__uint8_t(sp1));
     return llen;
   }
   else
@@ -4663,46 +4716,7 @@ CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_string(
   {
     size_t llen = CBOR_Pulse_Raw_Format_Serialize_write_header(h, out, soff);
     CBOR_Pulse_Raw_Slice_byte_slice sp1 = Pulse_Lib_Slice_split__uint8_t(out, llen)._1;
-    if (!(soff == (size_t)0U || soff == Pulse_Lib_Slice_len__uint8_t(sp1)))
-    {
-      size_t pn = Pulse_Lib_Slice_len__uint8_t(sp1);
-      size_t pl = soff;
-      while (pl > (size_t)0U)
-      {
-        size_t l = pl;
-        size_t l_ = pn % l;
-        pn = l;
-        pl = l_;
-      }
-      size_t d = pn;
-      size_t q = Pulse_Lib_Slice_len__uint8_t(sp1) / d;
-      size_t pi = (size_t)0U;
-      while (pi < d)
-      {
-        size_t i = pi;
-        uint8_t save = Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, i);
-        size_t pj = (size_t)0U;
-        size_t pidx = i;
-        while (pj < q - (size_t)1U)
-        {
-          size_t j = pj;
-          size_t idx = pidx;
-          size_t idx_;
-          if (idx - (size_t)0U >= Pulse_Lib_Slice_len__uint8_t(sp1) - soff)
-            idx_ = idx - (Pulse_Lib_Slice_len__uint8_t(sp1) - soff);
-          else
-            idx_ = idx + (soff - (size_t)0U);
-          size_t j_ = j + (size_t)1U;
-          Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1,
-            idx,
-            Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, idx_));
-          pj = j_;
-          pidx = idx_;
-        }
-        Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1, pidx, save);
-        pi = i + (size_t)1U;
-      }
-    }
+    Pulse_Lib_Swap_swap__slice_t_t(sp1, soff, Pulse_Lib_Slice_len__uint8_t(sp1));
     return llen;
   }
   else
@@ -4723,46 +4737,7 @@ CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_map_(
   {
     size_t llen = CBOR_Pulse_Raw_Format_Serialize_write_header(h, out, off);
     CBOR_Pulse_Raw_Slice_byte_slice sp1 = Pulse_Lib_Slice_split__uint8_t(out, llen)._1;
-    if (!(off == (size_t)0U || off == Pulse_Lib_Slice_len__uint8_t(sp1)))
-    {
-      size_t pn = Pulse_Lib_Slice_len__uint8_t(sp1);
-      size_t pl = off;
-      while (pl > (size_t)0U)
-      {
-        size_t l = pl;
-        size_t l_ = pn % l;
-        pn = l;
-        pl = l_;
-      }
-      size_t d = pn;
-      size_t q = Pulse_Lib_Slice_len__uint8_t(sp1) / d;
-      size_t pi = (size_t)0U;
-      while (pi < d)
-      {
-        size_t i = pi;
-        uint8_t save = Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, i);
-        size_t pj = (size_t)0U;
-        size_t pidx = i;
-        while (pj < q - (size_t)1U)
-        {
-          size_t j = pj;
-          size_t idx = pidx;
-          size_t idx_;
-          if (idx - (size_t)0U >= Pulse_Lib_Slice_len__uint8_t(sp1) - off)
-            idx_ = idx - (Pulse_Lib_Slice_len__uint8_t(sp1) - off);
-          else
-            idx_ = idx + (off - (size_t)0U);
-          size_t j_ = j + (size_t)1U;
-          Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1,
-            idx,
-            Pulse_Lib_Slice_op_Array_Access__uint8_t(sp1, idx_));
-          pj = j_;
-          pidx = idx_;
-        }
-        Pulse_Lib_Slice_op_Array_Assignment__uint8_t(sp1, pidx, save);
-        pi = i + (size_t)1U;
-      }
-    }
+    Pulse_Lib_Swap_swap__slice_t_t(sp1, off, Pulse_Lib_Slice_len__uint8_t(sp1));
     return llen;
   }
   else
@@ -4792,127 +4767,73 @@ CBOR_Pulse_API_Det_Common_cbor_map_entry_raw_compare(cbor_map_entry x1, cbor_map
       x2.cbor_map_entry_key);
 }
 
-static void
-Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(
+static bool
+Pulse_Lib_Sort_Merge_merge__slice_cbor_map_entry_cbor_map_entry(
   Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
-  size_t i,
-  cbor_map_entry v
+  size_t lo,
+  size_t mi,
+  size_t hi
 )
 {
-  a.elt[i] = v;
+  size_t pi1 = lo;
+  size_t pi2 = mi;
+  bool pres = true;
+  while (true)
+  {
+    size_t i20 = pi2;
+    if (!(pres && !(pi1 == i20 || i20 == hi)))
+      break;
+    size_t i1 = pi1;
+    cbor_map_entry x1 = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i1);
+    size_t i2 = pi2;
+    int16_t
+    comp =
+      CBOR_Pulse_API_Det_Common_cbor_map_entry_raw_compare(x1,
+        Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i2));
+    if (comp == 0)
+      pres = false;
+    else if (comp < 0)
+      pi1 = i1 + (size_t)1U;
+    else
+    {
+      size_t i2_ = i2 + (size_t)1U;
+      Pulse_Lib_Swap_swap_range__slice_cbor_map_entry_cbor_map_entry(a, i1, i2, i2_);
+      pi1 = i1 + (size_t)1U;
+      pi2 = i2_;
+    }
+  }
+  return pres;
 }
 
 static bool
-CBOR_Pulse_API_Det_Common_cbor_raw_sort_aux(
-  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a
+Pulse_Lib_Sort_Merge_sort_range__slice_cbor_map_entry_cbor_map_entry(
+  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
+  size_t lo,
+  size_t hi
 )
 {
-  size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
+  size_t len = hi - lo;
   if (len < (size_t)2U)
     return true;
   else
   {
-    size_t len_half = len / (size_t)2U;
-    FStar_Pervasives_Native_tuple2__Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry_Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry
-    scrut = Pulse_Lib_Slice_split__CBOR_Pulse_Raw_Type_cbor_map_entry(a, len_half);
-    Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a2 = scrut._2;
-    if (!CBOR_Pulse_API_Det_Common_cbor_raw_sort_aux(scrut._1))
+    size_t mi = lo + len / (size_t)2U;
+    if (!Pulse_Lib_Sort_Merge_sort_range__slice_cbor_map_entry_cbor_map_entry(a, lo, mi))
       return false;
-    else if (!CBOR_Pulse_API_Det_Common_cbor_raw_sort_aux(a2))
+    else if (!Pulse_Lib_Sort_Merge_sort_range__slice_cbor_map_entry_cbor_map_entry(a, mi, hi))
       return false;
     else
-    {
-      size_t pi1 = (size_t)0U;
-      size_t pi2 = len_half;
-      bool pres = true;
-      while (true)
-      {
-        size_t i20 = pi2;
-        if
-        (
-          !(pres &&
-            !(pi1 == i20 || i20 == Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a)))
-        )
-          break;
-        size_t i1 = pi1;
-        cbor_map_entry
-        x1 = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i1);
-        size_t i2 = pi2;
-        int16_t
-        comp =
-          CBOR_Pulse_API_Det_Common_cbor_map_entry_raw_compare(x1,
-            Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(a, i2));
-        if (comp == 0)
-          pres = false;
-        else if (comp < 0)
-          pi1 = i1 + (size_t)1U;
-        else
-        {
-          size_t i2_ = i2 + (size_t)1U;
-          Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry
-          ac1 =
-            Pulse_Lib_Slice_split__CBOR_Pulse_Raw_Type_cbor_map_entry(Pulse_Lib_Slice_split__CBOR_Pulse_Raw_Type_cbor_map_entry(a,
-                i2_)._1,
-              i1)._2;
-          if
-          (
-            !(i2 - i1 == (size_t)0U ||
-              i2 - i1 == Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1))
-          )
-          {
-            size_t pn = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1);
-            size_t pl = i2 - i1;
-            while (pl > (size_t)0U)
-            {
-              size_t l = pl;
-              size_t l_ = pn % l;
-              pn = l;
-              pl = l_;
-            }
-            size_t d = pn;
-            size_t q = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1) / d;
-            size_t pi = (size_t)0U;
-            while (pi < d)
-            {
-              size_t i = pi;
-              cbor_map_entry
-              save = Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1, i);
-              size_t pj = (size_t)0U;
-              size_t pidx = i;
-              while (pj < q - (size_t)1U)
-              {
-                size_t j = pj;
-                size_t idx = pidx;
-                size_t idx_;
-                if
-                (
-                  idx - (size_t)0U >=
-                    Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1) - (i2 - i1)
-                )
-                  idx_ =
-                    idx - (Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1) - (i2 - i1));
-                else
-                  idx_ = idx + (i2 - i1 - (size_t)0U);
-                size_t j_ = j + (size_t)1U;
-                Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1,
-                  idx,
-                  Pulse_Lib_Slice_op_Array_Access__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1, idx_));
-                pj = j_;
-                pidx = idx_;
-              }
-              Pulse_Lib_Slice_op_Array_Assignment__CBOR_Pulse_Raw_Type_cbor_map_entry(ac1,
-                pidx,
-                save);
-              pi = i + (size_t)1U;
-            }
-          }
-          pi1 = i1 + (size_t)1U;
-          pi2 = i2_;
-        }
-      }
-      return pres;
-    }
+      return Pulse_Lib_Sort_Merge_merge__slice_cbor_map_entry_cbor_map_entry(a, lo, mi, hi);
   }
+}
+
+static bool
+Pulse_Lib_Sort_Merge_sort__slice_cbor_map_entry_cbor_map_entry(
+  Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a,
+  size_t hi
+)
+{
+  return Pulse_Lib_Sort_Merge_sort_range__slice_cbor_map_entry_cbor_map_entry(a, (size_t)0U, hi);
 }
 
 static bool
@@ -4920,7 +4841,9 @@ CBOR_Pulse_API_Det_Common_cbor_raw_sort(
   Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry a
 )
 {
-  return CBOR_Pulse_API_Det_Common_cbor_raw_sort_aux(a);
+  return
+    Pulse_Lib_Sort_Merge_sort__slice_cbor_map_entry_cbor_map_entry(a,
+      Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a));
 }
 
 static int16_t CBOR_Pulse_API_Det_Common_impl_cbor_det_compare(cbor_raw x1, cbor_raw x2)
