@@ -1546,7 +1546,8 @@ let ment_inv_o_len
 : Lemma
   (requires ment_inv_o b s i o oh v m q res)
   (ensures Seq.length s == List.Tot.length v)
-= reveal_opaque (`%ment_inv_o) ment_inv_o
+= reveal_opaque (`%ment_inv_o) ment_inv_o;
+  reveal_opaque (`%ment_inv) (ment_inv b s i o oh v m q res)
 
 let ment_step_ok_o
   (b: bytes) (s: Seq.seq SZ.t) (i: nat) (x: SZ.t) (o' oh: nat)
@@ -1630,6 +1631,7 @@ ensures
   ))
 {
   reveal_opaque (`%ment_inv_o) ment_inv_o;
+  reveal_opaque (`%ment_inv) (ment_inv bB s1 (SZ.v i) (SZ.v o) (SZ.v oh) v m q r);
   if r {
     ment_end bB s1 (SZ.v o) (SZ.v oh) v m q;
     bnd_ok_list n f' (list_of_pair_list v);

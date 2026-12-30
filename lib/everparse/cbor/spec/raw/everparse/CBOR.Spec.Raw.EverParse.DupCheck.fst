@@ -1105,6 +1105,10 @@ let rec items_end_add (b: bytes) (o: nat) (n1 n2: nat) : Lemma
   (decreases n1)
 = if n1 = 0 then () else items_end_add b (item_end b o) (n1 - 1) n2
 
+let items_end_pairs_succ (b: bytes) (o: nat) (i: nat) : Lemma
+  (items_end b o (2 * (i + 1)) == items_end b (items_end b o (2 * i)) 2)
+= items_end_add b o (2 * i) 2
+
 #push-options "--fuel 3"
 let items_end_2 (b: bytes) (o: nat) : Lemma
   (items_end b o 2 == item_end b (item_end b o))
@@ -1151,8 +1155,10 @@ let items_end_header (b: bytes) (o: nat) (n: pos) (m: nat) (l: list raw_data_ite
 #pop-options
 
 (* The loop over the entries of a map, recording their offsets while
-   checking them *)
+   checking them. It is opaque, because with all of it in the context, even
+   trivial goals can exceed their resource limit. *)
 
+[@@"opaque_to_smt"]
 let ment_inv
   (b: bytes) (s: Seq.seq SZ.t) (i o oh: nat)
   (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item) (res: bool)
@@ -1165,6 +1171,40 @@ let ment_inv
     check_dups (list_of_pair_list v) == check_dups (list_of_pair_list (ldrop i v)))) /\
   (res == false ==> check_dups (list_of_pair_list v) == false)
 
+let ment_inv_true_elim
+  (b: bytes) (s: Seq.seq SZ.t) (i o oh: nat)
+  (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item)
+: Lemma
+  (requires ment_inv b s i o oh v m q true)
+  (ensures
+    Seq.length s == List.Tot.length v /\
+    i <= List.Tot.length v /\
+    fill_inv b s i o v m q /\
+    o == items_end b oh (2 * i) /\
+    check_dups (list_of_pair_list v) == check_dups (list_of_pair_list (ldrop i v)))
+= reveal_opaque (`%ment_inv) (ment_inv b s i o oh v m q true)
+
+let ment_inv_true_intro
+  (b: bytes) (s: Seq.seq SZ.t) (i o oh: nat)
+  (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item)
+: Lemma
+  (requires
+    fill_inv b s i o v m q /\
+    o == items_end b oh (2 * i) /\
+    check_dups (list_of_pair_list v) == check_dups (list_of_pair_list (ldrop i v)))
+  (ensures ment_inv b s i o oh v m q true)
+= reveal_opaque (`%ment_inv) (ment_inv b s i o oh v m q true)
+
+let ment_inv_items
+  (b: bytes) (s: Seq.seq SZ.t) (i o oh: nat)
+  (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item)
+: Lemma
+  (requires ment_inv b s i o oh v m q true)
+  (ensures
+    i <= List.Tot.length v /\
+    items_at b o (2 * (List.Tot.length v - i) + m) (List.Tot.append (list_of_pair_list (ldrop i v)) q))
+= ment_inv_true_elim b s i o oh v m q
+
 let ment_init
   (b: bytes) (s: Seq.seq SZ.t) (oh: nat)
   (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item)
@@ -1173,7 +1213,8 @@ let ment_init
     Seq.length s == List.Tot.length v /\
     items_at b oh (2 * List.Tot.length v + m) (List.Tot.append (list_of_pair_list v) q))
   (ensures ment_inv b s 0 oh oh v m q true)
-= fill_inv_init b s oh v m q
+= fill_inv_init b s oh v m q;
+  ment_inv_true_intro b s 0 oh oh v m q
 
 let lopl_ldrop_cons (v: list (raw_data_item & raw_data_item)) (i: nat) : Lemma
   (requires i < List.Tot.length v)
@@ -1182,7 +1223,22 @@ let lopl_ldrop_cons (v: list (raw_data_item & raw_data_item)) (i: nat) : Lemma
       fst (List.Tot.index v i) :: snd (List.Tot.index v i) :: list_of_pair_list (ldrop (i + 1) v))
 = ldrop_cons i v
 
+let lopl_ldrop_append (v: list (raw_data_item & raw_data_item)) (i: nat) (q: list raw_data_item) : Lemma
+  (requires i < List.Tot.length v)
+  (ensures (
+    let e = List.Tot.index v i in
+    List.Tot.append (list_of_pair_list (ldrop i v)) q ==
+      List.Tot.append [fst e; snd e] (List.Tot.append (list_of_pair_list (ldrop (i + 1) v)) q)))
+= lopl_ldrop_cons v i
+
+let for_all_pair (#t: Type) (p: t -> bool) (x y: t) : Lemma
+  (requires p x /\ p y)
+  (ensures List.Tot.length [x; y] == 2 /\ List.Tot.for_all p [x; y])
+= ()
+
 #push-options "--z3rlimit 64"
+
+#push-options "--fuel 0 --ifuel 0"
 
 let ment_pre
   (b: bytes) (n f: nat) (s: Seq.seq SZ.t) (i o oh: nat)
@@ -1201,11 +1257,13 @@ let ment_pre
     items_at b o (2 + (2 * (List.Tot.length v - (i + 1)) + m))
       (List.Tot.append l (List.Tot.append (list_of_pair_list (ldrop (i + 1) v)) q))))
 = let e = List.Tot.index v i in
-  lopl_ldrop_cons v i;
-  ldrop_length i v;
+  ment_inv_items b s i o oh v m q;
+  lopl_ldrop_append v i q;
   ldrop_length (i + 1) v;
   for_all_lopl_index (item_bnd n f) v i;
-  List.Tot.append_assoc [fst e; snd e] (list_of_pair_list (ldrop (i + 1) v)) q
+  for_all_pair (item_bnd n f) (fst e) (snd e)
+
+#pop-options
 
 let check_dups_pair (x y: raw_data_item) (l: list raw_data_item) : Lemma
   (check_dups (x :: y :: l) == (check_dups (List.Tot.append [x; y] []) && check_dups l))
@@ -1213,26 +1271,34 @@ let check_dups_pair (x y: raw_data_item) (l: list raw_data_item) : Lemma
   check_dups_correct [x; y];
   check_dups_correct l
 
+let check_dups_ldrop (v: list (raw_data_item & raw_data_item)) (i: nat) : Lemma
+  (requires i < List.Tot.length v)
+  (ensures (
+    let e = List.Tot.index v i in
+    check_dups (list_of_pair_list (ldrop i v)) ==
+      (check_dups (List.Tot.append [fst e; snd e] []) && check_dups (list_of_pair_list (ldrop (i + 1) v)))))
+= let e = List.Tot.index v i in
+  lopl_ldrop_cons v i;
+  check_dups_pair (fst e) (snd e) (list_of_pair_list (ldrop (i + 1) v))
+
 let ment_step_ok
   (b: bytes) (s: Seq.seq SZ.t) (i: nat) (x: SZ.t) (o' oh: nat)
   (v: list (raw_data_item & raw_data_item)) (m: nat) (q: list raw_data_item)
 : Lemma
   (requires (
-    i < List.Tot.length v /\ (
+    i < List.Tot.length v /\
+    Seq.length s == List.Tot.length v /\ (
     let e = List.Tot.index v i in
     ment_inv b s i (SZ.v x) oh v m q true /\
     o' == items_end b (SZ.v x) 2 /\
     check_dups (List.Tot.append [fst e; snd e] []) == true)))
   (ensures ment_inv b (Seq.upd s i x) (i + 1) o' oh v m q true)
-= let e = List.Tot.index v i in
+= ment_inv_true_elim b s i (SZ.v x) oh v m q;
   fill_inv_step b s i x v m q;
   items_end_2 b (SZ.v x);
-  items_end_add b oh (2 * i) 2;
-  assert (o' == items_end b oh (2 * (i + 1)));
-  lopl_ldrop_cons v i;
-  check_dups_pair (fst e) (snd e) (list_of_pair_list (ldrop (i + 1) v));
-  assert (check_dups (list_of_pair_list v) == check_dups (list_of_pair_list (ldrop (i + 1) v)));
-  assert (fill_inv b (Seq.upd s i x) (i + 1) o' v m q)
+  items_end_pairs_succ b oh i;
+  check_dups_ldrop v i;
+  ment_inv_true_intro b (Seq.upd s i x) (i + 1) o' oh v m q
 
 let ment_step_fail
   (b: bytes) (s: Seq.seq SZ.t) (i o oh: nat)
@@ -1244,9 +1310,9 @@ let ment_step_fail
     ment_inv b s i o oh v m q true /\
     check_dups (List.Tot.append [fst e; snd e] []) == false)))
   (ensures ment_inv b s i o oh v m q false)
-= let e = List.Tot.index v i in
-  lopl_ldrop_cons v i;
-  check_dups_pair (fst e) (snd e) (list_of_pair_list (ldrop (i + 1) v))
+= ment_inv_true_elim b s i o oh v m q;
+  check_dups_ldrop v i;
+  reveal_opaque (`%ment_inv) (ment_inv b s i o oh v m q false)
 
 let ment_end
   (b: bytes) (s: Seq.seq SZ.t) (o oh: nat)
@@ -1260,7 +1326,8 @@ let ment_end
     items_at b o m q /\
     o == items_end b oh (2 * List.Tot.length v) /\
     check_dups (list_of_pair_list v) == true)
-= fill_inv_end b s o v m q;
+= ment_inv_true_elim b s (List.Tot.length v) o oh v m q;
+  fill_inv_end b s o v m q;
   ldrop_length (List.Tot.length v) v;
   assert (ldrop (List.Tot.length v) v == [])
 
