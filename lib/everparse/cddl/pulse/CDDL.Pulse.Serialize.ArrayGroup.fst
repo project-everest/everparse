@@ -115,12 +115,12 @@ let impl_serialize_array_group_post_local_to_gen
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_array_group_intro'
-    (#[@@@erasable] t: Ghost.erased (array_group None))
-    (#[@@@erasable] tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (ag_spec t tgt inj))
+    (#t: Ghost.erased (array_group None))
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (ag_spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: Gen.impl_serialize_array_group Gen.cbor_det_min_length Gen.cbor_det_max_length s r)
 :  impl_serialize_array_group s r
 =
@@ -143,12 +143,12 @@ let impl_serialize_array_group_intro = impl_serialize_array_group_intro'
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_array_group_elim'
-    (#[@@@erasable] t: Ghost.erased (array_group None))
-    (#[@@@erasable] tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (ag_spec t tgt inj))
+    (#t: Ghost.erased (array_group None))
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (ag_spec t tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_array_group s r)
 : Gen.impl_serialize_array_group Gen.cbor_det_min_length Gen.cbor_det_max_length s r
 =

@@ -1783,7 +1783,7 @@ let extract_computed_wf_typ'
   (new_name: string)
   (t: typ)
   (fuel: nat)
-  ([@@@erasable] res: Ghost.erased (result (ast0_wf_typ t)) {
+  (res: Ghost.erased (result (ast0_wf_typ t)) {
     compute_wf_typ'_post e new_name t res
   })
   (res': result (ast0_wf_typ t))

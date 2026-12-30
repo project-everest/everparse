@@ -72,7 +72,7 @@ val adapt_read
   (#nz: bool) (#wk: _) (#k: P.parser_kind nz wk) (#t: Type)
   (#p: P.parser k t) (#d: state_dict)
   (#has_action #use_error_handler: bool)
-  (#[@@@erasable] s: S.vspec d)
+  (#s: S.vspec d)
   (worker: A.validate_with_action_read #B.base_t #B.len_t #B.pos_t
     #B.input_stream_extern p d has_action use_error_handler s)
   : validator p d has_action true use_error_handler
@@ -82,7 +82,7 @@ val adapt_no_read
   (#nz: bool) (#wk: _) (#k: P.parser_kind nz wk) (#t: Type)
   (#p: P.parser k t) (#d: state_dict)
   (#has_action #use_error_handler: bool)
-  (#[@@@erasable] s: S.vspec d)
+  (#s: S.vspec d)
   (worker: A.validate_with_action_no_read #B.base_t #B.len_t #B.pos_t
     #B.input_stream_extern p d has_action use_error_handler s)
   : validator p d has_action false use_error_handler

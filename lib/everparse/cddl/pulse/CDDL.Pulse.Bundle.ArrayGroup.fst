@@ -13,10 +13,10 @@ type array_bundle
   (#cbor_array_iterator_t: Type0)
   (cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
 = {
-  [@@@erasable] ab_typ: Ghost.erased (array_group None);
+  ab_typ: Ghost.erased (array_group None);
   ab_spec_type: Type0;
-  [@@@erasable] ab_spec_type_eq: Ghost.erased (EqTest.eq_test ab_spec_type);
-  [@@@erasable] ab_spec: Ghost.erased (ag_spec ab_typ ab_spec_type true);
+  ab_spec_type_eq: Ghost.erased (EqTest.eq_test ab_spec_type);
+  ab_spec: Ghost.erased (ag_spec ab_typ ab_spec_type true);
   ab_impl_type: Type0;
   ab_rel: rel ab_impl_type ab_spec_type;
   ab_parser: impl_zero_copy_array_group cbor_array_iterator_match ab_spec.ag_parser ab_rel;
@@ -43,16 +43,16 @@ let bundle_array_group_bij
   (#tgt' : Type0)
   (f12: (tgt -> tgt'))
   (f21: (tgt' -> tgt))
-  ([@@@erasable]fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
-  ([@@@erasable]fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
-  ([@@@erasable] tgt_eq: squash (tgt == b.ab_spec_type))
+  (fprf_21_12: (x: tgt) -> squash (f21 (f12 x) == x))
+  (fprf_12_21: (x: tgt') -> squash (f12 (f21 x) == x))
+  (tgt_eq: squash (tgt == b.ab_spec_type))
   (#impl_tgt: Type0)
   (#impl_tgt' : Type0)
   (g12: (impl_tgt -> impl_tgt'))
   (g21: (impl_tgt' -> impl_tgt))
-  ([@@@erasable]gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
-  ([@@@erasable]gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
-  ([@@@erasable] impl_tgt_eq: squash (impl_tgt == b.ab_impl_type))
+  (gprf_21_12: (x: impl_tgt) -> squash (g21 (g12 x) == x))
+  (gprf_12_21: (x: impl_tgt') -> squash (g12 (g21 x) == x))
+  (impl_tgt_eq: squash (impl_tgt == b.ab_impl_type))
 : Tot (array_bundle cbor_array_iterator_match)
 = match b with
   | Mkarray_bundle b_typ b_spec_type b_spec_type_eq b_spec b_impl_type b_rel b_parser b_serializer ->
@@ -110,19 +110,19 @@ inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_att
 let array_bundle_set_parser_and_serializer
   (#cbor_array_iterator_t: Type0)
   (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
-  ([@@@erasable] b: Ghost.erased (array_bundle cbor_array_iterator_match))
+  (b: Ghost.erased (array_bundle cbor_array_iterator_match))
   (t: Type0)
-  ([@@@erasable] t_eq: squash (b.ab_impl_type == t))
+  (t_eq: squash (b.ab_impl_type == t))
   (spect: Type0)
-  ([@@@erasable] spect_eq: squash (b.ab_spec_type == spect))
+  (spect_eq: squash (b.ab_spec_type == spect))
   (r: rel t spect)
-  ([@@@erasable] r_eq: squash (b.ab_rel == coerce_eq () r))
-  (#[@@@erasable] t': Type)
-  (p: t')
-  ([@@@erasable] p_eq: squash (array_bundle_parser_t b == t'))
-  (#[@@@erasable] ts: Type)
-  (s: ts)
-  ([@@@erasable] s_eq: squash (array_bundle_serializer_t b  == ts))
+  (r_eq: squash (b.ab_rel == coerce_eq () r))
+  (#t': Ghost.erased Type)
+  (p: Ghost.reveal t')
+  (p_eq: squash (array_bundle_parser_t b == Ghost.reveal t'))
+  (#ts: Ghost.erased Type)
+  (s: Ghost.reveal ts)
+  (s_eq: squash (array_bundle_serializer_t b  == Ghost.reveal ts))
 : Tot (array_bundle cbor_array_iterator_match)
 = {
     ab_typ = b.ab_typ;
@@ -131,8 +131,8 @@ let array_bundle_set_parser_and_serializer
     ab_spec = b.ab_spec;
     ab_impl_type = t;
     ab_rel = r;
-    ab_parser = p;
-    ab_serializer = s;
+    ab_parser = coerce_eq () p;
+    ab_serializer = coerce_eq () s;
   }
 
 inline_for_extraction noextract [@@noextract_to "krml"; bundle_get_impl_type_attr ]
@@ -163,9 +163,9 @@ let bundle_array_group_ext
   (#cbor_array_iterator_t: Type)
   (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
   (ab: array_bundle cbor_array_iterator_match)
-  (#[@@@erasable] g2: Ghost.erased (array_group None))
-  ([@@@erasable] sp2: Ghost.erased (ag_spec g2 ab.ab_spec_type true))
-  ([@@@erasable] sq: squash (
+  (#g2: Ghost.erased (array_group None))
+  (sp2: Ghost.erased (ag_spec g2 ab.ab_spec_type true))
+  (sq: squash (
     array_group_equiv g2 ab.ab_typ /\
     (forall (x: list cbor) . array_group_parser_spec_refinement g2 x ==> (
        (sp2.ag_parser x <: ab.ab_spec_type) == (ab.ab_spec.ag_parser x <: ab.ab_spec_type)
@@ -189,8 +189,8 @@ let bundle_array_group_ext'
   (#cbor_array_iterator_t: Type)
   (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
   (ab: array_bundle cbor_array_iterator_match)
-  ([@@@erasable] g2: Ghost.erased (array_group None))
-  ([@@@erasable] sq: squash (
+  (g2: Ghost.erased (array_group None))
+  (sq: squash (
     array_group_equiv g2 ab.ab_typ
   ))
 = bundle_array_group_ext
@@ -232,7 +232,7 @@ let bundle_array_group_concat
   (b1: array_bundle cbor_array_iterator_match)
   (v1: impl_array_group cbor_array_iterator_match b1.ab_typ)
   (b2: array_bundle cbor_array_iterator_match)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     array_group_concat_unique_weak b1.ab_typ b2.ab_typ
   ))
 : Tot (array_bundle cbor_array_iterator_match)
@@ -258,7 +258,7 @@ let bundle_array_group_choice
   (b1: array_bundle cbor_array_iterator_match)
   (v1: impl_array_group cbor_array_iterator_match b1.ab_typ)
   (b2: array_bundle cbor_array_iterator_match)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     array_group_disjoint b1.ab_typ (close_array_group b2.ab_typ)
   ))
 : Tot (array_bundle cbor_array_iterator_match)
@@ -283,7 +283,7 @@ let bundle_array_group_zero_or_one
   (#cbor_array_iterator_match: perm -> cbor_array_iterator_t -> list cbor -> slprop)
   (b1: array_bundle cbor_array_iterator_match)
   (v1: impl_array_group cbor_array_iterator_match b1.ab_typ)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     array_group_is_nonempty b1.ab_typ
   ))
 : Tot (array_bundle cbor_array_iterator_match)
@@ -311,7 +311,7 @@ let bundle_array_group_zero_or_more
   (truncate: array_iterator_truncate_t cbor_array_iterator_match)
   (b1: array_bundle cbor_array_iterator_match)
   (v1: impl_array_group cbor_array_iterator_match b1.ab_typ)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     array_group_concat_unique_strong b1.ab_typ b1.ab_typ /\
     array_group_is_nonempty b1.ab_typ
   ))
@@ -340,7 +340,7 @@ let bundle_array_group_one_or_more
   (truncate: array_iterator_truncate_t cbor_array_iterator_match)
   (b1: array_bundle cbor_array_iterator_match)
   (v1: impl_array_group cbor_array_iterator_match b1.ab_typ)
-  ([@@@erasable] sq: squash (
+  (sq: squash (
     array_group_concat_unique_strong b1.ab_typ b1.ab_typ /\
     array_group_is_nonempty b1.ab_typ
   ))

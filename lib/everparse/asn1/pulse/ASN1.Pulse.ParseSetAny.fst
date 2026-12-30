@@ -112,29 +112,29 @@ inline_for_extraction
 let scons_get
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
-  (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)))
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
+  (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl))
 : Tot (option t1)
-= fst #(option t1) #(dtuple (Ghost.reveal dtl)) st
+= fst #(option t1) #(dtuple dtl) st
 
 [@@asn1_pulse_attr]
 inline_for_extraction
 let scons_rest
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
-  (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)))
-: Tot (dtuple (Ghost.reveal dtl))
-= snd #(option t1) #(dtuple (Ghost.reveal dtl)) st
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
+  (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl))
+: Tot (dtuple dtl)
+= snd #(option t1) #(dtuple dtl) st
 
 [@@asn1_pulse_attr]
 inline_for_extraction
 let scons_mk
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
-  (o: option t1) (r: dtuple (Ghost.reveal dtl))
-: Tot (dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)))
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
+  (o: option t1) (r: dtuple dtl)
+: Tot (dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl))
 = (o, r)
 
 (* Unfolding *)
@@ -160,20 +160,20 @@ let vhd_cons2 (#s: _) (#d: _) (dk: asn1_decorated_k s d) (#s2: _) (#d2: _) (dk2:
 let partial_rel_cons_eq
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
-  (pm: perm) (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl))) (v: asn1_sequence_t_core (cons2 (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)))
-: Lemma (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v ==
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
+  (pm: perm) (st: dtuple (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl)) (v: asn1_sequence_t_core (cons2 (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)))
+: Lemma (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v ==
       (slot_rel (Ghost.reveal dd) pm (scons_get dd dk2 tl2 dtl st) (vfst (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v) **
-       partial_rel (Ghost.reveal dtl) pm (scons_rest dd dk2 tl2 dtl st) (vsnd (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v)) /\
-    pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) st ==
-      scons (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) (opres (scons_get dd dk2 tl2 dtl st)) (pres_of (Ghost.reveal dtl) (scons_rest dd dk2 tl2 dtl st)) /\
+       partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v)) /\
+    pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) st ==
+      scons (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) (opres (scons_get dd dk2 tl2 dtl st)) (pres_of dtl (scons_rest dd dk2 tl2 dtl st)) /\
     vhd (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) v == vfst (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v /\
     vtl (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) v == vsnd (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v)
-= assert_norm (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v ==
+= assert_norm (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v ==
       (slot_rel (Ghost.reveal dd) pm (scons_get dd dk2 tl2 dtl st) (vfst (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v) **
-       partial_rel (Ghost.reveal dtl) pm (scons_rest dd dk2 tl2 dtl st) (vsnd (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v)));
-  assert_norm (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) st ==
-      scons (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) (opres (scons_get dd dk2 tl2 dtl st)) (pres_of (Ghost.reveal dtl) (scons_rest dd dk2 tl2 dtl st)));
+       partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v)));
+  assert_norm (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) st ==
+      scons (Ghost.reveal dk) (tail_of (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2)) (opres (scons_get dd dk2 tl2 dtl st)) (pres_of dtl (scons_rest dd dk2 tl2 dtl st)));
   vhd_cons2 (Ghost.reveal dk) (Ghost.reveal dk2) (Ghost.reveal tl2) v
 
 let rec partial_rel_none (#ids: _) (#ls: asn1_gen_items_l ids) (#t: Type0) (di: idesc ls t) (pm: perm) (v: asn1_sequence_t_core ls)
@@ -250,58 +250,58 @@ inline_for_extraction
 fn disp_cons
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
   (has_id: (id: asn1_id_t) -> Tot (b: bool { b == Set.mem id s }))
   (pres: dpresent dd)
-  (ptail: disp_t (Ghost.reveal dtl))
-: disp_t (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl))
+  (ptail: disp_t dtl)
+: disp_t (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl)
 = (id: _) (e: _) (#pm: _) (#we: _) (st: _) (#v: _)
 {
   partial_rel_cons_eq dd dk2 tl2 dtl pm st v;
-  rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v)
+  rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v)
     as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v));
   if (has_id id) {
     rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v)) as emp;
     let x = pres e #pm #we #(vfst dk dk2 tl2 v);
     let st' = scons_mk dd dk2 tl2 dtl (Some x) (scons_rest dd dk2 tl2 dtl st);
     partial_rel_cons_eq dd dk2 tl2 dtl pm st' v;
-    is_some_fill (Ghost.reveal dk) (tail_of dk dk2 tl2) (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) st) id;
+    is_some_fill (Ghost.reveal dk) (tail_of dk dk2 tl2) (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) st) id;
     rewrite (drel true dd pm x (vfst dk dk2 tl2 v)) as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v));
     rewrite (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v)) as (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v));
     rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v))
-      as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v);
-    intro (Trade.trade (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v ** S.pts_to e #pm we))
+      as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v);
+    intro (Trade.trade (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v ** S.pts_to e #pm we))
       #(Trade.trade (drel true dd pm x (vfst dk dk2 tl2 v)) (S.pts_to e #pm we))
       fn _ {
-      rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v)
+      rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v)
         as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v));
       rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v)) as (drel true dd pm x (vfst dk dk2 tl2 v));
       Trade.elim (drel true dd pm x (vfst dk dk2 tl2 v)) (S.pts_to e #pm we);
       rewrite (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v)) as (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v));
       rewrite emp as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v));
       rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v))
-        as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v);
+        as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v);
     };
     st'
   } else {
     let st2 = ptail id e #pm #we (scons_rest dd dk2 tl2 dtl st) #(vsnd dk dk2 tl2 v);
     let st' = scons_mk dd dk2 tl2 dtl (scons_get dd dk2 tl2 dtl st) st2;
     partial_rel_cons_eq dd dk2 tl2 dtl pm st' v;
-    is_some_pass (Ghost.reveal dk) (tail_of dk dk2 tl2) (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) st) (pres_of (Ghost.reveal dtl) st2) id;
+    is_some_pass (Ghost.reveal dk) (tail_of dk dk2 tl2) (pres_of (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) st) (pres_of dtl st2) id;
     rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v)) as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v));
     rewrite (partial_rel dtl pm st2 (vsnd dk dk2 tl2 v)) as (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v));
     rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v))
-      as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v);
-    intro (Trade.trade (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v ** S.pts_to e #pm we))
+      as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v);
+    intro (Trade.trade (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v ** S.pts_to e #pm we))
       #(Trade.trade (partial_rel dtl pm st2 (vsnd dk dk2 tl2 v)) (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v) ** S.pts_to e #pm we))
       fn _ {
-      rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st' v)
+      rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st' v)
         as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v));
       rewrite (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st') (vsnd dk dk2 tl2 v)) as (partial_rel dtl pm st2 (vsnd dk dk2 tl2 v));
       Trade.elim (partial_rel dtl pm st2 (vsnd dk dk2 tl2 v)) (partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v) ** S.pts_to e #pm we);
       rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st') (vfst dk dk2 tl2 v)) as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v));
       rewrite (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v))
-        as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v);
+        as (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v);
     };
     st'
   }
@@ -384,14 +384,14 @@ inline_for_extraction
 fn fin_cons
   (#s: Ghost.erased (Set.set asn1_id_t)) (#d: Ghost.erased asn1_decorator) (#dk: Ghost.erased (asn1_decorated_k s d)) (#t1: Type0) (dd: Ghost.erased (ddesc dk t1))
   (#s2: Ghost.erased (Set.set asn1_id_t)) (#d2: Ghost.erased asn1_decorator) (dk2: Ghost.erased (asn1_decorated_k s2 d2))
-  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: Ghost.erased (idesc (tail_of dk dk2 tl2) t2))
+  (#ids2: Ghost.erased id_decs) (tl2: Ghost.erased (asn1_gen_items_l ids2)) (#t2: Type0) (dtl: idesc (tail_of dk dk2 tl2) t2)
   (abs: dabsent dd)
-  (ftail: fin_t (Ghost.reveal dtl))
-: fin_t (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl))
+  (ftail: fin_t dtl)
+: fin_t (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl)
 = (st: _) (#pm: _) (#v: _)
 {
   partial_rel_cons_eq dd dk2 tl2 dtl pm st v;
-  rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v)
+  rewrite (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v)
     as (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v));
   let x1 = fin_slot dd abs (scons_get dd dk2 tl2 dtl st) #pm #(vfst dk dk2 tl2 v);
   let x2 = ftail (scons_rest dd dk2 tl2 dtl st) #pm #(vsnd dk dk2 tl2 v);
@@ -401,11 +401,11 @@ fn fin_cons
   let res : (t1 & t2) = (x1, x2);
   items_rel_cons_eq dd dk2 tl2 dtl pm x1 x2 v;
   rewrite (drel true dd pm x1 (vfst dk dk2 tl2 v) ** irel true dtl pm x2 (vsnd dk dk2 tl2 v))
-    as (irel true (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm res v);
+    as (irel true (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm res v);
   rewrite (Trade.trade
       (drel true dd pm x1 (vfst dk dk2 tl2 v) ** irel true dtl pm x2 (vsnd dk dk2 tl2 v))
       (slot_rel dd pm (scons_get dd dk2 tl2 dtl st) (vfst dk dk2 tl2 v) ** partial_rel dtl pm (scons_rest dd dk2 tl2 dtl st) (vsnd dk dk2 tl2 v)))
-    as (Trade.trade (irel true (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm res v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) (Ghost.reveal dtl)) pm st v));
+    as (Trade.trade (irel true (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm res v) (partial_rel (id_cons (Ghost.reveal dd) (Ghost.reveal dk2) (Ghost.reveal tl2) dtl) pm st v));
   res
 }
 
@@ -426,12 +426,12 @@ inline_for_extraction
 fn set_any_step
   (#ids: Ghost.erased id_decs)
   (items: Ghost.erased (asn1_gen_items_l ids))
-  (#t: Type0) (di: Ghost.erased (idesc (Ghost.reveal items) t))
-  (disp: disp_t (Ghost.reveal di))
+  (#t: Type0) (di: idesc (Ghost.reveal items) t)
+  (disp: disp_t di)
   (input: S.slice U8.t) (#pm: perm) (#w: Ghost.erased SB.bytes) (#v: Ghost.erased (asn1_sequence_t_core items))
-  (r: S.slice U8.t) (#wr: Ghost.erased SB.bytes) (st: dtuple (Ghost.reveal di)) (rem: SZ.t)
+  (r: S.slice U8.t) (#wr: Ghost.erased SB.bytes) (st: dtuple di) (rem: SZ.t)
   requires loop_inv di pm input w v r wr st rem ** pure (SZ.v rem > 0)
-  returns res: ((S.slice U8.t & dtuple (Ghost.reveal di)) & SZ.t)
+  returns res: ((S.slice U8.t & dtuple di) & SZ.t)
   ensures exists* wr' . loop_inv di pm input w v (fst (fst res)) wr' (snd (fst res)) (snd res) ** pure (SZ.v (snd res) < SZ.v rem)
 {
   unfold (loop_inv di pm input w v r wr st rem);
@@ -482,10 +482,10 @@ inline_for_extraction
 fn set_any_loop
   (#ids: Ghost.erased id_decs)
   (items: Ghost.erased (asn1_gen_items_l ids))
-  (#t: Type0) (di: Ghost.erased (idesc (Ghost.reveal items) t))
-  (none: (x: dtuple (Ghost.reveal di) { x == dnone (Ghost.reveal di) }))
-  (disp: disp_t (Ghost.reveal di))
-  (fin: fin_t (Ghost.reveal di))
+  (#t: Type0) (di: idesc (Ghost.reveal items) t)
+  (none: (x: dtuple di { x == dnone di }))
+  (disp: disp_t di)
+  (fin: fin_t di)
   (input: S.slice U8.t) (#pm: perm) (#w: Ghost.erased SB.bytes) (#v: Ghost.erased (asn1_sequence_t_core items))
   requires S.pts_to input #pm w ** pure (full items w v /\ inv items w w (none_tuple items))
   returns res: t
@@ -536,10 +536,10 @@ fn set_any_parser
   (#ids: Ghost.erased id_decs)
   (items: Ghost.erased (asn1_gen_items_l ids))
   (pf: squash (asn1_set_k_wf ids))
-  (#t: Type0) (di: Ghost.erased (idesc (Ghost.reveal items) t))
-  (none: (x: dtuple (Ghost.reveal di) { x == dnone (Ghost.reveal di) }))
-  (disp: disp_t (Ghost.reveal di))
-  (fin: fin_t (Ghost.reveal di))
+  (#t: Type0) (di: idesc (Ghost.reveal items) t)
+  (none: (x: dtuple di { x == dnone di }))
+  (disp: disp_t di)
+  (fin: fin_t di)
 : aparser #t #(asn1_sequence_t_core (Ghost.reveal items)) (irel true di) #asn1_weak_parser_kind (asn1_content_as_parser (ASN1_SET ids items pf))
 = (input: _) (#pm: _) (#w: _) (#v: _)
 {

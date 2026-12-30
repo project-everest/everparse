@@ -20,7 +20,7 @@ inline_for_extraction
 noeq
 type map_slice_iterator_t
   (impl_elt1: Type0) (impl_elt2: Type0)
-  ([@@@erasable]spec1: Ghost.erased (Iterator.type_spec impl_elt1)) ([@@@erasable]spec2: Ghost.erased (Iterator.type_spec impl_elt2))
+  (spec1: Ghost.erased (Iterator.type_spec impl_elt1)) (spec2: Ghost.erased (Iterator.type_spec impl_elt2))
 : Type0
 = {
   base: (slice (impl_elt1 & impl_elt2));
@@ -173,21 +173,21 @@ fn impl_serialize_map_zero_or_more_slice
   (parse: cbor_parse_t pe vmatch')
   (mk_map_entry: mk_map_entry_t vmatch' vmatch2')
   (insert: cbor_serialize_map_insert_t p pe)
-    (#[@@@erasable]key: Ghost.erased typ)
-    (#[@@@erasable]tkey: Type0)
-    ([@@@erasable]key_eq: Ghost.erased (EqTest.eq_test tkey))
-    (#[@@@erasable]sp1: Ghost.erased (spec key tkey true))
+    (#key: Ghost.erased typ)
+    (#tkey: Type0)
+    (key_eq: Ghost.erased (EqTest.eq_test tkey))
+    (#sp1: Ghost.erased (spec key tkey true))
     (#ikey: Type0)
-    (#[@@@erasable]r1: rel ikey tkey)
+    (#r1: rel ikey tkey)
     (pa1: impl_serialize minl maxl sp1 r1)
-    (#[@@@erasable]value: Ghost.erased typ)
-    (#[@@@erasable]tvalue: Type0)
-    (#[@@@erasable]inj: Ghost.erased bool)
-    (#[@@@erasable]sp2: Ghost.erased (spec value tvalue inj))
+    (#value: Ghost.erased typ)
+    (#tvalue: Type0)
+    (#inj: Ghost.erased bool)
+    (#sp2: Ghost.erased (spec value tvalue inj))
     (#ivalue: Type0)
-    (#[@@@erasable]r2: rel ivalue tvalue)
+    (#r2: rel ivalue tvalue)
     (pa2: impl_serialize minl maxl sp2 r2)
-    (#[@@@erasable]except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
+    (#except: Ghost.erased map_constraint { map_constraint_value_injective key sp2.parser except })
     (va_ex: impl_map_entry_cond vmatch2' except)
 : impl_serialize_map_group p minl maxl #(map_group_filtered_table key value except) #_ #_ #_ (mg_zero_or_more_match_item sp1 sp2 except) #_ (rel_slice_of_table key_eq r1 r2)
 =

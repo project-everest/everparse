@@ -123,7 +123,7 @@ val probed_value
 let unfold_value_spec () : T.Tac unit =
   T.norm [delta_namespace ["SpecTest"];
           delta_only [`%I.as_value_spec; `%I.dtyp_as_value_spec; `%I.action_as_spec; `%I.atomic_action_as_spec;
-                      `%I.as_parser; `%I.dtyp_as_parser; `%I.itype_as_parser; `%I.coerce];
+                      `%I.as_parser; `%I.dtyp_as_parser; `%I.itype_as_parser; `%I.coerce; `%I.coerce_erased];
           zeta; iota; primops]
 
 (* The facts SMT needs about writing `v` to `out`. *)
@@ -215,7 +215,7 @@ let arr_value k out pos l s =
       | [] -> s' == s
       | l' -> s' (Ghost.reveal k) == List.Tot.last l')
     | _ -> False)
-  by (T.norm [delta_only [`%def'__Arr; `%def__Arr; `%dtyp__Store; `%I.coerce; `%I.as_value_spec; `%I.dtyp_as_value_spec;
+  by (T.norm [delta_only [`%def'__Arr; `%def__Arr; `%dtyp__Store; `%I.coerce; `%I.coerce_erased; `%I.as_value_spec; `%I.dtyp_as_value_spec;
                           `%I.mk_dtyp_app; `%I.value_spec_of_binding]; zeta; iota; primops];
       T.apply_lemma (`arr_aux))
 
@@ -330,7 +330,7 @@ let probed_value k dest pos x s =
     match I.as_value_spec "Probed" (def'__Probed k dest ()) pos x s with
     | S.VOk s' -> ok /\ s' (Ghost.reveal k) == S.ptape_tail w
     | S.VErr -> ~ ok)
-  by (T.norm [delta_only [`%def'__Probed; `%def__Probed; `%dtyp__Inner; `%I.coerce;
+  by (T.norm [delta_only [`%def'__Probed; `%def__Probed; `%dtyp__Inner; `%I.coerce; `%I.coerce_erased;
                           `%I.as_value_spec; `%I.dtyp_as_value_spec;
                           `%I.t_probe_then_validate_alt_gen; `%I.t_probe_then_validate_gen;
                           `%I.mk_dtyp_app; `%I.dtyp_as_vspec; `%I.spec_of_binding];

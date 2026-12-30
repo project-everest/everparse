@@ -138,7 +138,7 @@ let bundle_env_extend_typ_with_weak
   (e: bundle_env vmatch)
   (new_name: string)
   (t: typ)
-  ([@@@erasable] t_wf: Ghost.erased (ast0_wf_typ t) {
+  (t_wf: Ghost.erased (ast0_wf_typ t) {
     wf_ast_env_extend_typ_with_weak_pre e.be_ast new_name t t_wf
   })
   (t_wf' : ast0_wf_typ t)
@@ -388,9 +388,9 @@ let impl_bundle_wf_map_group_post
 [@@bundle_attr]
 let impl_bundle_wf_map_group_concat
   (#cbor_t: Type0)
-  (# [@@@erasable] vmatch: (perm -> cbor_t -> cbor -> slprop))
-  ([@@@erasable] cbor_share: share_t vmatch)
-  ([@@@erasable] cbor_gather: gather_t vmatch)
+  (# vmatch: (perm -> cbor_t -> cbor -> slprop))
+  (cbor_share: share_t vmatch)
+  (cbor_gather: gather_t vmatch)
   (env: bundle_env vmatch)
   (#g1: elab_map_group)
   (s1: ast0_wf_parse_map_group g1)

@@ -110,13 +110,13 @@ let impl_serialize_map_group_post_local_to_gen
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_map_group_intro'
-    (#[@@@erasable] t: Ghost.erased det_map_group)
-    (#[@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased det_map_group)
+    (#fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: Gen.impl_serialize_map_group Gen.cbor_det_parse_map Gen.cbor_det_min_length Gen.cbor_det_max_length s r)
 : impl_serialize_map_group s r
 =
@@ -135,13 +135,13 @@ let impl_serialize_map_group_intro = impl_serialize_map_group_intro'
 
 inline_for_extraction noextract [@@noextract_to "krml"]
 fn impl_serialize_map_group_elim'
-    (#[@@@erasable] t: Ghost.erased det_map_group)
-    (#[@@@erasable] fp: Ghost.erased map_constraint)
-    (#[@@@erasable]tgt: Type0)
-    (#[@@@erasable] inj: Ghost.erased bool)
-    (#[@@@erasable] s: Ghost.erased (mg_spec t fp tgt inj))
+    (#t: Ghost.erased det_map_group)
+    (#fp: Ghost.erased map_constraint)
+    (#tgt: Type0)
+    (#inj: Ghost.erased bool)
+    (#s: Ghost.erased (mg_spec t fp tgt inj))
     (#impl_tgt: Type0)
-    (#[@@@erasable] r: rel impl_tgt tgt)
+    (#r: rel impl_tgt tgt)
     (i: impl_serialize_map_group s r)
 : Gen.impl_serialize_map_group Gen.cbor_det_parse_map Gen.cbor_det_min_length Gen.cbor_det_max_length s r
 =
