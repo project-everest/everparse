@@ -27,9 +27,9 @@ pub fn cbor_det_parse <'a>(input: &'a [u8]) ->
     { option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::None }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(len);
-        let input2: &[u8] = _letpattern.0;
-        let rem: &[u8] = _letpattern.1;
+        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let input2: &[u8] = split_result.0;
+        let rem: &[u8] = split_result.1;
         let len1: usize = input2.len();
         let res: crate::cbordetveraux::cbor_raw = crate::cbordetveraux::cbor_parse(input2, len1);
         option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
@@ -56,9 +56,9 @@ pub fn cbor_det_serialize(x: crate::cbordetveraux::cbor_raw, output: &mut [u8]) 
     let len: usize = crate::cbordetveraux::cbor_size(x, output.len());
     if len > 0usize
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = output.split_at_mut(len);
-        let out: &mut [u8] = _letpattern.0;
-        let _rem: &[u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = output.split_at_mut(len);
+        let out: &mut [u8] = split_result.0;
+        let _rem: &[u8] = split_result.1;
         let len·: usize = crate::cbordetveraux::cbor_serialize(x, out);
         option__size_t::Some { v: len· }
     }
@@ -130,8 +130,8 @@ pub fn cbor_det_mk_string <'a>(ty: cbor_det_string_kind, s: &'a [u8]) ->
     let q2: usize = q1.wrapping_div(32768usize);
     let q3: usize = q2.wrapping_div(32768usize);
     let q4: usize = q3.wrapping_div(32768usize);
-    let __anf0: bool = q4 < 16usize;
-    if ! __anf0
+    let tmp: bool = q4 < 16usize;
+    if ! tmp
     { option__CBOR_Pulse_Raw_Type_cbor_raw::None }
     else
     {
@@ -189,8 +189,8 @@ pub fn cbor_det_mk_array <'a>(a: &'a [crate::cbordetveraux::cbor_raw <'a>]) ->
     let q2: usize = q1.wrapping_div(32768usize);
     let q3: usize = q2.wrapping_div(32768usize);
     let q4: usize = q3.wrapping_div(32768usize);
-    let __anf0: bool = q4 < 16usize;
-    if ! __anf0
+    let tmp: bool = q4 < 16usize;
+    if ! tmp
     { option__CBOR_Pulse_Raw_Type_cbor_raw::None }
     else
     {
@@ -215,9 +215,9 @@ pub fn cbor_det_mk_map <'a>(a: &'a mut [crate::cbordetveraux::cbor_map_entry <'a
     let q2: usize = q1.wrapping_div(32768usize);
     let q3: usize = q2.wrapping_div(32768usize);
     let q4: usize = q3.wrapping_div(32768usize);
-    let __anf0: bool = q4 < 16usize;
+    let tmp: bool = q4 < 16usize;
     let bres: bool =
-        if ! __anf0
+        if ! tmp
         { false }
         else
         {

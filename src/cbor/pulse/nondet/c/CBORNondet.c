@@ -5313,8 +5313,10 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
         while (true)
         {
           bool res = pres;
-          bool __anf0 = CBOR_Pulse_Raw_Read_cbor_array_iterator_is_empty_with_depth(pi1);
-          if (!(res && !__anf0))
+          bool
+          cbor_array_iterator_is_empty_with_depth =
+            CBOR_Pulse_Raw_Read_cbor_array_iterator_is_empty_with_depth(pi1);
+          if (!(res && !cbor_array_iterator_is_empty_with_depth))
             break;
           cbor_raw y1 = CBOR_Pulse_Raw_Read_cbor_array_iterator_next_with_depth(&pi1);
           pres =
@@ -5365,8 +5367,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
       while (true)
       {
         bool res0 = pres;
-        bool __anf00 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi2);
-        if (!(res0 && !__anf00))
+        bool is_empty0 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi2);
+        if (!(res0 && !is_empty0))
           break;
         cbor_map_entry x21 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi2);
         cbor_nondet_map_iterator_t pi1 = i2;
@@ -5374,8 +5376,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
         while (true)
         {
           FStar_Pervasives_Native_option__bool res = pres1;
-          bool __anf0 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
-          if (!(res.tag == FStar_Pervasives_Native_None && !__anf0))
+          bool is_empty = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
+          if (!(res.tag == FStar_Pervasives_Native_None && !is_empty))
             break;
           cbor_map_entry x11 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi1);
           if
@@ -5403,8 +5405,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
         while (true)
         {
           bool res0 = pres1;
-          bool __anf00 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi21);
-          if (!(res0 && !__anf00))
+          bool is_empty0 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi21);
+          if (!(res0 && !is_empty0))
             break;
           cbor_map_entry x21 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi21);
           cbor_nondet_map_iterator_t pi1 = i1;
@@ -5412,8 +5414,8 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
           while (true)
           {
             FStar_Pervasives_Native_option__bool res = pres2;
-            bool __anf0 = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
-            if (!(res.tag == FStar_Pervasives_Native_None && !__anf0))
+            bool is_empty = CBOR_Pulse_Raw_Read_cbor_map_iterator_is_empty_with_depth(pi1);
+            if (!(res.tag == FStar_Pervasives_Native_None && !is_empty))
               break;
             cbor_map_entry x11 = CBOR_Pulse_Raw_Read_cbor_map_iterator_next_with_depth(&pi1);
             if
@@ -8984,9 +8986,9 @@ cbor_nondet_parse_bounded_hash(
       return false;
     else
     {
-      bool __anf1 = scratch == NULL;
-      bool __anf01 = hash_scratch == NULL;
-      if (__anf1 || __anf01)
+      bool tmp1 = scratch == NULL;
+      bool tmp2 = hash_scratch == NULL;
+      if (tmp1 || tmp2)
         return false;
       else
       {
@@ -9933,8 +9935,10 @@ cbor_nondet_map_get_multiple(
     while (true)
     {
       size_t i = pi;
-      bool __anf02 = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_is_empty(piter);
-      if (!(i != (size_t)0U && !__anf02))
+      bool
+      cbor_nondet_map_iterator_is_empty_result =
+        CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_is_empty(piter);
+      if (!(i != (size_t)0U && !cbor_nondet_map_iterator_is_empty_result))
         break;
       cbor_map_entry entry = CBOR_Pulse_Raw_Nondet_cbor_nondet_map_iterator_next(&piter);
       size_t pj = (size_t)0U;

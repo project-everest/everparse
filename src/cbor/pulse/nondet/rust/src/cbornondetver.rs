@@ -92,9 +92,9 @@ pub fn cbor_nondet_parse_bounded_sort <'a>(
     }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(len);
-        let inl: &[u8] = _letpattern.0;
-        let inr: &[u8] = _letpattern.1;
+        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let inl: &[u8] = split_result.0;
+        let inr: &[u8] = split_result.1;
         let resl: crate::cbornondetveraux::cbor_raw =
             crate::cbornondetveraux::cbor_nondet_parse_valid(inl, len);
         crate::cbornondetveraux::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
@@ -148,9 +148,9 @@ pub fn cbor_nondet_parse_bounded_hash <'a>(
     }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(len);
-        let inl: &[u8] = _letpattern.0;
-        let inr: &[u8] = _letpattern.1;
+        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let inl: &[u8] = split_result.0;
+        let inr: &[u8] = split_result.1;
         let resl: crate::cbornondetveraux::cbor_raw =
             crate::cbornondetveraux::cbor_nondet_parse_valid(inl, len);
         crate::cbornondetveraux::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
@@ -256,9 +256,9 @@ pub fn cbor_nondet_parse_bounded_sort_alloc <'a>(
     }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(len);
-        let inl: &[u8] = _letpattern.0;
-        let inr: &[u8] = _letpattern.1;
+        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let inl: &[u8] = split_result.0;
+        let inr: &[u8] = split_result.1;
         let resl: crate::cbornondetveraux::cbor_raw =
             crate::cbornondetveraux::cbor_nondet_parse_valid(inl, len);
         crate::cbornondetveraux::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
@@ -401,9 +401,9 @@ pub fn cbor_nondet_parse_bounded_hash_alloc <'a>(
     }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(len);
-        let inl: &[u8] = _letpattern.0;
-        let inr: &[u8] = _letpattern.1;
+        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let inl: &[u8] = split_result.0;
+        let inr: &[u8] = split_result.1;
         let resl: crate::cbornondetveraux::cbor_raw =
             crate::cbornondetveraux::cbor_nondet_parse_valid(inl, len);
         crate::cbornondetveraux::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
@@ -469,8 +469,8 @@ pub fn cbor_nondet_mk_string <'a>(ty: cbor_nondet_string_kind, s: &'a [u8]) ->
     let q2: usize = q1.wrapping_div(32768usize);
     let q3: usize = q2.wrapping_div(32768usize);
     let q4: usize = q3.wrapping_div(32768usize);
-    let __anf0: bool = q4 < 16usize;
-    if ! __anf0
+    let tmp: bool = q4 < 16usize;
+    if ! tmp
     { crate::cbornondetveraux::option__CBOR_Pulse_Raw_Type_cbor_raw::None }
     else
     {
@@ -516,8 +516,8 @@ pub fn cbor_nondet_mk_array <'a>(a: &'a [crate::cbornondetveraux::cbor_raw <'a>]
     let q2: usize = q1.wrapping_div(32768usize);
     let q3: usize = q2.wrapping_div(32768usize);
     let q4: usize = q3.wrapping_div(32768usize);
-    let __anf0: bool = q4 < 16usize;
-    if ! __anf0
+    let tmp: bool = q4 < 16usize;
+    if ! tmp
     { crate::cbornondetveraux::option__CBOR_Pulse_Raw_Type_cbor_raw::None }
     else
     {

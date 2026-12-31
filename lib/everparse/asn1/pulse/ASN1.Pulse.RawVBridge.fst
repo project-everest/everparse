@@ -388,16 +388,20 @@ let dv_bytes (id0: asn1_id_t) (k: asn1_terminal_k) (defl: asn1_key_lit k) (b: as
   asn1_value_enc_nonempty (ASN1.Spec.Raw.Value.rterm id0 k b);
   rb_default_eq id0 k defl b
 
+let half_perm_pos (p: perm) : Lemma (p /. 2.0R >. 0.0R) = ()
+
 ghost
 fn split_dv (id0: asn1_id_t) (k: asn1_terminal_k) (defl: asn1_key_lit k) (sq: squash (ASN1.Spec.Conformance.wf_terminal id0 k /\ In.adb_key_supported k))
 : split_t (raw_vdv k defl) (raw_dv id0 k defl) (f_dv id0 k defl)
 = (pm: perm) (x: asn1_terminal_impl_t k) (y: option (asn1_raw_terminal_t k))
 {
+  half_perm_pos pm;
   default_rel_nd id0 k defl;
   match y {
     None -> {
       unfold (raw_vdv k defl pm x None);
       with p . assert (asn1_raw_terminal_rel k p x (raw_key_of_lit k defl));
+      half_perm_pos p;
       (br_term id0 k).sp p x (raw_key_of_lit k defl);
       dv_bytes id0 k defl (raw_key_of_lit k defl);
       fold (raw_vdv k defl (pm /. 2.0R) x None);
@@ -428,6 +432,7 @@ fn absorb_dv (id0: asn1_id_t) (k: asn1_terminal_k) (defl: asn1_key_lit k) (sq: s
 : absorb_t (raw_vdv k defl) (raw_dv id0 k defl)
 = (p1: perm) (p2: perm) (x: asn1_terminal_impl_t k) (y: option (asn1_raw_terminal_t k)) (w: SB.bytes)
 {
+  half_perm_pos p1;
   default_rel_nd id0 k defl;
   unfold (raw_dv id0 k defl p2 x w);
   with q . assert (raw_default_rel id0 k defl q (Some x) w);

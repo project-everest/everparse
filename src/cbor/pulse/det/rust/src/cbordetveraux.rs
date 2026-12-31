@@ -444,15 +444,15 @@ fn validate_header(input: &[u8], poffset: &mut [usize]) -> bool
         if is_valid
         {
             let off: usize = poffset[0usize];
-            let _letpattern: (&[u8], &[u8]) = input.split_at(offset1);
+            let split_result: (&[u8], &[u8]) = input.split_at(offset1);
             let input·: &[u8] =
                 {
-                    let _input1: &[u8] = _letpattern.0;
-                    let input23: &[u8] = _letpattern.1;
+                    let _input1: &[u8] = split_result.0;
+                    let input23: &[u8] = split_result.1;
                     let consumed: usize = off.wrapping_sub(offset1);
-                    let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                    let input2: &[u8] = _letpattern1.0;
-                    let _input3: &[u8] = _letpattern1.1;
+                    let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                    let input2: &[u8] = split_result1.0;
+                    let _input3: &[u8] = split_result1.1;
                     input2
                 };
             let x: initial_byte_t = read_initial_byte_t(input·);
@@ -467,15 +467,15 @@ fn validate_header(input: &[u8], poffset: &mut [usize]) -> bool
     if is_valid1
     {
         let off: usize = poffset[0usize];
-        let _letpattern: (&[u8], &[u8]) = input.split_at(offset);
+        let split_result: (&[u8], &[u8]) = input.split_at(offset);
         let input·: &[u8] =
             {
-                let _input1: &[u8] = _letpattern.0;
-                let input23: &[u8] = _letpattern.1;
+                let _input1: &[u8] = split_result.0;
+                let input23: &[u8] = split_result.1;
                 let consumed: usize = off.wrapping_sub(offset);
-                let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                let input2: &[u8] = _letpattern1.0;
-                let _input3: &[u8] = _letpattern1.1;
+                let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                let input2: &[u8] = split_result1.0;
+                let _input3: &[u8] = split_result1.1;
                 input2
             };
         let x: initial_byte_t = read_initial_byte_t(input·);
@@ -496,15 +496,15 @@ fn validate_header(input: &[u8], poffset: &mut [usize]) -> bool
                 if is_valid2
                 {
                     let off1: usize = poffset[0usize];
-                    let _letpattern1: (&[u8], &[u8]) = input.split_at(offset3);
+                    let split_result1: (&[u8], &[u8]) = input.split_at(offset3);
                     let input·1: &[u8] =
                         {
-                            let _input1: &[u8] = _letpattern1.0;
-                            let input23: &[u8] = _letpattern1.1;
+                            let _input1: &[u8] = split_result1.0;
+                            let input23: &[u8] = split_result1.1;
                             let consumed: usize = off1.wrapping_sub(offset3);
-                            let _letpattern2: (&[u8], &[u8]) = input23.split_at(consumed);
-                            let input2: &[u8] = _letpattern2.0;
-                            let _input3: &[u8] = _letpattern2.1;
+                            let split_result2: (&[u8], &[u8]) = input23.split_at(consumed);
+                            let input2: &[u8] = split_result2.0;
+                            let _input3: &[u8] = split_result2.1;
                             input2
                         };
                     let x1: u8 = input·1[0usize];
@@ -568,9 +568,9 @@ fn validate_header(input: &[u8], poffset: &mut [usize]) -> bool
 fn read_header(input: &[u8]) ->
     dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
 {
-    let _letpattern: (&[u8], &[u8]) = input.split_at(1usize);
-    let input1: &[u8] = _letpattern.0;
-    let input2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = input.split_at(1usize);
+    let input1: &[u8] = split_result.0;
+    let input2: &[u8] = split_result.1;
     let x1: initial_byte_t = read_initial_byte_t(input1);
     let x2: long_argument =
         if x1.additional_info == additional_info_long_argument_8_bits
@@ -654,15 +654,15 @@ fn read_header(input: &[u8]) ->
 fn jump_header(input: &[u8], offset: usize) -> usize
 {
     let off1: usize = offset.wrapping_add(1usize);
-    let _letpattern: (&[u8], &[u8]) = input.split_at(offset);
+    let split_result: (&[u8], &[u8]) = input.split_at(offset);
     let input·: &[u8] =
         {
-            let _input1: &[u8] = _letpattern.0;
-            let input23: &[u8] = _letpattern.1;
+            let _input1: &[u8] = split_result.0;
+            let input23: &[u8] = split_result.1;
             let consumed: usize = off1.wrapping_sub(offset);
-            let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-            let input2: &[u8] = _letpattern1.0;
-            let _input3: &[u8] = _letpattern1.1;
+            let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+            let input2: &[u8] = split_result1.0;
+            let _input3: &[u8] = split_result1.1;
             input2
         };
     let x: initial_byte_t = read_initial_byte_t(input·);
@@ -681,9 +681,9 @@ fn jump_header(input: &[u8], offset: usize) -> usize
 fn validate_recursive_step_count_leaf(a: &[u8], bound: usize, prem: &mut [usize]) -> bool
 {
     let i: usize = jump_header(a, 0usize);
-    let _letpattern: (&[u8], &[u8]) = a.split_at(i);
-    let input1: &[u8] = _letpattern.0;
-    let _input2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = a.split_at(i);
+    let input1: &[u8] = split_result.0;
+    let _input2: &[u8] = split_result.1;
     let h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument =
         read_header(input1);
     let typ: u8 = get_header_major_type(h);
@@ -694,7 +694,7 @@ fn validate_recursive_step_count_leaf(a: &[u8], bound: usize, prem: &mut [usize]
         let q2: usize = q1.wrapping_div(32768usize);
         let q3: usize = q2.wrapping_div(32768usize);
         let q4: usize = q3.wrapping_div(32768usize);
-        let __anf0: bool =
+        let tmp: bool =
             if q4 >= 16usize
             { true }
             else
@@ -702,7 +702,7 @@ fn validate_recursive_step_count_leaf(a: &[u8], bound: usize, prem: &mut [usize]
                 let b64: u64 = bound as u64;
                 arg64 <= b64
             };
-        if __anf0
+        if tmp
         {
             prem[0usize] = arg64 as usize;
             false
@@ -717,7 +717,7 @@ fn validate_recursive_step_count_leaf(a: &[u8], bound: usize, prem: &mut [usize]
         let q2: usize = q1.wrapping_div(32768usize);
         let q3: usize = q2.wrapping_div(32768usize);
         let q4: usize = q3.wrapping_div(32768usize);
-        let __anf0: bool =
+        let tmp: bool =
             if q4 >= 16usize
             { true }
             else
@@ -725,7 +725,7 @@ fn validate_recursive_step_count_leaf(a: &[u8], bound: usize, prem: &mut [usize]
                 let b64: u64 = bound as u64;
                 arg64 <= b64
             };
-        if __anf0
+        if tmp
         {
             let arg: usize = arg64 as usize;
             if bound.wrapping_sub(arg) < arg
@@ -770,15 +770,15 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                 if is_valid1
                 {
                     let off1: usize = poffset[0usize];
-                    let _letpattern: (&[u8], &[u8]) = input.split_at(offset);
+                    let split_result: (&[u8], &[u8]) = input.split_at(offset);
                     let input·: &[u8] =
                         {
-                            let _input1: &[u8] = _letpattern.0;
-                            let input23: &[u8] = _letpattern.1;
+                            let _input1: &[u8] = split_result.0;
+                            let input23: &[u8] = split_result.1;
                             let consumed: usize = off1.wrapping_sub(offset);
-                            let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                            let input2: &[u8] = _letpattern1.0;
-                            let _input3: &[u8] = _letpattern1.1;
+                            let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                            let input2: &[u8] = split_result1.0;
+                            let _input3: &[u8] = split_result1.1;
                             input2
                         };
                     let
@@ -798,7 +798,7 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                         let q2: usize = q1.wrapping_div(32768usize);
                         let q3: usize = q2.wrapping_div(32768usize);
                         let q4: usize = q3.wrapping_div(32768usize);
-                        let __anf0: bool =
+                        let tmp: bool =
                             if q4 >= 16usize
                             { true }
                             else
@@ -807,7 +807,7 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                                 argument_as_uint64(x._1, x._2) <= b64
                             };
                         let is_valid: bool =
-                            if __anf0
+                            if tmp
                             {
                                 poffset[0usize] =
                                     offset2.wrapping_add(argument_as_uint64(x._1, x._2) as usize);
@@ -818,15 +818,15 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
                         if is_valid
                         {
                             let off2: usize = poffset[0usize];
-                            let _letpattern1: (&[u8], &[u8]) = input.split_at(offset1);
+                            let split_result1: (&[u8], &[u8]) = input.split_at(offset1);
                             let x1: &[u8] =
                                 {
-                                    let _input1: &[u8] = _letpattern1.0;
-                                    let input23: &[u8] = _letpattern1.1;
+                                    let _input1: &[u8] = split_result1.0;
+                                    let input23: &[u8] = split_result1.1;
                                     let consumed: usize = off2.wrapping_sub(offset1);
-                                    let _letpattern2: (&[u8], &[u8]) = input23.split_at(consumed);
-                                    let input2: &[u8] = _letpattern2.0;
-                                    let _input3: &[u8] = _letpattern2.1;
+                                    let split_result2: (&[u8], &[u8]) = input23.split_at(consumed);
+                                    let input2: &[u8] = split_result2.0;
+                                    let _input3: &[u8] = split_result2.1;
                                     input2
                                 };
                             if get_header_major_type(x) == cbor_major_type_byte_string
@@ -847,15 +847,15 @@ fn validate_raw_data_item(input: &[u8], poffset: &mut [usize]) -> bool
             else
             {
                 let offset1: usize = poffset[0usize];
-                let _letpattern: (&[u8], &[u8]) = input.split_at(off);
+                let split_result: (&[u8], &[u8]) = input.split_at(off);
                 let input1: &[u8] =
                     {
-                        let _input1: &[u8] = _letpattern.0;
-                        let input23: &[u8] = _letpattern.1;
+                        let _input1: &[u8] = split_result.0;
+                        let input23: &[u8] = split_result.1;
                         let consumed: usize = offset1.wrapping_sub(off);
-                        let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                        let input2: &[u8] = _letpattern1.0;
-                        let _input3: &[u8] = _letpattern1.1;
+                        let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                        let input2: &[u8] = split_result1.0;
+                        let _input3: &[u8] = split_result1.1;
                         input2
                     };
                 let bound: usize = input.len().wrapping_sub(off).wrapping_sub(n);
@@ -897,9 +897,9 @@ fn impl_remaining_data_items_header(
 fn jump_recursive_step_count_leaf(a: &[u8]) -> usize
 {
     let i: usize = jump_header(a, 0usize);
-    let _letpattern: (&[u8], &[u8]) = a.split_at(i);
-    let input1: &[u8] = _letpattern.0;
-    let _input2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = a.split_at(i);
+    let input1: &[u8] = split_result.0;
+    let _input2: &[u8] = split_result.1;
     let h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument =
         read_header(input1);
     impl_remaining_data_items_header(h)
@@ -914,15 +914,15 @@ fn jump_raw_data_item(input: &[u8], offset: usize) -> usize
     {
         let off: usize = (&poffset)[0usize];
         let off1: usize = jump_header(input, off);
-        let _letpattern: (&[u8], &[u8]) = input.split_at(off);
+        let split_result: (&[u8], &[u8]) = input.split_at(off);
         let input·: &[u8] =
             {
-                let _input1: &[u8] = _letpattern.0;
-                let input23: &[u8] = _letpattern.1;
+                let _input1: &[u8] = split_result.0;
+                let input23: &[u8] = split_result.1;
                 let consumed: usize = off1.wrapping_sub(off);
-                let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                let input2: &[u8] = _letpattern1.0;
-                let _input3: &[u8] = _letpattern1.1;
+                let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                let input2: &[u8] = split_result1.0;
+                let _input3: &[u8] = split_result1.1;
                 input2
             };
         let
@@ -938,15 +938,15 @@ fn jump_raw_data_item(input: &[u8], offset: usize) -> usize
             else
             { off1 };
         (&mut poffset)[0usize] = off11;
-        let _letpattern1: (&[u8], &[u8]) = input.split_at(off);
+        let split_result1: (&[u8], &[u8]) = input.split_at(off);
         let input1: &[u8] =
             {
-                let _input1: &[u8] = _letpattern1.0;
-                let input23: &[u8] = _letpattern1.1;
+                let _input1: &[u8] = split_result1.0;
+                let input23: &[u8] = split_result1.1;
                 let consumed: usize = off11.wrapping_sub(off);
-                let _letpattern2: (&[u8], &[u8]) = input23.split_at(consumed);
-                let input2: &[u8] = _letpattern2.0;
-                let _input3: &[u8] = _letpattern2.1;
+                let split_result2: (&[u8], &[u8]) = input23.split_at(consumed);
+                let input2: &[u8] = split_result2.0;
+                let _input3: &[u8] = split_result2.1;
                 input2
             };
         let n: usize = (&pn)[0usize];
@@ -1017,11 +1017,11 @@ fn cbor_read <'a>(input: &'a [u8]) -> cbor_raw <'a>
             };
             1usize];
     let i: usize = jump_header(input, 0usize);
-    let _letpattern: (&[u8], &[u8]) = input.split_at(i);
+    let split_result: (&[u8], &[u8]) = input.split_at(i);
     let pc: &[u8] =
         {
-            let ph1: &[u8] = _letpattern.0;
-            let outc: &[u8] = _letpattern.1;
+            let ph1: &[u8] = split_result.0;
+            let outc: &[u8] = split_result.1;
             let
             h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
             =
@@ -1155,11 +1155,11 @@ fn impl_raw_uint64_optimal(x: raw_uint64) -> bool
 fn cbor_raw_ints_optimal(a: &[u8]) -> bool
 {
     let i: usize = jump_header(a, 0usize);
-    let _letpattern: (&[u8], &[u8]) = a.split_at(i);
+    let split_result: (&[u8], &[u8]) = a.split_at(i);
     let input1: &[u8] =
         {
-            let input1: &[u8] = _letpattern.0;
-            let _input2: &[u8] = _letpattern.1;
+            let input1: &[u8] = split_result.0;
+            let _input2: &[u8] = split_result.1;
             input1
         };
     let h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument =
@@ -1192,9 +1192,9 @@ fn impl_deterministically_encoded_cbor_map_key_order(a1: &[u8], a2: &[u8]) -> bo
 fn cbor_raw_sorted(a: &[u8]) -> bool
 {
     let i: usize = jump_header(a, 0usize);
-    let _letpattern: (&[u8], &[u8]) = a.split_at(i);
-    let input1: &[u8] = _letpattern.0;
-    let input2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = a.split_at(i);
+    let input1: &[u8] = split_result.0;
+    let input2: &[u8] = split_result.1;
     let h: dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument =
         read_header(input1);
     if get_header_major_type(h) == cbor_major_type_map
@@ -1212,23 +1212,23 @@ fn cbor_raw_sorted(a: &[u8]) -> bool
                 { argument_as_uint64(h._1, h._2) as usize }
                 else
                 { 0usize };
-            let _letpattern1: (&[u8], &[u8]) = input2.split_at(i1);
+            let split_result1: (&[u8], &[u8]) = input2.split_at(i1);
             let input3: &[u8] =
                 {
-                    let _input11: &[u8] = _letpattern1.0;
-                    let input21: &[u8] = _letpattern1.1;
+                    let _input11: &[u8] = split_result1.0;
+                    let input21: &[u8] = split_result1.1;
                     input21
                 };
             let i2: usize = jump_raw_data_item(input3, 0usize);
-            let _letpattern2: (&[u8], &[u8]) = input3.split_at(i2);
-            let hd4: &[u8] = _letpattern2.0;
-            let input4: &[u8] = _letpattern2.1;
+            let split_result2: (&[u8], &[u8]) = input3.split_at(i2);
+            let hd4: &[u8] = split_result2.0;
+            let input4: &[u8] = split_result2.1;
             let i3: usize = jump_raw_data_item(input4, 0usize);
-            let _letpattern3: (&[u8], &[u8]) = input4.split_at(i3);
+            let split_result3: (&[u8], &[u8]) = input4.split_at(i3);
             let input5: &[u8] =
                 {
-                    let _hd: &[u8] = _letpattern3.0;
-                    let tl: &[u8] = _letpattern3.1;
+                    let _hd: &[u8] = split_result3.0;
+                    let tl: &[u8] = split_result3.1;
                     tl
                 };
             let mut pkey: [&[u8]; 1] = [hd4; 1usize];
@@ -1241,19 +1241,19 @@ fn cbor_raw_sorted(a: &[u8]) -> bool
             {
                 let tail: &[u8] = (&ptail)[0usize];
                 let i4: usize = jump_raw_data_item(tail, 0usize);
-                let _letpattern4: (&[u8], &[u8]) = tail.split_at(i4);
-                let key2: &[u8] = _letpattern4.0;
-                let tail2: &[u8] = _letpattern4.1;
+                let split_result4: (&[u8], &[u8]) = tail.split_at(i4);
+                let key2: &[u8] = split_result4.0;
+                let tail2: &[u8] = split_result4.1;
                 let res: bool =
                     impl_deterministically_encoded_cbor_map_key_order((&pkey)[0usize], key2);
                 if res
                 {
                     let i5: usize = jump_raw_data_item(tail2, 0usize);
-                    let _letpattern5: (&[u8], &[u8]) = tail2.split_at(i5);
+                    let split_result5: (&[u8], &[u8]) = tail2.split_at(i5);
                     let tail·: &[u8] =
                         {
-                            let _hd: &[u8] = _letpattern5.0;
-                            let tl: &[u8] = _letpattern5.1;
+                            let _hd: &[u8] = split_result5.0;
+                            let tl: &[u8] = split_result5.1;
                             tl
                         };
                     (&mut pkey)[0usize] = key2;
@@ -1278,15 +1278,15 @@ fn cbor_validate_det·(input: &[u8]) -> usize
     { len }
     else
     {
-        let _letpattern: (&[u8], &[u8]) = input.split_at(0usize);
+        let split_result: (&[u8], &[u8]) = input.split_at(0usize);
         let input1: &[u8] =
             {
-                let _input1: &[u8] = _letpattern.0;
-                let input23: &[u8] = _letpattern.1;
+                let _input1: &[u8] = split_result.0;
+                let input23: &[u8] = split_result.1;
                 let consumed: usize = len.wrapping_sub(0usize);
-                let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-                let input2: &[u8] = _letpattern1.0;
-                let _input3: &[u8] = _letpattern1.1;
+                let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+                let input2: &[u8] = split_result1.0;
+                let _input3: &[u8] = split_result1.1;
                 input2
             };
         let mut pn: [usize; 1] = [1usize; 1usize];
@@ -1303,15 +1303,15 @@ fn cbor_validate_det·(input: &[u8]) -> usize
             else
             {
                 let off1: usize = jump_header(pi, 0usize);
-                let _letpattern1: (&[u8], &[u8]) = pi.split_at(0usize);
+                let split_result1: (&[u8], &[u8]) = pi.split_at(0usize);
                 let input·: &[u8] =
                     {
-                        let _input11: &[u8] = _letpattern1.0;
-                        let input23: &[u8] = _letpattern1.1;
+                        let _input11: &[u8] = split_result1.0;
+                        let input23: &[u8] = split_result1.1;
                         let consumed: usize = off1.wrapping_sub(0usize);
-                        let _letpattern2: (&[u8], &[u8]) = input23.split_at(consumed);
-                        let input2: &[u8] = _letpattern2.0;
-                        let _input3: &[u8] = _letpattern2.1;
+                        let split_result2: (&[u8], &[u8]) = input23.split_at(consumed);
+                        let input2: &[u8] = split_result2.0;
+                        let _input3: &[u8] = split_result2.1;
                         input2
                     };
                 let
@@ -1327,9 +1327,9 @@ fn cbor_validate_det·(input: &[u8]) -> usize
                     { off1.wrapping_add(argument_as_uint64(x._1, x._2) as usize) }
                     else
                     { off1 };
-                let _letpattern2: (&[u8], &[u8]) = pi.split_at(i);
-                let ph: &[u8] = _letpattern2.0;
-                let pc: &[u8] = _letpattern2.1;
+                let split_result2: (&[u8], &[u8]) = pi.split_at(i);
+                let ph: &[u8] = split_result2.0;
+                let pc: &[u8] = split_result2.1;
                 let unused: usize = pc.len();
                 crate::lowstar::ignore::ignore::<usize>(unused);
                 let count: usize = jump_recursive_step_count_leaf(ph);
@@ -1356,15 +1356,15 @@ fn cbor_validate_det·(input: &[u8]) -> usize
                 else
                 {
                     let off1: usize = jump_header(pi, 0usize);
-                    let _letpattern1: (&[u8], &[u8]) = pi.split_at(0usize);
+                    let split_result1: (&[u8], &[u8]) = pi.split_at(0usize);
                     let input·: &[u8] =
                         {
-                            let _input11: &[u8] = _letpattern1.0;
-                            let input23: &[u8] = _letpattern1.1;
+                            let _input11: &[u8] = split_result1.0;
+                            let input23: &[u8] = split_result1.1;
                             let consumed: usize = off1.wrapping_sub(0usize);
-                            let _letpattern2: (&[u8], &[u8]) = input23.split_at(consumed);
-                            let input2: &[u8] = _letpattern2.0;
-                            let _input3: &[u8] = _letpattern2.1;
+                            let split_result2: (&[u8], &[u8]) = input23.split_at(consumed);
+                            let input2: &[u8] = split_result2.0;
+                            let _input3: &[u8] = split_result2.1;
                             input2
                         };
                     let
@@ -1380,9 +1380,9 @@ fn cbor_validate_det·(input: &[u8]) -> usize
                         { off1.wrapping_add(argument_as_uint64(x._1, x._2) as usize) }
                         else
                         { off1 };
-                    let _letpattern2: (&[u8], &[u8]) = pi.split_at(i);
-                    let ph: &[u8] = _letpattern2.0;
-                    let pc: &[u8] = _letpattern2.1;
+                    let split_result2: (&[u8], &[u8]) = pi.split_at(i);
+                    let ph: &[u8] = split_result2.0;
+                    let pc: &[u8] = split_result2.1;
                     let unused: usize = pc.len();
                     crate::lowstar::ignore::ignore::<usize>(unused);
                     let count: usize = jump_recursive_step_count_leaf(ph);
@@ -1400,15 +1400,15 @@ pub(crate) fn cbor_validate_det(input: &[u8]) -> usize { cbor_validate_det·(inp
 
 pub(crate) fn cbor_parse <'a>(input: &'a [u8], len: usize) -> cbor_raw <'a>
 {
-    let _letpattern: (&[u8], &[u8]) = input.split_at(0usize);
+    let split_result: (&[u8], &[u8]) = input.split_at(0usize);
     let input1: &[u8] =
         {
-            let _input1: &[u8] = _letpattern.0;
-            let input23: &[u8] = _letpattern.1;
+            let _input1: &[u8] = split_result.0;
+            let input23: &[u8] = split_result.1;
             let consumed: usize = len.wrapping_sub(0usize);
-            let _letpattern1: (&[u8], &[u8]) = input23.split_at(consumed);
-            let input2: &[u8] = _letpattern1.0;
-            let _input3: &[u8] = _letpattern1.1;
+            let split_result1: (&[u8], &[u8]) = input23.split_at(consumed);
+            let input2: &[u8] = split_result1.0;
+            let _input3: &[u8] = split_result1.1;
             input2
         };
     cbor_read(input1)
@@ -1433,19 +1433,19 @@ pub(crate) fn cbor_raw_map_insert(out: &mut [u8], off2: usize, off3: usize) -> b
     (&pres)[0usize] == cbor_raw_map_insert_result::CInProgress && (&poff)[0usize] < off2
     {
         let off: usize = (&poff)[0usize];
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(off);
-        let _out1: &[u8] = _letpattern.0;
-        let out2kv: &mut [u8] = _letpattern.1;
-        let _letpattern1: (&[u8], &[u8]) = out2kv.split_at(off2.wrapping_sub(off));
-        let out2: &[u8] = _letpattern1.0;
-        let outkv: &[u8] = _letpattern1.1;
-        let _letpattern2: (&[u8], &[u8]) = outkv.split_at(off3.wrapping_sub(off2));
-        let outk: &[u8] = _letpattern2.0;
-        let _outv: &[u8] = _letpattern2.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(off);
+        let _out1: &[u8] = split_result.0;
+        let out2kv: &mut [u8] = split_result.1;
+        let split_result1: (&[u8], &[u8]) = out2kv.split_at(off2.wrapping_sub(off));
+        let out2: &[u8] = split_result1.0;
+        let outkv: &[u8] = split_result1.1;
+        let split_result2: (&[u8], &[u8]) = outkv.split_at(off3.wrapping_sub(off2));
+        let outk: &[u8] = split_result2.0;
+        let _outv: &[u8] = split_result2.1;
         let offk: usize = cbor_jump(out2, 0usize);
-        let _letpattern3: (&[u8], &[u8]) = out2.split_at(offk);
-        let outk·: &[u8] = _letpattern3.0;
-        let outvq: &[u8] = _letpattern3.1;
+        let split_result3: (&[u8], &[u8]) = out2.split_at(offk);
+        let outk·: &[u8] = split_result3.0;
+        let outvq: &[u8] = split_result3.1;
         let c: i16 = lex_compare_bytes(outk·, outk);
         if c < 0i16
         {
@@ -1506,9 +1506,9 @@ fn cbor_serialized_array_iterator_next_with_depth <'b, 'a>(
     <'a>
 {
     let i1: usize = jump_raw_data_item(i.s, 0usize);
-    let _letpattern: (&[u8], &[u8]) = (i.s).split_at(i1);
-    let s1: &[u8] = _letpattern.0;
-    let s2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = (i.s).split_at(i1);
+    let s1: &[u8] = split_result.0;
+    let s2: &[u8] = split_result.1;
     let res: cbor_raw = cbor_read(s1);
     let i·: cbor_raw_serialized_iterator =
         cbor_raw_serialized_iterator { s: s2, len: (i.len).wrapping_sub(1u64) };
@@ -1544,15 +1544,15 @@ fn cbor_serialized_map_iterator_next_with_depth <'b, 'a>(
 {
     let off1: usize = jump_raw_data_item(i.s, 0usize);
     let i1: usize = jump_raw_data_item(i.s, off1);
-    let _letpattern: (&[u8], &[u8]) = (i.s).split_at(i1);
-    let s1: &[u8] = _letpattern.0;
-    let s2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = (i.s).split_at(i1);
+    let s1: &[u8] = split_result.0;
+    let s2: &[u8] = split_result.1;
     let i2: usize = jump_raw_data_item(s1, 0usize);
-    let _letpattern1: (&[u8], &[u8]) = s1.split_at(i2);
+    let split_result1: (&[u8], &[u8]) = s1.split_at(i2);
     let res: cbor_map_entry =
         {
-            let s11: &[u8] = _letpattern1.0;
-            let s21: &[u8] = _letpattern1.1;
+            let s11: &[u8] = split_result1.0;
+            let s21: &[u8] = split_result1.1;
             let res1: cbor_raw = cbor_read(s11);
             let res2: cbor_raw = cbor_read(s21);
             cbor_map_entry { cbor_map_entry_key: res1, cbor_map_entry_value: res2 }
@@ -1573,9 +1573,9 @@ fn cbor_serialized_array_iterator_next <'b, 'a>(
     <'a>
 {
     let i1: usize = jump_raw_data_item(i.s, 0usize);
-    let _letpattern: (&[u8], &[u8]) = (i.s).split_at(i1);
-    let s1: &[u8] = _letpattern.0;
-    let s2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = (i.s).split_at(i1);
+    let s1: &[u8] = split_result.0;
+    let s2: &[u8] = split_result.1;
     let res: cbor_raw = cbor_read(s1);
     let i·: cbor_raw_serialized_iterator =
         cbor_raw_serialized_iterator { s: s2, len: (i.len).wrapping_sub(1u64) };
@@ -1602,11 +1602,11 @@ fn cbor_serialized_array_item <'a>(c: cbor_serialized <'a>, i: u64) -> cbor_raw 
         let res: &[u8] = (&pres)[0usize];
         let i1: usize = (&pi)[0usize];
         let i2: usize = jump_raw_data_item(res, 0usize);
-        let _letpattern: (&[u8], &[u8]) = res.split_at(i2);
+        let split_result: (&[u8], &[u8]) = res.split_at(i2);
         let res2: &[u8] =
             {
-                let _input1: &[u8] = _letpattern.0;
-                let input2: &[u8] = _letpattern.1;
+                let _input1: &[u8] = split_result.0;
+                let input2: &[u8] = split_result.1;
                 input2
             };
         (&mut pi)[0usize] = i1.wrapping_add(1usize);
@@ -1614,11 +1614,11 @@ fn cbor_serialized_array_item <'a>(c: cbor_serialized <'a>, i: u64) -> cbor_raw 
     };
     let res: &[u8] = (&pres)[0usize];
     let i1: usize = jump_raw_data_item(res, 0usize);
-    let _letpattern: (&[u8], &[u8]) = res.split_at(i1);
+    let split_result: (&[u8], &[u8]) = res.split_at(i1);
     let elt: &[u8] =
         {
-            let input1: &[u8] = _letpattern.0;
-            let _input2: &[u8] = _letpattern.1;
+            let input1: &[u8] = split_result.0;
+            let _input2: &[u8] = split_result.1;
             input1
         };
     cbor_read(elt)
@@ -1633,15 +1633,15 @@ fn cbor_serialized_map_iterator_next <'b, 'a>(
 {
     let off1: usize = jump_raw_data_item(i.s, 0usize);
     let i1: usize = jump_raw_data_item(i.s, off1);
-    let _letpattern: (&[u8], &[u8]) = (i.s).split_at(i1);
-    let s1: &[u8] = _letpattern.0;
-    let s2: &[u8] = _letpattern.1;
+    let split_result: (&[u8], &[u8]) = (i.s).split_at(i1);
+    let s1: &[u8] = split_result.0;
+    let s2: &[u8] = split_result.1;
     let i2: usize = jump_raw_data_item(s1, 0usize);
-    let _letpattern1: (&[u8], &[u8]) = s1.split_at(i2);
+    let split_result1: (&[u8], &[u8]) = s1.split_at(i2);
     let res: cbor_map_entry =
         {
-            let s11: &[u8] = _letpattern1.0;
-            let s21: &[u8] = _letpattern1.1;
+            let s11: &[u8] = split_result1.0;
+            let s21: &[u8] = split_result1.1;
             let res1: cbor_raw = cbor_read(s11);
             let res2: cbor_raw = cbor_read(s21);
             cbor_map_entry { cbor_map_entry_key: res1, cbor_map_entry_value: res2 }
@@ -1757,11 +1757,11 @@ pub(crate) fn cbor_array_iterator_next <'b, 'a>(
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
               let res: cbor_raw = i[0usize];
-              let _letpattern: (&[cbor_raw], &[cbor_raw]) = i.split_at(1usize);
+              let split_result: (&[cbor_raw], &[cbor_raw]) = i.split_at(1usize);
               let s·: &[cbor_raw] =
                   {
-                      let _s1: &[cbor_raw] = _letpattern.0;
-                      let s2: &[cbor_raw] = _letpattern.1;
+                      let _s1: &[cbor_raw] = split_result.0;
+                      let s2: &[cbor_raw] = split_result.1;
                       s2
                   };
               pi[0usize] =
@@ -1799,9 +1799,9 @@ pub(crate) fn cbor_array_iterator_truncate <'a>(
     {
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: c· } =>
           {
-              let _letpattern: (&[cbor_raw], &[cbor_raw]) = c·.split_at(len as usize);
-              let sl1: &[cbor_raw] = _letpattern.0;
-              let _sl2: &[cbor_raw] = _letpattern.1;
+              let split_result: (&[cbor_raw], &[cbor_raw]) = c·.split_at(len as usize);
+              let sl1: &[cbor_raw] = split_result.0;
+              let _sl2: &[cbor_raw] = split_result.1;
               cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Slice { _0: sl1 }
           },
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw::CBOR_Raw_Iterator_Serialized { _0: c· } =>
@@ -1872,11 +1872,11 @@ pub(crate) fn cbor_map_iterator_next <'b, 'a>(
         cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry::CBOR_Raw_Iterator_Slice { _0: i } =>
           {
               let res: cbor_map_entry = i[0usize];
-              let _letpattern: (&[cbor_map_entry], &[cbor_map_entry]) = i.split_at(1usize);
+              let split_result: (&[cbor_map_entry], &[cbor_map_entry]) = i.split_at(1usize);
               let s·: &[cbor_map_entry] =
                   {
-                      let _s1: &[cbor_map_entry] = _letpattern.0;
-                      let s2: &[cbor_map_entry] = _letpattern.1;
+                      let _s1: &[cbor_map_entry] = split_result.0;
+                      let s2: &[cbor_map_entry] = split_result.1;
                       s2
                   };
               pi[0usize] =
@@ -2189,12 +2189,12 @@ fn cbor_compare_with_depth(x1: cbor_raw, x2: cbor_raw) -> i16
                                     =>
                                       {
                                           let res: cbor_raw = i[0usize];
-                                          let _letpattern: (&[cbor_raw], &[cbor_raw]) =
+                                          let split_result: (&[cbor_raw], &[cbor_raw]) =
                                               i.split_at(1usize);
                                           let s·: &[cbor_raw] =
                                               {
-                                                  let _s1: &[cbor_raw] = _letpattern.0;
-                                                  let s2: &[cbor_raw] = _letpattern.1;
+                                                  let _s1: &[cbor_raw] = split_result.0;
+                                                  let s2: &[cbor_raw] = split_result.1;
                                                   s2
                                               };
                                           (&mut pi1)[0usize] =
@@ -2215,12 +2215,12 @@ fn cbor_compare_with_depth(x1: cbor_raw, x2: cbor_raw) -> i16
                                     =>
                                       {
                                           let res: cbor_raw = i[0usize];
-                                          let _letpattern: (&[cbor_raw], &[cbor_raw]) =
+                                          let split_result: (&[cbor_raw], &[cbor_raw]) =
                                               i.split_at(1usize);
                                           let s·: &[cbor_raw] =
                                               {
-                                                  let _s1: &[cbor_raw] = _letpattern.0;
-                                                  let s2: &[cbor_raw] = _letpattern.1;
+                                                  let _s1: &[cbor_raw] = split_result.0;
+                                                  let s2: &[cbor_raw] = split_result.1;
                                                   s2
                                               };
                                           (&mut pi2)[0usize] =
@@ -2359,12 +2359,12 @@ fn cbor_compare_with_depth(x1: cbor_raw, x2: cbor_raw) -> i16
                                     =>
                                       {
                                           let res: cbor_map_entry = i[0usize];
-                                          let _letpattern: (&[cbor_map_entry], &[cbor_map_entry]) =
+                                          let split_result: (&[cbor_map_entry], &[cbor_map_entry]) =
                                               i.split_at(1usize);
                                           let s·: &[cbor_map_entry] =
                                               {
-                                                  let _s1: &[cbor_map_entry] = _letpattern.0;
-                                                  let s2: &[cbor_map_entry] = _letpattern.1;
+                                                  let _s1: &[cbor_map_entry] = split_result.0;
+                                                  let s2: &[cbor_map_entry] = split_result.1;
                                                   s2
                                               };
                                           (&mut pi1)[0usize] =
@@ -2385,12 +2385,12 @@ fn cbor_compare_with_depth(x1: cbor_raw, x2: cbor_raw) -> i16
                                     =>
                                       {
                                           let res: cbor_map_entry = i[0usize];
-                                          let _letpattern: (&[cbor_map_entry], &[cbor_map_entry]) =
+                                          let split_result: (&[cbor_map_entry], &[cbor_map_entry]) =
                                               i.split_at(1usize);
                                           let s·: &[cbor_map_entry] =
                                               {
-                                                  let _s1: &[cbor_map_entry] = _letpattern.0;
-                                                  let s2: &[cbor_map_entry] = _letpattern.1;
+                                                  let _s1: &[cbor_map_entry] = split_result.0;
+                                                  let s2: &[cbor_map_entry] = split_result.1;
                                                   s2
                                               };
                                           (&mut pi2)[0usize] =
@@ -3253,12 +3253,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                     _ => panic!("Incomplete pattern matching")
                 };
             let length: usize = x2·.len();
-            let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-            let _sp11: &[u8] = _letpattern.0;
-            let sp12: &mut [u8] = _letpattern.1;
-            let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-            let sp21: &mut [u8] = _letpattern1.0;
-            let _sp22: &[u8] = _letpattern1.1;
+            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+            let _sp11: &[u8] = split_result.0;
+            let sp12: &mut [u8] = split_result.1;
+            let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+            let sp21: &mut [u8] = split_result1.0;
+            let _sp22: &[u8] = split_result1.1;
             sp21.copy_from_slice(x2·);
             res1.wrapping_add(length)
         }
@@ -3306,12 +3306,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }
@@ -3361,12 +3361,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }
@@ -3393,12 +3393,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }
@@ -3425,12 +3425,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                     _ => panic!("Incomplete pattern matching")
                 };
             let length: usize = x2·.len();
-            let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-            let _sp11: &[u8] = _letpattern.0;
-            let sp12: &mut [u8] = _letpattern.1;
-            let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-            let sp21: &mut [u8] = _letpattern1.0;
-            let _sp22: &[u8] = _letpattern1.1;
+            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+            let _sp11: &[u8] = split_result.0;
+            let sp12: &mut [u8] = split_result.1;
+            let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+            let sp21: &mut [u8] = split_result1.0;
+            let _sp22: &[u8] = split_result1.1;
             sp21.copy_from_slice(x2·);
             res1.wrapping_add(length)
         }
@@ -3447,12 +3447,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }
@@ -3470,12 +3470,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }
@@ -3500,12 +3500,12 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                         _ => panic!("Incomplete pattern matching")
                     };
                 let length: usize = x2·.len();
-                let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
-                let _sp11: &[u8] = _letpattern.0;
-                let sp12: &mut [u8] = _letpattern.1;
-                let _letpattern1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
-                let sp21: &mut [u8] = _letpattern1.0;
-                let _sp22: &[u8] = _letpattern1.1;
+                let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(res1);
+                let _sp11: &[u8] = split_result.0;
+                let sp12: &mut [u8] = split_result.1;
+                let split_result1: (&mut [u8], &mut [u8]) = sp12.split_at_mut(length);
+                let sp21: &mut [u8] = split_result1.0;
+                let _sp22: &[u8] = split_result1.1;
                 sp21.copy_from_slice(x2·);
                 res1.wrapping_add(length)
             }

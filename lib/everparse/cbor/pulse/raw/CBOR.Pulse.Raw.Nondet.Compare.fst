@@ -308,7 +308,8 @@ ensures
   while (
     let res = !pres;
     let i1 = !pi1;
-    (None? res && not (Read.cbor_map_iterator_is_empty_with_depth (nat_pred depth) i1))
+    let is_empty = Read.cbor_map_iterator_is_empty_with_depth (nat_pred depth) i1;
+    (None? res && not is_empty)
   ) invariant exists* gi1 l1 res m . (
     pts_to pi1 gi1 **
     pts_to pmeasure m **
@@ -384,7 +385,8 @@ ensures
   while (
     let res = !pres;
     let i2 = !pi2;
-    (res && not (Read.cbor_map_iterator_is_empty_with_depth (nat_pred depth) i2))
+    let is_empty = Read.cbor_map_iterator_is_empty_with_depth (nat_pred depth) i2;
+    (res && not is_empty)
   ) invariant exists* gi2 l2 res m . (
     Read.cbor_map_iterator_match_with_depth (nat_pred depth) p1 i1 v1 **
     pts_to pi2 gi2 **

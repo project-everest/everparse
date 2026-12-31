@@ -81,10 +81,12 @@ serialize_bool(c: bool, out: &mut [u8]) ->
         <=
         crate::cbordetveraux::simple_value_true
         {
-            let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+            let
+            cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw
+            =
                 crate::cbordetver::cbor_det_mk_simple_value(crate::cbordetveraux::simple_value_true);
             let x: crate::cbordetveraux::cbor_raw =
-                match _letpattern
+                match cbor_det_mk_simple_value_result
                 {
                     crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
                     _ => panic!("Incomplete pattern matching")
@@ -110,10 +112,12 @@ serialize_bool(c: bool, out: &mut [u8]) ->
     <=
     crate::cbordetveraux::simple_value_false
     {
-        let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+        let
+        cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw
+        =
             crate::cbordetver::cbor_det_mk_simple_value(crate::cbordetveraux::simple_value_false);
         let x: crate::cbordetveraux::cbor_raw =
-            match _letpattern
+            match cbor_det_mk_simple_value_result
             {
                 crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
                 _ => panic!("Incomplete pattern matching")
@@ -344,10 +348,10 @@ pub fn
 serialize_undefined(out: &mut [u8]) ->
     usize
 {
-    let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+    let cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
         crate::cbordetver::cbor_det_mk_simple_value(23u8);
     let c1: crate::cbordetveraux::cbor_raw =
-        match _letpattern
+        match cbor_det_mk_simple_value_result
         {
             crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
             _ => panic!("Incomplete pattern matching")
@@ -431,10 +435,10 @@ pub fn
 serialize_nil(out: &mut [u8]) ->
     usize
 {
-    let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+    let cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
         crate::cbordetver::cbor_det_mk_simple_value(22u8);
     let c1: crate::cbordetveraux::cbor_raw =
-        match _letpattern
+        match cbor_det_mk_simple_value_result
         {
             crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
             _ => panic!("Incomplete pattern matching")
@@ -572,10 +576,10 @@ pub fn
 serialize_true(out: &mut [u8]) ->
     usize
 {
-    let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+    let cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
         crate::cbordetver::cbor_det_mk_simple_value(21u8);
     let c1: crate::cbordetveraux::cbor_raw =
-        match _letpattern
+        match cbor_det_mk_simple_value_result
         {
             crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
             _ => panic!("Incomplete pattern matching")
@@ -659,10 +663,10 @@ pub fn
 serialize_false(out: &mut [u8]) ->
     usize
 {
-    let _letpattern: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
+    let cbor_det_mk_simple_value_result: crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw =
         crate::cbordetver::cbor_det_mk_simple_value(20u8);
     let c1: crate::cbordetveraux::cbor_raw =
-        match _letpattern
+        match cbor_det_mk_simple_value_result
         {
             crate::cbordetver::option__CBOR_Pulse_Raw_Type_cbor_raw::Some { v: res } => res,
             _ => panic!("Incomplete pattern matching")
@@ -738,8 +742,9 @@ serialize_tstr(c: &[u8], out: &mut [u8]) ->
     usize
 {
     let len: usize = c.len();
-    let __anf0: bool = crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
-    if __anf0
+    let sizet_lte_u64_result: bool =
+        crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
+    if sizet_lte_u64_result
     {
         let correct: bool = crate::cbordetver::cbor_impl_utf8_correct(c);
         if correct
@@ -848,8 +853,9 @@ serialize_bstr(c: &[u8], out: &mut [u8]) ->
     usize
 {
     let len: usize = c.len();
-    let __anf0: bool = crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
-    if __anf0
+    let sizet_lte_u64_result: bool =
+        crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
+    if sizet_lte_u64_result
     {
         let mty: crate::cbordetver::cbor_det_string_kind =
             crate::cbordetver::cbor_det_string_kind::ByteString;
@@ -1371,8 +1377,8 @@ serialize_cborany(c: crate::cbordetveraux::cbor_raw, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_any(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -1477,8 +1483,8 @@ serialize_mimemessage(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -1582,8 +1588,8 @@ serialize_regexp(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -1687,8 +1693,8 @@ serialize_b64legacy(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -1792,8 +1798,8 @@ serialize_b64url(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -1897,8 +1903,8 @@ serialize_uri(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2002,8 +2008,8 @@ serialize_encodedcbor(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_bstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2108,8 +2114,8 @@ serialize_eb16(c: crate::cbordetveraux::cbor_raw, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_any(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2215,8 +2221,8 @@ serialize_eb64legacy(c: crate::cbordetveraux::cbor_raw, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_any(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2322,8 +2328,8 @@ serialize_eb64url(c: crate::cbordetveraux::cbor_raw, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_any(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2481,8 +2487,8 @@ serialize_tdate(c: &[u8], out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_tstr(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -2830,9 +2836,9 @@ aux_env29_serialize_1(
     if count < 18446744073709551615u64
     {
         let size: usize = out_size[0usize];
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-        let _out0: &[u8] = _letpattern.0;
-        let out1: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+        let _out0: &[u8] = split_result.0;
+        let out1: &mut [u8] = split_result.1;
         let size1: usize =
             match aux_env29_type_1_left(c)
             {
@@ -4368,7 +4374,7 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    cose_key_generic_left_result:
     (((((either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int,
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
@@ -4387,12 +4393,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
             option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_aux_env29_type_1_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
             option__Pulse_Lib_Slice_slice·uint8_t)
             =
-                _letpattern.0;
+                cose_key_generic_left_result.0;
             let
             c2:
             either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
-                _letpattern.1;
+                cose_key_generic_left_result.1;
             let res1: bool =
                 {
                     let
@@ -4444,10 +4450,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                 if count < 18446744073709551615u64
                                                 {
                                                     let size0: usize = (&psize)[0usize];
-                                                    let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                    let split_result: (&mut [u8], &mut [u8]) =
                                                         out.split_at_mut(size0);
-                                                    let _out0: &[u8] = _letpattern1.0;
-                                                    let out1: &mut [u8] = _letpattern1.1;
+                                                    let _out0: &[u8] = split_result.0;
+                                                    let out1: &mut [u8] = split_result.1;
                                                     let mty: crate::cbordetver::cbor_det_int_kind =
                                                         crate::cbordetver::cbor_det_int_kind::UInt64;
                                                     let c3: crate::cbordetveraux::cbor_raw =
@@ -4474,10 +4480,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                     if res1 > 0usize
                                                     {
                                                         let size1: usize = size0.wrapping_add(res1);
-                                                        let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                        let split_result1: (&mut [u8], &mut [u8]) =
                                                             out.split_at_mut(size1);
-                                                        let _out01: &[u8] = _letpattern2.0;
-                                                        let out2: &mut [u8] = _letpattern2.1;
+                                                        let _out01: &[u8] = split_result1.0;
+                                                        let out2: &mut [u8] = split_result1.1;
                                                         let res2: usize =
                                                             match c14
                                                             {
@@ -4497,11 +4503,11 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                             let size2: usize =
                                                                 size1.wrapping_add(res2);
                                                             let
-                                                            _letpattern3: (&mut [u8], &mut [u8])
+                                                            split_result2: (&mut [u8], &mut [u8])
                                                             =
                                                                 out.split_at_mut(size2);
-                                                            let out012: &mut [u8] = _letpattern3.0;
-                                                            let _out_rest: &[u8] = _letpattern3.1;
+                                                            let out012: &mut [u8] = split_result2.0;
+                                                            let _out_rest: &[u8] = split_result2.1;
                                                             let res3: bool =
                                                                 crate::cbordetver::cbor_det_serialize_map_insert(
                                                                     out012,
@@ -4539,11 +4545,11 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                           {
                                                               let size0: usize = (&psize)[0usize];
                                                               let
-                                                              _letpattern1: (&mut [u8], &mut [u8])
+                                                              split_result: (&mut [u8], &mut [u8])
                                                               =
                                                                   out.split_at_mut(size0);
-                                                              let _out0: &[u8] = _letpattern1.0;
-                                                              let out1: &mut [u8] = _letpattern1.1;
+                                                              let _out0: &[u8] = split_result.0;
+                                                              let out1: &mut [u8] = split_result.1;
                                                               let
                                                               mty:
                                                               crate::cbordetver::cbor_det_int_kind
@@ -4581,14 +4587,14 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                   let size1: usize =
                                                                       size0.wrapping_add(res11);
                                                                   let
-                                                                  _letpattern2:
+                                                                  split_result1:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size1);
                                                                   let _out01: &[u8] =
-                                                                      _letpattern2.0;
+                                                                      split_result1.0;
                                                                   let out2: &mut [u8] =
-                                                                      _letpattern2.1;
+                                                                      split_result1.1;
                                                                   let res2: usize =
                                                                       serialize_bstr(c15, out2);
                                                                   if res2 > 0usize
@@ -4596,14 +4602,14 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                       let size2: usize =
                                                                           size1.wrapping_add(res2);
                                                                       let
-                                                                      _letpattern3:
+                                                                      split_result2:
                                                                       (&mut [u8], &mut [u8])
                                                                       =
                                                                           out.split_at_mut(size2);
                                                                       let out012: &mut [u8] =
-                                                                          _letpattern3.0;
+                                                                          split_result2.0;
                                                                       let _out_rest: &[u8] =
-                                                                          _letpattern3.1;
+                                                                          split_result2.1;
                                                                       let res3: bool =
                                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                                               out012,
@@ -4652,10 +4658,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                   if count < 18446744073709551615u64
                                                   {
                                                       let size0: usize = (&psize)[0usize];
-                                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                      let split_result: (&mut [u8], &mut [u8]) =
                                                           out.split_at_mut(size0);
-                                                      let _out0: &[u8] = _letpattern1.0;
-                                                      let out1: &mut [u8] = _letpattern1.1;
+                                                      let _out0: &[u8] = split_result.0;
+                                                      let out1: &mut [u8] = split_result.1;
                                                       let
                                                       mty: crate::cbordetver::cbor_det_int_kind
                                                       =
@@ -4687,10 +4693,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                       {
                                                           let size1: usize =
                                                               size0.wrapping_add(res11);
-                                                          let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                          let
+                                                          split_result1: (&mut [u8], &mut [u8])
+                                                          =
                                                               out.split_at_mut(size1);
-                                                          let _out01: &[u8] = _letpattern2.0;
-                                                          let out2: &mut [u8] = _letpattern2.1;
+                                                          let _out01: &[u8] = split_result1.0;
+                                                          let out2: &mut [u8] = split_result1.1;
                                                           let res2: usize =
                                                               match c14
                                                               {
@@ -4710,12 +4718,13 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                               let size2: usize =
                                                                   size1.wrapping_add(res2);
                                                               let
-                                                              _letpattern3: (&mut [u8], &mut [u8])
+                                                              split_result2: (&mut [u8], &mut [u8])
                                                               =
                                                                   out.split_at_mut(size2);
                                                               let out012: &mut [u8] =
-                                                                  _letpattern3.0;
-                                                              let _out_rest: &[u8] = _letpattern3.1;
+                                                                  split_result2.0;
+                                                              let _out_rest: &[u8] =
+                                                                  split_result2.1;
                                                               let res3: bool =
                                                                   crate::cbordetver::cbor_det_serialize_map_insert(
                                                                       out012,
@@ -4761,10 +4770,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                           if count < 18446744073709551615u64
                                           {
                                               let size0: usize = (&psize)[0usize];
-                                              let _letpattern1: (&mut [u8], &mut [u8]) =
+                                              let split_result: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size0);
-                                              let _out0: &[u8] = _letpattern1.0;
-                                              let out1: &mut [u8] = _letpattern1.1;
+                                              let _out0: &[u8] = split_result.0;
+                                              let out1: &mut [u8] = split_result.1;
                                               let mty: crate::cbordetver::cbor_det_int_kind =
                                                   crate::cbordetver::cbor_det_int_kind::UInt64;
                                               let c3: crate::cbordetveraux::cbor_raw =
@@ -4784,10 +4793,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                               if res11 > 0usize
                                               {
                                                   let size1: usize = size0.wrapping_add(res11);
-                                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                  let split_result1: (&mut [u8], &mut [u8]) =
                                                       out.split_at_mut(size1);
-                                                  let _out01: &[u8] = _letpattern2.0;
-                                                  let out2: &mut [u8] = _letpattern2.1;
+                                                  let _out01: &[u8] = split_result1.0;
+                                                  let out2: &mut [u8] = split_result1.1;
                                                   let mut pcount1: [u64; 1] = [0u64; 1usize];
                                                   let mut psize1: [usize; 1] = [0usize; 1usize];
                                                   let res2: bool =
@@ -4940,10 +4949,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                   if res21 > 0usize
                                                   {
                                                       let size2: usize = size1.wrapping_add(res21);
-                                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                      let split_result2: (&mut [u8], &mut [u8]) =
                                                           out.split_at_mut(size2);
-                                                      let out012: &mut [u8] = _letpattern3.0;
-                                                      let _out_rest: &[u8] = _letpattern3.1;
+                                                      let out012: &mut [u8] = split_result2.0;
+                                                      let _out_rest: &[u8] = split_result2.1;
                                                       let res3: bool =
                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                               out012,
@@ -4987,10 +4996,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   if count < 18446744073709551615u64
                                   {
                                       let size0: usize = (&psize)[0usize];
-                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                      let split_result: (&mut [u8], &mut [u8]) =
                                           out.split_at_mut(size0);
-                                      let _out0: &[u8] = _letpattern1.0;
-                                      let out1: &mut [u8] = _letpattern1.1;
+                                      let _out0: &[u8] = split_result.0;
+                                      let out1: &mut [u8] = split_result.1;
                                       let mty: crate::cbordetver::cbor_det_int_kind =
                                           crate::cbordetver::cbor_det_int_kind::UInt64;
                                       let c3: crate::cbordetveraux::cbor_raw =
@@ -5007,18 +5016,18 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                       if res11 > 0usize
                                       {
                                           let size1: usize = size0.wrapping_add(res11);
-                                          let _letpattern2: (&mut [u8], &mut [u8]) =
+                                          let split_result1: (&mut [u8], &mut [u8]) =
                                               out.split_at_mut(size1);
-                                          let _out01: &[u8] = _letpattern2.0;
-                                          let out2: &mut [u8] = _letpattern2.1;
+                                          let _out01: &[u8] = split_result1.0;
+                                          let out2: &mut [u8] = split_result1.1;
                                           let res2: usize = serialize_bstr(c12, out2);
                                           if res2 > 0usize
                                           {
                                               let size2: usize = size1.wrapping_add(res2);
-                                              let _letpattern3: (&mut [u8], &mut [u8]) =
+                                              let split_result2: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size2);
-                                              let out012: &mut [u8] = _letpattern3.0;
-                                              let _out_rest: &[u8] = _letpattern3.1;
+                                              let out012: &mut [u8] = split_result2.0;
+                                              let _out_rest: &[u8] = split_result2.1;
                                               let res3: bool =
                                                   crate::cbordetver::cbor_det_serialize_map_insert(
                                                       out012,
@@ -5077,41 +5086,39 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   let res: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       i[0usize];
                                   let
-                                  _letpattern1:
+                                  split_result:
                                   (&[(evercddl_label, crate::cbordetveraux::cbor_raw)],
                                   &[(evercddl_label, crate::cbordetveraux::cbor_raw)])
                                   =
                                       i.split_at(1usize);
-                                  let
-                                  _letpattern2: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       {
                                           let
                                           _il: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.0;
+                                              split_result.0;
                                           let
                                           ir: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.1;
+                                              split_result.1;
                                           (&mut pc)[0usize] = ir;
                                           res
                                       };
-                                  let ek: evercddl_label = _letpattern2.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern2.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern3: (&mut [u8], &mut [u8]) =
+                                  let split_result1: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern3.1;
+                                  let out1: &mut [u8] = split_result1.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern4: (&mut [u8], &mut [u8]) =
+                                      let split_result2: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern4.0;
-                                      let out2: &mut [u8] = _letpattern4.1;
+                                      let out1·: &[u8] = split_result2.0;
+                                      let out2: &mut [u8] = split_result2.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -5151,10 +5158,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern5: (&[u8], &[u8]) =
+                                                    let split_result3: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern5.0;
-                                                    let _out2_tail: &[u8] = _letpattern5.1;
+                                                    let out2·: &[u8] = split_result3.0;
+                                                    let _out2_tail: &[u8] = split_result3.1;
                                                     let
                                                     res3:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -5214,12 +5221,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern6:
+                                                                  split_result4:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern6.0;
+                                                                      split_result4.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -5228,11 +5235,11 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let __anf1: bool =
+                                                                      let eq_result: bool =
                                                                           ((&pc)[0usize]).len()
                                                                           ==
                                                                           0usize;
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = eq_result;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -5353,25 +5360,23 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                   =
                                       (&pj1)[0usize];
                                   (&mut pc)[0usize] = j;
-                                  let
-                                  _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       (hd_key_res,hd_value_res);
-                                  let ek: evercddl_label = _letpattern1.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern1.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                  let split_result: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern2.1;
+                                  let out1: &mut [u8] = split_result.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                      let split_result1: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern3.0;
-                                      let out2: &mut [u8] = _letpattern3.1;
+                                      let out1·: &[u8] = split_result1.0;
+                                      let out2: &mut [u8] = split_result1.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -5411,10 +5416,10 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern4: (&[u8], &[u8]) =
+                                                    let split_result2: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern4.0;
-                                                    let _out2_tail: &[u8] = _letpattern4.1;
+                                                    let out2·: &[u8] = split_result2.0;
+                                                    let _out2_tail: &[u8] = split_result2.1;
                                                     let
                                                     res2:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -5474,12 +5479,12 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern5:
+                                                                  split_result3:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern5.0;
+                                                                      split_result3.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -5554,9 +5559,9 @@ serialize_cose_key_generic(c: cose_key_generic, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf1: bool =
+                                                                      let pres2_val: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = pres2_val;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -5776,9 +5781,9 @@ aux_env30_serialize_1(
     if count < 18446744073709551615u64
     {
         let size: usize = out_size[0usize];
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-        let _out0: &[u8] = _letpattern.0;
-        let out1: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+        let _out0: &[u8] = split_result.0;
+        let out1: &mut [u8] = split_result.1;
         let size1: usize = serialize_cose_key_generic(c, out1);
         if size1 == 0usize
         { false }
@@ -6989,7 +6994,7 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    cose_key_okp_left_result:
     (((((), either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
     option__Pulse_Lib_Slice_slice·uint8_t),
@@ -7004,12 +7009,12 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
             option__Pulse_Lib_Slice_slice·uint8_t),
             option__Pulse_Lib_Slice_slice·uint8_t)
             =
-                _letpattern.0;
+                cose_key_okp_left_result.0;
             let
             c2:
             either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
-                _letpattern.1;
+                cose_key_okp_left_result.1;
             let res1: bool =
                 {
                     let
@@ -7040,10 +7045,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                         if count < 18446744073709551615u64
                                         {
                                             let size0: usize = (&psize)[0usize];
-                                            let _letpattern1: (&mut [u8], &mut [u8]) =
+                                            let split_result: (&mut [u8], &mut [u8]) =
                                                 out.split_at_mut(size0);
-                                            let _out0: &[u8] = _letpattern1.0;
-                                            let out1: &mut [u8] = _letpattern1.1;
+                                            let _out0: &[u8] = split_result.0;
+                                            let out1: &mut [u8] = split_result.1;
                                             let mty: crate::cbordetver::cbor_det_int_kind =
                                                 crate::cbordetver::cbor_det_int_kind::UInt64;
                                             let c3: crate::cbordetveraux::cbor_raw =
@@ -7063,10 +7068,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                             if res1 > 0usize
                                             {
                                                 let size1: usize = size0.wrapping_add(res1);
-                                                let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                let split_result1: (&mut [u8], &mut [u8]) =
                                                     out.split_at_mut(size1);
-                                                let _out01: &[u8] = _letpattern2.0;
-                                                let out2: &mut [u8] = _letpattern2.1;
+                                                let _out01: &[u8] = split_result1.0;
+                                                let out2: &mut [u8] = split_result1.1;
                                                 let mty1: crate::cbordetver::cbor_det_int_kind =
                                                     crate::cbordetver::cbor_det_int_kind::UInt64;
                                                 let c4: crate::cbordetveraux::cbor_raw =
@@ -7086,10 +7091,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                 if res21 > 0usize
                                                 {
                                                     let size2: usize = size1.wrapping_add(res21);
-                                                    let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                    let split_result2: (&mut [u8], &mut [u8]) =
                                                         out.split_at_mut(size2);
-                                                    let out012: &mut [u8] = _letpattern3.0;
-                                                    let _out_rest: &[u8] = _letpattern3.1;
+                                                    let out012: &mut [u8] = split_result2.0;
+                                                    let _out_rest: &[u8] = split_result2.1;
                                                     let res3: bool =
                                                         crate::cbordetver::cbor_det_serialize_map_insert(
                                                             out012,
@@ -7120,10 +7125,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                         if count1 < 18446744073709551615u64
                                         {
                                             let size0: usize = (&psize)[0usize];
-                                            let _letpattern1: (&mut [u8], &mut [u8]) =
+                                            let split_result: (&mut [u8], &mut [u8]) =
                                                 out.split_at_mut(size0);
-                                            let _out0: &[u8] = _letpattern1.0;
-                                            let out1: &mut [u8] = _letpattern1.1;
+                                            let _out0: &[u8] = split_result.0;
+                                            let out1: &mut [u8] = split_result.1;
                                             let mty: crate::cbordetver::cbor_det_int_kind =
                                                 if
                                                 crate::cbordetveraux::cbor_major_type_neg_int64
@@ -7149,10 +7154,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                             if res11 > 0usize
                                             {
                                                 let size1: usize = size0.wrapping_add(res11);
-                                                let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                let split_result1: (&mut [u8], &mut [u8]) =
                                                     out.split_at_mut(size1);
-                                                let _out01: &[u8] = _letpattern2.0;
-                                                let out2: &mut [u8] = _letpattern2.1;
+                                                let _out01: &[u8] = split_result1.0;
+                                                let out2: &mut [u8] = split_result1.1;
                                                 let res2: usize =
                                                     match c23
                                                     {
@@ -7167,10 +7172,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                 if res2 > 0usize
                                                 {
                                                     let size2: usize = size1.wrapping_add(res2);
-                                                    let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                    let split_result2: (&mut [u8], &mut [u8]) =
                                                         out.split_at_mut(size2);
-                                                    let out012: &mut [u8] = _letpattern3.0;
-                                                    let _out_rest: &[u8] = _letpattern3.1;
+                                                    let out012: &mut [u8] = split_result2.0;
+                                                    let _out_rest: &[u8] = split_result2.1;
                                                     let res3: bool =
                                                         crate::cbordetver::cbor_det_serialize_map_insert(
                                                             out012,
@@ -7209,10 +7214,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                           if count < 18446744073709551615u64
                                           {
                                               let size0: usize = (&psize)[0usize];
-                                              let _letpattern1: (&mut [u8], &mut [u8]) =
+                                              let split_result: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size0);
-                                              let _out0: &[u8] = _letpattern1.0;
-                                              let out1: &mut [u8] = _letpattern1.1;
+                                              let _out0: &[u8] = split_result.0;
+                                              let out1: &mut [u8] = split_result.1;
                                               let mty: crate::cbordetver::cbor_det_int_kind =
                                                   if
                                                   crate::cbordetveraux::cbor_major_type_neg_int64
@@ -7238,18 +7243,18 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                               if res11 > 0usize
                                               {
                                                   let size1: usize = size0.wrapping_add(res11);
-                                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                  let split_result1: (&mut [u8], &mut [u8]) =
                                                       out.split_at_mut(size1);
-                                                  let _out01: &[u8] = _letpattern2.0;
-                                                  let out2: &mut [u8] = _letpattern2.1;
+                                                  let _out01: &[u8] = split_result1.0;
+                                                  let out2: &mut [u8] = split_result1.1;
                                                   let res2: usize = serialize_bstr(c13, out2);
                                                   if res2 > 0usize
                                                   {
                                                       let size2: usize = size1.wrapping_add(res2);
-                                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                      let split_result2: (&mut [u8], &mut [u8]) =
                                                           out.split_at_mut(size2);
-                                                      let out012: &mut [u8] = _letpattern3.0;
-                                                      let _out_rest: &[u8] = _letpattern3.1;
+                                                      let out012: &mut [u8] = split_result2.0;
+                                                      let _out_rest: &[u8] = split_result2.1;
                                                       let res3: bool =
                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                               out012,
@@ -7292,10 +7297,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   if count < 18446744073709551615u64
                                   {
                                       let size0: usize = (&psize)[0usize];
-                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                      let split_result: (&mut [u8], &mut [u8]) =
                                           out.split_at_mut(size0);
-                                      let _out0: &[u8] = _letpattern1.0;
-                                      let out1: &mut [u8] = _letpattern1.1;
+                                      let _out0: &[u8] = split_result.0;
+                                      let out1: &mut [u8] = split_result.1;
                                       let mty: crate::cbordetver::cbor_det_int_kind =
                                           if
                                           crate::cbordetveraux::cbor_major_type_neg_int64
@@ -7318,18 +7323,18 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                       if res11 > 0usize
                                       {
                                           let size1: usize = size0.wrapping_add(res11);
-                                          let _letpattern2: (&mut [u8], &mut [u8]) =
+                                          let split_result1: (&mut [u8], &mut [u8]) =
                                               out.split_at_mut(size1);
-                                          let _out01: &[u8] = _letpattern2.0;
-                                          let out2: &mut [u8] = _letpattern2.1;
+                                          let _out01: &[u8] = split_result1.0;
+                                          let out2: &mut [u8] = split_result1.1;
                                           let res2: usize = serialize_bstr(c12, out2);
                                           if res2 > 0usize
                                           {
                                               let size2: usize = size1.wrapping_add(res2);
-                                              let _letpattern3: (&mut [u8], &mut [u8]) =
+                                              let split_result2: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size2);
-                                              let out012: &mut [u8] = _letpattern3.0;
-                                              let _out_rest: &[u8] = _letpattern3.1;
+                                              let out012: &mut [u8] = split_result2.0;
+                                              let _out_rest: &[u8] = split_result2.1;
                                               let res3: bool =
                                                   crate::cbordetver::cbor_det_serialize_map_insert(
                                                       out012,
@@ -7388,41 +7393,39 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   let res: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       i[0usize];
                                   let
-                                  _letpattern1:
+                                  split_result:
                                   (&[(evercddl_label, crate::cbordetveraux::cbor_raw)],
                                   &[(evercddl_label, crate::cbordetveraux::cbor_raw)])
                                   =
                                       i.split_at(1usize);
-                                  let
-                                  _letpattern2: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       {
                                           let
                                           _il: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.0;
+                                              split_result.0;
                                           let
                                           ir: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.1;
+                                              split_result.1;
                                           (&mut pc)[0usize] = ir;
                                           res
                                       };
-                                  let ek: evercddl_label = _letpattern2.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern2.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern3: (&mut [u8], &mut [u8]) =
+                                  let split_result1: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern3.1;
+                                  let out1: &mut [u8] = split_result1.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern4: (&mut [u8], &mut [u8]) =
+                                      let split_result2: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern4.0;
-                                      let out2: &mut [u8] = _letpattern4.1;
+                                      let out1·: &[u8] = split_result2.0;
+                                      let out2: &mut [u8] = split_result2.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -7462,10 +7465,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern5: (&[u8], &[u8]) =
+                                                    let split_result3: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern5.0;
-                                                    let _out2_tail: &[u8] = _letpattern5.1;
+                                                    let out2·: &[u8] = split_result3.0;
+                                                    let _out2_tail: &[u8] = split_result3.1;
                                                     let
                                                     res3:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -7525,12 +7528,12 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern6:
+                                                                  split_result4:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern6.0;
+                                                                      split_result4.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -7539,11 +7542,11 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let __anf1: bool =
+                                                                      let eq_result: bool =
                                                                           ((&pc)[0usize]).len()
                                                                           ==
                                                                           0usize;
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = eq_result;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -7664,25 +7667,23 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                   =
                                       (&pj1)[0usize];
                                   (&mut pc)[0usize] = j;
-                                  let
-                                  _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       (hd_key_res,hd_value_res);
-                                  let ek: evercddl_label = _letpattern1.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern1.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                  let split_result: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern2.1;
+                                  let out1: &mut [u8] = split_result.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                      let split_result1: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern3.0;
-                                      let out2: &mut [u8] = _letpattern3.1;
+                                      let out1·: &[u8] = split_result1.0;
+                                      let out2: &mut [u8] = split_result1.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -7722,10 +7723,10 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern4: (&[u8], &[u8]) =
+                                                    let split_result2: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern4.0;
-                                                    let _out2_tail: &[u8] = _letpattern4.1;
+                                                    let out2·: &[u8] = split_result2.0;
+                                                    let _out2_tail: &[u8] = split_result2.1;
                                                     let
                                                     res2:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -7785,12 +7786,12 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern5:
+                                                                  split_result3:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern5.0;
+                                                                      split_result3.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -7865,9 +7866,9 @@ serialize_cose_key_okp(c: cose_key_okp, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf1: bool =
+                                                                      let pres2_val: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = pres2_val;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -8117,9 +8118,9 @@ aux_env34_serialize_1(
     if count < 18446744073709551615u64
     {
         let size: usize = out_size[0usize];
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-        let _out0: &[u8] = _letpattern.0;
-        let out1: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+        let _out0: &[u8] = split_result.0;
+        let out1: &mut [u8] = split_result.1;
         let size1: usize = serialize_evercddl_label(c, out1);
         if size1 == 0usize
         { false }
@@ -10599,7 +10600,7 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    header_map_left_result:
     (((((option__FStar_Pervasives_either__COSE_Format_evercddl_int_Pulse_Lib_Slice_slice·uint8_t,
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·COSE_Format_evercddl_label_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw),
     option__FStar_Pervasives_either__Pulse_Lib_Slice_slice·uint8_t_COSE_Format_evercddl_int),
@@ -10618,12 +10619,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
             option__Pulse_Lib_Slice_slice·uint8_t),
             either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_FStar_Pervasives_either__·Pulse_Lib_Slice_slice·uint8_t···FStar_Pervasives_Native_option__···_·FStar_Pervasives_Native_option__·····FStar_Pervasives_Native_option__···)
             =
-                _letpattern.0;
+                header_map_left_result.0;
             let
             c2:
             either__Pulse_Lib_Slice_slice··COSE_Format_evercddl_label···CBOR_Pulse_Raw_Type_cbor_raw·_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_map_entry
             =
-                _letpattern.1;
+                header_map_left_result.1;
             let res1: bool =
                 {
                     let
@@ -10686,11 +10687,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           {
                                                               let size0: usize = (&psize)[0usize];
                                                               let
-                                                              _letpattern1: (&mut [u8], &mut [u8])
+                                                              split_result: (&mut [u8], &mut [u8])
                                                               =
                                                                   out.split_at_mut(size0);
-                                                              let _out0: &[u8] = _letpattern1.0;
-                                                              let out1: &mut [u8] = _letpattern1.1;
+                                                              let _out0: &[u8] = split_result.0;
+                                                              let out1: &mut [u8] = split_result.1;
                                                               let
                                                               mty:
                                                               crate::cbordetver::cbor_det_int_kind
@@ -10728,14 +10729,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size1: usize =
                                                                       size0.wrapping_add(res1);
                                                                   let
-                                                                  _letpattern2:
+                                                                  split_result1:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size1);
                                                                   let _out01: &[u8] =
-                                                                      _letpattern2.0;
+                                                                      split_result1.0;
                                                                   let out2: &mut [u8] =
-                                                                      _letpattern2.1;
+                                                                      split_result1.1;
                                                                   let res2: usize =
                                                                       match c15
                                                                       {
@@ -10760,14 +10761,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                       let size2: usize =
                                                                           size1.wrapping_add(res2);
                                                                       let
-                                                                      _letpattern3:
+                                                                      split_result2:
                                                                       (&mut [u8], &mut [u8])
                                                                       =
                                                                           out.split_at_mut(size2);
                                                                       let out012: &mut [u8] =
-                                                                          _letpattern3.0;
+                                                                          split_result2.0;
                                                                       let _out_rest: &[u8] =
-                                                                          _letpattern3.1;
+                                                                          split_result2.1;
                                                                       let res3: bool =
                                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                                               out012,
@@ -10813,11 +10814,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           {
                                                               let size0: usize = (&psize)[0usize];
                                                               let
-                                                              _letpattern1: (&mut [u8], &mut [u8])
+                                                              split_result: (&mut [u8], &mut [u8])
                                                               =
                                                                   out.split_at_mut(size0);
-                                                              let _out0: &[u8] = _letpattern1.0;
-                                                              let out1: &mut [u8] = _letpattern1.1;
+                                                              let _out0: &[u8] = split_result.0;
+                                                              let out1: &mut [u8] = split_result.1;
                                                               let
                                                               mty:
                                                               crate::cbordetver::cbor_det_int_kind
@@ -10855,14 +10856,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size1: usize =
                                                                       size0.wrapping_add(res11);
                                                                   let
-                                                                  _letpattern2:
+                                                                  split_result1:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size1);
                                                                   let _out01: &[u8] =
-                                                                      _letpattern2.0;
+                                                                      split_result1.0;
                                                                   let out2: &mut [u8] =
-                                                                      _letpattern2.1;
+                                                                      split_result1.1;
                                                                   let mut pcount1: [u64; 1] =
                                                                       [0u64; 1usize];
                                                                   let mut psize1: [usize; 1] =
@@ -11075,14 +11076,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                       let size2: usize =
                                                                           size1.wrapping_add(res21);
                                                                       let
-                                                                      _letpattern3:
+                                                                      split_result2:
                                                                       (&mut [u8], &mut [u8])
                                                                       =
                                                                           out.split_at_mut(size2);
                                                                       let out012: &mut [u8] =
-                                                                          _letpattern3.0;
+                                                                          split_result2.0;
                                                                       let _out_rest: &[u8] =
-                                                                          _letpattern3.1;
+                                                                          split_result2.1;
                                                                       let res3: bool =
                                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                                               out012,
@@ -11131,10 +11132,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                   if count < 18446744073709551615u64
                                                   {
                                                       let size0: usize = (&psize)[0usize];
-                                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                      let split_result: (&mut [u8], &mut [u8]) =
                                                           out.split_at_mut(size0);
-                                                      let _out0: &[u8] = _letpattern1.0;
-                                                      let out1: &mut [u8] = _letpattern1.1;
+                                                      let _out0: &[u8] = split_result.0;
+                                                      let out1: &mut [u8] = split_result.1;
                                                       let
                                                       mty: crate::cbordetver::cbor_det_int_kind
                                                       =
@@ -11166,10 +11167,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                       {
                                                           let size1: usize =
                                                               size0.wrapping_add(res11);
-                                                          let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                          let
+                                                          split_result1: (&mut [u8], &mut [u8])
+                                                          =
                                                               out.split_at_mut(size1);
-                                                          let _out01: &[u8] = _letpattern2.0;
-                                                          let out2: &mut [u8] = _letpattern2.1;
+                                                          let _out01: &[u8] = split_result1.0;
+                                                          let out2: &mut [u8] = split_result1.1;
                                                           let res2: usize =
                                                               match c14
                                                               {
@@ -11189,12 +11192,13 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                               let size2: usize =
                                                                   size1.wrapping_add(res2);
                                                               let
-                                                              _letpattern3: (&mut [u8], &mut [u8])
+                                                              split_result2: (&mut [u8], &mut [u8])
                                                               =
                                                                   out.split_at_mut(size2);
                                                               let out012: &mut [u8] =
-                                                                  _letpattern3.0;
-                                                              let _out_rest: &[u8] = _letpattern3.1;
+                                                                  split_result2.0;
+                                                              let _out_rest: &[u8] =
+                                                                  split_result2.1;
                                                               let res3: bool =
                                                                   crate::cbordetver::cbor_det_serialize_map_insert(
                                                                       out012,
@@ -11238,10 +11242,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                           if count < 18446744073709551615u64
                                           {
                                               let size0: usize = (&psize)[0usize];
-                                              let _letpattern1: (&mut [u8], &mut [u8]) =
+                                              let split_result: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size0);
-                                              let _out0: &[u8] = _letpattern1.0;
-                                              let out1: &mut [u8] = _letpattern1.1;
+                                              let _out0: &[u8] = split_result.0;
+                                              let out1: &mut [u8] = split_result.1;
                                               let mty: crate::cbordetver::cbor_det_int_kind =
                                                   crate::cbordetver::cbor_det_int_kind::UInt64;
                                               let c3: crate::cbordetveraux::cbor_raw =
@@ -11261,18 +11265,18 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                               if res11 > 0usize
                                               {
                                                   let size1: usize = size0.wrapping_add(res11);
-                                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                  let split_result1: (&mut [u8], &mut [u8]) =
                                                       out.split_at_mut(size1);
-                                                  let _out01: &[u8] = _letpattern2.0;
-                                                  let out2: &mut [u8] = _letpattern2.1;
+                                                  let _out01: &[u8] = split_result1.0;
+                                                  let out2: &mut [u8] = split_result1.1;
                                                   let res2: usize = serialize_bstr(c13, out2);
                                                   if res2 > 0usize
                                                   {
                                                       let size2: usize = size1.wrapping_add(res2);
-                                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                      let split_result2: (&mut [u8], &mut [u8]) =
                                                           out.split_at_mut(size2);
-                                                      let out012: &mut [u8] = _letpattern3.0;
-                                                      let _out_rest: &[u8] = _letpattern3.1;
+                                                      let out012: &mut [u8] = split_result2.0;
+                                                      let _out_rest: &[u8] = split_result2.1;
                                                       let res3: bool =
                                                           crate::cbordetver::cbor_det_serialize_map_insert(
                                                               out012,
@@ -11324,10 +11328,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                       if count < 18446744073709551615u64
                                       {
                                           let size0: usize = (&psize)[0usize];
-                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                          let split_result: (&mut [u8], &mut [u8]) =
                                               out.split_at_mut(size0);
-                                          let _out0: &[u8] = _letpattern1.0;
-                                          let out1: &mut [u8] = _letpattern1.1;
+                                          let _out0: &[u8] = split_result.0;
+                                          let out1: &mut [u8] = split_result.1;
                                           let mty: crate::cbordetver::cbor_det_int_kind =
                                               crate::cbordetver::cbor_det_int_kind::UInt64;
                                           let c3: crate::cbordetveraux::cbor_raw =
@@ -11346,18 +11350,18 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                           if res11 > 0usize
                                           {
                                               let size1: usize = size0.wrapping_add(res11);
-                                              let _letpattern2: (&mut [u8], &mut [u8]) =
+                                              let split_result1: (&mut [u8], &mut [u8]) =
                                                   out.split_at_mut(size1);
-                                              let _out01: &[u8] = _letpattern2.0;
-                                              let out2: &mut [u8] = _letpattern2.1;
+                                              let _out01: &[u8] = split_result1.0;
+                                              let out2: &mut [u8] = split_result1.1;
                                               let res2: usize = serialize_bstr(c13, out2);
                                               if res2 > 0usize
                                               {
                                                   let size2: usize = size1.wrapping_add(res2);
-                                                  let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                  let split_result2: (&mut [u8], &mut [u8]) =
                                                       out.split_at_mut(size2);
-                                                  let out012: &mut [u8] = _letpattern3.0;
-                                                  let _out_rest: &[u8] = _letpattern3.1;
+                                                  let out012: &mut [u8] = split_result2.0;
+                                                  let _out_rest: &[u8] = split_result2.1;
                                                   let res3: bool =
                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                           out012,
@@ -11393,10 +11397,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                 if count1 < 18446744073709551615u64
                                                 {
                                                     let size0: usize = (&psize)[0usize];
-                                                    let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                    let split_result: (&mut [u8], &mut [u8]) =
                                                         out.split_at_mut(size0);
-                                                    let _out0: &[u8] = _letpattern1.0;
-                                                    let out1: &mut [u8] = _letpattern1.1;
+                                                    let _out0: &[u8] = split_result.0;
+                                                    let out1: &mut [u8] = split_result.1;
                                                     let mty: crate::cbordetver::cbor_det_int_kind =
                                                         crate::cbordetver::cbor_det_int_kind::UInt64;
                                                     let c3: crate::cbordetveraux::cbor_raw =
@@ -11424,10 +11428,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                     {
                                                         let size1: usize =
                                                             size0.wrapping_add(res12);
-                                                        let _letpattern2: (&[u8], &[u8]) =
+                                                        let split_result1: (&[u8], &[u8]) =
                                                             out.split_at(size1);
-                                                        let _out01: &[u8] = _letpattern2.0;
-                                                        let out2: &[u8] = _letpattern2.1;
+                                                        let _out01: &[u8] = split_result1.0;
+                                                        let out2: &[u8] = split_result1.1;
                                                         let res2: usize =
                                                             serialize_everparsenomatch(out2);
                                                         if res2 > 0usize
@@ -11435,11 +11439,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                             let size2: usize =
                                                                 size1.wrapping_add(res2);
                                                             let
-                                                            _letpattern3: (&mut [u8], &mut [u8])
+                                                            split_result2: (&mut [u8], &mut [u8])
                                                             =
                                                                 out.split_at_mut(size2);
-                                                            let out012: &mut [u8] = _letpattern3.0;
-                                                            let _out_rest: &[u8] = _letpattern3.1;
+                                                            let out012: &mut [u8] = split_result2.0;
+                                                            let _out_rest: &[u8] = split_result2.1;
                                                             let res3: bool =
                                                                 crate::cbordetver::cbor_det_serialize_map_insert(
                                                                     out012,
@@ -11496,10 +11500,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                             if count < 18446744073709551615u64
                                             {
                                                 let size0: usize = (&psize)[0usize];
-                                                let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                let split_result: (&mut [u8], &mut [u8]) =
                                                     out.split_at_mut(size0);
-                                                let _out0: &[u8] = _letpattern1.0;
-                                                let out1: &mut [u8] = _letpattern1.1;
+                                                let _out0: &[u8] = split_result.0;
+                                                let out1: &mut [u8] = split_result.1;
                                                 let mty: crate::cbordetver::cbor_det_int_kind =
                                                     crate::cbordetver::cbor_det_int_kind::UInt64;
                                                 let c3: crate::cbordetveraux::cbor_raw =
@@ -11519,18 +11523,18 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                 if res11 > 0usize
                                                 {
                                                     let size1: usize = size0.wrapping_add(res11);
-                                                    let _letpattern2: (&mut [u8], &mut [u8]) =
+                                                    let split_result1: (&mut [u8], &mut [u8]) =
                                                         out.split_at_mut(size1);
-                                                    let _out01: &[u8] = _letpattern2.0;
-                                                    let out2: &mut [u8] = _letpattern2.1;
+                                                    let _out01: &[u8] = split_result1.0;
+                                                    let out2: &mut [u8] = split_result1.1;
                                                     let res2: usize = serialize_bstr(c13, out2);
                                                     if res2 > 0usize
                                                     {
                                                         let size2: usize = size1.wrapping_add(res2);
-                                                        let _letpattern3: (&mut [u8], &mut [u8]) =
+                                                        let split_result2: (&mut [u8], &mut [u8]) =
                                                             out.split_at_mut(size2);
-                                                        let out012: &mut [u8] = _letpattern3.0;
-                                                        let _out_rest: &[u8] = _letpattern3.1;
+                                                        let out012: &mut [u8] = split_result2.0;
+                                                        let _out_rest: &[u8] = split_result2.1;
                                                         let res3: bool =
                                                             crate::cbordetver::cbor_det_serialize_map_insert(
                                                                 out012,
@@ -11566,10 +11570,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                       if count1 < 18446744073709551615u64
                                                       {
                                                           let size0: usize = (&psize)[0usize];
-                                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                          let split_result: (&mut [u8], &mut [u8]) =
                                                               out.split_at_mut(size0);
-                                                          let _out0: &[u8] = _letpattern1.0;
-                                                          let out1: &mut [u8] = _letpattern1.1;
+                                                          let _out0: &[u8] = split_result.0;
+                                                          let out1: &mut [u8] = split_result.1;
                                                           let
                                                           mty: crate::cbordetver::cbor_det_int_kind
                                                           =
@@ -11603,10 +11607,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           {
                                                               let size1: usize =
                                                                   size0.wrapping_add(res12);
-                                                              let _letpattern2: (&[u8], &[u8]) =
+                                                              let split_result1: (&[u8], &[u8]) =
                                                                   out.split_at(size1);
-                                                              let _out01: &[u8] = _letpattern2.0;
-                                                              let out2: &[u8] = _letpattern2.1;
+                                                              let _out01: &[u8] = split_result1.0;
+                                                              let out2: &[u8] = split_result1.1;
                                                               let res2: usize =
                                                                   serialize_everparsenomatch(out2);
                                                               if res2 > 0usize
@@ -11614,14 +11618,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size2: usize =
                                                                       size1.wrapping_add(res2);
                                                                   let
-                                                                  _letpattern3:
+                                                                  split_result2:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2);
                                                                   let out012: &mut [u8] =
-                                                                      _letpattern3.0;
+                                                                      split_result2.0;
                                                                   let _out_rest: &[u8] =
-                                                                      _letpattern3.1;
+                                                                      split_result2.1;
                                                                   let res3: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out012,
@@ -11682,10 +11686,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                       if count < 18446744073709551615u64
                                                       {
                                                           let size0: usize = (&psize)[0usize];
-                                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                          let split_result: (&mut [u8], &mut [u8]) =
                                                               out.split_at_mut(size0);
-                                                          let _out0: &[u8] = _letpattern1.0;
-                                                          let out1: &mut [u8] = _letpattern1.1;
+                                                          let _out0: &[u8] = split_result.0;
+                                                          let out1: &mut [u8] = split_result.1;
                                                           let
                                                           mty: crate::cbordetver::cbor_det_int_kind
                                                           =
@@ -11719,10 +11723,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           {
                                                               let size1: usize =
                                                                   size0.wrapping_add(res11);
-                                                              let _letpattern2: (&[u8], &[u8]) =
+                                                              let split_result1: (&[u8], &[u8]) =
                                                                   out.split_at(size1);
-                                                              let _out01: &[u8] = _letpattern2.0;
-                                                              let out2: &[u8] = _letpattern2.1;
+                                                              let _out01: &[u8] = split_result1.0;
+                                                              let out2: &[u8] = split_result1.1;
                                                               let res2: usize =
                                                                   serialize_everparsenomatch(out2);
                                                               if res2 > 0usize
@@ -11730,14 +11734,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size2: usize =
                                                                       size1.wrapping_add(res2);
                                                                   let
-                                                                  _letpattern3:
+                                                                  split_result2:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2);
                                                                   let out012: &mut [u8] =
-                                                                      _letpattern3.0;
+                                                                      split_result2.0;
                                                                   let _out_rest: &[u8] =
-                                                                      _letpattern3.1;
+                                                                      split_result2.1;
                                                                   let res3: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out012,
@@ -11781,10 +11785,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                       if count < 18446744073709551615u64
                                                       {
                                                           let size0: usize = (&psize)[0usize];
-                                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                                          let split_result: (&mut [u8], &mut [u8]) =
                                                               out.split_at_mut(size0);
-                                                          let _out0: &[u8] = _letpattern1.0;
-                                                          let out1: &mut [u8] = _letpattern1.1;
+                                                          let _out0: &[u8] = split_result.0;
+                                                          let out1: &mut [u8] = split_result.1;
                                                           let
                                                           mty: crate::cbordetver::cbor_det_int_kind
                                                           =
@@ -11818,10 +11822,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                           {
                                                               let size1: usize =
                                                                   size0.wrapping_add(res12);
-                                                              let _letpattern2: (&[u8], &[u8]) =
+                                                              let split_result1: (&[u8], &[u8]) =
                                                                   out.split_at(size1);
-                                                              let _out01: &[u8] = _letpattern2.0;
-                                                              let out2: &[u8] = _letpattern2.1;
+                                                              let _out01: &[u8] = split_result1.0;
+                                                              let out2: &[u8] = split_result1.1;
                                                               let res2: usize =
                                                                   serialize_everparsenomatch(out2);
                                                               if res2 > 0usize
@@ -11829,14 +11833,14 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size2: usize =
                                                                       size1.wrapping_add(res2);
                                                                   let
-                                                                  _letpattern3:
+                                                                  split_result2:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2);
                                                                   let out012: &mut [u8] =
-                                                                      _letpattern3.0;
+                                                                      split_result2.0;
                                                                   let _out_rest: &[u8] =
-                                                                      _letpattern3.1;
+                                                                      split_result2.1;
                                                                   let res3: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out012,
@@ -11908,41 +11912,39 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   let res: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       i[0usize];
                                   let
-                                  _letpattern1:
+                                  split_result:
                                   (&[(evercddl_label, crate::cbordetveraux::cbor_raw)],
                                   &[(evercddl_label, crate::cbordetveraux::cbor_raw)])
                                   =
                                       i.split_at(1usize);
-                                  let
-                                  _letpattern2: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       {
                                           let
                                           _il: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.0;
+                                              split_result.0;
                                           let
                                           ir: &[(evercddl_label, crate::cbordetveraux::cbor_raw)]
                                           =
-                                              _letpattern1.1;
+                                              split_result.1;
                                           (&mut pc)[0usize] = ir;
                                           res
                                       };
-                                  let ek: evercddl_label = _letpattern2.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern2.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern3: (&mut [u8], &mut [u8]) =
+                                  let split_result1: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern3.1;
+                                  let out1: &mut [u8] = split_result1.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern4: (&mut [u8], &mut [u8]) =
+                                      let split_result2: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern4.0;
-                                      let out2: &mut [u8] = _letpattern4.1;
+                                      let out1·: &[u8] = split_result2.0;
+                                      let out2: &mut [u8] = split_result2.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -11982,10 +11984,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern5: (&[u8], &[u8]) =
+                                                    let split_result3: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern5.0;
-                                                    let _out2_tail: &[u8] = _letpattern5.1;
+                                                    let out2·: &[u8] = split_result3.0;
+                                                    let _out2_tail: &[u8] = split_result3.1;
                                                     let
                                                     res3:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -12045,12 +12047,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern6:
+                                                                  split_result4:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern6.0;
+                                                                      split_result4.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -12059,11 +12061,11 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                       );
                                                                   if no_dup
                                                                   {
-                                                                      let __anf1: bool =
+                                                                      let eq_result: bool =
                                                                           ((&pc)[0usize]).len()
                                                                           ==
                                                                           0usize;
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = eq_result;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -12184,25 +12186,23 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                   =
                                       (&pj1)[0usize];
                                   (&mut pc)[0usize] = j;
-                                  let
-                                  _letpattern1: (evercddl_label, crate::cbordetveraux::cbor_raw)
-                                  =
+                                  let tmp: (evercddl_label, crate::cbordetveraux::cbor_raw) =
                                       (hd_key_res,hd_value_res);
-                                  let ek: evercddl_label = _letpattern1.0;
-                                  let ev: crate::cbordetveraux::cbor_raw = _letpattern1.1;
+                                  let ek: evercddl_label = tmp.0;
+                                  let ev: crate::cbordetveraux::cbor_raw = tmp.1;
                                   let size0: usize = (&psize)[0usize];
-                                  let _letpattern2: (&mut [u8], &mut [u8]) =
+                                  let split_result: (&mut [u8], &mut [u8]) =
                                       out.split_at_mut(size0);
-                                  let out1: &mut [u8] = _letpattern2.1;
+                                  let out1: &mut [u8] = split_result.1;
                                   let size1: usize = serialize_evercddl_label(ek, out1);
                                   if size1 == 0usize
                                   { (&mut pres)[0usize] = false }
                                   else
                                   {
-                                      let _letpattern3: (&mut [u8], &mut [u8]) =
+                                      let split_result1: (&mut [u8], &mut [u8]) =
                                           out1.split_at_mut(size1);
-                                      let out1·: &[u8] = _letpattern3.0;
-                                      let out2: &mut [u8] = _letpattern3.1;
+                                      let out1·: &[u8] = split_result1.0;
+                                      let out2: &mut [u8] = split_result1.1;
                                       let size2: usize = serialize_values(ev, out2);
                                       if size2 == 0usize
                                       { (&mut pres)[0usize] = false }
@@ -12242,10 +12242,10 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                 {
                                                     let ck: crate::cbordetveraux::cbor_raw = ck_.0;
                                                     let _remk: &[u8] = ck_.1;
-                                                    let _letpattern4: (&[u8], &[u8]) =
+                                                    let split_result2: (&[u8], &[u8]) =
                                                         out2.split_at(size2);
-                                                    let out2·: &[u8] = _letpattern4.0;
-                                                    let _out2_tail: &[u8] = _letpattern4.1;
+                                                    let out2·: &[u8] = split_result2.0;
+                                                    let _out2_tail: &[u8] = split_result2.1;
                                                     let
                                                     res2:
                                                     crate::cbordetver::option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
@@ -12305,12 +12305,12 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                   let size2·: usize =
                                                                       size1·.wrapping_add(size2);
                                                                   let
-                                                                  _letpattern5:
+                                                                  split_result3:
                                                                   (&mut [u8], &mut [u8])
                                                                   =
                                                                       out.split_at_mut(size2·);
                                                                   let out_: &mut [u8] =
-                                                                      _letpattern5.0;
+                                                                      split_result3.0;
                                                                   let no_dup: bool =
                                                                       crate::cbordetver::cbor_det_serialize_map_insert(
                                                                           out_,
@@ -12385,9 +12385,9 @@ serialize_header_map(c: header_map, out: &mut [u8]) ->
                                                                               }
                                                                           }
                                                                       };
-                                                                      let __anf1: bool =
+                                                                      let pres2_val: bool =
                                                                           (&pres2)[0usize];
-                                                                      (&mut pem)[0usize] = __anf1;
+                                                                      (&mut pem)[0usize] = pres2_val;
                                                                       (&mut psize)[0usize] = size2·;
                                                                       (&mut pcount)[0usize] =
                                                                           count·
@@ -12794,9 +12794,9 @@ serialize_empty_or_serialized_map(c: empty_or_serialized_map, out: &mut [u8]) ->
                   if 2u8 == crate::cbordetveraux::cbor_major_type_byte_string
                   {
                       let len1: usize = c2.len();
-                      let __anf0: bool =
+                      let sizet_lte_u64_result: bool =
                           crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
-                      if __anf0
+                      if sizet_lte_u64_result
                       {
                           let mty: crate::cbordetver::cbor_det_string_kind =
                               crate::cbordetver::cbor_det_string_kind::ByteString;
@@ -12825,9 +12825,9 @@ serialize_empty_or_serialized_map(c: empty_or_serialized_map, out: &mut [u8]) ->
                   else
                   {
                       let len1: usize = c2.len();
-                      let __anf0: bool =
+                      let sizet_lte_u64_result: bool =
                           crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
-                      if __anf0
+                      if sizet_lte_u64_result
                       {
                           let correct: bool = crate::cbordetver::cbor_impl_utf8_correct(c2);
                           if correct
@@ -12953,8 +12953,9 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                                 crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                                 _ => panic!("Incomplete pattern matching")
                             };
-                        let __anf0: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
-                        if ! __anf0
+                        let sizet_eq_u64_result: bool =
+                            crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
+                        if ! sizet_eq_u64_result
                         { false }
                         else
                         {
@@ -13035,8 +13036,9 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                                 crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                                 _ => panic!("Incomplete pattern matching")
                             };
-                        let __anf0: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 10u64);
-                        if ! __anf0
+                        let sizet_eq_u64_result: bool =
+                            crate::cbordetveraux::sizet_eq_u64(s.len(), 10u64);
+                        if ! sizet_eq_u64_result
                         { false }
                         else
                         {
@@ -13301,8 +13303,9 @@ parse_sig_structure
                             crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                             _ => panic!("Incomplete pattern matching")
                         };
-                    let __anf0: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
-                    if ! __anf0
+                    let sizet_eq_u64_result: bool =
+                        crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
+                    if ! sizet_eq_u64_result
                     { false }
                     else
                     {
@@ -13383,8 +13386,9 @@ parse_sig_structure
                             crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                             _ => panic!("Incomplete pattern matching")
                         };
-                    let __anf0: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 10u64);
-                    if ! __anf0
+                    let sizet_eq_u64_result: bool =
+                        crate::cbordetveraux::sizet_eq_u64(s.len(), 10u64);
+                    if ! sizet_eq_u64_result
                     { false }
                     else
                     {
@@ -13479,8 +13483,8 @@ parse_sig_structure
                     crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                     _ => panic!("Incomplete pattern matching")
                 };
-            let __anf0: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
-            if ! __anf0
+            let sizet_eq_u64_result: bool = crate::cbordetveraux::sizet_eq_u64(s.len(), 9u64);
+            if ! sizet_eq_u64_result
             { false }
             else
             {
@@ -13771,7 +13775,7 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    sig_structure_left_result:
     (either__uint64_t_uint64_t_tags,
     (empty_or_serialized_map,
     either__·COSE_Format_empty_or_serialized_map····Pulse_Lib_Slice_slice·uint8_t···Pulse_Lib_Slice_slice·uint8_t··_·Pulse_Lib_Slice_slice·uint8_t···Pulse_Lib_Slice_slice·uint8_t·))
@@ -13779,21 +13783,21 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
         sig_structure_left(c);
     let res: bool =
         {
-            let c1: either__uint64_t_uint64_t_tags = _letpattern.0;
+            let c1: either__uint64_t_uint64_t_tags = sig_structure_left_result.0;
             let
             c2:
             (empty_or_serialized_map,
             either__·COSE_Format_empty_or_serialized_map····Pulse_Lib_Slice_slice·uint8_t···Pulse_Lib_Slice_slice·uint8_t··_·Pulse_Lib_Slice_slice·uint8_t···Pulse_Lib_Slice_slice·uint8_t·)
             =
-                _letpattern.1;
+                sig_structure_left_result.1;
             let count: u64 = (&pcount)[0usize];
             let res1: bool =
                 if count < 18446744073709551615u64
                 {
                     let size: usize = (&psize)[0usize];
-                    let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                    let _out0: &[u8] = _letpattern1.0;
-                    let out1: &mut [u8] = _letpattern1.1;
+                    let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                    let _out0: &[u8] = split_result.0;
+                    let out1: &mut [u8] = split_result.1;
                     let size1: usize =
                         match c1
                         {
@@ -13923,9 +13927,9 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                     if count1 < 18446744073709551615u64
                     {
                         let size: usize = (&psize)[0usize];
-                        let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                        let _out0: &[u8] = _letpattern1.0;
-                        let out1: &mut [u8] = _letpattern1.1;
+                        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                        let _out0: &[u8] = split_result.0;
+                        let out1: &mut [u8] = split_result.1;
                         let size1: usize = serialize_empty_or_serialized_map(c11, out1);
                         if size1 == 0usize
                         { false }
@@ -13953,10 +13957,10 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                   if count2 < 18446744073709551615u64
                                   {
                                       let size: usize = (&psize)[0usize];
-                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                      let split_result: (&mut [u8], &mut [u8]) =
                                           out.split_at_mut(size);
-                                      let _out0: &[u8] = _letpattern1.0;
-                                      let out1: &mut [u8] = _letpattern1.1;
+                                      let _out0: &[u8] = split_result.0;
+                                      let out1: &mut [u8] = split_result.1;
                                       let size1: usize =
                                           serialize_empty_or_serialized_map(c13, out1);
                                       if size1 == 0usize
@@ -13979,10 +13983,10 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                       if count3 < 18446744073709551615u64
                                       {
                                           let size: usize = (&psize)[0usize];
-                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                          let split_result: (&mut [u8], &mut [u8]) =
                                               out.split_at_mut(size);
-                                          let _out0: &[u8] = _letpattern1.0;
-                                          let out1: &mut [u8] = _letpattern1.1;
+                                          let _out0: &[u8] = split_result.0;
+                                          let out1: &mut [u8] = split_result.1;
                                           let size1: usize = serialize_bstr(c14, out1);
                                           if size1 == 0usize
                                           { false }
@@ -14001,10 +14005,10 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                       if count4 < 18446744073709551615u64
                                       {
                                           let size: usize = (&psize)[0usize];
-                                          let _letpattern1: (&mut [u8], &mut [u8]) =
+                                          let split_result: (&mut [u8], &mut [u8]) =
                                               out.split_at_mut(size);
-                                          let _out0: &[u8] = _letpattern1.0;
-                                          let out1: &mut [u8] = _letpattern1.1;
+                                          let _out0: &[u8] = split_result.0;
+                                          let out1: &mut [u8] = split_result.1;
                                           let size1: usize = serialize_bstr(c23, out1);
                                           if size1 == 0usize
                                           { false }
@@ -14035,10 +14039,10 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                   if count2 < 18446744073709551615u64
                                   {
                                       let size: usize = (&psize)[0usize];
-                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                      let split_result: (&mut [u8], &mut [u8]) =
                                           out.split_at_mut(size);
-                                      let _out0: &[u8] = _letpattern1.0;
-                                      let out1: &mut [u8] = _letpattern1.1;
+                                      let _out0: &[u8] = split_result.0;
+                                      let out1: &mut [u8] = split_result.1;
                                       let size1: usize = serialize_bstr(c12, out1);
                                       if size1 == 0usize
                                       { false }
@@ -14057,10 +14061,10 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                   if count3 < 18446744073709551615u64
                                   {
                                       let size: usize = (&psize)[0usize];
-                                      let _letpattern1: (&mut [u8], &mut [u8]) =
+                                      let split_result: (&mut [u8], &mut [u8]) =
                                           out.split_at_mut(size);
-                                      let _out0: &[u8] = _letpattern1.0;
-                                      let out1: &mut [u8] = _letpattern1.1;
+                                      let _out0: &[u8] = split_result.0;
+                                      let out1: &mut [u8] = split_result.1;
                                       let size1: usize = serialize_bstr(c23, out1);
                                       if size1 == 0usize
                                       { false }
@@ -14391,14 +14395,14 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    cose_sign1_left_result:
     ((empty_or_serialized_map, header_map), (either__Pulse_Lib_Slice_slice·uint8_t_··, &[u8]))
     =
         cose_sign1_left(c);
     let res: bool =
         {
-            let c1: (empty_or_serialized_map, header_map) = _letpattern.0;
-            let c2: (either__Pulse_Lib_Slice_slice·uint8_t_··, &[u8]) = _letpattern.1;
+            let c1: (empty_or_serialized_map, header_map) = cose_sign1_left_result.0;
+            let c2: (either__Pulse_Lib_Slice_slice·uint8_t_··, &[u8]) = cose_sign1_left_result.1;
             let res1: bool =
                 {
                     let c11: empty_or_serialized_map = c1.0;
@@ -14408,9 +14412,9 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
                         if count < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_empty_or_serialized_map(c11, out1);
                             if size1 == 0usize
                             { false }
@@ -14429,9 +14433,9 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
                         if count1 < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_header_map(c21, out1);
                             if size1 == 0usize
                             { false }
@@ -14457,9 +14461,9 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
                     if count < 18446744073709551615u64
                     {
                         let size: usize = (&psize)[0usize];
-                        let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                        let _out0: &[u8] = _letpattern1.0;
-                        let out1: &mut [u8] = _letpattern1.1;
+                        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                        let _out0: &[u8] = split_result.0;
+                        let out1: &mut [u8] = split_result.1;
                         let size1: usize =
                             match c11
                             {
@@ -14486,9 +14490,9 @@ serialize_cose_sign1(c: cose_sign1, out: &mut [u8]) ->
                     if count1 < 18446744073709551615u64
                     {
                         let size: usize = (&psize)[0usize];
-                        let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                        let _out0: &[u8] = _letpattern1.0;
-                        let out1: &mut [u8] = _letpattern1.1;
+                        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                        let _out0: &[u8] = split_result.0;
+                        let out1: &mut [u8] = split_result.1;
                         let size1: usize = serialize_bstr(c21, out1);
                         if size1 == 0usize
                         { false }
@@ -14620,8 +14624,8 @@ serialize_cose_sign1_tagged(c: cose_sign1, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_cose_sign1(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
@@ -14843,11 +14847,12 @@ serialize_cose_signature(c: cose_signature, out: &mut [u8]) ->
 {
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
-    let _letpattern: ((empty_or_serialized_map, header_map), &[u8]) = cose_signature_left(c);
+    let cose_signature_left_result: ((empty_or_serialized_map, header_map), &[u8]) =
+        cose_signature_left(c);
     let res: bool =
         {
-            let c1: (empty_or_serialized_map, header_map) = _letpattern.0;
-            let c2: &[u8] = _letpattern.1;
+            let c1: (empty_or_serialized_map, header_map) = cose_signature_left_result.0;
+            let c2: &[u8] = cose_signature_left_result.1;
             let res1: bool =
                 {
                     let c11: empty_or_serialized_map = c1.0;
@@ -14857,9 +14862,9 @@ serialize_cose_signature(c: cose_signature, out: &mut [u8]) ->
                         if count < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_empty_or_serialized_map(c11, out1);
                             if size1 == 0usize
                             { false }
@@ -14878,9 +14883,9 @@ serialize_cose_signature(c: cose_signature, out: &mut [u8]) ->
                         if count1 < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_header_map(c21, out1);
                             if size1 == 0usize
                             { false }
@@ -14903,9 +14908,9 @@ serialize_cose_signature(c: cose_signature, out: &mut [u8]) ->
                 if count < 18446744073709551615u64
                 {
                     let size: usize = (&psize)[0usize];
-                    let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                    let _out0: &[u8] = _letpattern1.0;
-                    let out1: &mut [u8] = _letpattern1.1;
+                    let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                    let _out0: &[u8] = split_result.0;
+                    let out1: &mut [u8] = split_result.1;
                     let size1: usize = serialize_bstr(c2, out1);
                     if size1 == 0usize
                     { false }
@@ -15017,9 +15022,9 @@ aux_env41_serialize_1(
     if count < 18446744073709551615u64
     {
         let size: usize = out_size[0usize];
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-        let _out0: &[u8] = _letpattern.0;
-        let out1: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+        let _out0: &[u8] = split_result.0;
+        let out1: &mut [u8] = split_result.1;
         let size1: usize = serialize_cose_signature(c, out1);
         if size1 == 0usize
         { false }
@@ -15399,7 +15404,7 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
     let mut pcount: [u64; 1] = [0u64; 1usize];
     let mut psize: [usize; 1] = [0usize; 1usize];
     let
-    _letpattern:
+    cose_sign_left_result:
     ((empty_or_serialized_map, header_map),
     (either__Pulse_Lib_Slice_slice·uint8_t_··,
     either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw))
@@ -15407,13 +15412,13 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
         cose_sign_left(c);
     let res: bool =
         {
-            let c1: (empty_or_serialized_map, header_map) = _letpattern.0;
+            let c1: (empty_or_serialized_map, header_map) = cose_sign_left_result.0;
             let
             c2:
             (either__Pulse_Lib_Slice_slice·uint8_t_··,
             either__Pulse_Lib_Slice_slice·COSE_Format_cose_signature_CBOR_Pulse_Raw_Iterator_cbor_raw_iterator__CBOR_Pulse_Raw_Type_cbor_raw)
             =
-                _letpattern.1;
+                cose_sign_left_result.1;
             let res1: bool =
                 {
                     let c11: empty_or_serialized_map = c1.0;
@@ -15423,9 +15428,9 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                         if count < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_empty_or_serialized_map(c11, out1);
                             if size1 == 0usize
                             { false }
@@ -15444,9 +15449,9 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                         if count1 < 18446744073709551615u64
                         {
                             let size: usize = (&psize)[0usize];
-                            let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                            let _out0: &[u8] = _letpattern1.0;
-                            let out1: &mut [u8] = _letpattern1.1;
+                            let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                            let _out0: &[u8] = split_result.0;
+                            let out1: &mut [u8] = split_result.1;
                             let size1: usize = serialize_header_map(c21, out1);
                             if size1 == 0usize
                             { false }
@@ -15476,9 +15481,9 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                     if count < 18446744073709551615u64
                     {
                         let size: usize = (&psize)[0usize];
-                        let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                        let _out0: &[u8] = _letpattern1.0;
-                        let out1: &mut [u8] = _letpattern1.1;
+                        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                        let _out0: &[u8] = split_result.0;
+                        let out1: &mut [u8] = split_result.1;
                         let size1: usize =
                             match c11
                             {
@@ -15505,9 +15510,9 @@ serialize_cose_sign(c: cose_sign, out: &mut [u8]) ->
                     if count1 < 18446744073709551615u64
                     {
                         let size: usize = (&psize)[0usize];
-                        let _letpattern1: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
-                        let _out0: &[u8] = _letpattern1.0;
-                        let out1: &mut [u8] = _letpattern1.1;
+                        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(size);
+                        let _out0: &[u8] = split_result.0;
+                        let out1: &mut [u8] = split_result.1;
                         let mut pcount1: [u64; 1] = [0u64; 1usize];
                         let mut psize1: [usize; 1] = [0usize; 1usize];
                         let res: bool =
@@ -15790,8 +15795,8 @@ serialize_cose_sign_tagged(c: cose_sign, out: &mut [u8]) ->
     { 0usize }
     else
     {
-        let _letpattern: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
-        let out2: &mut [u8] = _letpattern.1;
+        let split_result: (&mut [u8], &mut [u8]) = out.split_at_mut(tsz);
+        let out2: &mut [u8] = split_result.1;
         let psz: usize = serialize_cose_sign(cpayload, out2);
         if psz == 0usize { 0usize } else { tsz.wrapping_add(psz) }
     }
