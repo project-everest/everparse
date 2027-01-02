@@ -91,6 +91,9 @@ let leaf_read_u32 : PPB.leaf_reader parse_u32 =
 
 module PPVCL = LowParse.PulseParse.VCList
 
+let parse_t_synth_inj : squash (synth_injective (parse_vclist_dtuple2_synth 10 1000 #U32.t)) =
+  PPVCL.synth_vclist_dtuple2_injective 10 1000 #U32.t
+
 let parse_t_ext_sq : squash (LPS.pts_to_serialized_ext_trade_gen_precond parse_t
   (parse_synth
     (parse_dtuple2

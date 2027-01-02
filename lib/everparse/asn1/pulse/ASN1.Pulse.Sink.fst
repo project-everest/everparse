@@ -435,6 +435,9 @@ let insert_v_post (lt: SI.lt_t) (v: SB.bytes) (p2 p1 p0: nat)
 : Lemma (requires (p2 <= p1 /\ p1 <= p0 /\ p0 <= Seq.length v))
   (ensures (SI.insert_post lt v p2 p1 p0 (insert_v lt v p2 p1 p0)))
 = SI.ins_length lt (Seq.slice v p2 p1) (Seq.slice v p1 p0);
+  let i = SI.ins lt (Seq.slice v p2 p1) (Seq.slice v p1 p0) in
+  Seq.lemma_len_append i (Seq.slice v p0 (Seq.length v));
+  Seq.lemma_len_append (Seq.slice v 0 p2) (Seq.append i (Seq.slice v p0 (Seq.length v)));
   let v' = insert_v lt v p2 p1 p0 in
   assert (Seq.length v' == Seq.length v);
   assert (Seq.equal (Seq.slice v' p0 (Seq.length v)) (Seq.slice v p0 (Seq.length v)));

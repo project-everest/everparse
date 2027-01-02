@@ -238,6 +238,7 @@ let aacc_nil_none_inv (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_
 = let lp = JA.lp key_k ls in
   SA.seqa_nil_eq (ADB.adb_sfx_none kid key_k ls) None w;
   ADB.adb_sfx_none_eq kid key_k ls None w;
+  JA.kd_choice kid key_k lp w;
   JA.kd_tu kid key_k (tag_of_gen_choice_type (extract_types lp)) (make_gen_choice_weak_payload_parser lp) w
 
 let aacc_nil_some_inv (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk) (w: SB.bytes)
@@ -245,6 +246,7 @@ let aacc_nil_some_inv (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_
 = let lp = JA.lp key_k ls in
   SA.seqa_nil_eq (ADB.adb_sfx_some kid key_k ls fb) None w;
   ADB.adb_sfx_some_eq kid key_k ls fb None w;
+  JA.kd_choice_fb kid key_k lp (ADB.adb_fb fb) w;
   JA.kd_tu kid key_k (tag_of_gen_choice_type_with_fallback (extract_types lp) (Mkgenparser?.t (ADB.adb_fb fb))) (make_gen_choice_with_fallback_weak_payload_parser lp (ADB.adb_fb fb)) w
 #pop-options
 

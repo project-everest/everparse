@@ -257,6 +257,20 @@ let adbacc (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key
 let afbacc (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk) (w: bytes) : prop =
   kd kid (ADB.choice_fb_disp_p key_k (lp key_k ls) (ADB.adb_fb fb)) w
 
+let kd_ext (kid: asn1_id_t) (#t: Type) (dp1 dp2: (l: nat) -> SB.parser (ADB.disp_kind l) t) (w: bytes)
+: Lemma
+  (requires (forall (l: nat) . dp1 l == dp2 l))
+  (ensures (kd kid dp1 w <==> kd kid dp2 w))
+= ()
+
+let kd_choice (kid: asn1_id_t) (key_k: asn1_terminal_k) (lc: list (asn1_terminal_t key_k & gen_parser asn1_weak_parser_kind)) (w: bytes)
+: Lemma (kd kid (ADB.choice_disp_p key_k lc) w <==> kd kid (ADB.disp_p key_k (tag_of_gen_choice_type (extract_types lc)) (make_gen_choice_weak_payload_parser lc)) w)
+= kd_ext kid (ADB.choice_disp_p key_k lc) (ADB.disp_p key_k (tag_of_gen_choice_type (extract_types lc)) (make_gen_choice_weak_payload_parser lc)) w
+
+let kd_choice_fb (kid: asn1_id_t) (key_k: asn1_terminal_k) (lc: list (asn1_terminal_t key_k & gen_parser asn1_weak_parser_kind)) (fb: gen_parser asn1_weak_parser_kind) (w: bytes)
+: Lemma (kd kid (ADB.choice_fb_disp_p key_k lc fb) w <==> kd kid (ADB.disp_p key_k (tag_of_gen_choice_type_with_fallback (extract_types lc) (Mkgenparser?.t fb)) (make_gen_choice_with_fallback_weak_payload_parser lc fb)) w)
+= kd_ext kid (ADB.choice_fb_disp_p key_k lc fb) (ADB.disp_p key_k (tag_of_gen_choice_type_with_fallback (extract_types lc) (Mkgenparser?.t fb)) (make_gen_choice_with_fallback_weak_payload_parser lc fb)) w
+
 #push-options "--z3rlimit 32"
 let aacc_nil_none (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) (w: bytes)
 : Lemma (requires (adbacc kid key_k ls w)) (ensures (aacc [] (ADB.adb_sfx_none kid key_k ls) w))
@@ -264,6 +278,7 @@ let aacc_nil_none (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_
   kd_nonempty kid (ADB.choice_disp_p key_k lp) w;
   SA.seqa_nil_eq (ADB.adb_sfx_none kid key_k ls) None w;
   ADB.adb_sfx_none_eq kid key_k ls None w;
+  kd_choice kid key_k lp w;
   kd_tu kid key_k (tag_of_gen_choice_type (extract_types lp)) (make_gen_choice_weak_payload_parser lp) w
 
 let aacc_nil_some (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk) (w: bytes)
@@ -272,6 +287,7 @@ let aacc_nil_some (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_
   kd_nonempty kid (ADB.choice_fb_disp_p key_k lp (ADB.adb_fb fb)) w;
   SA.seqa_nil_eq (ADB.adb_sfx_some kid key_k ls fb) None w;
   ADB.adb_sfx_some_eq kid key_k ls fb None w;
+  kd_choice_fb kid key_k lp (ADB.adb_fb fb) w;
   kd_tu kid key_k (tag_of_gen_choice_type_with_fallback (extract_types lp) (Mkgenparser?.t (ADB.adb_fb fb))) (make_gen_choice_with_fallback_weak_payload_parser lp (ADB.adb_fb fb)) w
 #pop-options
 
@@ -399,8 +415,7 @@ let fbr_acc (kid: asn1_id_t) (key_k: asn1_terminal_k) (fb: asn1_gen_items_lk) (k
   fb_pl_nil fb' x xp;
   assert (Sq.consumed #(and_then_kind asn1_strong_parser_kind asn1_weak_parser_kind) (T.parse_tagged_union (ADB.key_p kid key_k) (tag_of_gen_choice_type_with_fallback (extract_types lc) (Mkgenparser?.t fb')) (make_gen_choice_with_fallback_weak_payload_parser lc fb')) w == Some (Seq.length w));
   kd_tu kid key_k (tag_of_gen_choice_type_with_fallback (extract_types lc) (Mkgenparser?.t fb')) (make_gen_choice_with_fallback_weak_payload_parser lc fb') w;
-  let Some (h, l) = hdr kid w in
-  assert (ADB.choice_fb_disp_p key_k lc fb' l == ADB.disp_p key_k (tag_of_gen_choice_type_with_fallback (extract_types lc) (Mkgenparser?.t fb')) (make_gen_choice_with_fallback_weak_payload_parser lc fb') l)
+  kd_choice_fb kid key_k lc fb' w
 #pop-options
 
 (* The whole content *)

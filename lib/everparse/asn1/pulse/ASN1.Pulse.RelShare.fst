@@ -226,7 +226,7 @@ let lc_cons_inr_eq (id': asn1_id_t) (c: asn1_content_k) (hd2: asn1_id_t & asn1_c
     (if dfst v = id' then pure False else asn1_lc_rel (hd2 :: tl2) pm b (lc_tail_val (id', c) (hd2 :: tl2) v ())))
 = let (| id, w |) = v in
   assert_norm (asn1_lc_rel ((id', c) :: hd2 :: tl2) pm (lc_inr id' c hd2 tl2 b) (| id, w |) ==
-    (if id = id' then pure False else asn1_lc_rel (hd2 :: tl2) pm b (| id, w |)));
+    (if id = id' then pure False else lcrel false (legacy_lcdesc (hd2 :: tl2)) pm b (| id, w |)));
   if id = id' then () else begin
     let t : make_gen_choice_type (asn1_lc_t (hd2 :: tl2)) = lc_tail_val (id', c) (hd2 :: tl2) v () in
     assert_norm (lc_tail_val (id', c) (hd2 :: tl2) v () == (| dfst v, dsnd v |));

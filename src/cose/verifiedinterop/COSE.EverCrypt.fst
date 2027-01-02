@@ -77,7 +77,7 @@ fn mk_int (i: Int32.t)
   }
 }
 
-#push-options "--fuel 0 --ifuel 0 --query_stats --z3rlimit_factor 4"
+#push-options "--fuel 0 --ifuel 2 --query_stats --z3rlimit_factor 4"
 let rel_sig_structure_eq (a: sig_structure) (b: spect_sig_structure) :
   squash (rel_sig_structure a b == (match a, b with
     | Mksig_structure0 context body_protected rest,

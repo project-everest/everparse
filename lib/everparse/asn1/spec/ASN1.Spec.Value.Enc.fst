@@ -173,9 +173,13 @@ let rec parse_asn1_value_consumed (b: bytes)
     then begin
       parse_asn1_value_list_consumed ct;
       let Some (l, _) = parse (tot_parse_list pv) ct in
-      assert (v == ASN1_VALUE_CONSTRUCTED id l)
+      assert_norm (asn1_value_param.RV.synth_ (| id, RV.RNode l |) == ASN1_VALUE_CONSTRUCTED id l);
+      assert (v == ASN1_VALUE_CONSTRUCTED id l);
+      assert (asn1_value_enc v == enc_tlv id true ct)
     end else begin
-      assert (v == ASN1_VALUE_PRIMITIVE id ct)
+      assert_norm (asn1_value_param.RV.synth_ (| id, RV.RLeaf ct |) == ASN1_VALUE_PRIMITIVE id ct);
+      assert (v == ASN1_VALUE_PRIMITIVE id ct);
+      assert (asn1_value_enc v == enc_tlv id true ct)
     end;
     assert (enc_hdr true (U32.v len) == enc_len len);
     slice_3 b c1 c2 (U32.v len)

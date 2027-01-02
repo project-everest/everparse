@@ -658,9 +658,11 @@ fn read_filter
   res
 }
 
+let const_fun (#t1: Type) (#t2: Type) (x2: t2) (x1: t1) : Tot t2 = x2
+
 let pair_of_dtuple2
   (#t1 #t2: Type)
-  (x: dtuple2 t1 (fun _ -> t2))
+  (x: dtuple2 t1 (const_fun t2))
 : Tot (t1 & t2)
 = match x with
   | (| x1, x2 |) -> (x1, x2)
@@ -668,11 +670,9 @@ let pair_of_dtuple2
 let dtuple2_of_pair
   (#t1 #t2: Type)
   (x: (t1 & t2))
-: Tot (dtuple2 t1 (fun _ -> t2))
+: Tot (dtuple2 t1 (const_fun t2))
 = match x with
   | (x1, x2) -> (| x1, x2 |)
-
-let const_fun (#t1: Type) (#t2: Type) (x2: t2) (x1: t1) : Tot t2 = x2
 
 let nondep_then_eq_dtuple2
   (#t1 #t2: Type)

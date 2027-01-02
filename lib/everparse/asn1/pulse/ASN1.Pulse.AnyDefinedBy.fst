@@ -927,9 +927,13 @@ let adb_sfx_some (kid: asn1_id_t) (key_k: asn1_terminal_k)
 = let supported_p = asn1_ls_as_parser (asn1_terminal_t key_k) (key_of_lit key_k) ls in
   ASN1.Spec.ILC.parser_asn1_ILC_twin_case_injective kid #(ASN1_TERMINAL key_k) (asn1_terminal_as_parser key_k);
   make_gen_choice_with_fallback_weak_parser_twin_and_then_cases_injective (key_fp kid key_k) supported_p (adb_fb fb);
+  let fp (id: asn1_id_t) : Tot (parser asn1_weak_parser_kind (make_gen_choice_type_with_fallback (extract_types supported_p) (Mkgenparser?.t (adb_fb fb)))) =
+    weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser_twin (key_fp kid key_k) supported_p (adb_fb fb) id) in
+  LowParse.Spec.Combinators.and_then_cases_injective_intro fp (fun x1 x2 b1 b2 ->
+    ASN1.Spec.Sequence.and_then_cases_injective_elim (make_gen_choice_with_fallback_weak_parser_twin (key_fp kid key_k) supported_p (adb_fb fb)) x1 x2 b1 b2);
   Mkparsertwin
     (weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser (key_p kid key_k) supported_p (adb_fb fb)))
-    (fun id -> weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser_twin (key_fp kid key_k) supported_p (adb_fb fb) id))
+    fp
 
 [@@noextract_to "krml"]
 noextract

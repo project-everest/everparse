@@ -309,7 +309,10 @@ let parse_bounded_der_length_payload_unfold
         parse_filter_eq
           (parse_der_length_payload x)
           (fun (y: refine_with_tag tag_of_der_length x) -> min <= y && y <= max)
-          input'
+          input';
+      match parse (parse_der_length_payload x) input' with
+      | None -> ()
+      | Some (y, _) -> ()
 
 let parse_bounded_der_length_unfold_aux
   (min: der_length_t)
@@ -401,7 +404,10 @@ let parse_bounded_der_length_weak_unfold
     parse_u8
     tag_of_der_length
     (fun x -> weaken parse_der_length_payload_kind_weak (parse_der_length_payload x))
-    input
+    input;
+  match parse parse_der_length_weak input with
+  | None -> ()
+  | Some (y, _) -> ()
 
 let parse_bounded_der_length_eq
   (min: der_length_t)

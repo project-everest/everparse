@@ -688,6 +688,17 @@ let sfx_esound (#t: Type) (sfx: parser_twin asn1_weak_parser_kind t) (sv: t -> G
   esound (Mkparsertwin?.p sfx) (fun x -> asn1_value_list_enc (sv x)) /\
   esound_twin (Mkparsertwin?.fp sfx) (fun x -> asn1_value_list_enc (sv x))
 
+let sfx_esound_intro (#t: Type) (sfx: parser_twin asn1_weak_parser_kind t) (sv: t -> GTot (list asn1_value))
+  (prf1: (b: bytes) -> Lemma (match parse (Mkparsertwin?.p sfx) b with
+    | Some (x, n) -> Seq.slice b 0 n == asn1_value_list_enc (sv x)
+    | None -> True))
+  (prf2: (id: asn1_id_t) -> (b: bytes) -> Lemma (match parse (Mkparsertwin?.fp sfx id) b with
+    | Some (x, n) -> asn1_id_enc id `Seq.append` Seq.slice b 0 n == asn1_value_list_enc (sv x)
+    | None -> True))
+: Lemma (sfx_esound sfx sv)
+= Classical.forall_intro prf1;
+  Classical.forall_intro_2 prf2
+
 #push-options "--fuel 2 --ifuel 2 --z3rlimit 64"
 let any'_veq_nil (#t: Type) (sfx: parser_twin asn1_weak_parser_kind t) (st: option asn1_id_t) (b: bytes)
 : Lemma (parse (make_asn1_sequence_any_parser' [] sfx st) b == parse (match st with Some id -> Mkparsertwin?.fp sfx id | None -> Mkparsertwin?.p sfx) b)
@@ -960,7 +971,10 @@ let choice_payload_unfold
   assert_norm (project_tags (hd :: tl) == tag_of_gen_choice_type (extract_types (hd :: tl)));
   assert (make_gen_choice_strong_payload_parser (hd :: tl) id == parse_synth (make_gen_choice_strong_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x))
     by (FStar.Tactics.norm [delta_only [`%make_gen_choice_strong_payload_parser]; zeta; iota]; FStar.Tactics.smt ());
-  parse_synth_eq (make_gen_choice_strong_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x) b
+  parse_synth_eq (make_gen_choice_strong_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x) b;
+  match parse (make_gen_choice_strong_payload_parser tl id) b with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let choice_payload_step
   (x: asn1_id_t) (y: asn1_content_k)
@@ -1041,7 +1055,10 @@ let choice_twin_v (lc: list (asn1_id_t & asn1_content_k)) (id: asn1_id_t) (b: by
     | None -> True))
 = let lp = asn1_lc_as_parser lc in
   parse_synth_eq (make_gen_choice_strong_payload_parser lp id) (synth_tagged_union_data (project_tags lp) id) b;
-  choice_payload_v lc id b
+  choice_payload_v lc id b;
+  match parse (make_gen_choice_strong_payload_parser lp id) b with
+  | Some (v, _) -> assert (synth_tagged_union_data (project_tags lp) id v == v)
+  | None -> ()
 #pop-options
 
 (* Bridges between the schema-level and the parser-level value functions *)
@@ -1113,7 +1130,10 @@ let weak_payload_unfold
   assert_norm (project_tags (hd :: tl) == tag_of_gen_choice_type (extract_types (hd :: tl)));
   assert (make_gen_choice_weak_payload_parser (hd :: tl) id == parse_synth (make_gen_choice_weak_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x))
     by (FStar.Tactics.norm [delta_only [`%make_gen_choice_weak_payload_parser]; zeta; iota]; FStar.Tactics.smt ());
-  parse_synth_eq (make_gen_choice_weak_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x) b
+  parse_synth_eq (make_gen_choice_weak_payload_parser tl id) (fun x -> lemma_choice_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) id x) b;
+  match parse (make_gen_choice_weak_payload_parser tl id) b with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let weak_payload_fb_unfold
   (#t: eqtype)
@@ -1133,7 +1153,10 @@ let weak_payload_fb_unfold
   assert_norm (project_tags_with_fallback (hd :: tl) fb == tag_of_gen_choice_type_with_fallback (extract_types (hd :: tl)) (Mkgenparser?.t fb));
   assert (make_gen_choice_with_fallback_weak_payload_parser (hd :: tl) fb id == parse_synth (make_gen_choice_with_fallback_weak_payload_parser tl fb id) (fun x -> lemma_choice_with_fallback_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) (Mkgenparser?.t fb) id x))
     by (FStar.Tactics.norm [delta_only [`%make_gen_choice_with_fallback_weak_payload_parser]; zeta; iota]; FStar.Tactics.smt ());
-  parse_synth_eq (make_gen_choice_with_fallback_weak_payload_parser tl fb id) (fun x -> lemma_choice_with_fallback_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) (Mkgenparser?.t fb) id x) b
+  parse_synth_eq (make_gen_choice_with_fallback_weak_payload_parser tl fb id) (fun x -> lemma_choice_with_fallback_cast (fst hd, Mkgenparser?.t (snd hd)) (extract_types tl) (Mkgenparser?.t fb) id x) b;
+  match parse (make_gen_choice_with_fallback_weak_payload_parser tl fb id) b with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let ls_hd (#t: eqtype) (x: t) (y: asn1_gen_items_lk) : Tot (t & gen_parser asn1_weak_parser_kind) =
   (x, Mkgenparser _ (make_asn1_sequence_parser (asn1_sequence_as_parser (dsnd y))))
@@ -1426,6 +1449,12 @@ let adb_fb_content_value (id: asn1_id_t)
 let any_enc (its: list gen_decorated_parser_twin) (#t: Type) (sv: t -> GTot (list asn1_value)) (x: asn1_sequence_any_t (List.map Mkgendcparser?.d its) t) : GTot bytes =
   asn1_value_list_enc (any_values its sv x)
 
+let any_parser_any_enc_esound (its: list gen_decorated_parser_twin) (#t: Type) (sfx: parser_twin asn1_weak_parser_kind t) (sv: t -> GTot (list asn1_value))
+: Lemma
+  (requires (items_esound its /\ sfx_esound sfx sv))
+  (ensures (esound (make_asn1_sequence_any_parser its sfx) (any_enc its sv)))
+= any_parser_esound its sfx sv
+
 let adb_lp (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) =
   asn1_ls_as_parser (asn1_terminal_t key_k) (key_of_lit key_k) ls
 
@@ -1443,7 +1472,11 @@ let adb_fb_sfx (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit
   Mkparsertwin #asn1_weak_parser_kind #(make_gen_choice_type_with_fallback (extract_types (adb_lp key_k ls)) (Mkgenparser?.t (fb_gp fb)))
     (weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser (adb_key_p kid key_k) (adb_lp key_k ls) (fb_gp fb)))
     (let _ = make_gen_choice_with_fallback_weak_parser_twin_and_then_cases_injective (adb_key_fp kid key_k) (adb_lp key_k ls) (fb_gp fb) in
-     fun id -> weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser_twin (adb_key_fp kid key_k) (adb_lp key_k ls) (fb_gp fb) id))
+     let fp (id: asn1_id_t) : Tot (parser asn1_weak_parser_kind (make_gen_choice_type_with_fallback (extract_types (adb_lp key_k ls)) (Mkgenparser?.t (fb_gp fb)))) =
+       weaken asn1_weak_parser_kind (make_gen_choice_with_fallback_weak_parser_twin (adb_key_fp kid key_k) (adb_lp key_k ls) (fb_gp fb) id) in
+     let _ = LowParse.Spec.Combinators.and_then_cases_injective_intro fp (fun x1 x2 b1 b2 ->
+       and_then_cases_injective_elim (make_gen_choice_with_fallback_weak_parser_twin (adb_key_fp kid key_k) (adb_lp key_k ls) (fb_gp fb)) x1 x2 b1 b2) in
+     fp)
 
 #push-options "--z3rlimit 32 --fuel 1 --ifuel 1"
 let adb_sfx_esound (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk))
@@ -1462,8 +1495,7 @@ let adb_sfx_esound (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key
       by (FStar.Tactics.norm [delta_only [`%adb_sfx; `%Mkparsertwin?.fp; `%make_gen_choice_weak_parser_twin; `%adb_lp; `%asn1_content_t]; zeta; iota]; FStar.Tactics.trefl ());
     adb_suffix_twin_at kid key_k ls id b
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2
+  sfx_esound_intro (adb_sfx kid key_k ls) (adb_sv kid key_k ls) prf1 prf2
 
 let adb_fb_sfx_esound (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk)
 : Lemma
@@ -1481,8 +1513,7 @@ let adb_fb_sfx_esound (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_
       by (FStar.Tactics.norm [delta_only [`%adb_fb_sfx; `%Mkparsertwin?.fp; `%make_gen_choice_with_fallback_weak_parser_twin; `%adb_lp; `%asn1_content_t]; zeta; iota]; FStar.Tactics.trefl ());
     adb_fb_suffix_twin_at kid key_k ls fb id b
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2
+  sfx_esound_intro (adb_fb_sfx kid key_k ls fb) (adb_fb_sv kid key_k ls fb) prf1 prf2
 #pop-options
 
 #push-options "--z3rlimit 64 --fuel 1 --ifuel 1"
@@ -1496,7 +1527,7 @@ let adb_content_esound (id: asn1_id_t)
     items_esound (asn1_sequence_as_parser prefix) /\ ls_esound ls))
   (ensures (content_esound id (ASN1_ANY_DEFINED_BY idp prefix kid key_k ls None pf pf')))
 = adb_sfx_esound kid key_k ls;
-  any_parser_esound (asn1_sequence_as_parser prefix) (adb_sfx kid key_k ls) (adb_sv kid key_k ls);
+  any_parser_any_enc_esound (asn1_sequence_as_parser prefix) (adb_sfx kid key_k ls) (adb_sv kid key_k ls);
   assert (asn1_content_as_parser (ASN1_ANY_DEFINED_BY idp prefix kid key_k ls None pf pf') == make_asn1_sequence_any_parser (asn1_sequence_as_parser prefix) (adb_sfx kid key_k ls))
     by (FStar.Tactics.norm [delta_only [`%asn1_content_as_parser; `%adb_sfx; `%adb_lp; `%adb_key_p; `%adb_key_fp; `%asn1_content_t]; zeta; iota]; FStar.Tactics.trefl ());
   Classical.forall_intro (adb_content_value id idp prefix kid key_k ls pf pf');
@@ -1513,7 +1544,7 @@ let adb_fb_content_esound (id: asn1_id_t)
     items_esound (asn1_sequence_as_parser prefix) /\ ls_esound ls /\ items_esound (asn1_sequence_as_parser fbitems)))
   (ensures (content_esound id (ASN1_ANY_DEFINED_BY idp prefix kid key_k ls (Some (| fbids, fbitems |)) pf pf')))
 = adb_fb_sfx_esound kid key_k ls (| fbids, fbitems |);
-  any_parser_esound (asn1_sequence_as_parser prefix) (adb_fb_sfx kid key_k ls (| fbids, fbitems |)) (adb_fb_sv kid key_k ls (| fbids, fbitems |));
+  any_parser_any_enc_esound (asn1_sequence_as_parser prefix) (adb_fb_sfx kid key_k ls (| fbids, fbitems |)) (adb_fb_sv kid key_k ls (| fbids, fbitems |));
   assert (asn1_content_as_parser (ASN1_ANY_DEFINED_BY idp prefix kid key_k ls (Some (| fbids, fbitems |)) pf pf') == make_asn1_sequence_any_parser (asn1_sequence_as_parser prefix) (adb_fb_sfx kid key_k ls (| fbids, fbitems |)))
     by (FStar.Tactics.norm [delta_only [`%asn1_content_as_parser; `%adb_fb_sfx; `%adb_lp; `%adb_key_p; `%adb_key_fp; `%fb_gp; `%asn1_content_t]; zeta; iota]; FStar.Tactics.trefl ());
   Classical.forall_intro (adb_fb_content_value id idp prefix kid key_k ls fbids fbitems pf pf');

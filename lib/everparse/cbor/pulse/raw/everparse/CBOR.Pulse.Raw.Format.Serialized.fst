@@ -164,6 +164,7 @@ ensures
     glen = Ghost.hide (U64.v (Array?.len r).value);
     len = c.cbor_serialized_header.value;
   };
+  assert (pure (p *. res.p == p));
   Trade.rewrite_with_trade
     (pts_to_serialized (LowParse.Spec.VCList.serialize_nlist (U64.v (Array?.len (Ghost.reveal r)).value)
           serialize_raw_data_item)

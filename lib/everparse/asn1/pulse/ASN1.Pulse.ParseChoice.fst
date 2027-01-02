@@ -55,7 +55,9 @@ let choice_payload_head_eq
 : Lemma (match SB.parse (make_gen_choice_strong_payload_parser ((id0, gp) :: tl) id0) b with
     | None -> None? (SB.parse (Mkgenparser?.p gp) b)
     | Some (x, n) -> SB.parse (Mkgenparser?.p gp) b == Some (dsnd x, n))
-= ()
+= match SB.parse (Mkgenparser?.p gp) b with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let choice_payload_tail_eq
   (id0: asn1_id_t) (gp: gen_parser asn1_strong_parser_kind)
@@ -65,7 +67,9 @@ let choice_payload_tail_eq
     match SB.parse (make_gen_choice_strong_payload_parser tl id) b with
     | None -> None
     | Some (y, n) -> Some (lemma_choice_cast (id0, Mkgenparser?.t gp) (extract_types tl) id y, n)))
-= ()
+= match SB.parse (make_gen_choice_strong_payload_parser tl id) b with
+  | Some (_, _) -> ()
+  | None -> ()
 
 #pop-options
 

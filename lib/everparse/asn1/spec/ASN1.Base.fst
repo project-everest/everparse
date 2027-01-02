@@ -759,27 +759,46 @@ let mk_ASN1_GEN_ITEM (#s) (#d) (k : asn1_decorated_k s d) : asn1_gen_item_k =
 let rec l_as_list (#i:id_decs) (l:asn1_gen_items_l i)
   : r:list asn1_gen_item_k { List.map proj2_of_3 r == i }
   = match l with
-    | ASN1_GEN_ITEMS_NIL -> []
+    | ASN1_GEN_ITEMS_NIL ->
+      assert_norm (List.map proj2_of_3 ([] <: list asn1_gen_item_k) == []);
+      []
     | ASN1_GEN_ITEMS_CONS s d dd _ tl ->
-      (| s, d, dd |) :: l_as_list tl
+      let hd : asn1_gen_item_k = (| s, d, dd |) in
+      let r = l_as_list tl in
+      assert_norm (List.map proj2_of_3 (hd :: r) == (s, d) :: List.map proj2_of_3 r);
+      hd :: r
 
 let lk_as_k (lk:asn1_gen_items_lk)
   : asn1_gen_items_k
   = let (| ids, l |) = lk in
     (| l_as_list l, () |)
 
+// `List.map proj2_of_3`, which F* does not unfold under `normalize_for_extraction`:
+// left unreduced in an index, it duplicates the items at each nesting level.
+let rec id_decs_of_items (l : list asn1_gen_item_k) : (r : id_decs { r == List.map proj2_of_3 l })
+= match l with
+  | [] ->
+    assert_norm (List.map proj2_of_3 ([] <: list asn1_gen_item_k) == []);
+    []
+  | hd :: tl ->
+    assert_norm (List.map proj2_of_3 (hd :: tl) == proj2_of_3 hd :: List.map proj2_of_3 tl);
+    proj2_of_3 hd :: id_decs_of_items tl
+
 let rec list_as_l (l:list asn1_gen_item_k)
   : asn1_gen_items_l (List.map proj2_of_3 l)
   = match l with
-    | [] -> ASN1_GEN_ITEMS_NIL
+    | [] ->
+      assert_norm (List.map proj2_of_3 ([] <: list asn1_gen_item_k) == []);
+      ASN1_GEN_ITEMS_NIL
     | hd::tl ->
       let (| i, d, dd |) = hd in
-      ASN1_GEN_ITEMS_CONS i d dd _ (list_as_l tl)
+      assert_norm (List.map proj2_of_3 ((| i, d, dd |) :: tl) == (i, d) :: List.map proj2_of_3 tl);
+      ASN1_GEN_ITEMS_CONS i d dd (id_decs_of_items tl) (list_as_l tl)
 
 let k_as_lk (k:asn1_gen_items_k)
   : asn1_gen_items_lk
   = let (| l, _ |) = k in
-    (| _, list_as_l l |)
+    (| id_decs_of_items l, list_as_l l |)
 
 type default_tv (#a : eqtype) (v : a) =
 | Default : default_tv v

@@ -212,7 +212,13 @@ let key_shift (kid: asn1_id_t) (key_k: asn1_terminal_k) (w: bytes)
 : Lemma (match parse parse_asn1_identifier_U32 w with
     | None -> parse (ADB.key_p kid key_k) w == None
     | Some (id, c1) -> L.parsed_shift (L.res_nat (parse (ADB.key_p kid key_k) w)) (L.res_nat (parse (ADB.key_fp kid key_k id) (Seq.slice w c1 (Seq.length w)))) c1)
-= ILC.ilc_eq kid #(ASN1_TERMINAL key_k) (asn1_terminal_as_parser key_k) w
+= ILC.ilc_eq kid #(ASN1_TERMINAL key_k) (asn1_terminal_as_parser key_k) w;
+  match parse parse_asn1_identifier_U32 w with
+  | None -> ()
+  | Some (id, c1) ->
+    match parse (ADB.key_fp kid key_k id) (Seq.slice w c1 (Seq.length w)) with
+    | Some (_, _) -> ()
+    | None -> ()
 
 private
 let tu_shift (#k1 #k2: parser_kind) (#tag_t: Type) (p1: parser k1 tag_t) (p2: parser k2 tag_t)
@@ -345,7 +351,10 @@ let pl_head (#key_k: asn1_terminal_k) (x: asn1_key_lit key_k) (y: asn1_gen_items
   let lp = asn1_ls_as_parser t (key_of_lit key_k) ((x, y) :: tl) in
   let p = make_asn1_sequence_parser (asn1_sequence_as_parser (dsnd y)) in
   TS.ls_as_parser_cons t (key_of_lit key_k) x y tl;
-  parse_synth_eq p (attach_tag lp (key_of_lit key_k x)) wp
+  parse_synth_eq p (attach_tag lp (key_of_lit key_k x)) wp;
+  match parse p wp with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let pl_tail (#key_k: asn1_terminal_k) (x: asn1_key_lit key_k) (y: asn1_gen_items_lk) (tl: list (asn1_key_lit key_k & asn1_gen_items_lk))
   (wp: bytes) (v: ady key_k ((x, y) :: tl))
@@ -396,7 +405,10 @@ let pl_fb_nil (#key_k: asn1_terminal_k) (fb: asn1_gen_items_lk) (wp: bytes) (v: 
 = let t = asn1_terminal_t key_k in
   let lp = asn1_ls_as_parser t (key_of_lit key_k) [] in
   let p = make_asn1_sequence_parser (asn1_sequence_as_parser (dsnd fb)) in
-  parse_synth_eq p (attach_tag_with_fallback lp (ADB.adb_fb fb) (dfst v)) wp
+  parse_synth_eq p (attach_tag_with_fallback lp (ADB.adb_fb fb) (dfst v)) wp;
+  match parse p wp with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let pl_fb_head (#key_k: asn1_terminal_k) (x: asn1_key_lit key_k) (y: asn1_gen_items_lk) (tl: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk)
   (wp: bytes) (v: ady_fb key_k ((x, y) :: tl) fb)
@@ -407,7 +419,10 @@ let pl_fb_head (#key_k: asn1_terminal_k) (x: asn1_key_lit key_k) (y: asn1_gen_it
   let lp = asn1_ls_as_parser t (key_of_lit key_k) ((x, y) :: tl) in
   let p = make_asn1_sequence_parser (asn1_sequence_as_parser (dsnd y)) in
   TS.ls_as_parser_cons t (key_of_lit key_k) x y tl;
-  parse_synth_eq p (attach_tag_with_fallback lp (ADB.adb_fb fb) (key_of_lit key_k x)) wp
+  parse_synth_eq p (attach_tag_with_fallback lp (ADB.adb_fb fb) (key_of_lit key_k x)) wp;
+  match parse p wp with
+  | Some (_, _) -> ()
+  | None -> ()
 
 let pl_fb_tail (#key_k: asn1_terminal_k) (x: asn1_key_lit key_k) (y: asn1_gen_items_lk) (tl: list (asn1_key_lit key_k & asn1_gen_items_lk)) (fb: asn1_gen_items_lk)
   (wp: bytes) (v: ady_fb key_k ((x, y) :: tl) fb)

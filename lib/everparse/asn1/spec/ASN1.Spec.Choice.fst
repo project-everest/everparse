@@ -51,7 +51,8 @@ tag_of_gen_choice_type (extract_types lc)
 
 let attach_tag (#t : eqtype) (#k : parser_kind) (lc : list (t & (gen_parser k))) (id : t) (x :  idlookup_t id (extract_types lc)) : 
   (refine_with_tag (project_tags lc) id)
-= Mkdtuple2 id x
+= assert_norm (project_tags lc (Mkdtuple2 id x) == id);
+  Mkdtuple2 id x
 
 let lemma_choice_cast
   (#key : eqtype)
@@ -63,6 +64,8 @@ let lemma_choice_cast
   (requires id <> (fst hd))
   (ensures (fun _ -> True))
 = let (|id', v|) = ret in
+  assert_norm (tag_of_gen_choice_type tl (|id', v|) == id');
+  assert_norm (tag_of_gen_choice_type (hd :: tl) (|id', v|) == id');
   (|id', v|)
 
 let rec make_gen_choice_strong_payload_parser

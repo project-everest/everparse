@@ -111,7 +111,7 @@ let set_content_esound (id: asn1_id_t) (ids: id_decs) (items: asn1_gen_items_l i
     mk_cons_shape id (sort_by_tag (items_to_values items x))
   in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser k) (fun x -> asn1_value_list_enc (sort_by_tag (seq_values its x))) (content_enc id k)
+  esound_ext (make_asn1_set_parser its) (fun x -> asn1_value_list_enc (sort_by_tag (seq_values its x))) (content_enc id k)
 #pop-options
 
 (* Per-case lemmas *)
@@ -122,9 +122,33 @@ let esound_twin_ext (#k: parser_kind) (#t: Type) (fp: asn1_id_t -> parser k t) (
   (ensures (esound_twin fp g2))
 = ()
 
+let esound_twin_intro (#k: parser_kind) (#t: Type) (fp: asn1_id_t -> parser k t) (g: t -> GTot bytes)
+  (prf: (id: asn1_id_t) -> (b: bytes) -> Lemma (match parse (fp id) b with
+    | Some (x, n) -> asn1_id_enc id `Seq.append` Seq.slice b 0 n == g x
+    | None -> True))
+: Lemma (esound_twin fp g)
+= Classical.forall_intro_2 prf
+
 let top_esound (#s: _) (k: asn1_k s) : prop =
   esound (asn1_as_parser k) (fun x -> asn1_value_enc (to_value k x)) /\
   esound_twin (snd (asn1_as_parser_twin k)) (fun x -> asn1_value_enc (to_value k x))
+
+let top_enc (#s: _) (k: asn1_k s) (x: asn1_t k) : GTot bytes = asn1_value_enc (to_value k x)
+
+let top_esound_intro (#s: _) (k: asn1_k s)
+: Lemma
+  (requires (esound (asn1_as_parser k) (top_enc k) /\ esound_twin (snd (asn1_as_parser_twin k)) (top_enc k)))
+  (ensures (top_esound k))
+= ()
+
+let item_enc (it: gen_decorated_parser_twin) (x: asn1_decorated_pure_t (Mkgendcparser?.d it)) : GTot bytes =
+  asn1_value_enc (pure_value it x)
+
+let item_esound_intro (it: gen_decorated_parser_twin)
+: Lemma
+  (requires (esound_twin (Mkgendcparser?.fp it) (item_enc it)))
+  (ensures (item_esound it))
+= ()
 
 #push-options "--z3rlimit 32 --fuel 1 --ifuel 1"
 let terminal_content_esound (id: asn1_id_t) (k': asn1_terminal_k)
@@ -144,7 +168,7 @@ let restricted_content_esound (id: asn1_id_t) (k': asn1_terminal_k) (r: asn1_res
   filter_esound (asn1_terminal_as_parser k') (restriction_pred r) (tbytes id k');
   let prf (x: asn1_content_t (ASN1_RESTRICTED_TERMINAL k' r)) : Lemma (content_enc id (ASN1_RESTRICTED_TERMINAL k' r) x == tbytes id k' x) = () in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser (ASN1_RESTRICTED_TERMINAL k' r)) (fun x -> tbytes id k' x) (content_enc id (ASN1_RESTRICTED_TERMINAL k' r))
+  esound_ext (asn1_terminal_as_parser k' `parse_filter` restriction_pred r) (fun x -> tbytes id k' x) (content_enc id (ASN1_RESTRICTED_TERMINAL k' r))
 
 let sequence_content_esound (id: asn1_id_t) (ids: id_decs {asn1_sequence_k_wf ids}) (items: asn1_gen_items_l ids)
 : Lemma
@@ -157,7 +181,7 @@ let sequence_content_esound (id: asn1_id_t) (ids: id_decs {asn1_sequence_k_wf id
     mk_cons_shape id (items_to_values items x)
   in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser k) (fun x -> asn1_value_list_enc (seq_values (asn1_sequence_as_parser items) x)) (content_enc id k)
+  esound_ext (make_asn1_sequence_parser (asn1_sequence_as_parser items)) (fun x -> asn1_value_list_enc (seq_values (asn1_sequence_as_parser items) x)) (content_enc id k)
 
 let sequence_of_content_esound (id: asn1_id_t) (ne: bool) (#s: _) (k': asn1_k s)
 : Lemma
@@ -170,7 +194,7 @@ let sequence_of_content_esound (id: asn1_id_t) (ne: bool) (#s: _) (k': asn1_k s)
     mk_cons_shape id (list_to_values k' x)
   in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser k) (fun l -> asn1_value_list_enc (list_values (to_value k') l)) (content_enc id k)
+  esound_ext (parse_sized_list ne (asn1_as_parser k')) (fun l -> asn1_value_list_enc (list_values (to_value k') l)) (content_enc id k)
 
 let set_of_content_esound (id: asn1_id_t) (ne: bool) (#s: _) (k': asn1_k s)
 : Lemma
@@ -183,7 +207,7 @@ let set_of_content_esound (id: asn1_id_t) (ne: bool) (#s: _) (k': asn1_k s)
     mk_cons_shape id (list_to_values k' x)
   in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser k) (fun l -> asn1_value_list_enc (list_values (to_value k') l)) (content_enc id k)
+  esound_ext (parse_sized_set ne (asn1_as_parser k')) (fun l -> asn1_value_list_enc (list_values (to_value k') l)) (content_enc id k)
 
 let prefixed_content_esound (id: asn1_id_t) (#s: _) (k': asn1_k s)
 : Lemma
@@ -194,7 +218,7 @@ let prefixed_content_esound (id: asn1_id_t) (#s: _) (k': asn1_k s)
     mk_encap_shape id (to_value k' x)
   in
   Classical.forall_intro prf;
-  esound_ext (asn1_content_as_parser k) (fun x -> asn1_value_enc (to_value k' x)) (content_enc id k)
+  esound_ext (asn1_as_parser k') (fun x -> asn1_value_enc (to_value k' x)) (content_enc id k)
 
 let ilc_top_esound (id: asn1_id_t) (k': asn1_content_k)
 : Lemma
@@ -210,8 +234,9 @@ let ilc_top_esound (id: asn1_id_t) (k': asn1_content_k)
   Classical.forall_intro prf;
   assert (asn1_as_parser k == parse_asn1_ILC id p);
   assert (snd (asn1_as_parser_twin k) == parse_asn1_ILC_twin id p);
-  esound_ext (asn1_as_parser k) (fun x -> enc_tlv id true (content_enc id k' x)) (fun x -> asn1_value_enc (to_value k x))
-  ;esound_twin_ext (snd (asn1_as_parser_twin k)) (fun x -> enc_tlv id true (content_enc id k' x)) (fun x -> asn1_value_enc (to_value k x))
+  esound_ext (parse_asn1_ILC id p) (fun x -> enc_tlv id true (content_enc id k' x)) (top_enc k);
+  esound_twin_ext (parse_asn1_ILC_twin id p) (fun x -> enc_tlv id true (content_enc id k' x)) (top_enc k);
+  top_esound_intro k
 
 let to_value_choice (lc: list (asn1_id_t & asn1_content_k)) (pf: squash (List.noRepeats (List.map fst lc))) (x: asn1_t (ASN1_CHOICE_ILC lc pf))
 : Lemma (let x' : make_gen_choice_type (asn1_lc_t lc) = x in
@@ -242,10 +267,9 @@ let choice_top_esound (lc: list (asn1_id_t & asn1_content_k)) (pf: squash (List.
     | Some (v, _) -> to_value_choice lc pf v
     | None -> ()
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2;
-  assert (esound (asn1_as_parser k) (fun x -> asn1_value_enc (to_value k x)));
-  assert (esound_twin (snd (asn1_as_parser_twin k)) (fun x -> asn1_value_enc (to_value k x)))
+  esound_intro (asn1_as_parser k) (top_enc k) prf1;
+  esound_twin_intro (snd (asn1_as_parser_twin k)) (top_enc k) prf2;
+  top_esound_intro k
 
 let any_top_esound ()
 : Lemma (top_esound ASN1_ANY_ILC)
@@ -253,8 +277,9 @@ let any_top_esound ()
   assert (asn1_as_parser ASN1_ANY_ILC == parse_asn1_value);
   assert (snd (asn1_as_parser_twin ASN1_ANY_ILC) == parse_asn1_value_twin)
     by (FStar.Tactics.norm [delta_only [`%asn1_as_parser_twin; `%parse_asn1_anyILC_twin; `%snd]; zeta; iota]; FStar.Tactics.trefl ());
-  esound_ext parse_asn1_value asn1_value_enc (fun (x: asn1_t ASN1_ANY_ILC) -> asn1_value_enc (to_value ASN1_ANY_ILC x));
-  esound_twin_ext parse_asn1_value_twin asn1_value_enc (fun (x: asn1_t ASN1_ANY_ILC) -> asn1_value_enc (to_value ASN1_ANY_ILC x))
+  esound_ext parse_asn1_value asn1_value_enc (top_enc ASN1_ANY_ILC);
+  esound_twin_ext parse_asn1_value_twin asn1_value_enc (top_enc ASN1_ANY_ILC);
+  top_esound_intro ASN1_ANY_ILC
 
 let default_terminal_esound (id: asn1_id_t) (#k: asn1_terminal_k) (defv: asn1_key_lit k)
 : Lemma
@@ -269,7 +294,8 @@ let default_terminal_esound (id: asn1_id_t) (#k: asn1_terminal_k) (defv: asn1_ke
     terminal_value_enc id k x
   in
   Classical.forall_intro prf;
-  esound_twin_ext fp (fun x -> enc_tlv id true (tbytes id k x)) (fun x -> asn1_value_enc (pure_value it x))
+  esound_twin_ext fp (fun x -> enc_tlv id true (tbytes id k x)) (item_enc it);
+  item_esound_intro it
 
 let default_restricted_terminal_esound (id: asn1_id_t) (#k: asn1_terminal_k) (r: asn1_restriction k) (defv: asn1_key_lit k {restriction_pred r (key_of_lit k defv) = true})
 : Lemma
@@ -280,25 +306,32 @@ let default_restricted_terminal_esound (id: asn1_id_t) (#k: asn1_terminal_k) (r:
   let it = asn1_decorated_as_parser_twin (ASN1_DEFAULT_RESTRICTED_TERMINAL id #k r defv) in
   let p : asn1_weak_parser (asn1_content_t (ASN1_RESTRICTED_TERMINAL k r)) = weaken _ ((asn1_terminal_as_parser k) `parse_filter` (restriction_pred r)) in
   let fp = parse_asn1_ILC_twin id #(ASN1_RESTRICTED_TERMINAL k r) p in
-  lc_twin_esound id #(ASN1_RESTRICTED_TERMINAL k r) p (fun x -> tbytes id k x);
+  let g (x: asn1_content_t (ASN1_RESTRICTED_TERMINAL k r)) : GTot bytes = tbytes id k x in
+  esound_ext (asn1_terminal_as_parser k `parse_filter` restriction_pred r) (fun x -> tbytes id k x) g;
+  lc_twin_esound id #(ASN1_RESTRICTED_TERMINAL k r) p g;
   assert (Mkgendcparser?.fp it == fp);
   let prf (x: asn1_content_t (ASN1_RESTRICTED_TERMINAL k r)) : Lemma (enc_tlv id true (tbytes id k x) == asn1_value_enc (pure_value it x)) =
     terminal_value_enc id k x
   in
   Classical.forall_intro prf;
-  esound_twin_ext fp (fun x -> enc_tlv id true (tbytes id k x)) (fun x -> asn1_value_enc (pure_value it x))
+  esound_twin_ext fp (fun x -> enc_tlv id true (g x)) (item_enc it);
+  item_esound_intro it
 
 let plain_esound (#s: _) (k: asn1_k s)
 : Lemma
   (requires (top_esound k))
   (ensures (item_esound (asn1_decorated_as_parser_twin (ASN1_PLAIN_ILC k))))
-= ()
+= let it = asn1_decorated_as_parser_twin (ASN1_PLAIN_ILC k) in
+  esound_twin_ext (snd (asn1_as_parser_twin k)) (fun x -> asn1_value_enc (to_value k x)) (item_enc it);
+  item_esound_intro it
 
 let option_esound (#s: _) (k: asn1_k s)
 : Lemma
   (requires (top_esound k))
   (ensures (item_esound (asn1_decorated_as_parser_twin (ASN1_OPTION_ILC k))))
-= ()
+= let it = asn1_decorated_as_parser_twin (ASN1_OPTION_ILC k) in
+  esound_twin_ext (snd (asn1_as_parser_twin k)) (fun x -> asn1_value_enc (to_value k x)) (item_enc it);
+  item_esound_intro it
 #pop-options
 
 (* The main lemma *)

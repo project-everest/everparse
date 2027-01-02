@@ -90,6 +90,17 @@ let parse_char_list_enc (f: U8.t -> Tot bool) (l: list (parse_filter_refine f))
 = Classical.forall_intro_2 (parse_u8_filter_enc f);
   parse_list_enc (parse_u8 `parse_filter` f) byte_enc l
 
+let rec list_enc_filter_refine (f: U8.t -> Tot bool) (l: list (b: byte { f b }))
+: Lemma (list_enc #(b: byte { f b }) (byte_enc #f) l == list_enc #(parse_filter_refine f) (byte_enc #f) l)
+= match l with
+  | [] ->
+    assert_norm (list_enc #(b: byte { f b }) (byte_enc #f) [] == Seq.empty);
+    assert_norm (list_enc #(parse_filter_refine f) (byte_enc #f) (Nil #(b: byte { f b })) == Seq.empty)
+  | c :: q ->
+    list_enc_filter_refine f q;
+    assert_norm (list_enc #(b: byte { f b }) (byte_enc #f) (c :: q) == byte_enc #f c `Seq.append` list_enc #(b: byte { f b }) (byte_enc #f) q);
+    assert_norm (list_enc #(parse_filter_refine f) (byte_enc #f) (Cons #(b: byte { f b }) c q) == byte_enc #f c `Seq.append` list_enc #(parse_filter_refine f) (byte_enc #f) q)
+
 (* Byte sequences *)
 
 let parse_seq_all_bytes_filter_enc (f: bytes -> Tot bool) (x: parse_filter_refine f)
@@ -313,10 +324,10 @@ let parse_leaf_enc (k: leaf_k) (x: asn1_terminal_t k)
   | ASN1_BOOLEAN -> parse_boolean_enc x
   | ASN1_INTEGER bound -> parse_integer_enc bound x
   | ASN1_BITSTRING -> parse_bitstring_enc x
-  | ASN1_PRINTABLESTRING -> let x : asn1_printablestring_t = x in parse_char_list_enc is_printable_char x
-  | ASN1_IA5STRING -> let x : asn1_ia5string_t = x in parse_char_list_enc is_ia5_char x
-  | ASN1_VISIBLESTRING -> let x : asn1_visiblestring_t = x in parse_char_list_enc is_visible_char x
-  | ASN1_NUMERICSTRING -> let x : asn1_numericstring_t = x in parse_char_list_enc is_numeric_char x
+  | ASN1_PRINTABLESTRING -> let x : asn1_printablestring_t = x in list_enc_filter_refine is_printable_char x; parse_char_list_enc is_printable_char x
+  | ASN1_IA5STRING -> let x : asn1_ia5string_t = x in list_enc_filter_refine is_ia5_char x; parse_char_list_enc is_ia5_char x
+  | ASN1_VISIBLESTRING -> let x : asn1_visiblestring_t = x in list_enc_filter_refine is_visible_char x; parse_char_list_enc is_visible_char x
+  | ASN1_NUMERICSTRING -> let x : asn1_numericstring_t = x in list_enc_filter_refine is_numeric_char x; parse_char_list_enc is_numeric_char x
   | ASN1_NULL -> ()
   | ASN1_OID -> parse_oid_enc x
   | ASN1_RELATIVE_OID -> parse_relative_oid_enc x
