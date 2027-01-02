@@ -406,6 +406,15 @@ let not_lit_of_ne (kid: asn1_id_t) (key_k: asn1_terminal_k) (kx: asn1_key_lit ke
 
 module Co = ASN1.Pulse.Constructed
 
+let lit_ne_holds (k: asn1_terminal_k) (defl: asn1_key_lit k) (c0: bytes)
+: Lemma
+  (requires (In.adb_key_supported k /\ L.tacc k c0 /\ ~ (c0 == raw_key_c k defl)))
+  (ensures (L.holds k (ASN1.Spec.Sequence.defaultv_filter (key_of_lit k defl)) c0))
+= Classical.move_requires (lit_unique k defl) c0;
+  match parse (asn1_terminal_as_parser k) c0 with
+  | Some (_, _) -> ()
+  | None -> ()
+
 #push-options "--z3rlimit 64 --fuel 1 --ifuel 1"
 let default_of_ne (id0: asn1_id_t) (k: asn1_terminal_k) (defl: asn1_key_lit k) (c: bytes)
 : Lemma
@@ -418,7 +427,7 @@ let default_of_ne (id0: asn1_id_t) (k: asn1_terminal_k) (defl: asn1_key_lit k) (
   eliminate exists (c0: bytes) . c == enc_tlv id0 true c0 /\ L.acc #asn1_weak_parser_kind pc c0 /\ Seq.length c0 < 4294967296
   with begin
     raw_key_enc_c id0 k defl;
-    Classical.move_requires (lit_unique k defl) c0;
+    lit_ne_holds k defl c0;
     L.acc_default k (key_of_lit k defl) c0;
     L.acc_tlv id0 #(Co.default_content k (key_of_lit k defl)) (asn1_content_as_parser (Co.default_content k (key_of_lit k defl))) c0
   end

@@ -168,11 +168,22 @@ fn impl_string_literal
   }
 }
 
+(* Not `List.Tot.length`, which F* does not unfold under
+   `normalize_for_extraction` since FStarLang/FStar#5223. *)
+[@@AST.base_attr]
+let rec list_length
+  (#t: Type)
+  (l: list t)
+: Tot (n: nat { n == List.Tot.length l })
+= match l with
+  | [] -> 0
+  | _ :: q -> 1 + list_length q
+
 [@@AST.base_attr]
 let string_length
   (x: string)
 : Tot nat
-= List.Tot.length (String.list_of_string x)
+= list_length (String.list_of_string x)
 
 [@@AST.base_attr]
 let impl_literal

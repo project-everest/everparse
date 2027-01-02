@@ -76,6 +76,7 @@ fn mk_int (i: Int32.t)
   }
 }
 
+#push-options "--ifuel 2"
 let rel_sig_structure_eq (a: sig_structure) (b: spect_sig_structure) :
   squash (rel_sig_structure a b == (match a, b with
     | Mksig_structure0 context body_protected rest,
@@ -90,6 +91,7 @@ let rel_sig_structure_eq (a: sig_structure) (b: spect_sig_structure) :
                 (rel_bstr aad vaad ** rel_bstr payload vpayload)
             | _ -> pure False))))
  = _ by (T.compute(); T.smt())
+#pop-options
 
 inline_for_extraction noextract
 let signature1: either unit unit = Inr ()

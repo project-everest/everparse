@@ -344,30 +344,32 @@ COSE_EverCrypt_verify1(
   {
     FStar_Pervasives_Native_tuple2__COSE_Format_cose_sign1_Pulse_Lib_Slice_slice__uint8_t
     res1 = scrut.v;
-    COSE_Format_cose_sign1 x = res1._1;
     if
-    (Pulse_Lib_Slice_len__uint8_t(res1._2) == (size_t)0U && x.payload.tag == FStar_Pervasives_Inl)
+    (
+      Pulse_Lib_Slice_len__uint8_t(res1._2) == (size_t)0U &&
+        res1._1.payload.tag == FStar_Pervasives_Inl
+    )
     {
       bool ite0;
-      if (Pulse_Lib_Slice_len__uint8_t(x.signature) == (size_t)64U)
+      if (Pulse_Lib_Slice_len__uint8_t(res1._1.signature) == (size_t)64U)
       {
-        uint8_t *sig_ = Pulse_Lib_Slice_slice_to_arrayptr_intro__uint8_t(x.signature);
+        uint8_t *sig_ = Pulse_Lib_Slice_slice_to_arrayptr_intro__uint8_t(res1._1.signature);
         Pulse_Lib_Slice_slice__uint8_t ite;
-        if (x.payload.tag == FStar_Pervasives_Inl)
-          ite = x.payload.v;
+        if (res1._1.payload.tag == FStar_Pervasives_Inl)
+          ite = res1._1.payload.v;
         else
           ite =
             KRML_EABORT(Pulse_Lib_Slice_slice__uint8_t,
               "unreachable (pattern matches are exhaustive in F*)");
-        ite0 = COSE_EverCrypt_verify_sig(pubkey, x.protected0, aad, ite, sig_);
+        ite0 = COSE_EverCrypt_verify_sig(pubkey, res1._1.protected0, aad, ite, sig_);
       }
       else
         ite0 = false;
       if (ite0)
       {
         Pulse_Lib_Slice_slice__uint8_t ite;
-        if (x.payload.tag == FStar_Pervasives_Inl)
-          ite = x.payload.v;
+        if (res1._1.payload.tag == FStar_Pervasives_Inl)
+          ite = res1._1.payload.v;
         else
           ite =
             KRML_EABORT(Pulse_Lib_Slice_slice__uint8_t,

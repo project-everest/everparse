@@ -51,6 +51,26 @@ let psound_twin (#k: parser_kind) (#t: Type) (fp: asn1_id_t -> parser k t) (q: t
   | Some (x, _) -> q x == true
   | None -> True
 
+let psound_intro (#k: parser_kind) (#t: Type) (p: parser k t) (q: t -> GTot bool)
+  (prf: (b: bytes) -> Lemma (match parse p b with
+    | Some (x, _) -> q x == true
+    | None -> True))
+: Lemma (psound p q)
+= Classical.forall_intro prf
+
+let psound_twin_intro (#k: parser_kind) (#t: Type) (fp: asn1_id_t -> parser k t) (q: t -> GTot bool)
+  (prf: (id: asn1_id_t) -> (b: bytes) -> Lemma (match parse (fp id) b with
+    | Some (x, _) -> q x == true
+    | None -> True))
+: Lemma (psound_twin fp q)
+= Classical.forall_intro_2 prf
+
+let psound_twin_ext (#k: parser_kind) (#t: Type) (fp: asn1_id_t -> parser k t) (q1 q2: t -> GTot bool)
+: Lemma
+  (requires (psound_twin fp q1 /\ (forall x. q1 x == q2 x)))
+  (ensures (psound_twin fp q2))
+= ()
+
 let psound_ext (#k: parser_kind) (#t: Type) (p: parser k t) (q1 q2: t -> GTot bool)
 : Lemma
   (requires (psound p q1 /\ (forall x. q1 x == q2 x)))
@@ -650,7 +670,10 @@ let choice_twin_p (lc: list (asn1_id_t & asn1_content_k)) (id: asn1_id_t) (b: by
     | None -> True))
 = let lp = asn1_lc_as_parser lc in
   parse_synth_eq (make_gen_choice_strong_payload_parser lp id) (synth_tagged_union_data (project_tags lp) id) b;
-  choice_payload_p lc id b
+  choice_payload_p lc id b;
+  match parse (make_gen_choice_strong_payload_parser lp id) b with
+  | Some (v, _) -> assert (synth_tagged_union_data (project_tags lp) id v == v)
+  | None -> ()
 
 let canonical_choice_eq (lc: list (asn1_id_t & asn1_content_k)) (pf: squash (List.noRepeats (List.map fst lc))) (x: asn1_t (ASN1_CHOICE_ILC lc pf))
 : Lemma (let x' : make_gen_choice_type (asn1_lc_t lc) = x in
@@ -681,10 +704,8 @@ let choice_top_psound (lc: list (asn1_id_t & asn1_content_k)) (pf: squash (List.
     | Some (v, _) -> canonical_choice_eq lc pf v
     | None -> ()
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2;
-  assert (psound (asn1_as_parser k) (canonical k));
-  assert (psound_twin (snd (asn1_as_parser_twin k)) (canonical k))
+  psound_intro (asn1_as_parser k) (canonical k) prf1;
+  psound_twin_intro (snd (asn1_as_parser_twin k)) (canonical k) prf2
 #pop-options
 
 (* ANY DEFINED BY: the supported payloads *)
@@ -835,8 +856,8 @@ let adb_sfx_psound (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key
     | None -> ()
     | Some (key, c1) -> ls_payload_p key_k ls key (Seq.slice b c1 (Seq.length b))
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2
+  psound_intro (Mkparsertwin?.p (adb_sfx kid key_k ls)) (adb_sq key_k ls) prf1;
+  psound_twin_intro (Mkparsertwin?.fp (adb_sfx kid key_k ls)) (adb_sq key_k ls) prf2
 
 let adb_fb_sfx_psound (k0: asn1_content_k) (kid: asn1_id_t) (key_k: asn1_terminal_k) (ls: list (asn1_key_lit key_k & asn1_gen_items_lk) { ls << k0 }) (fb: asn1_gen_items_lk { dsnd fb << k0 })
 : Lemma
@@ -861,8 +882,8 @@ let adb_fb_sfx_psound (k0: asn1_content_k) (kid: asn1_id_t) (key_k: asn1_termina
     | None -> ()
     | Some (key, c1) -> ls_fb_payload_p k0 key_k ls fb key (Seq.slice b c1 (Seq.length b))
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2
+  psound_intro (Mkparsertwin?.p (adb_fb_sfx kid key_k ls fb)) (adb_fb_sq k0 key_k ls fb) prf1;
+  psound_twin_intro (Mkparsertwin?.fp (adb_fb_sfx kid key_k ls fb)) (adb_fb_sq k0 key_k ls fb) prf2
 #pop-options
 
 (* ANY DEFINED BY contents *)
@@ -1041,7 +1062,7 @@ let set_parser_psound (its: list gen_decorated_parser_twin)
     | Some (l, _) -> if set_ok its l then set_tuple_canon its l
     | None -> ()
   in
-  Classical.forall_intro prf
+  psound_intro (make_asn1_set_parser its) (seq_canon its) prf
 #pop-options
 
 (* Per-case lemmas *)
@@ -1057,7 +1078,7 @@ let terminal_content_psound (k': asn1_terminal_k)
     | Some (x, _) -> assert (canonical_content k x == true)
     | None -> ()
   in
-  Classical.forall_intro prf
+  psound_intro (asn1_content_as_parser k) (canonical_content k) prf
 
 let restricted_content_psound (k': asn1_terminal_k) (r: asn1_restriction k')
 : Lemma (content_psound (ASN1_RESTRICTED_TERMINAL k' r))
@@ -1069,7 +1090,7 @@ let restricted_content_psound (k': asn1_terminal_k) (r: asn1_restriction k')
     | Some (x, _) -> assert (canonical_content k x == true)
     | None -> ()
   in
-  Classical.forall_intro prf
+  psound_intro (asn1_content_as_parser k) (canonical_content k) prf
 
 let sequence_content_psound (ids: id_decs {asn1_sequence_k_wf ids}) (items: asn1_gen_items_l ids)
 : Lemma
@@ -1126,7 +1147,7 @@ let prefixed_content_psound (#s: _) (k': asn1_k s)
       assert (canonical_content k x == canonical k' x)
     | None -> ()
   in
-  Classical.forall_intro prf
+  psound_intro (asn1_content_as_parser k) (canonical_content k) prf
 
 let ilc_top_psound (id: asn1_id_t) (k': asn1_content_k)
 : Lemma
@@ -1156,8 +1177,8 @@ let ilc_top_psound (id: asn1_id_t) (k': asn1_content_k)
     | Some (x, _) -> assert (canonical_content k' x == true); eq x
     | None -> ()
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2
+  psound_intro (asn1_as_parser k) (canonical k) prf1;
+  psound_twin_intro (snd (asn1_as_parser_twin k)) (canonical k) prf2
 
 let any_top_psound ()
 : Lemma (top_psound ASN1_ANY_ILC)
@@ -1175,22 +1196,32 @@ let any_top_psound ()
     | Some (x, _) -> assert (canonical ASN1_ANY_ILC x == true)
     | None -> ()
   in
-  Classical.forall_intro prf1;
-  Classical.forall_intro_2 prf2;
-  assert (psound (asn1_as_parser ASN1_ANY_ILC) (canonical ASN1_ANY_ILC));
-  assert (psound_twin (snd (asn1_as_parser_twin ASN1_ANY_ILC)) (canonical ASN1_ANY_ILC))
+  psound_intro (asn1_as_parser ASN1_ANY_ILC) (canonical ASN1_ANY_ILC) prf1;
+  psound_twin_intro (snd (asn1_as_parser_twin ASN1_ANY_ILC)) (canonical ASN1_ANY_ILC) prf2
 
 let plain_psound (#s: _) (k: asn1_k s)
 : Lemma
   (requires (top_psound k))
   (ensures (item_psound (asn1_decorated_as_parser_twin (ASN1_PLAIN_ILC k))))
-= ()
+= let it = asn1_decorated_as_parser_twin (ASN1_PLAIN_ILC k) in
+  psound_twin_ext (snd (asn1_as_parser_twin k)) (canonical k) (pure_canon it)
 
 let option_psound (#s: _) (k: asn1_k s)
 : Lemma
   (requires (top_psound k))
   (ensures (item_psound (asn1_decorated_as_parser_twin (ASN1_OPTION_ILC k))))
-= ()
+= let it = asn1_decorated_as_parser_twin (ASN1_OPTION_ILC k) in
+  psound_twin_ext (snd (asn1_as_parser_twin k)) (canonical k) (pure_canon it)
+let default_psound (#s: _) (#d: _) (dk: asn1_decorated_k s d)
+: Lemma
+  (requires (ASN1_DEFAULT_TERMINAL? dk \/ ASN1_DEFAULT_RESTRICTED_TERMINAL? dk))
+  (ensures (item_psound (asn1_decorated_as_parser_twin dk)))
+= let it = asn1_decorated_as_parser_twin dk in
+  let prf (x: asn1_decorated_pure_t (Mkgendcparser?.d it)) : Lemma (pure_canon it x == true) = () in
+  psound_twin_intro (Mkgendcparser?.fp it) (pure_canon it) (fun id b ->
+    match parse (Mkgendcparser?.fp it id) b with
+    | Some (x, _) -> prf x
+    | None -> ())
 #pop-options
 
 (* The main lemma *)
@@ -1278,8 +1309,8 @@ and dec_lemma (#s: _) (#d: _) (dk: asn1_decorated_k s d)
 = match dk with
   | ASN1_PLAIN_ILC k -> top_lemma k; plain_psound k
   | ASN1_OPTION_ILC k -> top_lemma k; option_psound k
-  | ASN1_DEFAULT_TERMINAL id defv -> ()
-  | ASN1_DEFAULT_RESTRICTED_TERMINAL id r defv -> ()
+  | ASN1_DEFAULT_TERMINAL id defv -> default_psound dk
+  | ASN1_DEFAULT_RESTRICTED_TERMINAL id r defv -> default_psound dk
 
 and items_lemma (#ids: _) (ls: asn1_gen_items_l ids)
 : Lemma

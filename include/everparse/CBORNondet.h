@@ -226,7 +226,7 @@ bool
 cbor_nondet_map_get_multiple(
   cbor_raw map,
   cbor_nondet_map_get_multiple_entry_t *dest,
-  size_t len
+  size_t len1
 );
 
 #if defined(__cplusplus)

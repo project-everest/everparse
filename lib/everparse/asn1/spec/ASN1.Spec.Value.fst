@@ -94,6 +94,14 @@ let synth_asn1_value
   | (| id, RV.RNode l |) -> ASN1_VALUE_CONSTRUCTED id l
   | (| id, RV.RLeaf v |) -> ASN1_VALUE_PRIMITIVE id v
 
+let synth_asn1_value_injective () : Lemma (synth_injective synth_asn1_value)
+= synth_injective_intro' synth_asn1_value (fun x x' ->
+    match x, x' with
+    | (| _, RV.RNode _ |), (| _, RV.RNode _ |)
+    | (| _, RV.RLeaf _ |), (| _, RV.RLeaf _ |) -> ()
+    | _ -> ()
+  )
+
 let asn1_value_param : RV.rec_vlgen_param = {
   RV.t = asn1_value;
   RV.tag = asn1_any_id_t;
@@ -108,7 +116,7 @@ let asn1_value_param : RV.rec_vlgen_param = {
   RV.leaf_kind = asn1_weak_parser_kind;
   RV.leaf = parse_asn1_any_leaf;
   RV.synth_ = synth_asn1_value;
-  RV.synth_inj = ();
+  RV.synth_inj = synth_asn1_value_injective ();
 }
 
 let parse_asn1_value : asn1_strong_parser asn1_value

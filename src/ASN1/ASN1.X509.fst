@@ -313,6 +313,8 @@ let id_pe_authorityInformationAccess = id_pe /+ 1
 let mk_expansion (critical : asn1_gen_item_k) (#s : _) (value : asn1_k s)
   (pf : squash (asn1_sequence_k_wf [proj2_of_3 critical; (Set.singleton octetstring_id, PLAIN)]))
 = let items = [critical; "extnValue" *^ (PLAIN ^: (ASN1_ILC octetstring_id (ASN1_PREFIXED value)))] in
+  assert_norm (List.Tot.map proj2_of_3 [critical; "extnValue" *^ (PLAIN ^: (ASN1_ILC octetstring_id (ASN1_PREFIXED value)))] ==
+    [proj2_of_3 critical; (Set.singleton octetstring_id, PLAIN)]);
   mk_gen_items items pf
 #pop-options
 

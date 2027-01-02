@@ -105,7 +105,7 @@ cbor_raw cbor_det_reset_perm(cbor_raw x1);
 
 size_t cbor_det_validate(uint8_t *input, size_t input_len);
 
-cbor_raw cbor_det_parse(uint8_t *input, size_t len);
+cbor_raw cbor_det_parse(uint8_t *input, size_t len1);
 
 size_t cbor_det_size(cbor_raw x, size_t bound);
 
@@ -121,17 +121,17 @@ cbor_raw cbor_det_mk_int64(uint8_t ty, uint64_t v);
 
 cbor_raw cbor_det_mk_tagged(uint64_t tag, cbor_raw *r);
 
-bool cbor_det_mk_byte_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *dest);
+bool cbor_det_mk_byte_string_from_arrayptr(uint8_t *a, uint64_t len1, cbor_raw *dest);
 
-bool cbor_det_mk_text_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *dest);
+bool cbor_det_mk_text_string_from_arrayptr(uint8_t *a, uint64_t len1, cbor_raw *dest);
 
-cbor_raw cbor_det_mk_array_from_array(cbor_raw *a, uint64_t len);
+cbor_raw cbor_det_mk_array_from_array(cbor_raw *a, uint64_t len1);
 
 cbor_map_entry cbor_det_mk_map_entry(cbor_raw xk, cbor_raw xv);
 
-cbor_raw cbor_det_mk_map_from_array(cbor_map_entry *a, uint64_t len);
+cbor_raw cbor_det_mk_map_from_array(cbor_map_entry *a, uint64_t len1);
 
-bool cbor_det_mk_map_from_array_safe(cbor_map_entry *a, uint64_t len, cbor_raw *dest);
+bool cbor_det_mk_map_from_array_safe(cbor_map_entry *a, uint64_t len1, cbor_raw *dest);
 
 bool cbor_det_equal(cbor_raw x1, cbor_raw x2);
 

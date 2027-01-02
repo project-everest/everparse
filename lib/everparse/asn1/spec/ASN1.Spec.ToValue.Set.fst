@@ -388,6 +388,13 @@ let rec set_perm (its: list gen_decorated_parser_twin) (l: list (set_elem_t its)
 
 (* The SET parser *)
 
+let esound_intro (#k: parser_kind) (#t: Type) (p: parser k t) (g: t -> GTot bytes)
+  (prf: (b: bytes) -> Lemma (match parse p b with
+    | Some (x, n) -> Seq.slice b 0 n == g x
+    | None -> True))
+: Lemma (esound p g)
+= Classical.forall_intro prf
+
 #push-options "--z3rlimit 64 --fuel 1 --ifuel 1"
 let set_parser_esound (its: list gen_decorated_parser_twin)
 : Lemma
@@ -417,5 +424,5 @@ let set_parser_esound (its: list gen_decorated_parser_twin)
       end
     | None -> ()
   in
-  Classical.forall_intro prf
+  esound_intro (make_asn1_set_parser its) (fun x -> asn1_value_list_enc (sort_by_tag (seq_values its x))) prf
 #pop-options

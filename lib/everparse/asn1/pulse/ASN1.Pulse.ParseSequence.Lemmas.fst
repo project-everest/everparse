@@ -72,6 +72,10 @@ let eq_opt_pair (#t: Type) (b: bytes) (r1 r2: option (t & consumed_length b))
   (ensures (r1 == r2))
 = ()
 
+let synth_twin_eq (id: asn1_any_id_t) (x: RV.rec_vlgen_payload asn1_value asn1_octetstring_t)
+: Lemma (synth_asn1_value_twin id x == asn1_value_param.RV.synth_ (| id, x |))
+= assert_norm (synth_asn1_value_twin id x == asn1_value_param.RV.synth_ (| id, x |))
+
 #push-options "--z3rlimit 64 --fuel 1 --ifuel 1"
 let any_id_then (b: bytes)
 : Lemma (parse parse_asn1_value b == id_then_v parse_asn1_value_twin b)
@@ -98,7 +102,7 @@ let any_id_then (b: bytes)
             if c = U32.v len then begin
               let n : consumed_length b = c1 + sz + U32.v len in
               let r : option (asn1_value & consumed_length b) = Some (synth_asn1_value_twin id x, n) in
-              assert (synth_asn1_value_twin id x == asn1_value_param.RV.synth_ (| id, x |));
+              synth_twin_eq id x;
               assert (parse pv b == r);
               let n1 : consumed_length b1 = sz + U32.v len in
               let r1 : option (asn1_value & consumed_length b1) = Some (synth_asn1_value_twin id x, n1) in
@@ -122,13 +126,24 @@ let choice_id_then (lc: list (asn1_id_t & asn1_content_k)) (pf: squash (List.Tot
   | None -> ()
   | Some (id, c1) ->
     assert (snd (asn1_as_parser_twin k) id == make_asn1_choice_parser_twin_cases lc pf k lp id);
-    SC.parse_synth_eq #asn1_strong_parser_kind (make_gen_choice_strong_payload_parser lp id) (SC.synth_tagged_union_data (project_tags lp) id) (Seq.slice b c1 (Seq.length b))
+    SC.parse_synth_eq #asn1_strong_parser_kind (make_gen_choice_strong_payload_parser lp id) (SC.synth_tagged_union_data (project_tags lp) id) (Seq.slice b c1 (Seq.length b));
+    match parse (make_gen_choice_strong_payload_parser lp id) (Seq.slice b c1 (Seq.length b)) with
+    | Some (_, _) -> ()
+    | None -> ()
 #pop-options
+
+let ilc_id_then (id: asn1_id_t) (#k: asn1_content_k) (p: asn1_weak_parser (asn1_content_t k)) (b: bytes)
+: Lemma (parse (parse_asn1_ILC id p) b == id_then_v (parse_asn1_ILC_twin id p) b)
+= ILC.ilc_eq id p b
 
 let k_id_then (#s: _) (k: asn1_k s) (b: bytes)
 : Lemma (parse (asn1_as_parser k) b == id_then_v (snd (asn1_as_parser_twin k)) b)
 = match k with
-  | ASN1_ILC id k' -> ILC.ilc_eq id (asn1_content_as_parser k') b
+  | ASN1_ILC id k' ->
+    let p = asn1_content_as_parser k' in
+    ilc_id_then id p b;
+    assert (asn1_as_parser k == parse_asn1_ILC id p);
+    assert (snd (asn1_as_parser_twin k) == parse_asn1_ILC_twin id p)
   | ASN1_CHOICE_ILC lc pf -> choice_id_then lc pf b
   | ASN1_ANY_ILC -> any_id_then b
 
@@ -454,7 +469,10 @@ let dec_default (id0: asn1_id_t) (#k: asn1_terminal_k) (defv: asn1_key_lit k) (w
     let b1 = Seq.slice w c1 (Seq.length w) in
     let fp = parse_asn1_ILC_twin id0 #(ASN1_TERMINAL k) p in
     parse_synth_eq ((fp id) `parse_filter` (defaultv_filter (key_of_lit k defv))) (defaultv_synth (key_of_lit k defv)) b1;
-    parse_filter_eq (fp id) (defaultv_filter (key_of_lit k defv)) b1
+    parse_filter_eq (fp id) (defaultv_filter (key_of_lit k defv)) b1;
+    match parse ((fp id) `parse_filter` (defaultv_filter (key_of_lit k defv))) b1 with
+    | Some (_, _) -> ()
+    | None -> ()
 
 (* Quantified forms of parse_synth_eq / parse_filter_eq, to be called
    locally (not SMTPat lemmas, so as not to pollute dependent modules) *)
@@ -481,6 +499,21 @@ let parse_filter_eq_forall () : Lemma
     | Some (x, c) -> if f x then Some (x, c) else None)
   with parse_filter_eq p f b
 
+let restricted_default_item_eq (#k: parser_kind) (#t: eqtype) (p: parser k t) (f: t -> Tot bool) (defv: t) (b: bytes)
+: Lemma (match parse (((p `parse_filter` f) `parse_filter` defaultv_filter #t defv) `parse_synth` defaultv_synth #t defv) b with
+    | Some (v, n) -> Nondefault? v /\ parse p b == Some (Nondefault?.v' v, n)
+    | None -> True)
+= parse_synth_eq ((p `parse_filter` f) `parse_filter` defaultv_filter #t defv) (defaultv_synth #t defv) b;
+  parse_filter_eq (p `parse_filter` f) (defaultv_filter #t defv) b;
+  parse_filter_eq p f b;
+  match parse p b with
+  | Some (x, _) ->
+    if f x && not (x = defv) then begin
+      let x' : (v: t { ~ (v = defv) }) = x in
+      assert (defaultv_synth #t defv x' == Nondefault x')
+    end
+  | None -> ()
+
 #push-options "--z3rlimit 32"
 let dec_default_restricted (id0: asn1_id_t) (#k: asn1_terminal_k) (r: asn1_restriction k) (defv: asn1_key_lit k { restriction_pred r (key_of_lit k defv) }) (w: bytes) (v: default_tv #(parse_filter_refine (restriction_pred r)) (key_of_lit k defv))
 : Lemma
@@ -493,9 +526,6 @@ let dec_default_restricted (id0: asn1_id_t) (#k: asn1_terminal_k) (r: asn1_restr
   match parse parse_asn1_identifier_U32 w with
   | Some (id, c1) ->
     let b1 = Seq.slice w c1 (Seq.length w) in
-    (* The item parser is stated at nested refinement types that newer F*
-       rejects when written explicitly, so use quantified equations instead *)
-    parse_synth_eq_forall ();
-    parse_filter_eq_forall ()
+    restricted_default_item_eq (parse_asn1_ILC_twin id0 #(ASN1_RESTRICTED_TERMINAL k r) p id) (restriction_pred r) dv b1
 #pop-options
 #pop-options

@@ -18,6 +18,10 @@ module U64 = FStar.UInt64
 module E = EverParse3d.Lowstar.ErrorCode
 module EC = EverParse3d.ErrorCode
 
+let fits_below_position_limit (x: nat)
+  : Lemma (requires x < E.position_limit) (ensures U64.fits x)
+  = assert_norm (E.position_limit < pow2 64)
+
 inline_for_extraction noextract
 let no_read_position (status: U8.t) (start offset: U64.t)
   : Pure U64.t
@@ -103,6 +107,7 @@ fn adapt_no_read
     U64.v offset <= Seq.length remaining));
   assert (pure (U64.v start + Seq.length remaining == Seq.length contents));
   assert (pure (Seq.length contents < E.position_limit));
+  Classical.move_requires fits_below_position_limit (U64.v start + U64.v offset);
   assert (pure (status == EC.validator_success ==>
     U64.fits (U64.v start + U64.v offset)));
   // Failure deliberately ignores an unconstrained speculative offset.

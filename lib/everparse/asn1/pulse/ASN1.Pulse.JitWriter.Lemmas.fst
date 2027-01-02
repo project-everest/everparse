@@ -1477,9 +1477,11 @@ let pv_tlv (b: bytes)
     if CONSTRUCTED? id.f
     then begin
       let Some (l, _) = parse (LowParse.Tot.List.tot_parse_list pv) ct in
+      assert_norm (V.asn1_value_param.RV.synth_ (| id, RV.RNode l |) == ASN1_VALUE_CONSTRUCTED id l);
       assert (v == ASN1_VALUE_CONSTRUCTED id l);
       assert (Seq.slice b 0 n == enc_tlv id true (asn1_value_list_enc l))
     end else begin
+      assert_norm (V.asn1_value_param.RV.synth_ (| id, RV.RLeaf ct |) == ASN1_VALUE_PRIMITIVE id ct);
       assert (v == ASN1_VALUE_PRIMITIVE id ct);
       assert (Seq.slice b 0 n == enc_tlv id true ct)
     end

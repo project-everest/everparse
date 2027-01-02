@@ -694,6 +694,17 @@ let synth_vclist_dtuple2_inverse
 : Lemma (synth_inverse (parse_vclist_dtuple2_synth min max #t) (synth_vclist_dtuple2_recip min max #t))
 = ()
 
+let clens_dtuple2_snd_cond_intro
+  (#t1: Type)
+  (#t2: t1 -> Type)
+  (d: dtuple2 t1 t2)
+: Lemma (
+    let c = PPC.clens_dtuple2_snd #t1 #t2 (dfst d) in
+    c.clens_cond d /\
+    c.clens_get d == dsnd d
+  )
+= ()
+
 inline_for_extraction
 let mk_jump_vclist_tag
   (min: Ghost.erased nat)
@@ -717,7 +728,7 @@ fn accessor_vclist_payload
   (#t: Type0)
   (#p: parser k t)
   (n: Ghost.erased nat)
-  (sq: squash (lk.parser_kind_subkind == Some ParserStrong /\
+  (sq: squash (let _ = synth_vclist_dtuple2_injective min max #t in lk.parser_kind_subkind == Some ParserStrong /\
     LPS.pts_to_serialized_ext_trade_gen_precond
       (parse_vclist min max lp p)
       (parse_synth
@@ -735,6 +746,7 @@ fn accessor_vclist_payload
   (#v: Ghost.erased (vlarray t min max))
 {
   (* Step 1: ghost reinterpret as parse_synth parse_dtuple2 synth *)
+  synth_vclist_dtuple2_injective min max #t;
   PPB.pts_to_parsed_ext_trade_gen
     (parse_synth
       (parse_dtuple2
@@ -751,7 +763,6 @@ fn accessor_vclist_payload
     input #pm v1);
 
   (* Step 2: ghost unwrap synth *)
-  synth_vclist_dtuple2_injective min max #t;
   synth_vclist_dtuple2_inverse min max #t;
   PPC.pts_to_parsed_synth_l2r_trade
     (parse_dtuple2
@@ -769,6 +780,7 @@ fn accessor_vclist_payload
 
   (* Step 3: accessor_dtuple2_snd — jump past the tag *)
   let gbc : Ghost.erased (bounded_count min max) = Ghost.hide (dfst v2);
+  clens_dtuple2_snd_cond_intro (Ghost.reveal v2);
   let s3 = PPC.accessor_dtuple2_snd
     (mk_jump_vclist_tag min max lj)
     (parse_vclist_dtuple2_payload_parser min max p)
@@ -1058,6 +1070,7 @@ ensures
     (PPB.pts_to_parsed (parse_vclist (U32.v min) (U32.v max) lp p) input #pm v);
   if (SZ.gt n 0sz) {
     (* nonempty: get the nlist payload slice, then fill the Vec *)
+    synth_vclist_dtuple2_injective (U32.v min) (U32.v max) #t;
     Classical.forall_intro (parse_vclist_dtuple2_eq (U32.v min) (U32.v max) lp p);
     let payload = accessor_vclist_payload (U32.v min) (U32.v max) lj #k #t #p (Ghost.hide (U32.v count)) () input;
     with pm3 v3. assert (PPB.pts_to_parsed (parse_nlist (U32.v count) p) payload #pm3 v3);

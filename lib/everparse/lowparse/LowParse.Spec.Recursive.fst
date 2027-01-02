@@ -98,7 +98,7 @@ let has_pred_level
   (#p: parse_recursive_param)
   (s: serialize_recursive_param p)
   (n: nat)
-  (x: (h: p.header & nlist (p.count h) p.t))
+  (x: parse_recursive_alt_t p.t p.header p.count)
 : Tot bool
 = list_has_pred_level s.level n (dsnd x)
 

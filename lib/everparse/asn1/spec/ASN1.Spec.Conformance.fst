@@ -1577,7 +1577,9 @@ let pv_value_id (b: bytes)
     if hs + len > Seq.length b then ()
     else match parse (RV.rec_vlgen_body asn1_value_param pv h) (Seq.slice b hs (hs + len)) with
     | None -> ()
-    | Some (pl, _) -> synth_asn1_value_id (| h, pl |)
+    | Some (pl, _) ->
+      assert_norm (asn1_value_param.RV.synth_ (| h, pl |) == synth_asn1_value (| h, pl |));
+      synth_asn1_value_id (| h, pl |)
 
 let choice_twin_tag (lp: list (asn1_id_t & gen_parser asn1_strong_parser_kind)) (id: asn1_id_t) (b: bytes)
 : Lemma
@@ -1616,7 +1618,15 @@ let k_twin_tag (#s: _) (k: asn1_k s) (id: asn1_id_t) (b: bytes)
   | ASN1_CHOICE_ILC lc pf ->
     let lp = asn1_lc_as_parser lc in
     assert (snd (asn1_as_parser_twin k) id == make_asn1_choice_parser_twin_cases lc pf k lp id);
-    choice_twin_tag lp id b
+    choice_twin_tag lp id b;
+    begin match parse (make_asn1_choice_parser_twin_cases lc pf k lp id) b with
+    | Some (v, _) ->
+      let v' : make_gen_choice_type (asn1_lc_t lc) = v in
+      assert_norm (asn1_k_tag (ASN1_CHOICE_ILC lc pf) v == dfst v');
+      assert_norm (tag_of_gen_choice_type (asn1_lc_t lc) v' == dfst v');
+      assert (project_tags lp v == tag_of_gen_choice_type (asn1_lc_t lc) v')
+    | None -> ()
+    end
   | ASN1_ANY_ILC ->
     assert (snd (asn1_as_parser_twin k) id == parse_asn1_value_twin id);
     any_twin_tag id b

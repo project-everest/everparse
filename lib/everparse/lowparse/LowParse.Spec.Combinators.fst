@@ -364,7 +364,15 @@ let parse_dtuple2_eq
 
   by (T.norm [delta_only [`%parse_dtuple2;]])
   
-= ()
+= parse_tagged_union_eq p1 dfst (fun (x: t1) -> parse_synth (p2 x) (synth_dtuple2 x)) b;
+  match parse p1 b with
+  | None -> ()
+  | Some (x1, consumed1) ->
+    let b' = Seq.slice b consumed1 (Seq.length b) in
+    parse_synth_eq (p2 x1) (synth_dtuple2 x1) b';
+    match parse (p2 x1) b' with
+    | None -> ()
+    | Some (x2, _) -> assert (synth_dtuple2 x1 x2 == (| x1, x2 |))
 #pop-options
 
 let serialize_dtuple2_eq
@@ -423,7 +431,10 @@ let nondep_then_eq
   | None -> ()
   | Some (x1, consumed1) ->
     let b' = Seq.slice b consumed1 (Seq.length b) in
-    parse_synth_eq p2 (fun y -> (x1, y) <: refine_with_tag fst x1) b'
+    parse_synth_eq p2 (fun y -> (x1, y) <: refine_with_tag fst x1) b';
+    match parse p2 b' with
+    | None -> ()
+    | Some (x2, _) -> ()
 #pop-options
 
 let tot_nondep_then_bare

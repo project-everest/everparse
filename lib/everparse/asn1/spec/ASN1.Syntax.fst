@@ -107,12 +107,24 @@ let mk_int_lit (bound : pos) (l : list FStar.UInt8.t) (pf : squash (int_lit_ok b
 
 // for OID definitions
 
+// Not `List.map` and `List.append`, which F* does not unfold under
+// `normalize_for_extraction` since FStarLang/FStar#5223.
+let rec mk_oid_arcs (l : list (UInt.uint_t 32)) : (r : list U32.t {r == List.map U32.uint_to_t l})
+= match l with
+  | [] -> []
+  | x :: q -> U32.uint_to_t x :: mk_oid_arcs q
+
+let rec oid_append (l1 l2 : list U32.t) : (r : list U32.t {r == List.append l1 l2})
+= match l1 with
+  | [] -> l2
+  | x :: q -> x :: oid_append q l2
+
 let mk_oid (l : list (UInt.uint_t 32)) : Pure (asn1_oid_t)
   (requires asn1_OID_wf (List.map U32.uint_to_t l))
   (ensures fun _ -> True)
-= List.map U32.uint_to_t l
+= mk_oid_arcs l
 let mk_oid_app (oid : asn1_oid_t) (x : UInt.uint_t 32) : asn1_oid_t
-= norm [zeta;iota;delta;primops;nbe] (List.append oid [U32.uint_to_t x])
+= norm [zeta;iota;delta;primops;nbe] (oid_append oid [U32.uint_to_t x])
 let op_Slash_Plus = mk_oid_app
 
 // for choices
@@ -280,7 +292,7 @@ let asn1_nonempty_set_of (#s) (item : asn1_k s) = ASN1_ILC set_id (ASN1_SET_OF t
 
 // SET { ... }: the components must have distinct tags (use `set_tac`)
 let asn1_set (items : list asn1_gen_item_k) (pf : squash (asn1_set_k_wf (List.map proj2_of_3 items)))
-= ASN1_ILC set_id (ASN1_SET _ (list_as_l items) pf)
+= ASN1_ILC set_id (ASN1_SET (id_decs_of_items items) (list_as_l items) pf)
 
 let numericstring_id = mk_constant_id 18
 
@@ -360,7 +372,7 @@ let asn1_any_oid_prefix
   (supported : list (asn1_oid_t & asn1_gen_items_lk)) 
   (pf_wf : squash (asn1_any_prefix_k_wf (Set.singleton oid_id) (List.map proj2_of_3 prefix)))
   (pf_sup : squash (List.noRepeats (List.map fst supported)))
-= ASN1_ILC sequence_id (ASN1_ANY_DEFINED_BY _ (list_as_l prefix) oid_id ASN1_OID supported None pf_wf pf_sup)
+= ASN1_ILC sequence_id (ASN1_ANY_DEFINED_BY (id_decs_of_items prefix) (list_as_l prefix) oid_id ASN1_OID supported None pf_wf pf_sup)
 
 let asn1_any_oid
   (name : string)

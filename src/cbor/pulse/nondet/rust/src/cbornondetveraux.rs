@@ -30,16 +30,16 @@ pub(crate) fn impl_correct(s: &[u8]) -> bool
 {
     let mut pres: [bool; 1] = [true; 1usize];
     let mut pi: [usize; 1] = [0usize; 1usize];
-    let len: usize = s.len();
+    let len1: usize = s.len();
     while
-    (&pres)[0usize] && (&pi)[0usize] < len
+    (&pres)[0usize] && (&pi)[0usize] < len1
     {
         let i: usize = (&pi)[0usize];
         let byte1: u8 = s[i];
         let i1: usize = i.wrapping_add(1usize);
         if byte1 <= 0x7fu8
         { (&mut pi)[0usize] = i1 }
-        else if i1 == len
+        else if i1 == len1
         { (&mut pres)[0usize] = false }
         else
         {
@@ -47,7 +47,7 @@ pub(crate) fn impl_correct(s: &[u8]) -> bool
             let i2: usize = i1.wrapping_add(1usize);
             if 0xc2u8 <= byte1 && byte1 <= 0xdfu8 && (0x80u8 <= byte2 && byte2 <= 0xbfu8)
             { (&mut pi)[0usize] = i2 }
-            else if i2 == len
+            else if i2 == len1
             { (&mut pres)[0usize] = false }
             else
             {
@@ -71,7 +71,7 @@ pub(crate) fn impl_correct(s: &[u8]) -> bool
                 }
                 else if 0xe1u8 <= byte1 && byte1 <= 0xefu8 && (0x80u8 <= byte2 && byte2 <= 0xbfu8)
                 { (&mut pi)[0usize] = i3 }
-                else if i3 == len
+                else if i3 == len1
                 { (&mut pres)[0usize] = false }
                 else
                 {
@@ -2157,7 +2157,7 @@ fn cbor_raw_get_header_d(xl: cbor_raw) ->
                       cbor_raw::CBOR_Case_String { v: c· } => c·.cbor_string_type,
                       _ => panic!("Incomplete pattern matching")
                   };
-              let len: raw_uint64 =
+              let len1: raw_uint64 =
                   match xl
                   {
                       cbor_raw::CBOR_Case_String { v: c· } =>
@@ -2165,7 +2165,7 @@ fn cbor_raw_get_header_d(xl: cbor_raw) ->
                         { size: c·.cbor_string_size, value: (c·.cbor_string_ptr).len() as u64 },
                       _ => panic!("Incomplete pattern matching")
                   };
-              raw_uint64_as_argument(ty, len)
+              raw_uint64_as_argument(ty, len1)
           },
         cbor_raw::CBOR_Case_Tagged { .. } =>
           {
@@ -2179,23 +2179,23 @@ fn cbor_raw_get_header_d(xl: cbor_raw) ->
           },
         cbor_raw::CBOR_Case_Array { .. } =>
           {
-              let len: raw_uint64 = cbor_match_array_get_length_with_depth(xl);
-              raw_uint64_as_argument(cbor_major_type_array, len)
+              let len1: raw_uint64 = cbor_match_array_get_length_with_depth(xl);
+              raw_uint64_as_argument(cbor_major_type_array, len1)
           },
         cbor_raw::CBOR_Case_Serialized_Array { .. } =>
           {
-              let len: raw_uint64 = cbor_match_array_get_length_with_depth(xl);
-              raw_uint64_as_argument(cbor_major_type_array, len)
+              let len1: raw_uint64 = cbor_match_array_get_length_with_depth(xl);
+              raw_uint64_as_argument(cbor_major_type_array, len1)
           },
         cbor_raw::CBOR_Case_Map { .. } =>
           {
-              let len: raw_uint64 = cbor_match_map_get_length_with_depth(xl);
-              raw_uint64_as_argument(cbor_major_type_map, len)
+              let len1: raw_uint64 = cbor_match_map_get_length_with_depth(xl);
+              raw_uint64_as_argument(cbor_major_type_map, len1)
           },
         cbor_raw::CBOR_Case_Serialized_Map { .. } =>
           {
-              let len: raw_uint64 = cbor_match_map_get_length_with_depth(xl);
-              raw_uint64_as_argument(cbor_major_type_map, len)
+              let len1: raw_uint64 = cbor_match_map_get_length_with_depth(xl);
+              raw_uint64_as_argument(cbor_major_type_map, len1)
           },
         cbor_raw::CBOR_Case_Simple { .. } =>
           {
@@ -2359,9 +2359,9 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
                         };
                     let mut pres: [bool; 1] = [true; 1usize];
                     let mut pi: [usize; 1] = [0usize; 1usize];
-                    let len: usize = a.len();
+                    let len1: usize = a.len();
                     while
-                    (&pres)[0usize] && (&pi)[0usize] < len
+                    (&pres)[0usize] && (&pi)[0usize] < len1
                     {
                         let i: usize = (&pi)[0usize];
                         let e: cbor_raw = a[i];
@@ -2418,9 +2418,9 @@ fn siz·_d(x·: cbor_raw, out: &mut [usize]) -> bool
                         };
                     let mut pres: [bool; 1] = [true; 1usize];
                     let mut pi: [usize; 1] = [0usize; 1usize];
-                    let len: usize = a.len();
+                    let len1: usize = a.len();
                     while
-                    (&pres)[0usize] && (&pi)[0usize] < len
+                    (&pres)[0usize] && (&pi)[0usize] < len1
                     {
                         let i: usize = (&pi)[0usize];
                         let e: cbor_map_entry = a[i];
@@ -2828,9 +2828,9 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                     };
                 let mut pres: [usize; 1] = [res1; 1usize];
                 let mut pi: [usize; 1] = [0usize; 1usize];
-                let len: usize = a.len();
+                let len1: usize = a.len();
                 while
-                (&pi)[0usize] < len
+                (&pi)[0usize] < len1
                 {
                     let i: usize = (&pi)[0usize];
                     let off: usize = (&pres)[0usize];
@@ -2882,9 +2882,9 @@ fn ser·_d(x·: cbor_raw, out: &mut [u8], offset: usize) -> usize
                     };
                 let mut pres: [usize; 1] = [res1; 1usize];
                 let mut pi: [usize; 1] = [0usize; 1usize];
-                let len: usize = a.len();
+                let len1: usize = a.len();
                 while
-                (&pi)[0usize] < len
+                (&pi)[0usize] < len1
                 {
                     let i: usize = (&pi)[0usize];
                     let off: usize = (&pres)[0usize];
@@ -4889,9 +4889,9 @@ fn cbor_nondet_equiv_with_depth(x1: cbor_raw, x2: cbor_raw) -> bool
                 true
                 {
                     let res: bool = (&pres)[0usize];
-                    let cbor_array_iterator_is_empty_with_depth: bool =
+                    let cbor_array_iterator_is_empty_with_result: bool =
                         cbor_array_iterator_is_empty_with_depth((&pi1)[0usize]);
-                    if ! (res && ! cbor_array_iterator_is_empty_with_depth) { break };
+                    if ! (res && ! cbor_array_iterator_is_empty_with_result) { break };
                     let y1: cbor_raw = cbor_array_iterator_next_with_depth(&mut pi1);
                     let y2: cbor_raw = cbor_array_iterator_next_with_depth(&mut pi2);
                     let cbor_nondet_equiv_with_depth_result: bool =
@@ -6864,12 +6864,12 @@ pub(crate) fn cbor_nondet_size(x: cbor_raw, bound: usize) -> usize { cbor_size(x
 
 pub(crate) fn cbor_nondet_serialize(x: cbor_raw, output: &mut [u8]) -> option__size_t
 {
-    let len: usize = cbor_size(x, output.len());
-    if len == 0usize
+    let len1: usize = cbor_size(x, output.len());
+    if len1 == 0usize
     { option__size_t::None }
     else
     {
-        let split_result: (&mut [u8], &mut [u8]) = output.split_at_mut(len);
+        let split_result: (&mut [u8], &mut [u8]) = output.split_at_mut(len1);
         let out: &mut [u8] = split_result.0;
         let _outr: &[u8] = split_result.1;
         let res: usize = cbor_serialize(x, out);

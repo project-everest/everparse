@@ -22,16 +22,16 @@ pub fn cbor_det_parse <'a>(input: &'a [u8]) ->
     option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·
     <'a>
 {
-    let len: usize = crate::cbordetveraux::cbor_validate_det(input);
-    if len == 0usize
+    let len1: usize = crate::cbordetveraux::cbor_validate_det(input);
+    if len1 == 0usize
     { option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::None }
     else
     {
-        let split_result: (&[u8], &[u8]) = input.split_at(len);
+        let split_result: (&[u8], &[u8]) = input.split_at(len1);
         let input2: &[u8] = split_result.0;
         let rem: &[u8] = split_result.1;
-        let len1: usize = input2.len();
-        let res: crate::cbordetveraux::cbor_raw = crate::cbordetveraux::cbor_parse(input2, len1);
+        let len2: usize = input2.len();
+        let res: crate::cbordetveraux::cbor_raw = crate::cbordetveraux::cbor_parse(input2, len2);
         option__·CBOR_Pulse_Raw_Type_cbor_raw···Pulse_Lib_Slice_slice·uint8_t·::Some
         { v: (res,rem) }
     }
@@ -53,10 +53,10 @@ pub fn cbor_det_size(x: crate::cbordetveraux::cbor_raw, bound: usize) -> option_
 pub fn cbor_det_serialize(x: crate::cbordetveraux::cbor_raw, output: &mut [u8]) ->
     option__size_t
 {
-    let len: usize = crate::cbordetveraux::cbor_size(x, output.len());
-    if len > 0usize
+    let len1: usize = crate::cbordetveraux::cbor_size(x, output.len());
+    if len1 > 0usize
     {
-        let split_result: (&mut [u8], &mut [u8]) = output.split_at_mut(len);
+        let split_result: (&mut [u8], &mut [u8]) = output.split_at_mut(len1);
         let out: &mut [u8] = split_result.0;
         let _rem: &[u8] = split_result.1;
         let len·: usize = crate::cbordetveraux::cbor_serialize(x, out);
