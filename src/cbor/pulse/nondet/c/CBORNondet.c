@@ -31,15 +31,15 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
 {
   bool pres = true;
   size_t pi = (size_t)0U;
-  size_t len = Pulse_Lib_Slice_len__uint8_t(s);
-  while (pres && pi < len)
+  size_t len1 = Pulse_Lib_Slice_len__uint8_t(s);
+  while (pres && pi < len1)
   {
     size_t i = pi;
     uint8_t byte1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s, i);
     size_t i1 = i + (size_t)1U;
     if (byte1 <= 0x7fU)
       pi = i1;
-    else if (i1 == len)
+    else if (i1 == len1)
       pres = false;
     else
     {
@@ -47,7 +47,7 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
       size_t i2 = i1 + (size_t)1U;
       if (0xc2U <= byte1 && byte1 <= 0xdfU && 0x80U <= byte2 && byte2 <= 0xbfU)
         pi = i2;
-      else if (i2 == len)
+      else if (i2 == len1)
         pres = false;
       else
       {
@@ -71,7 +71,7 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
         }
         else if (0xe1U <= byte1 && byte1 <= 0xefU && 0x80U <= byte2 && byte2 <= 0xbfU)
           pi = i3;
-        else if (i3 == len)
+        else if (i3 == len1)
           pres = false;
         else
         {
@@ -2724,8 +2724,8 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
                 "unreachable (pattern matches are exhaustive in F*)");
           bool pres = true;
           size_t pi = (size_t)0U;
-          size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
-          while (pres && pi < len)
+          size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
+          while (pres && pi < len1)
           {
             size_t i = pi;
             if
@@ -2786,8 +2786,8 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
                 "unreachable (pattern matches are exhaustive in F*)");
           bool pres = true;
           size_t pi = (size_t)0U;
-          size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
-          while (pres && pi < len)
+          size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
+          while (pres && pi < len1)
           {
             size_t i = pi;
             cbor_map_entry
@@ -3218,8 +3218,8 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
               "unreachable (pattern matches are exhaustive in F*)");
         size_t pres = res1;
         size_t pi = (size_t)0U;
-        size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
-        while (pi < len)
+        size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
+        while (pi < len1)
         {
           size_t i = pi;
           size_t off = pres;
@@ -3278,8 +3278,8 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
               "unreachable (pattern matches are exhaustive in F*)");
         size_t pres = res1;
         size_t pi = (size_t)0U;
-        size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
-        while (pi < len)
+        size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
+        while (pi < len1)
         {
           size_t i = pi;
           size_t off = pres;
@@ -5314,9 +5314,9 @@ CBOR_Pulse_Raw_Nondet_Compare_cbor_nondet_equiv_with_depth(cbor_raw x1, cbor_raw
         {
           bool res = pres;
           bool
-          cbor_array_iterator_is_empty_with_depth =
+          cbor_array_iterator_is_empty_with_result =
             CBOR_Pulse_Raw_Read_cbor_array_iterator_is_empty_with_depth(pi1);
-          if (!(res && !cbor_array_iterator_is_empty_with_depth))
+          if (!(res && !cbor_array_iterator_is_empty_with_result))
             break;
           cbor_raw y1 = CBOR_Pulse_Raw_Read_cbor_array_iterator_next_with_depth(&pi1);
           pres =
@@ -8277,8 +8277,8 @@ static FStar_Pervasives_Native_option__size_t
 CBOR_Pulse_Raw_Nondet_cbor_nondet_serialize(cbor_raw x, CBOR_Pulse_Raw_Slice_byte_slice output)
 {
   size_t
-  len = CBOR_Pulse_Raw_Format_Serialize_cbor_size(x, Pulse_Lib_Slice_len__uint8_t(output));
-  if (len == (size_t)0U)
+  len1 = CBOR_Pulse_Raw_Format_Serialize_cbor_size(x, Pulse_Lib_Slice_len__uint8_t(output));
+  if (len1 == (size_t)0U)
     return ((FStar_Pervasives_Native_option__size_t){ .tag = FStar_Pervasives_Native_None });
   else
     return
@@ -8286,7 +8286,7 @@ CBOR_Pulse_Raw_Nondet_cbor_nondet_serialize(cbor_raw x, CBOR_Pulse_Raw_Slice_byt
         (FStar_Pervasives_Native_option__size_t){
           .tag = FStar_Pervasives_Native_Some,
           .v = CBOR_Pulse_Raw_Format_Serialize_cbor_serialize(x,
-            Pulse_Lib_Slice_split__uint8_t(output, len)._1)
+            Pulse_Lib_Slice_split__uint8_t(output, len1)._1)
         }
       );
 }
@@ -9901,7 +9901,7 @@ bool
 cbor_nondet_map_get_multiple(
   cbor_raw map,
   cbor_nondet_map_get_multiple_entry_t *dest,
-  size_t len
+  size_t len1
 )
 {
   if (dest == NULL)
@@ -9913,7 +9913,7 @@ cbor_nondet_map_get_multiple(
     Pulse_Lib_Slice_slice__CBOR_Pulse_API_Nondet_C_cbor_nondet_map_get_multiple_entry_t
     dests =
       Pulse_Lib_Slice_arrayptr_to_slice_intro__CBOR_Pulse_API_Base_cbor_map_get_multiple_entry_t_CBOR_Pulse_Raw_Type_cbor_raw(dest,
-        len);
+        len1);
     size_t pi = (size_t)0U;
     while
     (

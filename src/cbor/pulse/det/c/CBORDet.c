@@ -155,11 +155,11 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
       ty = x.case_CBOR_Case_String.cbor_string_type;
     else
       ty = KRML_EABORT(uint8_t, "unreachable (pattern matches are exhaustive in F*)");
-    CBOR_Spec_Raw_Base_raw_uint64 len;
+    CBOR_Spec_Raw_Base_raw_uint64 len1;
     if (x.tag == CBOR_Case_String)
     {
       cbor_string c_ = x.case_CBOR_Case_String;
-      len =
+      len1 =
         (
           (CBOR_Spec_Raw_Base_raw_uint64){
             .size = c_.cbor_string_size,
@@ -168,7 +168,7 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
         );
     }
     else
-      len =
+      len1 =
         KRML_EABORT(CBOR_Spec_Raw_Base_raw_uint64,
           "unreachable (pattern matches are exhaustive in F*)");
     CBOR_Pulse_Raw_Slice_byte_slice pl;
@@ -191,7 +191,7 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
             {
               .case_CBOR_Case_String = {
                 .cbor_string_type = ty,
-                .cbor_string_size = len.size,
+                .cbor_string_size = len1.size,
                 .cbor_string_ptr = s_
               }
             }
@@ -236,19 +236,19 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
       a1 = x.case_CBOR_Case_Array;
     else
       a1 = KRML_EABORT(cbor_array, "unreachable (pattern matches are exhaustive in F*)");
-    size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a1.cbor_array_ptr);
-    KRML_CHECK_SIZE(sizeof (cbor_raw), len);
-    cbor_raw *v_ = KRML_HOST_MALLOC(sizeof (cbor_raw) * len);
+    size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a1.cbor_array_ptr);
+    KRML_CHECK_SIZE(sizeof (cbor_raw), len1);
+    cbor_raw *v_ = KRML_HOST_MALLOC(sizeof (cbor_raw) * len1);
     if (v_ != NULL)
-      for (uint32_t _i = 0U; _i < len; ++_i)
+      for (uint32_t _i = 0U; _i < len1; ++_i)
         v_[_i] = ((cbor_raw){ .tag = CBOR_Case_Simple, { .case_CBOR_Case_Simple = 0U } });
-    KRML_CHECK_SIZE(sizeof (cbor_freeable0), len);
-    cbor_freeable0 *vf = KRML_HOST_MALLOC(sizeof (cbor_freeable0) * len);
+    KRML_CHECK_SIZE(sizeof (cbor_freeable0), len1);
+    cbor_freeable0 *vf = KRML_HOST_MALLOC(sizeof (cbor_freeable0) * len1);
     if (vf != NULL)
-      for (uint32_t _i = 0U; _i < len; ++_i)
+      for (uint32_t _i = 0U; _i < len1; ++_i)
         vf[_i] = ((cbor_freeable0){ .tag = CBOR_Copy_Unit });
     size_t pi = (size_t)0U;
-    while (pi < len)
+    while (pi < len1)
     {
       size_t i = pi;
       cbor_freeable
@@ -267,14 +267,14 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
             {
               .case_CBOR_Case_Array = {
                 .cbor_array_length_size = a1.cbor_array_length_size,
-                .cbor_array_ptr = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_raw(v_, len)
+                .cbor_array_ptr = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_raw(v_, len1)
               }
             }
           },
           .footprint = {
             .tag = CBOR_Copy_Array,
             {
-              .case_CBOR_Copy_Array = { .array_cbor = v_, .array_footprint = vf, .array_len = len }
+              .case_CBOR_Copy_Array = { .array_cbor = v_, .array_footprint = vf, .array_len = len1 }
             }
           }
         }
@@ -287,11 +287,11 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
       a1 = x.case_CBOR_Case_Map;
     else
       a1 = KRML_EABORT(cbor_map, "unreachable (pattern matches are exhaustive in F*)");
-    size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a1.cbor_map_ptr);
-    KRML_CHECK_SIZE(sizeof (cbor_map_entry), len);
-    cbor_map_entry *v_ = KRML_HOST_MALLOC(sizeof (cbor_map_entry) * len);
+    size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a1.cbor_map_ptr);
+    KRML_CHECK_SIZE(sizeof (cbor_map_entry), len1);
+    cbor_map_entry *v_ = KRML_HOST_MALLOC(sizeof (cbor_map_entry) * len1);
     if (v_ != NULL)
-      for (uint32_t _i = 0U; _i < len; ++_i)
+      for (uint32_t _i = 0U; _i < len1; ++_i)
         v_[_i] =
           (
             (cbor_map_entry){
@@ -299,10 +299,10 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
               .cbor_map_entry_value = { .tag = CBOR_Case_Simple, { .case_CBOR_Case_Simple = 0U } }
             }
           );
-    KRML_CHECK_SIZE(sizeof (cbor_freeable_map_entry), len);
-    cbor_freeable_map_entry *vf = KRML_HOST_MALLOC(sizeof (cbor_freeable_map_entry) * len);
+    KRML_CHECK_SIZE(sizeof (cbor_freeable_map_entry), len1);
+    cbor_freeable_map_entry *vf = KRML_HOST_MALLOC(sizeof (cbor_freeable_map_entry) * len1);
     if (vf != NULL)
-      for (uint32_t _i = 0U; _i < len; ++_i)
+      for (uint32_t _i = 0U; _i < len1; ++_i)
         vf[_i] =
           (
             (cbor_freeable_map_entry){
@@ -311,7 +311,7 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
             }
           );
     size_t pi = (size_t)0U;
-    while (pi < len)
+    while (pi < len1)
     {
       size_t i = pi;
       cbor_map_entry
@@ -338,13 +338,13 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
               .case_CBOR_Case_Map = {
                 .cbor_map_length_size = a1.cbor_map_length_size,
                 .cbor_map_ptr = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_map_entry(v_,
-                  len)
+                  len1)
               }
             }
           },
           .footprint = {
             .tag = CBOR_Copy_Map,
-            { .case_CBOR_Copy_Map = { .map_cbor = v_, .map_footprint = vf, .map_len = len } }
+            { .case_CBOR_Copy_Map = { .map_cbor = v_, .map_footprint = vf, .map_len = len1 } }
           }
         }
       );
@@ -352,10 +352,10 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
   else if (x.tag == CBOR_Case_Serialized_Array)
   {
     cbor_serialized a = x.case_CBOR_Case_Serialized_Array;
-    size_t len = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
-    KRML_CHECK_SIZE(sizeof (uint8_t), len);
-    uint8_t *v_ = KRML_HOST_CALLOC(len, sizeof (uint8_t));
-    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len);
+    size_t len1 = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
+    KRML_CHECK_SIZE(sizeof (uint8_t), len1);
+    uint8_t *v_ = KRML_HOST_CALLOC(len1, sizeof (uint8_t));
+    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len1);
     CBOR_Pulse_Raw_Format_Match_cbor_match_serialized_payload_array_copy(a.cbor_serialized_payload,
       s_);
     return
@@ -377,10 +377,10 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
   else if (x.tag == CBOR_Case_Serialized_Map)
   {
     cbor_serialized a = x.case_CBOR_Case_Serialized_Map;
-    size_t len = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
-    KRML_CHECK_SIZE(sizeof (uint8_t), len);
-    uint8_t *v_ = KRML_HOST_CALLOC(len, sizeof (uint8_t));
-    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len);
+    size_t len1 = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
+    KRML_CHECK_SIZE(sizeof (uint8_t), len1);
+    uint8_t *v_ = KRML_HOST_CALLOC(len1, sizeof (uint8_t));
+    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len1);
     CBOR_Pulse_Raw_Format_Match_cbor_match_serialized_payload_map_copy(a.cbor_serialized_payload,
       s_);
     return
@@ -402,10 +402,10 @@ static cbor_freeable cbor_copy0_with_depth(cbor_raw x)
   else if (x.tag == CBOR_Case_Serialized_Tagged)
   {
     cbor_serialized a = x.case_CBOR_Case_Serialized_Tagged;
-    size_t len = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
-    KRML_CHECK_SIZE(sizeof (uint8_t), len);
-    uint8_t *v_ = KRML_HOST_CALLOC(len, sizeof (uint8_t));
-    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len);
+    size_t len1 = Pulse_Lib_Slice_len__uint8_t(a.cbor_serialized_payload);
+    KRML_CHECK_SIZE(sizeof (uint8_t), len1);
+    uint8_t *v_ = KRML_HOST_CALLOC(len1, sizeof (uint8_t));
+    CBOR_Pulse_Raw_Slice_byte_slice s_ = Pulse_Lib_Slice_from_array__uint8_t(v_, len1);
     CBOR_Pulse_Raw_Format_Match_cbor_match_serialized_payload_tagged_copy(a.cbor_serialized_payload,
       s_);
     return
@@ -658,15 +658,15 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
 {
   bool pres = true;
   size_t pi = (size_t)0U;
-  size_t len = Pulse_Lib_Slice_len__uint8_t(s);
-  while (pres && pi < len)
+  size_t len1 = Pulse_Lib_Slice_len__uint8_t(s);
+  while (pres && pi < len1)
   {
     size_t i = pi;
     uint8_t byte1 = Pulse_Lib_Slice_op_Array_Access__uint8_t(s, i);
     size_t i1 = i + (size_t)1U;
     if (byte1 <= 0x7fU)
       pi = i1;
-    else if (i1 == len)
+    else if (i1 == len1)
       pres = false;
     else
     {
@@ -674,7 +674,7 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
       size_t i2 = i1 + (size_t)1U;
       if (0xc2U <= byte1 && byte1 <= 0xdfU && 0x80U <= byte2 && byte2 <= 0xbfU)
         pi = i2;
-      else if (i2 == len)
+      else if (i2 == len1)
         pres = false;
       else
       {
@@ -698,7 +698,7 @@ static bool CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(CBOR_Pulse_Raw_Slice_byte
         }
         else if (0xe1U <= byte1 && byte1 <= 0xefU && 0x80U <= byte2 && byte2 <= 0xbfU)
           pi = i3;
-        else if (i3 == len)
+        else if (i3 == len1)
           pres = false;
         else
         {
@@ -1955,15 +1955,15 @@ static bool CBOR_Pulse_Raw_Format_Parse_cbor_raw_sorted(CBOR_Pulse_Raw_Slice_byt
 static size_t
 CBOR_Pulse_Raw_Format_Parse_cbor_validate_det_(CBOR_Pulse_Raw_Slice_byte_slice input)
 {
-  size_t len = CBOR_Pulse_Raw_Format_Parse_cbor_validate(input);
-  if (len == (size_t)0U)
-    return len;
+  size_t len1 = CBOR_Pulse_Raw_Format_Parse_cbor_validate(input);
+  if (len1 == (size_t)0U)
+    return len1;
   else
   {
     CBOR_Pulse_Raw_Slice_byte_slice
     input1 =
       Pulse_Lib_Slice_split__uint8_t(Pulse_Lib_Slice_split__uint8_t(input, (size_t)0U)._2,
-        len - (size_t)0U)._1;
+        len1 - (size_t)0U)._1;
     size_t pn = (size_t)1U;
     bool pres = true;
     CBOR_Pulse_Raw_Slice_byte_slice ppi = input1;
@@ -2040,7 +2040,7 @@ CBOR_Pulse_Raw_Format_Parse_cbor_validate_det_(CBOR_Pulse_Raw_Slice_byte_slice i
           ppi1 = pc;
         }
       }
-      return !pres1 ? (size_t)0U : len;
+      return !pres1 ? (size_t)0U : len1;
     }
   }
 }
@@ -3941,8 +3941,8 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
                 "unreachable (pattern matches are exhaustive in F*)");
           bool pres = true;
           size_t pi = (size_t)0U;
-          size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
-          while (pres && pi < len)
+          size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
+          while (pres && pi < len1)
           {
             size_t i = pi;
             if
@@ -4003,8 +4003,8 @@ static bool CBOR_Pulse_Raw_Format_Serialize_siz__d(cbor_raw x_, size_t *out)
                 "unreachable (pattern matches are exhaustive in F*)");
           bool pres = true;
           size_t pi = (size_t)0U;
-          size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
-          while (pres && pi < len)
+          size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
+          while (pres && pi < len1)
           {
             size_t i = pi;
             cbor_map_entry
@@ -4416,8 +4416,8 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
               "unreachable (pattern matches are exhaustive in F*)");
         size_t pres = res1;
         size_t pi = (size_t)0U;
-        size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
-        while (pi < len)
+        size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_raw(a);
+        while (pi < len1)
         {
           size_t i = pi;
           size_t off = pres;
@@ -4476,8 +4476,8 @@ CBOR_Pulse_Raw_Format_Serialize_ser__d(
               "unreachable (pattern matches are exhaustive in F*)");
         size_t pres = res1;
         size_t pi = (size_t)0U;
-        size_t len = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
-        while (pi < len)
+        size_t len1 = Pulse_Lib_Slice_len__CBOR_Pulse_Raw_Type_cbor_map_entry(a);
+        while (pi < len1)
         {
           size_t i = pi;
           size_t off = pres;
@@ -4672,14 +4672,14 @@ CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_tag(
 
 static size_t
 CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_array_(
-  CBOR_Spec_Raw_Base_raw_uint64 len,
+  CBOR_Spec_Raw_Base_raw_uint64 len1,
   CBOR_Pulse_Raw_Slice_byte_slice out,
   size_t off
 )
 {
   size_t rem = Pulse_Lib_Slice_len__uint8_t(out) - off;
   prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
-  h = CBOR_Spec_Raw_EverParse_raw_uint64_as_argument(CBOR_MAJOR_TYPE_ARRAY, len);
+  h = CBOR_Spec_Raw_EverParse_raw_uint64_as_argument(CBOR_MAJOR_TYPE_ARRAY, len1);
   if (CBOR_Pulse_Raw_Format_Serialize_size_header(h, &rem))
   {
     size_t llen = CBOR_Pulse_Raw_Format_Serialize_write_header(h, out, off);
@@ -4725,14 +4725,14 @@ CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_string(
 
 static size_t
 CBOR_Pulse_Raw_Format_Serialize_cbor_serialize_map_(
-  CBOR_Spec_Raw_Base_raw_uint64 len,
+  CBOR_Spec_Raw_Base_raw_uint64 len1,
   CBOR_Pulse_Raw_Slice_byte_slice out,
   size_t off
 )
 {
   size_t rem = Pulse_Lib_Slice_len__uint8_t(out) - off;
   prims_dtuple2__CBOR_Spec_Raw_EverParse_initial_byte_t_CBOR_Spec_Raw_EverParse_long_argument
-  h = CBOR_Spec_Raw_EverParse_raw_uint64_as_argument(CBOR_MAJOR_TYPE_MAP, len);
+  h = CBOR_Spec_Raw_EverParse_raw_uint64_as_argument(CBOR_MAJOR_TYPE_MAP, len1);
   if (CBOR_Pulse_Raw_Format_Serialize_size_header(h, &rem))
   {
     size_t llen = CBOR_Pulse_Raw_Format_Serialize_write_header(h, out, off);
@@ -4885,10 +4885,10 @@ size_t cbor_det_validate(uint8_t *input, size_t input_len)
         input_len));
 }
 
-cbor_raw cbor_det_parse(uint8_t *input, size_t len)
+cbor_raw cbor_det_parse(uint8_t *input, size_t len1)
 {
   CBOR_Pulse_Raw_Slice_byte_slice
-  s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(input, len);
+  s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(input, len1);
   return CBOR_Pulse_Raw_Format_Parse_cbor_parse(s, Pulse_Lib_Slice_len__uint8_t(s));
 }
 
@@ -4958,14 +4958,14 @@ cbor_raw cbor_det_mk_tagged(uint64_t tag, cbor_raw *r)
     );
 }
 
-bool cbor_det_mk_byte_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *dest)
+bool cbor_det_mk_byte_string_from_arrayptr(uint8_t *a, uint64_t len1, cbor_raw *dest)
 {
   if (a == NULL || dest == NULL)
     return false;
   else
   {
     CBOR_Pulse_Raw_Slice_byte_slice
-    s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(a, (size_t)len);
+    s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(a, (size_t)len1);
     bool ite;
     if (CBOR_MAJOR_TYPE_BYTE_STRING == CBOR_MAJOR_TYPE_TEXT_STRING)
       ite = CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(s);
@@ -4993,14 +4993,14 @@ bool cbor_det_mk_byte_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *d
   }
 }
 
-bool cbor_det_mk_text_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *dest)
+bool cbor_det_mk_text_string_from_arrayptr(uint8_t *a, uint64_t len1, cbor_raw *dest)
 {
   if (a == NULL || dest == NULL)
     return false;
   else
   {
     CBOR_Pulse_Raw_Slice_byte_slice
-    s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(a, (size_t)len);
+    s = Pulse_Lib_Slice_arrayptr_to_slice_intro__uint8_t(a, (size_t)len1);
     if (CBOR_Pulse_Raw_EverParse_UTF8_impl_correct(s))
     {
       *dest =
@@ -5023,10 +5023,10 @@ bool cbor_det_mk_text_string_from_arrayptr(uint8_t *a, uint64_t len, cbor_raw *d
   }
 }
 
-cbor_raw cbor_det_mk_array_from_array(cbor_raw *a, uint64_t len)
+cbor_raw cbor_det_mk_array_from_array(cbor_raw *a, uint64_t len1)
 {
   Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_raw
-  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_raw(a, (size_t)len);
+  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_raw(a, (size_t)len1);
   return
     (
       (cbor_raw){
@@ -5046,10 +5046,10 @@ cbor_map_entry cbor_det_mk_map_entry(cbor_raw xk, cbor_raw xv)
   return CBOR_Pulse_Raw_Match_cbor_mk_map_entry(xk, xv);
 }
 
-cbor_raw cbor_det_mk_map_from_array(cbor_map_entry *a, uint64_t len)
+cbor_raw cbor_det_mk_map_from_array(cbor_map_entry *a, uint64_t len1)
 {
   Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry
-  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_map_entry(a, (size_t)len);
+  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_map_entry(a, (size_t)len1);
   cbor_raw dest = dummy_cbor_det_t();
   bool ite0;
   if
@@ -5087,10 +5087,10 @@ cbor_raw cbor_det_mk_map_from_array(cbor_map_entry *a, uint64_t len)
   return dest;
 }
 
-bool cbor_det_mk_map_from_array_safe(cbor_map_entry *a, uint64_t len, cbor_raw *dest)
+bool cbor_det_mk_map_from_array_safe(cbor_map_entry *a, uint64_t len1, cbor_raw *dest)
 {
   Pulse_Lib_Slice_slice__CBOR_Pulse_Raw_Type_cbor_map_entry
-  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_map_entry(a, (size_t)len);
+  s = Pulse_Lib_Slice_from_array__CBOR_Pulse_Raw_Type_cbor_map_entry(a, (size_t)len1);
   bool ite;
   if
   (

@@ -741,9 +741,9 @@ pub fn
 serialize_tstr(c: &[u8], out: &mut [u8]) ->
     usize
 {
-    let len: usize = c.len();
+    let len1: usize = c.len();
     let sizet_lte_u64_result: bool =
-        crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
+        crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
     if sizet_lte_u64_result
     {
         let correct: bool = crate::cbordetver::cbor_impl_utf8_correct(c);
@@ -852,9 +852,9 @@ pub fn
 serialize_bstr(c: &[u8], out: &mut [u8]) ->
     usize
 {
-    let len: usize = c.len();
+    let len1: usize = c.len();
     let sizet_lte_u64_result: bool =
-        crate::cbordetveraux::sizet_lte_u64(len, 18446744073709551615u64);
+        crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
     if sizet_lte_u64_result
     {
         let mty: crate::cbordetver::cbor_det_string_kind =
@@ -12608,9 +12608,9 @@ pub fn validate_empty_or_serialized_map(c: crate::cbordetveraux::cbor_raw) -> bo
                     crate::cbordetver::cbor_det_view::String { payload: a, .. } => a,
                     _ => panic!("Incomplete pattern matching")
                 };
-            let len: usize = str.len();
-            let lo_ok: bool = crate::cbordetveraux::u64_lte_sizet(0u64, len);
-            let hi_ok: bool = crate::cbordetveraux::sizet_lte_u64(len, 0u64);
+            let len1: usize = str.len();
+            let lo_ok: bool = crate::cbordetveraux::u64_lte_sizet(0u64, len1);
+            let hi_ok: bool = crate::cbordetveraux::sizet_lte_u64(len1, 0u64);
             lo_ok && hi_ok
         }
         else
@@ -12786,16 +12786,16 @@ serialize_empty_or_serialized_map(c: empty_or_serialized_map, out: &mut [u8]) ->
           },
         either__COSE_Format_header_map_Pulse_Lib_Slice_slice·uint8_t::Inr { v: c2 } =>
           {
-              let len: usize = c2.len();
-              let lo_ok: bool = crate::cbordetveraux::u64_lte_sizet(0u64, len);
-              let hi_ok: bool = crate::cbordetveraux::sizet_lte_u64(len, 0u64);
+              let len1: usize = c2.len();
+              let lo_ok: bool = crate::cbordetveraux::u64_lte_sizet(0u64, len1);
+              let hi_ok: bool = crate::cbordetveraux::sizet_lte_u64(len1, 0u64);
               if lo_ok && hi_ok
               {
                   if 2u8 == crate::cbordetveraux::cbor_major_type_byte_string
                   {
-                      let len1: usize = c2.len();
+                      let len2: usize = c2.len();
                       let sizet_lte_u64_result: bool =
-                          crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
+                          crate::cbordetveraux::sizet_lte_u64(len2, 18446744073709551615u64);
                       if sizet_lte_u64_result
                       {
                           let mty: crate::cbordetver::cbor_det_string_kind =
@@ -12824,9 +12824,9 @@ serialize_empty_or_serialized_map(c: empty_or_serialized_map, out: &mut [u8]) ->
                   }
                   else
                   {
-                      let len1: usize = c2.len();
+                      let len2: usize = c2.len();
                       let sizet_lte_u64_result: bool =
-                          crate::cbordetveraux::sizet_lte_u64(len1, 18446744073709551615u64);
+                          crate::cbordetveraux::sizet_lte_u64(len2, 18446744073709551615u64);
                       if sizet_lte_u64_result
                       {
                           let correct: bool = crate::cbordetver::cbor_impl_utf8_correct(c2);
@@ -12960,38 +12960,38 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                         else
                         {
                             let x: u8 = s[0usize];
-                            if x == 83u8
+                            if x == 83u32 as u8
                             {
                                 let x1: u8 = s[1usize];
                                 let i·: usize = 2usize;
-                                if x1 == 105u8
+                                if x1 == 105u32 as u8
                                 {
                                     let x2: u8 = s[i·];
                                     let i·1: usize = i·.wrapping_add(1usize);
-                                    if x2 == 103u8
+                                    if x2 == 103u32 as u8
                                     {
                                         let x3: u8 = s[i·1];
                                         let i·2: usize = i·1.wrapping_add(1usize);
-                                        if x3 == 110u8
+                                        if x3 == 110u32 as u8
                                         {
                                             let x4: u8 = s[i·2];
                                             let i·3: usize = i·2.wrapping_add(1usize);
-                                            if x4 == 97u8
+                                            if x4 == 97u32 as u8
                                             {
                                                 let x5: u8 = s[i·3];
                                                 let i·4: usize = i·3.wrapping_add(1usize);
-                                                if x5 == 116u8
+                                                if x5 == 116u32 as u8
                                                 {
                                                     let x6: u8 = s[i·4];
                                                     let i·5: usize = i·4.wrapping_add(1usize);
-                                                    if x6 == 117u8
+                                                    if x6 == 117u32 as u8
                                                     {
                                                         let x7: u8 = s[i·5];
                                                         let i·6: usize = i·5.wrapping_add(1usize);
-                                                        if x7 == 114u8
+                                                        if x7 == 114u32 as u8
                                                         {
                                                             let x8: u8 = s[i·6];
-                                                            x8 == 101u8
+                                                            x8 == 101u32 as u8
                                                         }
                                                         else
                                                         { false }
@@ -13043,43 +13043,43 @@ pub fn validate_sig_structure(c: crate::cbordetveraux::cbor_raw) -> bool
                         else
                         {
                             let x: u8 = s[0usize];
-                            if x == 83u8
+                            if x == 83u32 as u8
                             {
                                 let x1: u8 = s[1usize];
                                 let i·: usize = 2usize;
-                                if x1 == 105u8
+                                if x1 == 105u32 as u8
                                 {
                                     let x2: u8 = s[i·];
                                     let i·1: usize = i·.wrapping_add(1usize);
-                                    if x2 == 103u8
+                                    if x2 == 103u32 as u8
                                     {
                                         let x3: u8 = s[i·1];
                                         let i·2: usize = i·1.wrapping_add(1usize);
-                                        if x3 == 110u8
+                                        if x3 == 110u32 as u8
                                         {
                                             let x4: u8 = s[i·2];
                                             let i·3: usize = i·2.wrapping_add(1usize);
-                                            if x4 == 97u8
+                                            if x4 == 97u32 as u8
                                             {
                                                 let x5: u8 = s[i·3];
                                                 let i·4: usize = i·3.wrapping_add(1usize);
-                                                if x5 == 116u8
+                                                if x5 == 116u32 as u8
                                                 {
                                                     let x6: u8 = s[i·4];
                                                     let i·5: usize = i·4.wrapping_add(1usize);
-                                                    if x6 == 117u8
+                                                    if x6 == 117u32 as u8
                                                     {
                                                         let x7: u8 = s[i·5];
                                                         let i·6: usize = i·5.wrapping_add(1usize);
-                                                        if x7 == 114u8
+                                                        if x7 == 114u32 as u8
                                                         {
                                                             let x8: u8 = s[i·6];
                                                             let i·7: usize =
                                                                 i·6.wrapping_add(1usize);
-                                                            if x8 == 101u8
+                                                            if x8 == 101u32 as u8
                                                             {
                                                                 let x9: u8 = s[i·7];
-                                                                x9 == 49u8
+                                                                x9 == 49u32 as u8
                                                             }
                                                             else
                                                             { false }
@@ -13310,38 +13310,38 @@ parse_sig_structure
                     else
                     {
                         let x: u8 = s[0usize];
-                        if x == 83u8
+                        if x == 83u32 as u8
                         {
                             let x1: u8 = s[1usize];
                             let i·: usize = 2usize;
-                            if x1 == 105u8
+                            if x1 == 105u32 as u8
                             {
                                 let x2: u8 = s[i·];
                                 let i·1: usize = i·.wrapping_add(1usize);
-                                if x2 == 103u8
+                                if x2 == 103u32 as u8
                                 {
                                     let x3: u8 = s[i·1];
                                     let i·2: usize = i·1.wrapping_add(1usize);
-                                    if x3 == 110u8
+                                    if x3 == 110u32 as u8
                                     {
                                         let x4: u8 = s[i·2];
                                         let i·3: usize = i·2.wrapping_add(1usize);
-                                        if x4 == 97u8
+                                        if x4 == 97u32 as u8
                                         {
                                             let x5: u8 = s[i·3];
                                             let i·4: usize = i·3.wrapping_add(1usize);
-                                            if x5 == 116u8
+                                            if x5 == 116u32 as u8
                                             {
                                                 let x6: u8 = s[i·4];
                                                 let i·5: usize = i·4.wrapping_add(1usize);
-                                                if x6 == 117u8
+                                                if x6 == 117u32 as u8
                                                 {
                                                     let x7: u8 = s[i·5];
                                                     let i·6: usize = i·5.wrapping_add(1usize);
-                                                    if x7 == 114u8
+                                                    if x7 == 114u32 as u8
                                                     {
                                                         let x8: u8 = s[i·6];
-                                                        x8 == 101u8
+                                                        x8 == 101u32 as u8
                                                     }
                                                     else
                                                     { false }
@@ -13393,42 +13393,42 @@ parse_sig_structure
                     else
                     {
                         let x: u8 = s[0usize];
-                        if x == 83u8
+                        if x == 83u32 as u8
                         {
                             let x1: u8 = s[1usize];
                             let i·: usize = 2usize;
-                            if x1 == 105u8
+                            if x1 == 105u32 as u8
                             {
                                 let x2: u8 = s[i·];
                                 let i·1: usize = i·.wrapping_add(1usize);
-                                if x2 == 103u8
+                                if x2 == 103u32 as u8
                                 {
                                     let x3: u8 = s[i·1];
                                     let i·2: usize = i·1.wrapping_add(1usize);
-                                    if x3 == 110u8
+                                    if x3 == 110u32 as u8
                                     {
                                         let x4: u8 = s[i·2];
                                         let i·3: usize = i·2.wrapping_add(1usize);
-                                        if x4 == 97u8
+                                        if x4 == 97u32 as u8
                                         {
                                             let x5: u8 = s[i·3];
                                             let i·4: usize = i·3.wrapping_add(1usize);
-                                            if x5 == 116u8
+                                            if x5 == 116u32 as u8
                                             {
                                                 let x6: u8 = s[i·4];
                                                 let i·5: usize = i·4.wrapping_add(1usize);
-                                                if x6 == 117u8
+                                                if x6 == 117u32 as u8
                                                 {
                                                     let x7: u8 = s[i·5];
                                                     let i·6: usize = i·5.wrapping_add(1usize);
-                                                    if x7 == 114u8
+                                                    if x7 == 114u32 as u8
                                                     {
                                                         let x8: u8 = s[i·6];
                                                         let i·7: usize = i·6.wrapping_add(1usize);
-                                                        if x8 == 101u8
+                                                        if x8 == 101u32 as u8
                                                         {
                                                             let x9: u8 = s[i·7];
-                                                            x9 == 49u8
+                                                            x9 == 49u32 as u8
                                                         }
                                                         else
                                                         { false }
@@ -13489,38 +13489,38 @@ parse_sig_structure
             else
             {
                 let x1: u8 = s[0usize];
-                if x1 == 83u8
+                if x1 == 83u32 as u8
                 {
                     let x2: u8 = s[1usize];
                     let i·: usize = 2usize;
-                    if x2 == 105u8
+                    if x2 == 105u32 as u8
                     {
                         let x3: u8 = s[i·];
                         let i·1: usize = i·.wrapping_add(1usize);
-                        if x3 == 103u8
+                        if x3 == 103u32 as u8
                         {
                             let x4: u8 = s[i·1];
                             let i·2: usize = i·1.wrapping_add(1usize);
-                            if x4 == 110u8
+                            if x4 == 110u32 as u8
                             {
                                 let x5: u8 = s[i·2];
                                 let i·3: usize = i·2.wrapping_add(1usize);
-                                if x5 == 97u8
+                                if x5 == 97u32 as u8
                                 {
                                     let x6: u8 = s[i·3];
                                     let i·4: usize = i·3.wrapping_add(1usize);
-                                    if x6 == 116u8
+                                    if x6 == 116u32 as u8
                                     {
                                         let x7: u8 = s[i·4];
                                         let i·5: usize = i·4.wrapping_add(1usize);
-                                        if x7 == 117u8
+                                        if x7 == 117u32 as u8
                                         {
                                             let x8: u8 = s[i·5];
                                             let i·6: usize = i·5.wrapping_add(1usize);
-                                            if x8 == 114u8
+                                            if x8 == 114u32 as u8
                                             {
                                                 let x9: u8 = s[i·6];
-                                                x9 == 101u8
+                                                x9 == 101u32 as u8
                                             }
                                             else
                                             { false }
@@ -13807,22 +13807,22 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                       vec![0u8; 9u64 as usize].into_boxed_slice();
                                   let len_sz: usize = 9u64 as usize;
                                   let s: &mut [u8] = &mut a;
-                                  s[0usize] = 83u8;
-                                  s[1usize] = 105u8;
+                                  s[0usize] = 83u32 as u8;
+                                  s[1usize] = 105u32 as u8;
                                   let i·: usize = 2usize;
-                                  s[i·] = 103u8;
+                                  s[i·] = 103u32 as u8;
                                   let i·1: usize = i·.wrapping_add(1usize);
-                                  s[i·1] = 110u8;
+                                  s[i·1] = 110u32 as u8;
                                   let i·2: usize = i·1.wrapping_add(1usize);
-                                  s[i·2] = 97u8;
+                                  s[i·2] = 97u32 as u8;
                                   let i·3: usize = i·2.wrapping_add(1usize);
-                                  s[i·3] = 116u8;
+                                  s[i·3] = 116u32 as u8;
                                   let i·4: usize = i·3.wrapping_add(1usize);
-                                  s[i·4] = 117u8;
+                                  s[i·4] = 117u32 as u8;
                                   let i·5: usize = i·4.wrapping_add(1usize);
-                                  s[i·5] = 114u8;
+                                  s[i·5] = 114u32 as u8;
                                   let i·6: usize = i·5.wrapping_add(1usize);
-                                  s[i·6] = 101u8;
+                                  s[i·6] = 101u32 as u8;
                                   let mty: crate::cbordetver::cbor_det_string_kind =
                                       if
                                       crate::cbordetveraux::cbor_major_type_text_string
@@ -13856,24 +13856,24 @@ serialize_sig_structure(c: sig_structure, out: &mut [u8]) ->
                                       vec![0u8; 10u64 as usize].into_boxed_slice();
                                   let len_sz: usize = 10u64 as usize;
                                   let s: &mut [u8] = &mut a;
-                                  s[0usize] = 83u8;
-                                  s[1usize] = 105u8;
+                                  s[0usize] = 83u32 as u8;
+                                  s[1usize] = 105u32 as u8;
                                   let i·: usize = 2usize;
-                                  s[i·] = 103u8;
+                                  s[i·] = 103u32 as u8;
                                   let i·1: usize = i·.wrapping_add(1usize);
-                                  s[i·1] = 110u8;
+                                  s[i·1] = 110u32 as u8;
                                   let i·2: usize = i·1.wrapping_add(1usize);
-                                  s[i·2] = 97u8;
+                                  s[i·2] = 97u32 as u8;
                                   let i·3: usize = i·2.wrapping_add(1usize);
-                                  s[i·3] = 116u8;
+                                  s[i·3] = 116u32 as u8;
                                   let i·4: usize = i·3.wrapping_add(1usize);
-                                  s[i·4] = 117u8;
+                                  s[i·4] = 117u32 as u8;
                                   let i·5: usize = i·4.wrapping_add(1usize);
-                                  s[i·5] = 114u8;
+                                  s[i·5] = 114u32 as u8;
                                   let i·6: usize = i·5.wrapping_add(1usize);
-                                  s[i·6] = 101u8;
+                                  s[i·6] = 101u32 as u8;
                                   let i·7: usize = i·6.wrapping_add(1usize);
-                                  s[i·7] = 49u8;
+                                  s[i·7] = 49u32 as u8;
                                   let mty: crate::cbordetver::cbor_det_string_kind =
                                       if
                                       crate::cbordetveraux::cbor_major_type_text_string
